@@ -31,7 +31,7 @@ export default async function DisclaimerPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "DisclaimerPage" });
   const tInfo = await getTranslations({ locale, namespace: "InfoPage" });
-  const now = "2026-05-27";
+  const now = "2026-10-20";
   const pageUrl = canonicalPath(locale, "/about/disclaimer");
   const homeCrumb = {
     name: pick(locale, { en: "Home", ar: "الرئيسية", fr: "Accueil", tr: "Ana sayfa", ur: "ہوم", hi: "होम" }),

@@ -31,7 +31,7 @@ export default async function AboutPage({
   // Hardcoded build date — `new Date()` forbidden in pure-static server
   // components per Next 16 (would make output non-deterministic). Bump on
   // major content updates; harmless for low-change info pages.
-  const now = "2026-05-27";
+  const now = "2026-11-04";
 
   return (
     <>
@@ -55,6 +55,14 @@ export default async function AboutPage({
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
               {t("aboutMission")}
+            </p>
+          </section>
+          <section className="mt-8">
+            <h2 className="text-2xl font-semibold text-[var(--color-text)]">
+              {t("aboutCoverH2")}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              {t("aboutCover")}
             </p>
           </section>
           <section className="mt-8">

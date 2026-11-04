@@ -18,6 +18,12 @@ export const routing = defineRouting({
   defaultLocale: "ar",
   localePrefix: "as-needed",
   localeDetection: false,
+  // No `Link: rel="alternate"` response header. Hreflang is in the HTML
+  // (buildAlternates), which knows the merged pages and the ar/en-only sections;
+  // this header did not, and cached pages re-stored it on every revalidation, so
+  // it grew to 216 KB on /en/indonesia/gold-price/21k (Chrome's limit is 256 KB)
+  // and carried http://127.0.0.1:3000 on the homepage (found 2026-11-04).
+  alternateLinks: false,
 });
 
 export type AppLocale = (typeof routing.locales)[number];

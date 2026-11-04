@@ -1,4 +1,4 @@
-import type { Explainer } from "@/content/explainers";
+import type { ExplainerSet } from "@/content/explainers";
 
 /** Hand-written explainer (content/explainers.ts). Synchronous so it renders inside <main>. */
 export function ExplainerSection({
@@ -8,11 +8,10 @@ export function ExplainerSection({
 }: {
   id: string;
   locale: string;
-  text: { en: Explainer; ar: Explainer };
+  text: ExplainerSet;
 }) {
-  // ar/en only: tr/hi pages omit it rather than show English body copy.
-  if (locale !== "ar" && locale !== "en") return null;
-  const t = text[locale];
+  const t = text[locale as keyof ExplainerSet];
+  if (!t) return null;
   return (
     <section aria-labelledby={id} className="space-y-3">
       <h2 id={id} className="text-xl font-semibold text-[var(--color-text)]">
