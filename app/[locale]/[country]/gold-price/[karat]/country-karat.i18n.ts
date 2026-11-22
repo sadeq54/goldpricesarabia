@@ -1,6 +1,6 @@
 import { pick, type LocaleText } from "@/lib/i18n-text";
 import { hasCountryKaratPage } from "@/lib/karat-pages";
-import { karatLabel, karatPurity } from "@/lib/karat-label";
+import { karatLabel } from "@/lib/karat-label";
 
 /**
  * Per-country tax notes spliced into the FAQ. Checked against tax-authority
@@ -77,11 +77,13 @@ export function karatCrumb(locale: string, karat: string) {
 
 export type FaqCtx = { karat: string; country: string; currency: string; slug: string };
 
-/** Five-question FAQPage block (also emitted as JSON-LD). */
+/**
+ * FAQPage block (also emitted as JSON-LD). Two questions since 2026-11-23: three
+ * generic ones (why it differs, where to buy, update frequency) repeated the same
+ * wording on every country page and the method section on the same page.
+ */
 export function countryKaratFaqs(locale: string, { karat, country, currency, slug }: FaqCtx) {
   const k = karatLabel(locale, karat);
-  const upper = karat.toUpperCase();
-  const purity = karatPurity(karat);
   const vatNote = COUNTRY_VAT[slug];
   const vat = vatNote ? `${pick(locale, vatNote)}. ` : "";
   return [
@@ -95,12 +97,10 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         hi: `आज ${country} में ${k} सोने का भाव क्या है?`,
       }),
       a: pick(locale, {
-        en: `${k} gold price in ${country} is shown in ${currency} in the table above and keeps moving while the page is open. The price is derived from the international spot ounce price (XAU/USD, from Swissquote and live PAXG/USD quotes), divided by 31.1035 grams per troy ounce, multiplied by the purity ratio (${purity}), and converted at the daily ${currency}/USD FX rate.`,
-        ar: `يظهر سعر الذهب ${k} في ${country} بـ${currency} في الجدول أعلاه ويواصل التحرك ما دامت الصفحة مفتوحة. السعر مشتق من السعر الفوري العالمي للأونصة (XAU/USD من Swissquote وأسعار PAXG/USD اللحظية)، مقسوماً على 31.1035 جرام لكل أونصة، مضروباً بنسبة النقاء (${purity})، ثم محوّلاً بسعر صرف ${currency}/USD اليومي.`,
-        fr: `Le prix de l'or ${k} pour ${country} est actualisé chaque seconde dans le tableau ci-dessus, en ${currency}. Il est dérivé du prix spot mondial de l'once (XAU/USD) fourni par Binance, Coinbase et Kraken, divisé par 31,1035 grammes par once troy, multiplié par le taux de pureté (${purity}) et converti au taux de change quotidien ${currency}/USD.`,
-        tr: `${country} ${k} altın fiyatı yukarıdaki tabloda ${currency} cinsinden gösterilir ve sayfa açıkken hareket etmeye devam eder. Fiyat, uluslararası spot ons fiyatının (XAU/USD; Swissquote ve canlı PAXG/USD kotasyonları) troy ons başına 31,1035 grama bölünmesi, saflık oranıyla (${purity}) çarpılması ve günlük ${currency}/USD kuruyla çevrilmesiyle elde edilir.`,
-        ur: `${country} میں ${k} سونے کی قیمت اوپر کے جدول میں ${currency} میں ہر سیکنڈ اپ ڈیٹ ہوتی ہے۔ قیمت Binance، Coinbase اور Kraken سے حاصل عالمی اسپاٹ اونس قیمت (XAU/USD) کو فی ٹرائے اونس 31.1035 گرام پر تقسیم، خلوص کے تناسب (${purity}) سے ضرب اور روزانہ ${currency}/USD شرحِ مبادلہ پر تبدیل کر کے نکالی جاتی ہے۔`,
-        hi: `${country} में ${k} सोने का भाव ऊपर की तालिका में ${currency} में दिखता है और पेज खुला रहने तक बदलता रहता है। भाव अंतरराष्ट्रीय स्पॉट औंस भाव (XAU/USD, Swissquote और लाइव PAXG/USD भावों से) को प्रति ट्रॉय औंस 31.1035 ग्राम से भाग देकर, शुद्धता अनुपात (${purity}) से गुणा करके और दैनिक ${currency}/USD विनिमय दर पर बदलकर निकाला जाता है।`,
+        en: `The table above shows it in ${currency}, per gram and before making charges and VAT. It follows the international spot price while the page is open; the method is explained below.`,
+        ar: `يعرضه الجدول أعلاه بـ${currency} للجرام، قبل المصنعية والضريبة. ويتبع السعر الفوري العالمي ما دامت الصفحة مفتوحة، وطريقة الحساب مشروحة أدناه.`,
+        tr: `Yukarıdaki tablo bunu ${currency} cinsinden, gram başına ve işçilik ile KDV hariç gösterir. Sayfa açıkken uluslararası spot fiyatı izler; hesaplama yöntemi aşağıda açıklanmıştır.`,
+        hi: `ऊपर की तालिका इसे ${currency} में, प्रति ग्राम और मेकिंग चार्ज व टैक्स से पहले दिखाती है। पेज खुला रहने तक यह अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है; गणना का तरीका नीचे समझाया गया है।`,
       }),
     },
     {
@@ -119,60 +119,6 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         tr: `Hayır. Gösterilen fiyat yalnızca ham altının spot karşılığıdır. ${vat}Kuyumcular buna her dükkânın belirlediği işçilik ücretini ve kendi marjını ekler.`,
         ur: `نہیں۔ دکھائی گئی قیمت صرف خام سونے کی اسپاٹ قیمت ہے۔ ${vat}جیولرز اس میں بناوائی (پیچیدہ زیورات کے لیے عموماً فی گرام 5-30 مقامی کرنسی یونٹ) اور خوردہ منافع (3-10%) شامل کرتے ہیں۔`,
         hi: `नहीं। दिखाया गया भाव सिर्फ़ कच्चे सोने का स्पॉट मूल्य है। ${vat}ज्वेलर्स इसमें हर दुकान का अपना मेकिंग चार्ज और अपना मार्जिन जोड़ते हैं।`,
-      }),
-    },
-    {
-      q: pick(locale, {
-        en: `Why does ${k} gold in ${country} differ from the global price?`,
-        ar: `لماذا يختلف سعر ${k} في ${country} عن السعر العالمي؟`,
-        fr: `Pourquoi l'or ${k} (${country}) diffère-t-il du prix mondial ?`,
-        tr: `${country} ${k} altın küresel fiyattan neden farklı?`,
-        ur: `${country} میں ${k} سونا عالمی قیمت سے مختلف کیوں ہے؟`,
-        hi: `${country} में ${k} सोना वैश्विक भाव से अलग क्यों है?`,
-      }),
-      a: pick(locale, {
-        en: `Global gold is priced in USD. The ${country} price shown here is the same global price converted to ${currency} at the daily FX rate, then divided to a per-gram value at the ${k} purity ratio. There is no real price difference — just unit and currency conversion.`,
-        ar: `سعر الذهب العالمي بالدولار. سعر ${country} المعروض هو نفس السعر العالمي محوّلاً إلى ${currency} بسعر الصرف اليومي، ثم مقسوماً لكل جرام بنسبة النقاء ${upper}. لا يوجد فرق سعر حقيقي — فقط تحويل وحدات وعملة.`,
-        fr: `L'or mondial est coté en USD. Le prix affiché pour ${country} est ce même prix mondial converti en ${currency} au taux de change du jour, puis ramené au gramme selon le taux de pureté ${k}. Il n'y a aucun écart de prix réel — seulement une conversion d'unité et de devise.`,
-        tr: `Küresel altın USD ile fiyatlanır. Burada gösterilen ${country} fiyatı, aynı küresel fiyatın günlük kurla ${currency} cinsine çevrilip ${k} saflık oranıyla grama bölünmüş hâlidir. Gerçek bir fiyat farkı yoktur; yalnızca birim ve para birimi dönüşümü vardır.`,
-        ur: `عالمی سونا USD میں قیمت پاتا ہے۔ یہاں دکھائی گئی ${country} کی قیمت وہی عالمی قیمت ہے جو روزانہ شرحِ مبادلہ پر ${currency} میں تبدیل کر کے ${k} خلوص کے تناسب سے فی گرام نکالی گئی ہے۔ قیمت میں کوئی حقیقی فرق نہیں — صرف یونٹ اور کرنسی کی تبدیلی ہے۔`,
-        hi: `वैश्विक सोना USD में कोट होता है। यहाँ दिखाया गया ${country} का भाव वही वैश्विक भाव है जिसे दैनिक विनिमय दर पर ${currency} में बदलकर ${k} शुद्धता अनुपात से प्रति ग्राम निकाला गया है। भाव में कोई वास्तविक अंतर नहीं — सिर्फ़ इकाई और मुद्रा का रूपांतरण है।`,
-      }),
-    },
-    {
-      q: pick(locale, {
-        en: `Where do I buy ${k} gold in ${country}?`,
-        ar: `أين أشتري الذهب ${k} في ${country}؟`,
-        fr: `Où acheter de l'or ${k} (${country}) ?`,
-        tr: `${country} içinde ${k} altın nereden alınır?`,
-        ur: `${country} میں ${k} سونا کہاں سے خریدیں؟`,
-        hi: `${country} में ${k} सोना कहाँ से खरीदें?`,
-      }),
-      a: pick(locale, {
-        en: `Gold is sold in ${country} at local gold souks and licensed goldsmiths. Always check the hallmark stamp to confirm karat, and obtain a documented receipt. The spot price shown here is your reference for evaluating the shop's price before making charges.`,
-        ar: `الذهب يُباع في ${country} في أسواق الذهب المحلية ومحلات الصاغة المرخصة. تحقق دائماً من الختم (الهولمارك) للتأكد من العيار، واحصل على فاتورة موثقة. السعر الفوري المعروض هنا هو مرجعك لتقييم سعر المحل قبل المصنعية.`,
-        fr: `${country} : l'or s'achète dans les souks de l'or locaux et chez les bijoutiers agréés. Vérifiez toujours le poinçon pour confirmer le titre et exigez une facture. Le prix spot affiché ici sert de référence pour évaluer le prix en boutique avant la façon.`,
-        tr: `${country} içinde altın, yerel altın çarşılarında ve lisanslı kuyumcularda satılır. Ayarı doğrulamak için daima damgayı kontrol edin ve belgeli fatura alın. Burada gösterilen spot fiyat, işçilik öncesi kuyumcu fiyatını değerlendirmek için referansınızdır.`,
-        ur: `${country} میں سونا مقامی صرافہ بازاروں اور لائسنس یافتہ سناروں سے ملتا ہے۔ قیراط کی تصدیق کے لیے ہمیشہ ہال مارک مہر دیکھیں اور باقاعدہ رسید لیں۔ یہاں دکھائی گئی اسپاٹ قیمت بناوائی سے پہلے دکان کی قیمت پرکھنے کا آپ کا حوالہ ہے۔`,
-        hi: `${country} में सोना स्थानीय सर्राफ़ा बाज़ारों और लाइसेंस प्राप्त सुनारों के यहाँ मिलता है। कैरेट की पुष्टि के लिए हमेशा हॉलमार्क देखें और पक्की रसीद लें। यहाँ दिखाया गया स्पॉट भाव मेकिंग चार्ज से पहले दुकान के भाव को परखने का आपका संदर्भ है।`,
-      }),
-    },
-    {
-      q: pick(locale, {
-        en: `How often is the ${country} gold price updated?`,
-        ar: `كم مرة يُحدّث سعر الذهب في ${country}؟`,
-        fr: `À quelle fréquence le prix de l'or (${country}) est-il mis à jour ?`,
-        tr: `${country} altın fiyatı ne sıklıkla güncellenir?`,
-        ur: `${country} میں سونے کی قیمت کتنی بار اپ ڈیٹ ہوتی ہے؟`,
-        hi: `${country} में सोने का भाव कितनी बार अपडेट होता है?`,
-      }),
-      a: pick(locale, {
-        en: `The spot price is refreshed from Swissquote at least every five minutes and moves with live PAXG/USD quotes while the page is open. The ${currency}/USD exchange rate is the day's mid-market rate from the open-source currency-api feed. The price you see is the global spot price converted to the local currency.`,
-        ar: `يُحدَّث السعر الفوري من Swissquote كل خمس دقائق على الأقل، ويتحرك مع أسعار PAXG/USD اللحظية ما دامت الصفحة مفتوحة. سعر صرف ${currency}/USD هو السعر المتوسط لليوم من مصدر currency-api المفتوح المصدر. السعر الذي تراه هو السعر الفوري العالمي مُحوّلاً للعملة المحلية.`,
-        fr: `Le prix spot est actualisé chaque seconde via WebSocket. Le taux ${currency}/USD est actualisé toutes les heures à partir des données ouvertes des banques centrales. Le prix affiché est le prix mondial en direct converti en devise locale.`,
-        tr: `Spot fiyat Swissquote'tan en az beş dakikada bir yenilenir ve sayfa açıkken canlı PAXG/USD kotasyonlarıyla hareket eder. ${currency}/USD kuru, açık kaynaklı currency-api akışından günün orta piyasa kurudur. Gördüğünüz fiyat, yerel para birimine çevrilmiş küresel spot fiyattır.`,
-        ur: `اسپاٹ قیمت WebSocket کے ذریعے ہر سیکنڈ اپ ڈیٹ ہوتی ہے۔ ${currency}/USD شرحِ مبادلہ مرکزی بینکوں کے اوپن ڈیٹا سے ہر گھنٹے اپ ڈیٹ ہوتی ہے۔ جو قیمت آپ دیکھتے ہیں وہ مقامی کرنسی میں تبدیل شدہ لائیو عالمی قیمت ہے۔`,
-        hi: `स्पॉट भाव Swissquote से कम से कम हर पाँच मिनट में ताज़ा होता है और पेज खुला रहने तक लाइव PAXG/USD भावों के साथ बदलता है। ${currency}/USD विनिमय दर ओपन-सोर्स currency-api फ़ीड से दिन की मध्य-बाज़ार दर है। जो भाव आप देखते हैं वह स्थानीय मुद्रा में बदला हुआ वैश्विक स्पॉट भाव है।`,
       }),
     },
   ];
