@@ -122,6 +122,15 @@ export function yearFaqs(locale: string, s: YearStats): Array<{ q: string; a: st
       a: { en: `At the ${y} average, one gram of 21K gold was about $${g21}; 18K was about $${g18} and 24K about $${g24}.`, ar: `بمتوسط عام ${y}، بلغ سعر جرام الذهب عيار 21 نحو ${g21}$، وعيار 18 نحو ${g18}$، وعيار 24 نحو ${g24}$.`, fr: `À la moyenne ${y}, un gramme d'or 21 carats valait environ ${g21} $ ; 18 carats environ ${g18} $ et 24 carats environ ${g24} $.`, tr: `${y} ortalamasına göre 21 ayar altının gramı yaklaşık ${g21} $, 18 ayar ${g18} $, 24 ayar ${g24} $ idi.`, ur: `${y} کی اوسط کے مطابق 21 قیراط سونے کا ایک گرام تقریباً ${g21}$، 18 قیراط ${g18}$ اور 24 قیراط ${g24}$ تھا۔`, hi: `${y} के औसत पर 21 कैरेट सोने का एक ग्राम लगभग $${g21}, 18 कैरेट $${g18} और 24 कैरेट $${g24} था।` },
     },
   ];
+  // "أعلى سعر وصل له الذهب عيار 21" is how the year queries read (GSC, Nov 2026).
+  // The three currencies are pegged to the dollar since before 2000, so the
+  // conversion holds for every year in the series.
+  const g21High = (s.high / 31.1034768) * 0.875;
+  const g21h = fmtNum(g21High, 1), sar = fmtNum(g21High * 3.75, 1), aed = fmtNum(g21High * 3.6725, 1), jod = fmtNum(g21High * 0.709, 2);
+  rows.push({
+    q: { en: `What was the highest price of one gram of 21K gold in ${y}?`, ar: `ما أعلى سعر وصل له جرام الذهب عيار 21 في ${y}؟`, tr: `${y} yılında 21 ayar altının gramı en yüksek kaç oldu?`, hi: `${y} में 21 कैरेट सोने के एक ग्राम का उच्चतम भाव क्या था?` },
+    a: { en: `At ${y}'s highest ounce price ($${hi}), one gram of 21K gold was worth about $${g21h}: roughly ${sar} Saudi riyals, ${aed} UAE dirhams or ${jod} Jordanian dinars, since all three currencies are pegged to the dollar. Shop prices add the making charge and any VAT.`, ar: `عند أعلى سعر للأونصة في ${y} (${hi}$) كان جرام الذهب عيار 21 يساوي نحو ${g21h}$، أي قرابة ${sar} ريال سعودي أو ${aed} درهم إماراتي أو ${jod} دينار أردني، لأن العملات الثلاث مربوطة بالدولار. ويضيف الصائغ المصنعية والضريبة إن وُجدت.`, tr: `${y} yılının en yüksek ons fiyatında (${hi} $) 21 ayar altının gramı yaklaşık ${g21h} $ ediyordu; bu da dolara sabitlenmiş para birimleriyle yaklaşık ${sar} Suudi riyali, ${aed} BAE dirhemi veya ${jod} Ürdün dinarıdır. Kuyumcu fiyatına işçilik ve varsa KDV eklenir.`, hi: `${y} के सबसे ऊंचे औंस भाव ($${hi}) पर 21 कैरेट सोने का एक ग्राम करीब $${g21h} का था, यानी लगभग ${sar} सऊदी रियाल, ${aed} यूएई दिरहम या ${jod} जॉर्डन दीनार, क्योंकि तीनों मुद्राएं डॉलर से बंधी हैं। दुकान के भाव में मेकिंग चार्ज और लागू टैक्स जुड़ते हैं।` },
+  });
   return rows.map((r) => ({ q: pick(locale, r.q as never), a: pick(locale, r.a as never) }));
 }
 
