@@ -5,9 +5,11 @@ import { PageFaq } from "@/components/PageFaq";
 import { pick } from "@/lib/i18n-text";
 import { PageShell } from "@/components/PageShell";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import { buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
+import { ExplainerSection } from "@/components/ExplainerSection";
+import { CALC_EXPLAINER } from "@/content/explainers";
+import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { bundleSchemas, faqPageSchema, webApplicationSchema } from "@/lib/schemas";
-import { calcFaqs, calcHowToText, calcWebAppText } from "./calculator.i18n";
+import { calcFaqs, calcWebAppText } from "./calculator.i18n";
 
 export async function generateMetadata({
   params,
@@ -38,7 +40,6 @@ export default async function GoldCalculatorPage({
 
   const faqs = calcFaqs(locale);
   const webAppText = calcWebAppText(locale);
-  const howTo = calcHowToText(locale);
 
   // `webApplicationSchema` / `faqPageSchema` still type `language` as
   // "ar" | "en"; the value is only forwarded to `inLanguage`, so the page
@@ -55,32 +56,9 @@ export default async function GoldCalculatorPage({
 
   const calcFaqSchema = faqPageSchema(pageUrl, faqs, schemaLang);
 
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "@id": `${SITE_URL}/gold-calculator#howto`,
-    name: howTo.name,
-    description: howTo.description,
-    inLanguage: locale,
-    totalTime: "PT30S",
-    tool: [
-      { "@type": "HowToTool", name: "Live spot gold price (XAU/USD)" },
-      { "@type": "HowToTool", name: "Daily mid-market FX rates" },
-    ],
-    supply: [
-      { "@type": "HowToSupply", name: "Weight of gold item (grams or ounces)" },
-      { "@type": "HowToSupply", name: "Karat purity (24K, 21K, 18K, or 14K)" },
-    ],
-    step: howTo.steps.map((st, i) => ({
-      "@type": "HowToStep",
-      position: i + 1,
-      name: st.name,
-      text: st.text,
-      url: `${SITE_URL}/gold-calculator#${st.id}`,
-    })),
-  };
-
-  const schemaPayload = bundleSchemas(howToSchema, calcWebApp, calcFaqSchema);
+  // No HowTo schema (2026-11-23): Google retired HowTo rich results, and its steps
+  // were never printed on the page. The visible explainer below replaces it.
+  const schemaPayload = bundleSchemas(calcWebApp, calcFaqSchema);
 
   return (
     <PageShell
@@ -106,6 +84,7 @@ export default async function GoldCalculatorPage({
           : { price_gram_24k: 0, price_gram_21k: 0, price_gram_18k: 0, price_gram_14k: 0 };
         return <Calculator spot={calcSpot} fx={fx} />;
       })()}
+      <ExplainerSection id="calc-explainer" locale={locale} text={CALC_EXPLAINER} />
       <PageFaq
         id="calculator-faq"
         heading={pick(locale, { en: "Frequently asked questions", ar: "أسئلة شائعة", tr: "Sık sorulan sorular", hi: "अक्सर पूछे जाने वाले प्रश्न" })}

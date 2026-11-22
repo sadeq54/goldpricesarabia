@@ -9,6 +9,7 @@ import { Calculator } from "@/components/Calculator";
 import { ChartImage } from "@/components/ChartImage";
 import { CurrencyTable } from "@/components/CurrencyTable";
 import { Header } from "@/components/Header";
+import { KaratGuide } from "@/components/KaratGuide";
 import { KaratSwitcher } from "@/components/KaratSwitcher";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { KaratPriceHero } from "@/components/KaratPriceHero";
@@ -245,6 +246,8 @@ export default async function KaratPage({
               karat={karat}
             />
             <AdSensePlacement name="inContent" />
+            {/* The one place the full karat guide is printed (country pages link here). */}
+            <KaratGuide locale={locale} karat={karat} />
             <ChartImage currency="USD" locale={locale} pagePath={`/gold-price/${karat}`} range="1y" />
             <CurrencyTableSection promise={spotPromise} fxPromise={fxPromise} locale={locale} />
             {/* Karat cards and the interactive chart were removed 2026-10-15:

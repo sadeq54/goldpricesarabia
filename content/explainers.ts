@@ -142,3 +142,38 @@ export const CHART_EXPLAINER: ExplainerSet = {
     ],
   },
 };
+
+export const CALC_EXPLAINER: ExplainerSet = {
+  en: {
+    heading: "How the calculator works",
+    paragraphs: [
+      "The calculator multiplies three numbers: the weight in grams, the price of one gram of pure gold, and the karat's gold content. One troy ounce is 31.1035 grams, so the gram price is the live ounce price divided by 31.1035. The karat then scales it: 24K counts as pure gold, 22K as 91.67%, 21K as 87.5%, 18K as 75% and 14K as 58.3%. Finally the dollar value is converted at the day's mid-market exchange rate.",
+      "A worked example: at an ounce price of $3,500, a gram of pure gold is $112.53. Ten grams of 21K is 10 × 112.53 × 0.875 = $984.62. In Saudi riyals, which are pegged at 3.75 to the dollar, that is about 3,692 riyals.",
+      "The result is the value of the gold metal only. A jeweller's price also includes the making charge, the shop's margin and any VAT, which differ by country and by piece, and a shop buying gold back will usually pay less than this figure. Use the result to check whether a quote is reasonable, not as the price you will pay.",
+    ],
+  },
+  ar: {
+    heading: "كيف تعمل الحاسبة",
+    paragraphs: [
+      "تضرب الحاسبة ثلاثة أرقام: الوزن بالجرام، وسعر جرام الذهب الخالص، ونسبة الذهب في العيار. الأونصة الترويسية تساوي 31.1035 جرامًا، لذا فسعر الجرام هو سعر الأونصة الحالي مقسومًا على 31.1035. ثم يعدّل العيار هذا السعر: يُحسب عيار 24 ذهبًا خالصًا، وعيار 22 بنسبة 91.67%، وعيار 21 بنسبة 87.5%، وعيار 18 بنسبة 75%، وعيار 14 بنسبة 58.3%. وأخيرًا تُحوَّل القيمة بالدولار بسعر الصرف الوسطي لليوم.",
+      "مثال محسوب: إذا كان سعر الأونصة 3,500 دولار، فسعر جرام الذهب الخالص 112.53 دولارًا. وعشرة جرامات من عيار 21 تساوي 10 × 112.53 × 0.875 = 984.62 دولارًا. وبالريال السعودي، المربوط بالدولار عند 3.75، تساوي نحو 3,692 ريالًا.",
+      "النتيجة هي قيمة المعدن وحده. فسعر الصائغ يشمل أيضًا المصنعية وهامش المحل وضريبة القيمة المضافة إن وُجدت، وتختلف هذه من بلد لآخر ومن قطعة لأخرى، والمحل الذي يشتري منك الذهب يدفع عادة أقل من هذا الرقم. استخدم النتيجة لتعرف إن كان السعر المعروض عليك معقولًا، لا على أنها السعر الذي ستدفعه.",
+    ],
+  },
+  tr: {
+    heading: "Hesaplayıcı nasıl çalışır",
+    paragraphs: [
+      "Hesaplayıcı üç sayıyı çarpar: gram cinsinden ağırlık, bir gram saf altının fiyatı ve ayarın altın oranı. Bir troy ons 31,1035 gramdır; bu yüzden gram fiyatı, canlı ons fiyatının 31,1035'e bölünmesiyle bulunur. Ardından ayar bu fiyatı ölçekler: 24 ayar saf altın, 22 ayar %91,67, 21 ayar %87,5, 18 ayar %75 ve 14 ayar %58,3 olarak hesaplanır. Son olarak dolar değeri günün orta piyasa kuruyla çevrilir.",
+      "Örnek hesap: ons fiyatı 3.500 dolarken bir gram saf altın 112,53 dolardır. 10 gram 21 ayar altın 10 × 112,53 × 0,875 = 984,62 dolar eder. Dolara 3,75'ten sabitlenmiş Suudi riyaliyle bu yaklaşık 3.692 riyaldir.",
+      "Sonuç yalnızca metalin değeridir. Kuyumcu fiyatına işçilik, dükkânın kârı ve varsa KDV de eklenir; bunlar ülkeden ülkeye ve parçadan parçaya değişir. Altını geri alan bir dükkân da genellikle bu rakamdan daha az öder. Sonucu size söylenen fiyatın makul olup olmadığını anlamak için kullanın, ödeyeceğiniz fiyat olarak değil.",
+    ],
+  },
+  hi: {
+    heading: "कैलकुलेटर कैसे काम करता है",
+    paragraphs: [
+      "कैलकुलेटर तीन संख्याओं को गुणा करता है: ग्राम में वज़न, एक ग्राम शुद्ध सोने का भाव, और कैरेट में सोने का अनुपात। एक ट्रॉय औंस 31.1035 ग्राम का होता है, इसलिए ग्राम का भाव लाइव औंस भाव को 31.1035 से भाग देकर निकलता है। फिर कैरेट इसे घटाता है: 24 कैरेट को शुद्ध सोना, 22 कैरेट को 91.67%, 21 कैरेट को 87.5%, 18 कैरेट को 75% और 14 कैरेट को 58.3% माना जाता है। आखिर में डॉलर का मूल्य दिन की मध्य-बाज़ार विनिमय दर पर बदला जाता है।",
+      "एक उदाहरण: औंस का भाव 3,500 डॉलर हो तो एक ग्राम शुद्ध सोना 112.53 डॉलर का है। 21 कैरेट के दस ग्राम 10 × 112.53 × 0.875 = 984.62 डॉलर के होंगे। डॉलर से 3.75 पर बंधे सऊदी रियाल में यह करीब 3,692 रियाल है।",
+      "नतीजा केवल धातु का मूल्य है। ज्वैलर के भाव में मेकिंग चार्ज, दुकान का मार्जिन और लागू हो तो टैक्स भी जुड़ता है, जो देश और गहने के हिसाब से बदलता है, और सोना वापस खरीदने वाली दुकान आमतौर पर इससे कम देती है। नतीजे से यह जांचें कि आपको बताया गया भाव ठीक है या नहीं, इसे चुकाई जाने वाली कीमत न समझें।",
+    ],
+  },
+};

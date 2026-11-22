@@ -16,7 +16,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { LazyMount } from "@/components/LazyMount";
 import { MetalsStrip } from "@/components/MetalsStrip";
 import { PriceChart } from "@/components/PriceChart";
-import { ResearchTeaser } from "@/components/ResearchTeaser";
 import { Sidebar } from "@/components/Sidebar";
 import { FollowCta } from "@/components/FollowCta";
 // Renders only a button until tapped; tv.js loads on demand.
@@ -31,9 +30,7 @@ import {
   getCachedAllHistory,
   getCachedFxRates,
   getCachedMetals,
-  getCachedResearch,
 } from "@/lib/cached-fetchers";
-import type { ResearchDigest } from "@/lib/research";
 import type { FxRates } from "@/lib/fx";
 import type { MetalsBundle } from "@/lib/goldapi";
 import { chartHistory, type MetalHistory } from "@/lib/history";
@@ -76,16 +73,6 @@ async function CurrencyTableSection({
   return <CurrencyTable spot={m.XAU} fx={fx} locale={locale} />;
 }
 
-async function ResearchTeaserSection({
-  promise,
-  locale,
-}: {
-  promise: Promise<ResearchDigest>;
-  locale: string;
-}) {
-  const digest = await promise;
-  return <ResearchTeaser digest={digest} locale={locale} />;
-}
 
 async function MetalsStripSection({ promise }: { promise: Promise<MetalsBundle> }) {
   const m = await promise;
@@ -161,7 +148,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const metalsPromise = getCachedMetals();
   const fxPromise = getCachedFxRates();
   const historyPromise = getCachedAllHistory("1y");
-  const researchPromise = getCachedResearch();
 
 
   const countries = [
@@ -250,7 +236,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               </Suspense>
             </LazyMount>
 
-            <ResearchTeaserSection promise={researchPromise} locale={locale} />
+            {/* The research teaser (English titles of chemistry papers about gold
+                nanoparticles) was removed from the homepage 2026-11-23: off-topic for
+                a price page and English text on the Arabic homepage. /research keeps it. */}
 
             <HomepageSeoHeader locale={locale} part="content" />
 

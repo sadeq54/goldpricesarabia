@@ -261,11 +261,8 @@ export default async function CountryKaratPage({
               pagePath={`/${slug}/gold-price/${karat}`}
               range="1y"
             />
-            {/* The karat table above already prices every karat side by side;
-                the guide helps the reader decide which one they actually want.
-                It is also the only section whose copy differs between the five
-                karat routes. */}
-            <KaratGuide locale={locale} slug={slug} karat={karat} countryName={name} />
+            {/* Summary only: the full karat guide lives once, on /gold-price/[karat]. */}
+            <KaratGuide locale={locale} slug={slug} karat={karat} countryName={name} variant="summary" />
 
             <KaratSwitcher
               current={karat}
