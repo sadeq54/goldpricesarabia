@@ -10,17 +10,17 @@ import { karatLabel } from "@/lib/karat-label";
 export const COUNTRY_VAT: Record<string, { rate: string } & LocaleText> = {
   "saudi-arabia": {
     rate: "15%",
-    en: "Saudi Arabia charges 15% VAT on the full price of jewellery (investment gold of 99% purity or more is zero-rated)",
-    ar: "تفرض السعودية ضريبة قيمة مضافة 15% على سعر المجوهرات كاملًا (الذهب الاستثماري بنقاء 99% فأكثر بنسبة الصفر)",
-    tr: "Suudi Arabistan mücevherin tüm fiyatına %15 KDV uygular (saflığı %99 ve üzeri yatırım altını sıfır oranlıdır)",
-    hi: "सऊदी अरब गहनों की पूरी क़ीमत पर 15% VAT लगाता है (99% या अधिक शुद्धता का निवेश सोना शून्य-दर पर है)",
+    en: "Saudi Arabia charges 15% VAT on the full price of jewellery (investment gold of 99% purity or more, in a form traded on bullion markets, is zero-rated)",
+    ar: "تفرض السعودية ضريبة قيمة مضافة 15% على سعر المجوهرات كاملًا (الذهب الاستثماري بنقاء 99% فأكثر، بشكل يُتداول في أسواق السبائك، بنسبة الصفر)",
+    tr: "Suudi Arabistan mücevherin tüm fiyatına %15 KDV uygular (külçe piyasalarında işlem gören biçimde, saflığı %99 ve üzeri yatırım altını sıfır oranlıdır)",
+    hi: "सऊदी अरब गहनों की पूरी क़ीमत पर 15% VAT लगाता है (बुलियन बाज़ार में कारोबार होने वाले रूप में 99% या अधिक शुद्धता का निवेश सोना शून्य-दर पर है)",
   },
   uae: {
     rate: "5%",
-    en: "The UAE charges 5% VAT on the full price of jewellery, gold and making charge alike (investment gold of 99% purity or more is zero-rated)",
-    ar: "تفرض الإمارات ضريبة قيمة مضافة 5% على سعر المجوهرات كاملًا، الذهب والمصنعية معًا (الذهب الاستثماري بنقاء 99% فأكثر بنسبة الصفر)",
-    tr: "BAE, altın ve işçilik dahil mücevherin tüm fiyatına %5 KDV uygular (saflığı %99 ve üzeri yatırım altını sıfır oranlıdır)",
-    hi: "UAE सोना और मेकिंग चार्ज मिलाकर गहनों की पूरी क़ीमत पर 5% VAT लगाता है (99% या अधिक शुद्धता का निवेश सोना शून्य-दर पर है)",
+    en: "The UAE charges 5% VAT on the full price of jewellery, gold and making charge alike (investment gold of 99% purity or more, in a form traded on bullion markets, is zero-rated)",
+    ar: "تفرض الإمارات ضريبة قيمة مضافة 5% على سعر المجوهرات كاملًا، الذهب والمصنعية معًا (الذهب الاستثماري بنقاء 99% فأكثر، بشكل يُتداول في أسواق السبائك، بنسبة الصفر)",
+    tr: "BAE, altın ve işçilik dahil mücevherin tüm fiyatına %5 KDV uygular (külçe piyasalarında işlem gören biçimde, saflığı %99 ve üzeri yatırım altını sıfır oranlıdır)",
+    hi: "UAE सोना और मेकिंग चार्ज मिलाकर गहनों की पूरी क़ीमत पर 5% VAT लगाता है (बुलियन बाज़ार में कारोबार होने वाले रूप में 99% या अधिक शुद्धता का निवेश सोना शून्य-दर पर है)",
   },
   egypt: {
     rate: "14%",
@@ -31,10 +31,10 @@ export const COUNTRY_VAT: Record<string, { rate: string } & LocaleText> = {
   },
   bahrain: {
     rate: "10%",
-    en: "Bahrain charges 10% VAT on jewellery (certified investment gold of 99% purity or more is zero-rated)",
-    ar: "تفرض البحرين ضريبة قيمة مضافة 10% على المجوهرات (الذهب الاستثماري المعتمد بنقاء 99% فأكثر بنسبة الصفر)",
-    tr: "Bahreyn mücevhere %10 KDV uygular (saflığı %99 ve üzeri sertifikalı yatırım altını sıfır oranlıdır)",
-    hi: "बहरीन गहनों पर 10% VAT लगाता है (99% या अधिक शुद्धता का प्रमाणित निवेश सोना शून्य-दर पर है)",
+    en: "Bahrain charges 10% VAT on jewellery (investment gold of 99% purity or more, as bars or coins, is zero-rated)",
+    ar: "تفرض البحرين ضريبة قيمة مضافة 10% على المجوهرات (الذهب الاستثماري بنقاء 99% فأكثر على شكل سبائك أو عملات بنسبة الصفر)",
+    tr: "Bahreyn mücevhere %10 KDV uygular (külçe veya sikke biçiminde, saflığı %99 ve üzeri yatırım altını sıfır oranlıdır)",
+    hi: "बहरीन गहनों पर 10% VAT लगाता है (सिल्ली या सिक्के के रूप में 99% या अधिक शुद्धता का निवेश सोना शून्य-दर पर है)",
   },
   kuwait: {
     rate: "0%",
@@ -45,17 +45,17 @@ export const COUNTRY_VAT: Record<string, { rate: string } & LocaleText> = {
   },
   qatar: {
     rate: "0%",
-    en: "Qatar levies no VAT on gold (jewellery imported from outside the GCC pays 5% customs duty)",
-    ar: "لا تفرض قطر ضريبة قيمة مضافة على الذهب (وتُفرض رسوم جمركية 5% على المجوهرات المستوردة من خارج دول مجلس التعاون)",
-    tr: "Katar altına KDV uygulamaz (KİK dışından ithal edilen mücevher %5 gümrük vergisi öder)",
-    hi: "क़तर सोने पर VAT नहीं लगाता (GCC के बाहर से आयातित गहनों पर 5% सीमा शुल्क लगता है)",
+    en: "Qatar levies no VAT on gold (imports from outside the GCC pay the standard 5% customs duty)",
+    ar: "لا تفرض قطر ضريبة قيمة مضافة على الذهب (وتخضع الواردات من خارج دول مجلس التعاون للرسوم الجمركية العامة 5%)",
+    tr: "Katar altına KDV uygulamaz (KİK dışından yapılan ithalata standart %5 gümrük vergisi uygulanır)",
+    hi: "क़तर सोने पर VAT नहीं लगाता (GCC के बाहर से आयात पर सामान्य 5% सीमा शुल्क लगता है)",
   },
   uk: {
     rate: "20%",
-    en: "The UK charges 20% VAT on jewellery (investment bars of 99.5% purity or more, and most gold coins of 90% or more, are VAT-exempt)",
-    ar: "تفرض المملكة المتحدة ضريبة قيمة مضافة 20% على المجوهرات (وتُعفى منها السبائك الاستثمارية بنقاء 99.5% فأكثر ومعظم العملات الذهبية بنقاء 90% فأكثر)",
-    tr: "Birleşik Krallık mücevhere %20 KDV uygular (saflığı %99,5 ve üzeri yatırım külçeleri ile %90 ve üzeri çoğu altın sikke KDV'den muaftır)",
-    hi: "ब्रिटेन गहनों पर 20% VAT लगाता है (99.5% या अधिक शुद्धता की निवेश सिल्लियाँ और 90% या अधिक की ज़्यादातर सोने की मुद्राएँ VAT से मुक्त हैं)",
+    en: "The UK charges 20% VAT on jewellery (investment bars of 99.5% purity or more, and gold coins of 90% or more that meet HMRC's investment-coin tests, are VAT-exempt)",
+    ar: "تفرض المملكة المتحدة ضريبة قيمة مضافة 20% على المجوهرات (وتُعفى منها السبائك الاستثمارية بنقاء 99.5% فأكثر والعملات الذهبية بنقاء 90% فأكثر التي تستوفي شروط هيئة الضرائب البريطانية للعملات الاستثمارية)",
+    tr: "Birleşik Krallık mücevhere %20 KDV uygular (saflığı %99,5 ve üzeri yatırım külçeleri ile HMRC'nin yatırım sikkesi şartlarını karşılayan %90 ve üzeri altın sikkeler KDV'den muaftır)",
+    hi: "ब्रिटेन गहनों पर 20% VAT लगाता है (99.5% या अधिक शुद्धता की निवेश सिल्लियाँ और HMRC की निवेश-सिक्का शर्तें पूरी करने वाले 90% या अधिक के सोने के सिक्के VAT से मुक्त हैं)",
   },
 };
 

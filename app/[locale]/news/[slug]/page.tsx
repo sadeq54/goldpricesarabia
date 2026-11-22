@@ -243,6 +243,28 @@ export default async function NewsArticlePage({
               </ReactMarkdown>
             </div>
 
+            {article.sources?.length ? (
+              <section aria-labelledby="article-sources" className="mt-10">
+                <h2 id="article-sources" className="text-lg font-semibold text-[var(--color-text)]">
+                  {pick(locale, { en: "Sources", ar: "المصادر" })}
+                </h2>
+                <ul className="mt-3 space-y-1.5 text-sm">
+                  {article.sources.map((s) => (
+                    <li key={s.url}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                      >
+                        {s.title} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
             <section className="mt-12 border-t border-[var(--color-border)] pt-6">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
                 {pick(locale, {

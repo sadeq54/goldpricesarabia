@@ -39,6 +39,9 @@ export type Article = {
     url: string;
     image: string;
   };
+  /** Pages that back the article's checkable facts, each opened and quoted in the
+   *  2026-11 source check (titles stay in the source's own language). */
+  sources?: { title: string; url: string }[];
 };
 
 const DEFAULT_AUTHOR = {
@@ -51,7 +54,7 @@ const NEWS_ARTICLES: Article[] = [
   {
     slug: "saudi-gold-21k-may-2026-overview",
     publishedAt: "2026-05-13T08:00:00Z",
-    updatedAt: "2026-10-19T17:36:42Z",
+    updatedAt: "2026-11-23T12:00:00Z",
     title_en: "Saudi Gold 21K — Why MENA Jewellery Buyers Still Anchor on This Karat",
     title_ar: "الذهب السعودي عيار 21 — معيار مجوهرات الشرق الأوسط",
     description_en:
@@ -148,11 +151,17 @@ A handmade design from a named goldsmith carries genuine craftsmanship value abo
 يبقى عيار 21 قيراط عياراً أساسياً في مجوهرات الشرق الأوسط. إنه المعيار الصديق لإعادة البيع الذي يصمد في الأعراس والهدايا والسوق الثانوية. معرفة كيفية اشتقاق السعر الفوري المكافئ للجرام بعملتك المحلية يحوّلك من متلقّي سعر إلى مشترٍ مطّلع. احفظ [صفحة الـ 21 الحية](/gold-price/21k) وراجعها قبل دخول السوق.`,
     tags: ["21k", "saudi-arabia", "jewellery", "buying-guide"],
     author: DEFAULT_AUTHOR,
+    sources: [
+      { title: "SAMA — SAMA affirms commitment to the exchange rate policy", url: "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" },
+      { title: "ZATCA — Guideline for the investment metals sector under VAT", url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf" },
+      { title: "UK Weights and Measures Act 1985, Schedule 1 (troy ounce)", url: "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1" },
+      { title: "Fischer-Bühner, Hardening of low-alloyed gold, Gold Bulletin 38/3", url: "https://link.springer.com/content/pdf/10.1007/BF03215246.pdf" },
+    ],
   },
   {
     slug: "spot-gold-vs-retail-jeweller-spread",
     publishedAt: "2026-05-13T10:00:00Z",
-    updatedAt: "2026-10-19T17:36:42Z",
+    updatedAt: "2026-11-23T12:00:00Z",
     title_en: "Spot Gold vs. Your Jeweller's Price — Where the Spread Goes",
     title_ar: "السعر الفوري للذهب مقابل سعر الصائغ",
     description_en:
@@ -251,6 +260,14 @@ Gold Prices Arabia is a **price-reference site**, not a marketplace or affiliate
 Gold Prices Arabia هو **موقع مرجعي للأسعار**، ليس سوقاً ولا وسيطاً تابعاً للصاغة. ننشر السعر الفوري المكافئ — الحد الأدنى — لأنه الرقم الوحيد الذي تحدّد فيه السوق العالمية حقيقة واحدة. التجزئة تختلف حسب المحل والدولة والتصميم. معرفة الحد الأدنى تمكّن تفاوضك. احفظ [الحاسبة](/gold-calculator) لأي مزيج من الوزن والعيار والعملة.`,
     tags: ["spot-gold", "retail", "buying-guide", "education"],
     author: DEFAULT_AUTHOR,
+    sources: [
+      { title: "Paxos — PAX Gold (PAXG)", url: "https://paxos.com/paxgold/" },
+      { title: "LBMA — Good Delivery rules: technical specifications", url: "https://www.lbma.org.uk/publications/good-delivery-rules/technical-specifications" },
+      { title: "ZATCA — Guideline for the investment metals sector under VAT", url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf" },
+      { title: "اليوم السابع — ضريبة القيمة المضافة على مصنعية الذهب", url: "https://www.youm7.com/5724630" },
+      { title: "PwC Worldwide Tax Summaries — Kuwait, other taxes", url: "https://taxsummaries.pwc.com/kuwait/corporate/other-taxes" },
+      { title: "PwC Worldwide Tax Summaries — Qatar, other taxes", url: "https://taxsummaries.pwc.com/qatar/corporate/other-taxes" },
+    ],
   },
 ];
 
@@ -258,14 +275,14 @@ NEWS_ARTICLES.push(
   {
     slug: "ramadan-eid-2026-gold-demand-cycle",
     publishedAt: "2026-05-13T11:00:00Z",
-    updatedAt: "2026-10-19T17:36:42Z",
+    updatedAt: "2026-11-23T12:00:00Z",
     title_en: "Ramadan & Eid — How the MENA Gold Demand Cycle Affects Local Prices",
     title_ar: "رمضان والعيد — دورة الطلب على الذهب في الشرق الأوسط",
     description_en:
       "Ramadan, Eid and the wedding season are busy periods for gold buying in many Arab markets. We explain how local demand interacts with global spot prices and what to check before buying.",
     description_ar:
       "يُعدّ رمضان والعيد وموسم الأفراح من فترات النشاط في شراء الذهب في كثير من الأسواق العربية. نوضّح كيف يتفاعل الطلب المحلي مع السعر الفوري العالمي وما الذي يجب التحقق منه قبل الشراء.",
-    body_en: `Ramadan and Eid al-Fitr are among the busiest gold-buying periods in many MENA markets; the World Gold Council noted that Ramadan and Eid supported jewellery demand in early 2026. Wedding gold and Eid family gifting drive this seasonal demand, which can affect local making charges and stock — though not the global spot price directly.
+    body_en: `Ramadan and Eid al-Fitr are among the busiest gold-buying periods in many MENA markets; the World Gold Council noted that Ramadan and Eid gave jewellery demand some support in early 2026, even though jewellery demand in Middle Eastern markets fell year on year in the first quarter. Wedding gold and Eid family gifting drive this seasonal demand, which can affect local making charges and stock — though not the global spot price directly.
 
 ## What actually moves during Ramadan
 
@@ -298,7 +315,7 @@ Ramadan 2026 ran from about 18 February to 19 March 2026. Ramadan 2027 is expect
 Ramadan and Eid don't make global gold "more expensive" — global spot is global. Local making charges and stock, however, can tighten in busy seasons. Comparing several shops' making charges on the day you buy is the most reliable way to avoid overpaying.
 
 Check the [Saudi 21K page](/saudi-arabia/gold-price/21k) and [UAE 21K page](/uae/gold-price/21k) for live local-currency spot equivalents before any major purchase.`,
-    body_ar: `يُعدّ رمضان وعيد الفطر من أنشط فترات شراء الذهب في كثير من أسواق الشرق الأوسط، وقد أشار مجلس الذهب العالمي إلى أن رمضان والعيد دعما الطلب على المجوهرات في مطلع 2026. ذهب الأعراس والإهداء العائلي في العيد يقودان هذا الطلب الموسمي، الذي قد يؤثر على المصنعية والمخزون محلياً — وإن لم يؤثر على السعر الفوري العالمي مباشرة.
+    body_ar: `يُعدّ رمضان وعيد الفطر من أنشط فترات شراء الذهب في كثير من أسواق الشرق الأوسط، وقد أشار مجلس الذهب العالمي إلى أن رمضان والعيد قدّما بعض الدعم للطلب على المجوهرات في مطلع 2026، رغم تراجع هذا الطلب في أسواق الشرق الأوسط على أساس سنوي في الربع الأول. ذهب الأعراس والإهداء العائلي في العيد يقودان هذا الطلب الموسمي، الذي قد يؤثر على المصنعية والمخزون محلياً — وإن لم يؤثر على السعر الفوري العالمي مباشرة.
 
 ## ما الذي يتحرّك فعلياً في رمضان
 
@@ -333,24 +350,31 @@ Check the [Saudi 21K page](/saudi-arabia/gold-price/21k) and [UAE 21K page](/uae
 تحقّق من [صفحة 21 السعودية](/saudi-arabia/gold-price/21k) و [صفحة 21 الإماراتية](/uae/gold-price/21k) للحصول على السعر الفوري المكافئ بالعملة المحلية الحية قبل أي عملية شراء كبرى.`,
     tags: ["ramadan", "eid", "demand-cycle", "seasonal", "21k"],
     author: DEFAULT_AUTHOR,
+    sources: [
+      { title: "World Gold Council — Gold Demand Trends Q1 2026: jewellery", url: "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q1-2026/jewellery" },
+      { title: "عكاظ — المحكمة العليا: الجمعة أول أيام عيد الفطر", url: "https://www.okaz.com.sa/local/na/2240647" },
+      { title: "The National — Expected Ramadan 2027 start date", url: "https://www.thenationalnews.com/news/uae/2026/09/02/expected-ramadan-2027-start-date-and-eid-al-fitr-holiday-dates-in-uae/" },
+      { title: "SAMA — SAMA affirms commitment to the exchange rate policy", url: "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" },
+      { title: "IMF — Egypt: staff and authorities reach agreement (March 2024)", url: "https://www.imf.org/en/news/articles/2024/03/06/pr-2459-egypt-staff-and-authorities-reach-agreement-on-reviews-under-the-eff-arrangement" },
+    ],
   },
   {
     slug: "egypt-18k-vs-21k-gold-shift",
     publishedAt: "2026-05-13T13:00:00Z",
-    updatedAt: "2026-10-19T17:36:42Z",
+    updatedAt: "2026-11-23T12:00:00Z",
     title_en: "18K vs 21K in Egypt — Why Some Buyers Choose 18K",
     title_ar: "عيار 18 أم 21 في مصر — لماذا يختار بعض المشترين عيار 18",
     description_en:
       "Traditionally a 21K market, Egypt also has buyers who choose 18K. We look at why — the weaker pound, modern designs, stone settings — and how the two karats compare.",
     description_ar:
       "السوق المصري سوق عيار 21 تقليدياً، لكن بعض المشترين يختارون عيار 18. نوضّح الأسباب — ضعف الجنيه والتصاميم الحديثة وترصيع الأحجار — وكيف يقارن العياران.",
-    body_en: `Egyptian gold-buyers have always preferred 21K — the same 87.5% standard widely used in Saudi, UAE and Jordanian markets. But 18K (75% pure) also has a following, especially for modern and stone-set designs. The reasons are worth understanding.
+    body_en: `Egyptian gold buyers have long preferred 21K — the same 87.5% standard widely used in Saudi, UAE and Jordanian markets. But 18K (75% pure) also has a following, especially for modern and stone-set designs. The reasons are worth understanding.
 
 ## Why some buyers choose 18K
 
 ### 1. EGP weakness compresses purchasing power
 
-The Egyptian Pound has lost more than 50% of its value against USD since 2016. For a household budgeting for a wedding set, the absolute weight of gold they can afford has dropped — but the **aspirational design** (the look, the size, the brand) hasn't. 18K stretches purchasing power: because it contains 75% gold instead of 87.5%, the same budget buys about 17% more grams of 18K than 21K, before making charges.
+The Egyptian pound has lost more than 80% of its value against the dollar since 2016: it traded near 8.8 per dollar before the November 2016 float and near 50 after the March 2024 one. For a household budgeting for a wedding set, the absolute weight of gold they can afford has dropped — but the **aspirational design** (the look, the size, the brand) hasn't. 18K stretches purchasing power: because it contains 75% gold instead of 87.5%, the same budget buys about 17% more grams of 18K than 21K, before making charges.
 
 ### 2. Modern designer aesthetic
 
@@ -392,7 +416,7 @@ Always cross-check your local jeweller's per-gram rate against our [Egypt page](
 
 ### 1. ضعف الجنيه يضغط القوة الشرائية
 
-فقد الجنيه المصري أكثر من 50% من قيمته مقابل الدولار منذ 2016. بالنسبة لعائلة تخطّط ميزانية طقم زفاف، انخفض الوزن المطلق للذهب الذي يستطيعون شراءه — لكن **التصميم المرغوب** (الشكل والحجم والعلامة) لم ينخفض. يمدّ عيار 18 القوة الشرائية: لأنه يحوي 75% ذهباً بدلاً من 87.5%، تشتري الميزانية نفسها نحو 17% جرامات أكثر من عيار 18 مقارنة بعيار 21، قبل احتساب المصنعية.
+فقد الجنيه المصري أكثر من 80% من قيمته مقابل الدولار منذ 2016: كان قرب 8.8 جنيه للدولار قبل تعويم نوفمبر 2016، وقرب 50 بعد تعويم مارس 2024. بالنسبة لعائلة تخطّط ميزانية طقم زفاف، انخفض الوزن المطلق للذهب الذي يستطيعون شراءه — لكن **التصميم المرغوب** (الشكل والحجم والعلامة) لم ينخفض. يمدّ عيار 18 القوة الشرائية: لأنه يحوي 75% ذهباً بدلاً من 87.5%، تشتري الميزانية نفسها نحو 17% جرامات أكثر من عيار 18 مقارنة بعيار 21، قبل احتساب المصنعية.
 
 ### 2. الذوق التصميمي الحديث
 
@@ -430,11 +454,17 @@ Always cross-check your local jeweller's per-gram rate against our [Egypt page](
 تحقّق دائماً من سعر الجرام لدى صائغك المحلي مقابل [صفحة مصر لدينا](/egypt/gold-price/21k) لعيار 21 و [صفحة عيار 18 العالمية](/gold-price/18k) لعيار 18. يعتمد السعر الفوري المكافئ المعروض بالجنيه على سعر صرف وسطي يُحدَّث يومياً من مصدر بيانات عملات مفتوح المصدر، لا على سعر البنك المركزي. قارن المصنعية وهامش البائع بما تعرضه محلات أخرى قبل الشراء.`,
     tags: ["egypt", "18k", "21k", "market-trends", "buying-guide"],
     author: DEFAULT_AUTHOR,
+    sources: [
+      { title: "Atlantic Council — Floating the Egyptian pound, finally (2016)", url: "https://www.atlanticcouncil.org/blogs/menasource/floating-the-egyptian-pound-finally/" },
+      { title: "IMF — Egypt: staff and authorities reach agreement (March 2024)", url: "https://www.imf.org/en/news/articles/2024/03/06/pr-2459-egypt-staff-and-authorities-reach-agreement-on-reviews-under-the-eff-arrangement" },
+      { title: "المال — متوسطات مصنعية الذهب والفضة وضريبة القيمة المضافة", url: "https://almalnews.com/2116960/" },
+      { title: "Fischer-Bühner, Hardening of low-alloyed gold, Gold Bulletin 38/3", url: "https://link.springer.com/content/pdf/10.1007/BF03215246.pdf" },
+    ],
   },
   {
     slug: "5-home-tests-to-spot-fake-gold",
     publishedAt: "2026-05-13T14:00:00Z",
-    updatedAt: "2026-10-19T17:36:42Z",
+    updatedAt: "2026-11-23T12:00:00Z",
     title_en: "5 At-Home Tests to Spot Fake Gold Before You Sell or Buy",
     title_ar: "5 اختبارات منزلية لاكتشاف الذهب المزيّف",
     description_en:
@@ -467,7 +497,7 @@ This test catches steel-core "gold" pieces. It doesn't catch gold-coloured brass
 
 ## Test 3 — The density test
 
-Gold is heavy. Density: 19.3 g/cm³ for pure gold; about 17 g/cm³ for 21K; about 15.5 g/cm³ for 18K; about 13–14 g/cm³ for 14K (the exact figure depends on the alloy). Most fake metals (brass, copper, zinc alloys) sit at 7.5–8.9 g/cm³ — roughly **half** the density.
+Gold is heavy. Density: 19.3 g/cm³ for pure gold; about 17 g/cm³ for 21K; about 15.5 g/cm³ for 18K; about 13–14 g/cm³ for 14K (the exact figure depends on the alloy). Most fake metals (brass, copper, zinc alloys) sit at about 7 to 9 g/cm³ — roughly **half** the density.
 
 Method:
 1. Weigh the piece on a scale that reads to 0.01 g if possible (mass in grams = M)
@@ -475,13 +505,13 @@ Method:
 3. Hang the piece on a thin thread so it is fully under water without touching the cup; the new reading in grams equals its volume in cm³ (V)
 4. Density = M / V
 
-A 21K piece should land close to 17 g/cm³ (readings on small pieces are rough). A brass fake will land near 8 g/cm³. **Half the density = fake.** A normal reading does not prove gold: tungsten is almost as dense as gold and has been used in counterfeits.
+A 21K piece should land close to 17 g/cm³ (readings on small pieces are rough). A brass fake will land near 8 g/cm³. **Half the density = fake.** A normal reading does not prove gold: tungsten has almost exactly the same density as gold (about 19.3 g/cm³), so a density test cannot rule it out.
 
 ## Test 4 — The ceramic scratch test
 
 Buy a small unglazed ceramic tile (a "streak plate" — $5 at lapidary supply or hardware). Drag the gold piece firmly across the tile:
 - **Gold streak (yellowish)** → consistent with gold
-- **Black streak** → pyrite ("fool's gold") or gold-plated brass
+- **Greenish-black or brownish-black streak** → pyrite ("fool's gold") or another base metal
 - **No streak at all** → too hard; could be steel, ceramic, or other non-gold metal
 
 This is a destructive test on the surface of the jewellery (very minor scratch) — only use on pieces you intend to sell or are confident are fake.
@@ -541,7 +571,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 
 ## الاختبار 3 — اختبار الكثافة
 
-الذهب ثقيل. الكثافة: 19.3 جم/سم³ للذهب الخالص؛ نحو 17 جم/سم³ لعيار 21؛ نحو 15.5 جم/سم³ لعيار 18؛ نحو 13-14 جم/سم³ لعيار 14 (يتوقف الرقم الدقيق على السبيكة). معظم المعادن المزيّفة (النحاس الأصفر، النحاس، سبائك الزنك) تكون عند 7.5-8.9 جم/سم³ — تقريباً **نصف الكثافة**.
+الذهب ثقيل. الكثافة: 19.3 جم/سم³ للذهب الخالص؛ نحو 17 جم/سم³ لعيار 21؛ نحو 15.5 جم/سم³ لعيار 18؛ نحو 13-14 جم/سم³ لعيار 14 (يتوقف الرقم الدقيق على السبيكة). معظم المعادن المزيّفة (النحاس الأصفر، النحاس، سبائك الزنك) تكون عند نحو 7 إلى 9 جم/سم³ — تقريباً **نصف الكثافة**.
 
 الطريقة:
 1. زن القطعة على ميزان بدقّة 0.01 جم إن أمكن (الكتلة بالجرامات = M)
@@ -549,13 +579,13 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 3. علّق القطعة بخيط رفيع بحيث تغمرها المياه بالكامل دون أن تلمس الكوب؛ القراءة الجديدة بالجرامات تساوي حجمها بالسنتيمتر المكعب (V)
 4. الكثافة = M / V
 
-قطعة عيار 21 يجب أن تقترب من 17 جم/سم³ (القراءات على القطع الصغيرة تقريبية). مزيّف من النحاس الأصفر سيكون قرب 8 جم/سم³. **نصف الكثافة = مزيّف.** لكن القراءة الطبيعية لا تثبت أنها ذهب: فالتنغستن يقارب الذهب في كثافته واستُخدم في التزييف.
+قطعة عيار 21 يجب أن تقترب من 17 جم/سم³ (القراءات على القطع الصغيرة تقريبية). مزيّف من النحاس الأصفر سيكون قرب 8 جم/سم³. **نصف الكثافة = مزيّف.** لكن القراءة الطبيعية لا تثبت أنها ذهب: فكثافة التنغستن تكاد تطابق كثافة الذهب (نحو 19.3 جم/سم³)، لذا لا يستطيع اختبار الكثافة استبعاده.
 
 ## الاختبار 4 — اختبار الخدش بالسيراميك
 
 اشترِ بلاطة سيراميك صغيرة غير لامعة ("صفيحة خدش" — 5 دولارات في محلات النحت أو الأدوات). اسحب قطعة الذهب بقوة عبر البلاطة:
 - **أثر ذهبي (أصفر)** → متّسق مع الذهب
-- **أثر أسود** → بيريت ("ذهب الأحمق") أو نحاس مطلي بالذهب
+- **أثر أسود مخضرّ أو مائل للبني** → بيريت ("ذهب الأحمق") أو معدن رخيص آخر
 - **لا أثر على الإطلاق** → صلب جداً؛ قد يكون فولاذ أو سيراميك أو معدن آخر غير الذهب
 
 هذا اختبار يدمّر سطح المجوهرات (خدش صغير جداً) — استخدمه فقط على القطع التي تنوي بيعها أو واثق أنها مزيّفة.
@@ -591,11 +621,17 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 احفظ [صفحة عيار 24 لدينا](/gold-price/24k) كمرجع يومي، وراجعها قبل أي صفقة في السوق الخاصة.`,
     tags: ["fraud-prevention", "buying-guide", "authentication", "education"],
     author: DEFAULT_AUTHOR,
+    sources: [
+      { title: "LBMA — Wonders of gold: density of gold", url: "https://www.lbma.org.uk/wonders-of-gold/items/density-of-gold" },
+      { title: "University of Illinois Physics Van — Diamagnetic gold?", url: "https://van.physics.illinois.edu/ask/listing/17267" },
+      { title: "Geology.com — Pyrite: properties and uses", url: "https://geology.com/minerals/pyrite.shtml" },
+      { title: "Ganoksin — Inquartation and parting refining process", url: "https://www.ganoksin.com/article/inquartation-parting-refining-process/" },
+    ],
   },
   {
     slug: "silver-platinum-palladium-investment-comparison",
     publishedAt: "2026-05-13T15:00:00Z",
-    updatedAt: "2026-10-19T17:36:42Z",
+    updatedAt: "2026-11-23T12:00:00Z",
     title_en: "Silver vs Platinum vs Palladium — A Practical Investment Comparison",
     title_ar: "الفضة والبلاتين والبلاديوم — مقارنة استثمارية",
     description_en:
@@ -614,7 +650,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 
 **Hold characteristics:**
 - Storage volume: silver of the same value takes up more than 100 times the space of gold at recent price ratios (it is far cheaper and only about half as dense) — meaningful at scale
-- VAT: silver jewellery is taxed at the standard rate (15% in Saudi Arabia, 5% in the UAE), but investment bars and coins of at least 99% purity are zero-rated in both; Kuwait and Qatar have no VAT
+- VAT: silver jewellery is taxed at the standard rate (15% in Saudi Arabia, 5% in the UAE), but investment bars and coins of at least 99% purity, in a form traded on bullion markets, are zero-rated in both; Kuwait and Qatar have no VAT
 - Resale: dealers buy back bars and coins; ask for the buyback price before you buy, as spreads on silver vary
 
 **In short:** a cheaper and more volatile precious metal than gold, with a large industrial share of demand.
@@ -682,7 +718,7 @@ Bookmark our [precious-metals hub](/precious-metals) to track all four; each met
 
 **خصائص الاحتفاظ:**
 - حجم التخزين: تشغل الفضة المساوية في القيمة حيّزاً يزيد على 100 ضعف حيّز الذهب بنسب الأسعار الأخيرة (فهي أرخص بكثير وكثافتها نحو نصف كثافة الذهب) — مهمّ على نطاق واسع
-- الضريبة: تخضع مشغولات الفضة للنسبة الأساسية (15% في السعودية و5% في الإمارات)، أما السبائك والعملات الاستثمارية بنقاء 99% فأكثر فخاضعة لنسبة الصفر في البلدين؛ ولا توجد ضريبة قيمة مضافة في الكويت وقطر
+- الضريبة: تخضع مشغولات الفضة للنسبة الأساسية (15% في السعودية و5% في الإمارات)، أما السبائك والعملات الاستثمارية بنقاء 99% فأكثر، بشكل يُتداول في أسواق السبائك، فخاضعة لنسبة الصفر في البلدين؛ ولا توجد ضريبة قيمة مضافة في الكويت وقطر
 - إعادة البيع: يشتري التجار السبائك والعملات، فاسأل عن سعر إعادة الشراء قبل الشراء، إذ تختلف هوامش الفضة من تاجر لآخر
 
 **باختصار:** معدن نفيس أرخص من الذهب وأكثر تقلّباً، وللصناعة حصّة كبيرة من الطلب عليه.
@@ -740,6 +776,16 @@ Bookmark our [precious-metals hub](/precious-metals) to track all four; each met
 احفظ [مركز المعادن النفيسة لدينا](/precious-metals) لتتبع المعادن الأربعة؛ ويحوّل الرسم البياني لكل معدن الأسعار إلى 51 عملة، منها الريال السعودي والدينار الأردني والدرهم الإماراتي والجنيه المصري، بأسعار صرف وسطية تُحدَّث يومياً.`,
     tags: ["silver", "platinum", "palladium", "investment", "diversification"],
     author: DEFAULT_AUTHOR,
+    sources: [
+      { title: "Silver Institute — Silver industrial demand reached a record 680.5 Moz", url: "https://silverinstitute.org/?p=12962" },
+      { title: "World Gold Council — Global gold demand hits new high (2024)", url: "https://www.gold.org/news-and-events/press-releases/global-gold-demand-hits-new-high-prices-soar-2024" },
+      { title: "USGS Mineral Commodity Summaries 2025 — Platinum-group metals", url: "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-platinum-group.pdf" },
+      { title: "WPIC — Platinum Quarterly Q2 2024 press release", url: "https://platinuminvestment.com/files/659348/WPIC_PR_PQ_Q2_2024_20240910.pdf" },
+      { title: "ZATCA — Guideline for the investment metals sector under VAT", url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf" },
+      { title: "UAE Federal Tax Authority — Cabinet Decision No. 52 of 2017", url: "https://tax.gov.ae/-/media/Files/FTA/links/Legislation/VAT/03-Cabinet-Decision-52-of-2017.pdf" },
+      { title: "Anadolu Agency — Silver falls around 35% after historic high", url: "https://www.aa.com.tr/en/economy/silver-falls-around-35-after-historic-high/3821651" },
+      { title: "CNBC — Palladium steadies from record high (March 2022)", url: "https://www.cnbc.com/amp/2022/03/07/gold-markets-palladium-russia-ukraine-crisis.html" },
+    ],
   },
 );
 

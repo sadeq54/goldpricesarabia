@@ -125,6 +125,27 @@ export default async function BuyGoldCountryPage({
               __html: pick(locale, { en: editorial.en.body, ar: editorial.ar.body }),
             }}
           />
+          {editorial.sources?.length ? (
+            <div className="mt-5 border-t border-[var(--color-border)] pt-4">
+              <h3 className="text-sm font-semibold text-[var(--color-text)]">
+                {pick(locale, { en: "Sources", ar: "المصادر" })}
+              </h3>
+              <ul className="mt-2 space-y-1.5 text-sm">
+                {editorial.sources.map((s) => (
+                  <li key={s.url}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                    >
+                      {s.title} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </section>
       ) : null}
 
