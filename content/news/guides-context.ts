@@ -21,6 +21,7 @@ export const CONTEXT_ARTICLES: Article[] = [
   {
     slug: "what-actually-moves-the-gold-price",
     publishedAt: "2026-05-28T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "What Actually Moves the Gold Price",
     title_ar: "ما الذي يحرّك سعر الذهب فعلًا",
     description_en:
@@ -163,6 +164,7 @@ We do not forecast. Anyone who states confidently where gold will be in six mont
   {
     slug: "why-central-banks-buy-gold",
     publishedAt: "2026-08-28T14:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Why Central Banks Buy Gold, and Why It Matters to You",
     title_ar: "لماذا تشتري البنوك المركزية الذهب، ولماذا يهمّك ذلك",
     description_en:
@@ -269,6 +271,7 @@ It is one argument households weigh when deciding whether to hold any gold; on i
   {
     slug: "how-much-gold-in-a-family-budget",
     publishedAt: "2026-09-02T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "How Much Gold Belongs in a Family Budget",
     title_ar: "كم من الذهب ينبغي أن يكون في ميزانية الأسرة",
     description_en:

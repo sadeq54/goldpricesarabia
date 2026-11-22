@@ -25,6 +25,7 @@ export const GUIDE_ARTICLES: Article[] = [
   {
     slug: "making-charges-explained",
     publishedAt: "2026-06-18T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Making Charges: The Part of the Gold Price Nobody Quotes You",
     title_ar: "المصنعية: الجزء من سعر الذهب الذي لا يذكره أحد",
     description_en:
@@ -137,6 +138,7 @@ Use the number here as your floor. Whatever the shop quotes above it is the maki
   {
     slug: "two-exchange-rates-gold-price",
     publishedAt: "2026-07-02T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "When a Currency Has Two Rates, Which Gold Price Is Real?",
     title_ar: "حين يكون للعملة سعران، أي سعر ذهب هو الحقيقي؟",
     description_en:
@@ -225,6 +227,7 @@ That is also why the Syria, Iraq and Lebanon pages carry a note on the local cur
   {
     slug: "reading-a-gold-hallmark",
     publishedAt: "2026-07-21T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "How to Read the Tiny Numbers Stamped Inside Your Gold",
     title_ar: "كيف تقرأ الأرقام الصغيرة المطبوعة داخل ذهبك",
     description_en:

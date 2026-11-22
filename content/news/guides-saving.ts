@@ -26,6 +26,7 @@ export const SAVING_ARTICLES: Article[] = [
   {
     slug: "gold-vs-bank-deposit-devaluing-currency",
     publishedAt: "2026-06-25T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Gold or a Bank Deposit, When Your Currency Is Losing Value",
     title_ar: "الذهب أم الوديعة البنكية، حين تفقد عملتك قيمتها",
     description_en:
@@ -160,6 +161,7 @@ A common approach is to split: enough in a deposit to cover the next two years o
   {
     slug: "gold-coins-bars-or-jewellery-for-saving",
     publishedAt: "2026-07-09T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Coins, Bars or Jewellery: Which Form of Gold to Save In",
     title_ar: "عملات أم سبائك أم مشغولات: بأي صورة تدّخر الذهب؟",
     description_en:
@@ -288,6 +290,7 @@ Whatever the form, do the arithmetic in front of the seller. Take the day's spot
   {
     slug: "zakat-on-gold-how-to-calculate",
     publishedAt: "2026-07-16T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Zakat on Gold: How to Work Out What You Owe",
     title_ar: "زكاة الذهب: كيف تحسب ما عليك",
     description_en:

@@ -19,6 +19,7 @@ export const MARKET_ARTICLES: Article[] = [
   {
     slug: "from-london-benchmark-to-your-jewellers-window",
     publishedAt: "2026-07-30T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "From the London Benchmark to Your Jeweller's Window",
     title_ar: "من مؤشّر لندن إلى واجهة الصائغ في حيّك",
     description_en:
@@ -161,6 +162,7 @@ The last row is the most useful check you can run. Take the day's ounce price, d
   {
     slug: "how-to-read-a-jewellers-daily-board",
     publishedAt: "2026-08-12T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "How to Read a Jeweller's Daily Board",
     title_ar: "كيف تقرأ لوحة الأسعار اليومية عند الصائغ",
     description_en:
@@ -299,6 +301,7 @@ You are not trying to catch the shop out — a retail price is legitimately abov
   {
     slug: "why-turkish-gold-prices-move-differently",
     publishedAt: "2026-08-25T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Why Turkish Gold Prices Move Differently",
     title_ar: "لماذا تتحرّك أسعار الذهب في تركيا بشكل مختلف",
     description_en:

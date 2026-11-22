@@ -260,7 +260,7 @@
     "methodologyOtherH2": "Silver, platinum, palladium",
     "methodologyOther": "Silver (XAG), platinum (XPT) and palladium (XPD) spot prices come from the Swissquote spot feed and refresh every few minutes; the daily change and day range come from COMEX futures (via Yahoo Finance). These are not WebSocket-streamed because the underlying markets are less liquid than gold; a few minutes is sufficient.",
     "methodologyHistoryH2": "Historical data",
-    "methodologyHistory": "Historical daily OHLC for gold is sourced from Yahoo Finance via query1.finance.yahoo.com for the GC=F (COMEX gold futures) and XAU=X tickers. Data is cached for 24 hours.",
+    "methodologyHistory": "Historical daily open, high, low and close prices for gold come from Yahoo Finance (query1.finance.yahoo.com) for the GC=F ticker, the COMEX gold future. We re-read them every hour.",
     "methodologyLimitsH2": "Known limitations",
     "methodologyLimits": "1) Spot is an international reference, not the LBMA Gold Price or any local exchange's price. 2) FX rates are daily mid-market rates; your bank's retail rate will differ. 3) Karat prices exclude retailer premium, making charges, refining loss and VAT/tax.",
     "editorialH1": "Editorial standards",
@@ -277,7 +277,8 @@
     "editorialPrivacy": "We use Google Analytics, Microsoft Clarity and Google AdSense, as described in our privacy policy. For visitors in the EEA, the UK and Switzerland, analytics and advertising cookies stay off until they consent. Email support@goldpricesarabia.com to request data deletion.",
     "lastUpdated": "Last updated",
     "aboutCoverH2": "What you will find here",
-    "aboutCover": "Live gold prices per gram and per ounce for 53 markets in five karats (24K, 22K, 21K, 18K and 14K), with silver, platinum and palladium; a gold price history for every year since 2000, built from COMEX daily closes; a gram, ounce and karat calculator; and guides on buying, selling, hallmarks and taxes, which we check against published sources. The site is free to use, needs no sign-up and is supported by advertising."
+    "aboutCover": "Live gold prices per gram and per ounce for 53 markets in five karats (24K, 22K, 21K, 18K and 14K), with silver, platinum and palladium; a gold price history for every year since 2000, built from COMEX daily closes; a gram, ounce and karat calculator; and guides on buying, selling, hallmarks and taxes, which we check against published sources. The site is free to use, needs no sign-up and is supported by advertising.",
+    "methodologySourcesH2": "Data sources"
   },
   "AuthorPage": {
     "title": "Sadeq Sayed Ahmad — Founder of Gold Prices Arabia",

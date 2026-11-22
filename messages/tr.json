@@ -260,7 +260,7 @@
     "methodologyOtherH2": "Gümüş, platin, paladyum",
     "methodologyOther": "Gümüş (XAG), platin (XPT) ve paladyum (XPD) spot fiyatları Swissquote spot akışından gelir ve birkaç dakikada bir güncellenir; günlük değişim ve gün aralığı COMEX vadeli işlemlerinden (Yahoo Finance üzerinden) alınır. Bu piyasalar altından daha az likit olduğu için WebSocket ile yayınlanmaz; birkaç dakikalık güncelleme yeterlidir.",
     "methodologyHistoryH2": "Geçmiş veriler",
-    "methodologyHistory": "Altına ait geçmiş günlük OHLC verileri, GC=F (COMEX altın vadeli işlemleri) ve XAU=X sembolleri için query1.finance.yahoo.com üzerinden Yahoo Finance'ten alınır. Veriler 24 saat önbelleğe alınır.",
+    "methodologyHistory": "Altının geçmiş günlük açılış, en yüksek, en düşük ve kapanış fiyatları, COMEX altın vadeli kontratı olan GC=F sembolü için Yahoo Finance'ten (query1.finance.yahoo.com) alınır. Veriler her saat yeniden okunur.",
     "methodologyLimitsH2": "Bilinen sınırlamalar",
     "methodologyLimits": "1) Spot uluslararası bir referanstır; LBMA Altın Fiyatı ya da herhangi bir yerel borsanın fiyatı değildir. 2) Döviz kurları günlük orta piyasa kurlarıdır; bankanızın perakende kuru farklı olacaktır. 3) Ayar fiyatlarına perakende primi, işçilik, rafinaj kaybı ve KDV/vergi dahil değildir.",
     "editorialH1": "Yayın standartları",
@@ -277,7 +277,8 @@
     "editorialPrivacy": "Gizlilik politikamızda açıklandığı gibi Google Analytics, Microsoft Clarity ve Google AdSense kullanıyoruz. AEA, Birleşik Krallık ve İsviçre'deki ziyaretçiler için analiz ve reklam çerezleri onay verilene kadar kapalı kalır. Veri silme talebi için support@goldpricesarabia.com adresine yazın.",
     "lastUpdated": "Son güncelleme",
     "aboutCoverH2": "Burada neler bulursunuz",
-    "aboutCover": "53 piyasa için beş ayarda (24, 22, 21, 18 ve 14 ayar) gram ve ons başına canlı altın fiyatları ile gümüş, platin ve paladyum; COMEX günlük kapanışlarından derlenen, 2000'den bu yana her yılın altın fiyatı geçmişi; gram, ons ve ayar hesaplayıcısı; ayrıca yayımlanmış kaynaklarla kontrol ettiğimiz, Arapça ve İngilizce sunulan alım, satım, damga ve vergi rehberleri. Site ücretsizdir, üyelik gerektirmez ve reklamlarla desteklenir."
+    "aboutCover": "53 piyasa için beş ayarda (24, 22, 21, 18 ve 14 ayar) gram ve ons başına canlı altın fiyatları ile gümüş, platin ve paladyum; COMEX günlük kapanışlarından derlenen, 2000'den bu yana her yılın altın fiyatı geçmişi; gram, ons ve ayar hesaplayıcısı; ayrıca yayımlanmış kaynaklarla kontrol ettiğimiz, Arapça ve İngilizce sunulan alım, satım, damga ve vergi rehberleri. Site ücretsizdir, üyelik gerektirmez ve reklamlarla desteklenir.",
+    "methodologySourcesH2": "Veri kaynakları"
   },
   "AuthorPage": {
     "title": "Sadeq Sayed Ahmad — Gold Prices Arabia Kurucusu",

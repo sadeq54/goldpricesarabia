@@ -23,6 +23,7 @@ export const REGIONAL_ARTICLES: Article[] = [
   {
     slug: "carrying-gold-across-borders-what-to-know",
     publishedAt: "2026-09-01T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Carrying Gold Across Borders: What Travellers Get Wrong",
     title_ar: "حمل الذهب عبر الحدود: ما يُخطئ فيه المسافرون",
     description_en:
@@ -141,6 +142,7 @@ If you are buying abroad specifically because it is cheaper there, do the arithm
   {
     slug: "wedding-gold-what-families-actually-buy",
     publishedAt: "2026-09-05T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Wedding Gold: What Families Actually Buy",
     title_ar: "ذهب العرس: ما تشتريه العائلات فعلًا",
     description_en:
@@ -269,6 +271,7 @@ The most useful thing a family can do is separate two questions that usually get
   {
     slug: "why-subcontinent-gold-differs-from-the-gulf",
     publishedAt: "2026-09-09T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Why Indian and Pakistani Gold Differs From the Gulf",
     title_ar: "لماذا يختلف ذهب الهند وباكستان عن ذهب الخليج",
     description_en:

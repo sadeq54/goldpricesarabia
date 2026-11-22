@@ -51,6 +51,7 @@ const NEWS_ARTICLES: Article[] = [
   {
     slug: "saudi-gold-21k-may-2026-overview",
     publishedAt: "2026-05-13T08:00:00Z",
+    updatedAt: "2026-10-19T17:36:42Z",
     title_en: "Saudi Gold 21K — Why MENA Jewellery Buyers Still Anchor on This Karat",
     title_ar: "الذهب السعودي عيار 21 — معيار مجوهرات الشرق الأوسط",
     description_en:
@@ -151,6 +152,7 @@ A handmade design from a named goldsmith carries genuine craftsmanship value abo
   {
     slug: "spot-gold-vs-retail-jeweller-spread",
     publishedAt: "2026-05-13T10:00:00Z",
+    updatedAt: "2026-10-19T17:36:42Z",
     title_en: "Spot Gold vs. Your Jeweller's Price — Where the Spread Goes",
     title_ar: "السعر الفوري للذهب مقابل سعر الصائغ",
     description_en:
@@ -256,6 +258,7 @@ NEWS_ARTICLES.push(
   {
     slug: "ramadan-eid-2026-gold-demand-cycle",
     publishedAt: "2026-05-13T11:00:00Z",
+    updatedAt: "2026-10-19T17:36:42Z",
     title_en: "Ramadan & Eid — How the MENA Gold Demand Cycle Affects Local Prices",
     title_ar: "رمضان والعيد — دورة الطلب على الذهب في الشرق الأوسط",
     description_en:
@@ -334,6 +337,7 @@ Check the [Saudi 21K page](/saudi-arabia/gold-price/21k) and [UAE 21K page](/uae
   {
     slug: "egypt-18k-vs-21k-gold-shift",
     publishedAt: "2026-05-13T13:00:00Z",
+    updatedAt: "2026-10-19T17:36:42Z",
     title_en: "18K vs 21K in Egypt — Why Some Buyers Choose 18K",
     title_ar: "عيار 18 أم 21 في مصر — لماذا يختار بعض المشترين عيار 18",
     description_en:
@@ -430,6 +434,7 @@ Always cross-check your local jeweller's per-gram rate against our [Egypt page](
   {
     slug: "5-home-tests-to-spot-fake-gold",
     publishedAt: "2026-05-13T14:00:00Z",
+    updatedAt: "2026-10-19T17:36:42Z",
     title_en: "5 At-Home Tests to Spot Fake Gold Before You Sell or Buy",
     title_ar: "5 اختبارات منزلية لاكتشاف الذهب المزيّف",
     description_en:
@@ -590,6 +595,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
   {
     slug: "silver-platinum-palladium-investment-comparison",
     publishedAt: "2026-05-13T15:00:00Z",
+    updatedAt: "2026-10-19T17:36:42Z",
     title_en: "Silver vs Platinum vs Palladium — A Practical Investment Comparison",
     title_ar: "الفضة والبلاتين والبلاديوم — مقارنة استثمارية",
     description_en:

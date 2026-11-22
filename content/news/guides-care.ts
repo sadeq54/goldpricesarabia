@@ -153,6 +153,7 @@ Most families land on a split, and it is a sensible one: the pieces actually wor
   {
     slug: "caring-for-gold-jewellery",
     publishedAt: "2026-07-23T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Caring for Gold Jewellery Without Damaging It",
     title_ar: "العناية بالمشغولات الذهبية دون إتلافها",
     description_en:
@@ -275,6 +276,7 @@ Put jewellery on last and take it off first. After hair products, perfume and lo
   {
     slug: "insuring-gold-what-policies-cover",
     publishedAt: "2026-08-19T14:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Insuring Gold: What Policies Actually Cover",
     title_ar: "تأمين الذهب: ما تغطّيه الوثائق فعلًا",
     description_en:

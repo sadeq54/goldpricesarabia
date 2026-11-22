@@ -21,6 +21,7 @@ export const RISK_ARTICLES: Article[] = [
   {
     slug: "gold-investment-scams-and-how-they-work",
     publishedAt: "2026-06-04T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Gold Investment Scams and How They Actually Work",
     title_ar: "احتيالات الاستثمار في الذهب وكيف تعمل فعلًا",
     description_en:
@@ -155,6 +156,7 @@ Gold is a way to hold value, not a way to generate income. Any product promising
   {
     slug: "jeweller-gold-savings-schemes-terms",
     publishedAt: "2026-07-02T14:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Jeweller Gold Savings Schemes: Read the Terms First",
     title_ar: "خطط ادّخار الذهب عند الصاغة: اقرأ الشروط أولًا",
     description_en:
@@ -273,6 +275,7 @@ If the scheme's bonus genuinely exceeds the extra premium you would pay on jewel
   {
     slug: "paper-gold-vs-physical-what-you-own",
     publishedAt: "2026-08-06T14:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Paper Gold vs Physical: What You Actually Own",
     title_ar: "الذهب الورقي مقابل المادي: ما الذي تملكه فعلًا",
     description_en:

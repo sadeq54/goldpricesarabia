@@ -16,6 +16,7 @@ export const SELLING_ARTICLES: Article[] = [
   {
     slug: "selling-gold-back-what-you-actually-get",
     publishedAt: "2026-08-06T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Selling Gold Back: Why the Shop Pays Less Than the Board Says",
     title_ar: "بيع الذهب: لماذا يدفع المحل أقل من السعر المعلن",
     description_en:
@@ -120,6 +121,7 @@ If your reason is that you want to own something beautiful, none of this should 
   {
     slug: "why-neighbouring-countries-differ",
     publishedAt: "2026-08-19T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "Same Gold, Different Price: Why Neighbouring Countries Don't Match",
     title_ar: "الذهب نفسه بسعر مختلف: لماذا لا تتطابق الدول المتجاورة",
     description_en:
@@ -216,6 +218,7 @@ The country pages on this site show the same global spot price converted into ea
   {
     slug: "18k-or-21k-for-daily-wear",
     publishedAt: "2026-08-28T09:00:00Z",
+    updatedAt: "2026-10-19T17:30:55Z",
     title_en: "18K or 21K? Choosing a Karat You'll Actually Wear Every Day",
     title_ar: "عيار 18 أم 21؟ اختيار عيار ترتديه فعلًا كل يوم",
     description_en:

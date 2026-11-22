@@ -4,6 +4,16 @@ import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
+/** Every provider the method text names, in the order it names them. */
+const SOURCES = [
+  { label: "Swissquote (XAU/USD, XAG, XPT, XPD spot)", href: "https://www.swissquote.com/" },
+  { label: "Paxos — PAX Gold (PAXG)", href: "https://www.paxos.com/assets/paxg" },
+  { label: "fawazahmed0/currency-api (daily FX rates; project page: exchange-api)", href: "https://github.com/fawazahmed0/exchange-api" },
+  { label: "Yahoo Finance — GC=F (COMEX gold future)", href: "https://finance.yahoo.com/quote/GC=F/" },
+  { label: "CME Group — COMEX gold futures", href: "https://www.cmegroup.com/markets/metals/precious/gold.html" },
+  { label: "LBMA — precious metal prices", href: "https://www.lbma.org.uk/prices-and-data/lbma-precious-metal-prices" },
+];
+
 export async function generateMetadata({
   params,
 }: {
@@ -62,6 +72,25 @@ export default async function MethodologyPage({
               </p>
             </section>
           ))}
+          {/* The providers named above, linked (2026-11-23: the page named its
+              sources without linking any of them). */}
+          <section className="mt-8">
+            <h2 className="text-xl font-semibold text-[var(--color-text)]">{t("methodologySourcesH2")}</h2>
+            <ul className="mt-3 space-y-1.5 text-sm">
+              {SOURCES.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                  >
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <nav className="mt-12 flex flex-wrap gap-3 border-t border-[var(--color-border)] pt-6 text-sm">
             <Link href="/about" className="text-[var(--color-gold)] underline hover:no-underline">
               {t("aboutH1")} →
