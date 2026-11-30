@@ -116,10 +116,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     .filter((slug) => COUNTRY_BY_SLUG[slug] && hasCountryPage(locale, slug))
     .map((slug) => ({ href: `/${slug}/gold-price/21k`, label: countryName(COUNTRY_BY_SLUG[slug], locale) }));
   const allCountries = pick(locale, {
-    en: "All 53 countries",
-    ar: "كل الدول (53)",
-    tr: "Tüm ülkeler (53)",
-    hi: "सभी देश (53)",
+    en: "All 54 countries",
+    ar: "كل الدول (54)",
+    tr: "Tüm ülkeler (54)",
+    hi: "सभी देश (54)",
   });
 
   return (

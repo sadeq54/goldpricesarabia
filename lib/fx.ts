@@ -28,6 +28,7 @@ const FALLBACK_RATES: Record<string, number> = {
   COP: 3177,
   DKK: 6.657,
   DZD: 134,
+  GEL: 2.589,
   EGP: 53.41,
   EUR: 0.8905,
   GBP: 0.7504,

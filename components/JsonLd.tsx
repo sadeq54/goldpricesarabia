@@ -88,7 +88,7 @@ export function JsonLd({
     },
     image: `${siteUrl}/opengraph-image`,
     description:
-      "Live gold prices across 53 countries and 40+ currencies. Track 24K, 22K, 21K, 18K and 14K gold per gram, ounce and kilogram.",
+      "Live gold prices across 54 countries and 52 currencies. Track 24K, 22K, 21K, 18K and 14K gold per gram, ounce and kilogram.",
     knowsAbout: [
       "Gold price",
       "Silver price",
@@ -145,7 +145,7 @@ export function JsonLd({
     name: "Gold Prices Arabia",
     alternateName: "أسعار الذهب العربية",
     description:
-      "Live gold prices across 53 countries and 51 currencies, from Swissquote spot with live PAXG/USD updates from Binance, Coinbase and Kraken.",
+      "Live gold prices across 54 countries and 52 currencies, from Swissquote spot with live PAXG/USD updates from Binance, Coinbase and Kraken.",
     inLanguage: SITE_LANGS,
     publisher: { "@id": `${siteUrl}/#org` },
     potentialAction: {

@@ -6,7 +6,7 @@ import type { FaqQA } from "@/lib/schemas";
  *
  * Rewritten 2026-10-19 for the AdSense review: the old copy existed only as
  * JSON-LD (no FAQ on the page), named a crypto median as the only price
- * source, quoted a stale $4,500 example, claimed "40+ currencies", stated an
+ * source, quoted a stale $4,500 example, claimed "52 currencies", stated an
  * unverified Egyptian VAT rate and answered "Are 1-kg bars a good investment?"
  * with "Yes". Rules: describe how the numbers are produced, give conversions and
  * tax treatment only where well established, never advise buying or selling.

@@ -31,6 +31,7 @@ export const COUNTRIES: Country[] = [
   { slug: "croatia", cc: "HR", name_en: "Croatia", name_ar: "كرواتيا", currency: "EUR", flag: "🇭🇷" },
   { slug: "denmark", cc: "DK", name_en: "Denmark", name_ar: "الدنمارك", currency: "DKK", flag: "🇩🇰" },
   { slug: "egypt", cc: "EG", name_en: "Egypt", name_ar: "مصر", currency: "EGP", flag: "🇪🇬" },
+  { slug: "georgia", cc: "GE", name_en: "Georgia", name_ar: "جورجيا", currency: "GEL", flag: "🇬🇪" },
   { slug: "algeria", cc: "DZ", name_en: "Algeria", name_ar: "الجزائر", currency: "DZD", flag: "🇩🇿" },
   { slug: "hong-kong", cc: "HK", name_en: "Hong Kong", name_ar: "هونغ كونغ", currency: "HKD", flag: "🇭🇰" },
   { slug: "iraq", cc: "IQ", name_en: "Iraq", name_ar: "العراق", currency: "IQD", flag: "🇮🇶" },
@@ -173,6 +174,10 @@ export const COUNTRY_NOTES: Record<string, CountryNote> = {
   uae: {
     en: "The UAE, and Dubai's Gold Souk in Deira in particular, is one of the world's largest gold trading hubs. Both 21K and 22K are common in jewellery, and 24K in investment bars. The UAE introduced 5% VAT in 2018; it applies to the full price of jewellery, gold value and making charge alike, while investment gold of 99% purity or more in bullion form is zero-rated. The dirham is pegged to the US dollar at 3.6725, so dirham gold prices mirror the dollar price.",
     ar: "تُعدّ الإمارات، وسوق الذهب في ديرة دبي خاصةً، من أكبر مراكز تجارة الذهب في العالم. ويشيع عيارا 21 و22 في المجوهرات، وعيار 24 في السبائك الاستثمارية. أدخلت الإمارات ضريبة القيمة المضافة 5% عام 2018، وتُطبَّق على سعر المجوهرات كاملًا، قيمة الذهب والمصنعية معًا، بينما يخضع الذهب الاستثماري بنقاء 99% فأكثر في صورة سبائك لنسبة الصفر. والدرهم مربوط بالدولار عند 3.6725، لذا تعكس أسعار الذهب بالدرهم السعر بالدولار.",
+  },
+  georgia: {
+    en: "Georgia's currency is the lari (GEL), issued by the National Bank of Georgia. The lari floats against the US dollar, so the lari price of gold moves with both the world gold price and the exchange rate; this page converts at the day's mid-market rate.",
+    ar: "عملة جورجيا هي اللاري (GEL) ويصدرها البنك الوطني الجورجي. يتحرك سعر صرف اللاري بحرية أمام الدولار، لذا يتغير سعر الذهب باللاري مع السعر العالمي للذهب ومع سعر الصرف معًا؛ وتحوّل هذه الصفحة بسعر الصرف الوسطي لليوم.",
   },
   egypt: {
     en: "Egypt's gold market is driven by jewellery demand at 21K and 18K. The Egyptian pound has been devalued several times since 2022, and local demand for gold tends to rise around devaluations as families protect their savings. VAT of 14% is charged on an agreed average making charge per gram, paid when the piece is hallmarked; the gold itself is not taxed. Cairo's main gold market is the El-Sagha quarter next to Khan el-Khalili.",
@@ -638,6 +643,7 @@ export const COUNTRY_REGION: Record<string, Region> = {
   syria: "levant",
   palestine: "levant",
   egypt: "north-africa",
+  georgia: "asia",
   libya: "north-africa",
   morocco: "north-africa",
   algeria: "north-africa",

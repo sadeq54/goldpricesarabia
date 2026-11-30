@@ -222,7 +222,7 @@ export function HeroBoard({ initialSpot }: { initialSpot: GoldApiResponse | null
             className="mt-3 inline-block text-xs font-semibold text-[var(--color-gold)] transition-colors hover:underline"
           >
             {pick(locale, {
-              en: "All karats in 40+ currencies ↓",
+              en: "All karats in 52 currencies ↓",
               ar: "كل العيارات بأكثر من 40 عملة ↓",
               fr: "Tous les carats en 40+ devises ↓",
               tr: "Tüm ayarlar 40+ para biriminde ↓",

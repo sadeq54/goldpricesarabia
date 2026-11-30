@@ -9,7 +9,7 @@
     "title": "Altın Fiyatları Bugün Canlı | Gram ve Ons Altın USD, SAR, JOD, AED, EGP",
     "description": "24, 22, 21, 18 ve 14 ayar için USD, SAR, JOD, AED, EGP ve 40'tan fazla para biriminde bugünkü canlı altın fiyatları; gümüş, platin ve paladyum dahil, Swissquote spot fiyatından canlı güncellemelerle.",
     "h1": "Altın Fiyatları Bugün Canlı",
-    "intro": "53 ülke için 51 para biriminde gram ve ons başına canlı altın fiyatları; gümüş, platin ve paladyum dahil.",
+    "intro": "54 ülke için 52 para biriminde gram ve ons başına canlı altın fiyatları; gümüş, platin ve paladyum dahil.",
     "aboutH2": "Gold Prices Arabia Hakkında — MENA için Canlı Altın",
     "aboutP1": "<b>Gold Prices Arabia</b>, canlı değerli metal fiyatlarını Arap dünyasına ve ötesine taşır: saf spot veri, marj yok.",
     "aboutP2": "Altın (XAU), gümüş (XAG), platin (XPT) ve paladyumun (XPD) spot fiyatını; altını da Arap ve Güney Asya kuyumculuğunun satıldığı beş ayarda gösteriyoruz.",
@@ -30,7 +30,7 @@
     "title": "{karat} Altın Fiyatı Bugün | Gram ve Ons USD, SAR, JOD, AED",
     "description": "Bugün {karat} altın fiyatı gram, ons ve kilo bazında USD, Suudi Riyali, Ürdün Dinarı, BAE Dirhemi ve Mısır Lirası cinsinden, alış/satış ile. Üç borsadan canlı yayın.",
     "h1": "{karat} Altın Fiyatı Bugün",
-    "intro": "Bugünkü {karat} altın fiyatı, uluslararası spot altından (Swissquote XAU/USD; sayfa açıkken canlı PAXG/USD kotasyonları) türetilir ve günün orta piyasa kuruyla 51 para birimine çevrilir."
+    "intro": "Bugünkü {karat} altın fiyatı, uluslararası spot altından (Swissquote XAU/USD; sayfa açıkken canlı PAXG/USD kotasyonları) türetilir ve günün orta piyasa kuruyla 52 para birimine çevrilir."
   },
   "GoldPriceHub": {
     "h1": "Ülkelere Göre Altın Fiyatı — Canlı Fiyatlar",
@@ -305,7 +305,7 @@
     "introH2": "Sade dille özet",
     "intro": "Gold Prices Arabia, kamuya açık piyasa verilerini gösterir. Bu, finansal tavsiye değildir. Alım satım öncesinde fiyatları lisanslı bir kuyumcu veya külçe satıcısıyla teyit edin. Doğruluk garantisi vermiyor ve işlem kararlarından sorumluluk kabul etmiyoruz.",
     "natureH2": "Hizmetin niteliği",
-    "nature": "Gold Prices Arabia bir fiyat referansı ve eğitim sitesidir. Spot altını (XAU/USD) Swissquote'tan alır, sayfa açıkken herkese açık borsa akışlarındaki PAXG/USD fiyatlarıyla canlı izler ve 51 para birimine çeviririz. Altın satmayız, işlemlere aracılık etmeyiz ve bir finans kuruluşu olarak faaliyet göstermeyiz. Hiçbir yargı bölgesinde bankacılık, aracılık veya yatırım danışmanlığı lisansımız yoktur.",
+    "nature": "Gold Prices Arabia bir fiyat referansı ve eğitim sitesidir. Spot altını (XAU/USD) Swissquote'tan alır, sayfa açıkken herkese açık borsa akışlarındaki PAXG/USD fiyatlarıyla canlı izler ve 52 para birimine çeviririz. Altın satmayız, işlemlere aracılık etmeyiz ve bir finans kuruluşu olarak faaliyet göstermeyiz. Hiçbir yargı bölgesinde bankacılık, aracılık veya yatırım danışmanlığı lisansımız yoktur.",
     "notAdviceH2": "Finansal tavsiye değildir",
     "notAdvice": "Bu sitedeki hiçbir içerik yatırım tavsiyesi, finansal tavsiye, alım satım tavsiyesi veya başka türde profesyonel tavsiye niteliği taşımaz. Buradaki hiçbir içerik herhangi bir varlığı alma, satma veya tutma önerisi değildir. Yatırım kararı vermeden önce her zaman ülkenizde lisanslı bir finansal danışmana başvurun.",
     "accuracyH2": "Doğruluk ve güncellik",

@@ -705,7 +705,7 @@ We publish prices for all four metals:
 - [Palladium](/precious-metals/palladium) — Swissquote XPD/USD spot, re-read at least every 5 minutes
 
 
-Bookmark our [precious-metals hub](/precious-metals) to track all four; each metal's chart converts prices into 51 currencies, including SAR, JOD, AED and EGP, using daily mid-market exchange rates.`,
+Bookmark our [precious-metals hub](/precious-metals) to track all four; each metal's chart converts prices into 52 currencies, including SAR, JOD, AED and EGP, using daily mid-market exchange rates.`,
     body_ar: `الذهب يحصل على العناوين، لكن **الفضة والبلاتين والبلاديوم** تُتداول في أسواق دولية عميقة أيضاً. لمستثمري المعادن النفيسة في الشرق الأوسط الذين يبحثون عن التنويع خارج الذهب، إليكم كيف يقارن كل معدن على العوامل التي تهمّ فعلاً للاحتفاظ طويل المدى.
 
 ## الفضة (XAG)
@@ -773,7 +773,7 @@ Bookmark our [precious-metals hub](/precious-metals) to track all four; each met
 - [البلاديوم](/precious-metals/palladium) — سعر XPD/USD الفوري من Swissquote، يُعاد قراءته كل 5 دقائق على الأكثر
 
 
-احفظ [مركز المعادن النفيسة لدينا](/precious-metals) لتتبع المعادن الأربعة؛ ويحوّل الرسم البياني لكل معدن الأسعار إلى 51 عملة، منها الريال السعودي والدينار الأردني والدرهم الإماراتي والجنيه المصري، بأسعار صرف وسطية تُحدَّث يومياً.`,
+احفظ [مركز المعادن النفيسة لدينا](/precious-metals) لتتبع المعادن الأربعة؛ ويحوّل الرسم البياني لكل معدن الأسعار إلى 52 عملة، منها الريال السعودي والدينار الأردني والدرهم الإماراتي والجنيه المصري، بأسعار صرف وسطية تُحدَّث يومياً.`,
     tags: ["silver", "platinum", "palladium", "investment", "diversification"],
     author: DEFAULT_AUTHOR,
     sources: [

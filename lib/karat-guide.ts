@@ -9,7 +9,7 @@ import { pick } from "@/lib/i18n-text";
  * sentence that makes the section differ per COUNTRY as well as per karat —
  * whether this karat is the one the local retail trade is built around.
  * Without it the five karat pages would differ from each other but the same
- * karat would read identically across all 53 countries.
+ * karat would read identically across all 54 countries.
  */
 export function karatGuideText(locale: string, karat: string, countryName: string, slug: string) {
   const guide = KARAT_GUIDE[karat];
