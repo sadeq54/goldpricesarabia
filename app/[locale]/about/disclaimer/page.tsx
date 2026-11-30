@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n-text";
-import { buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -14,12 +14,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "DisclaimerPage" });
-  return {
+  return withSocial({
     title: t("title"),
     description: t("description"),
     alternates: buildAlternates(locale, "/about/disclaimer"),
     openGraph: buildOpenGraph(locale, "/about/disclaimer"),
-  };
+  });
 }
 
 export default async function DisclaimerPage({

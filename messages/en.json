@@ -11,8 +11,8 @@
     "h1": "Gold Price Today, Live",
     "intro": "Live gold prices per gram and ounce for 53 countries in 51 currencies, with silver, platinum and palladium.",
     "aboutH2": "About Gold Prices Arabia — Live Gold for MENA",
-    "aboutP1": "<b>Gold Prices Arabia</b> brings live precious-metal pricing to the Arab world and beyond: pure spot data, no markups, no fluff. From Saudi to Egypt to global markets — straight from the source.",
-    "aboutP2": "Gold Prices Arabia surfaces live spot prices for gold (XAU), silver (XAG), platinum (XPT) and palladium (XPD) alongside karat-derived rates (24K, 22K, 21K, 18K, 14K) — the karats Arab and South Asian jewellery is sold in.",
+    "aboutP1": "<b>Gold Prices Arabia</b> brings live precious-metal prices to the Arab world and beyond: pure spot data, no markups.",
+    "aboutP2": "We quote gold (XAU), silver (XAG), platinum (XPT) and palladium (XPD) at spot, and gold in the five karats Arab and South Asian jewellery is sold in.",
     "countriesH2": "Gold Prices by Country",
     "country": {
       "jordan": "Jordan",
@@ -59,7 +59,7 @@
     "high": "High",
     "low": "Low",
     "prevClose": "Prev Close",
-    "unavailable": "Spot price unavailable. Check GOLDAPI_KEY."
+    "unavailable": "The price could not be loaded right now. Please refresh in a moment."
   },
   "MetalsStrip": {
     "heading": "Precious Metals · Live Spot · Per Troy Ounce",
@@ -220,23 +220,23 @@
     "items": [
       {
         "q": "How often does Gold Prices Arabia update gold prices?",
-        "a": "A page opens with the XAU/USD spot price from Swissquote, refreshed at least every five minutes. While the page stays open the price moves with live PAXG/USD quotes from Binance, Coinbase and Kraken (the median of the three); PAXG is a token backed 1:1 by allocated gold bars. Exchange rates are daily mid-market rates."
+        "a": "At least every five minutes from Swissquote, and live while the page is open, from the median PAXG/USD quote on Binance, Coinbase and Kraken."
       },
       {
         "q": "Which karats can I track?",
-        "a": "Five karats: 24K (99.9% gold), 22K (91.7%), 21K (87.5%), 18K (75%) and 14K (58.3%), each per gram, ounce and kilo, plus the tola in Gulf and South Asian markets."
+        "a": "Five: 24K (99.9% gold), 22K (91.7%), 21K (87.5%), 18K (75%) and 14K (58.3%). Each comes per gram, ounce and kilo, and per tola for Gulf and South Asian markets."
       },
       {
         "q": "Which currencies are supported?",
-        "a": "The local currency of each of the 53 markets we cover, 51 currencies in all, from the Saudi riyal and Egyptian pound to the Philippine peso, plus the US dollar. Exchange rates are market rates; your bank's rate will differ, so confirm it before a transaction."
+        "a": "51 local currencies for our 53 markets, from the Saudi riyal and Egyptian pound to the Philippine peso, plus the US dollar. Rates are daily mid-market; your bank's will differ, so check it before a transaction."
       },
       {
         "q": "Where do the prices come from?",
-        "a": "The ounce price is international spot gold (Swissquote, then the live PAXG median). A karat's gram price is that ounce price divided by 31.1035 grams, multiplied by the karat's purity and converted at the exchange rate. It is a spot value before making charges, dealer margin and tax, so a jeweller's price will be higher."
+        "a": "From spot gold (XAU/USD) at Swissquote, then the live median of PAXG, a token backed 1:1 by allocated London Good Delivery gold. We divide the ounce price by 31.1035 and multiply by purity and the exchange rate. A jeweller's price is higher: it adds making charges, margin and tax."
       },
       {
         "q": "Is Gold Prices Arabia free?",
-        "a": "Yes. Gold Prices Arabia is free for personal and informational use. Always confirm with a licensed jeweller or bullion dealer before buying or selling."
+        "a": "Yes, for personal and informational use. Check with a licensed jeweller or bullion dealer before you buy or sell."
       }
     ]
   },

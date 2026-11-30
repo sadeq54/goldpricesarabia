@@ -2,16 +2,35 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { pick, type LocaleText } from "@/lib/i18n-text";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 /** Every provider the method text names, in the order it names them. */
-const SOURCES = [
-  { label: "Swissquote (XAU/USD, XAG, XPT, XPD spot)", href: "https://www.swissquote.com/" },
-  { label: "Paxos — PAX Gold (PAXG)", href: "https://www.paxos.com/assets/paxg" },
-  { label: "fawazahmed0/currency-api (daily FX rates; project page: exchange-api)", href: "https://github.com/fawazahmed0/exchange-api" },
-  { label: "Yahoo Finance — GC=F (COMEX gold future)", href: "https://finance.yahoo.com/quote/GC=F/" },
-  { label: "CME Group — COMEX gold futures", href: "https://www.cmegroup.com/markets/metals/precious/gold.html" },
-  { label: "LBMA — precious metal prices", href: "https://www.lbma.org.uk/prices-and-data/lbma-precious-metal-prices" },
+const SOURCES: Array<{ label: LocaleText; href: string }> = [
+  {
+    label: { en: "Swissquote (spot gold, silver, platinum, palladium)", ar: "Swissquote (السعر الفوري للذهب والفضة والبلاتين والبلاديوم)", tr: "Swissquote (altın, gümüş, platin, paladyum spot fiyatı)", hi: "Swissquote (सोना, चांदी, प्लैटिनम, पैलेडियम का स्पॉट भाव)" },
+    href: "https://www.swissquote.com/",
+  },
+  {
+    label: { en: "Paxos — PAX Gold (PAXG)", ar: "Paxos — رمز الذهب PAXG", tr: "Paxos — PAX Gold (PAXG)", hi: "Paxos — PAX Gold (PAXG)" },
+    href: "https://www.paxos.com/assets/paxg",
+  },
+  {
+    label: { en: "fawazahmed0/exchange-api (daily exchange rates)", ar: "fawazahmed0/exchange-api (أسعار الصرف اليومية)", tr: "fawazahmed0/exchange-api (günlük döviz kurları)", hi: "fawazahmed0/exchange-api (रोज़ाना विनिमय दरें)" },
+    href: "https://github.com/fawazahmed0/exchange-api",
+  },
+  {
+    label: { en: "Yahoo Finance — GC=F (COMEX gold future)", ar: "Yahoo Finance — GC=F (عقد الذهب الآجل في COMEX)", tr: "Yahoo Finance — GC=F (COMEX altın vadeli)", hi: "Yahoo Finance — GC=F (COMEX सोना वायदा)" },
+    href: "https://finance.yahoo.com/quote/GC=F/",
+  },
+  {
+    label: { en: "CME Group — COMEX gold futures", ar: "CME Group — عقود الذهب الآجلة في COMEX", tr: "CME Group — COMEX altın vadeli işlemleri", hi: "CME Group — COMEX सोना वायदा" },
+    href: "https://www.cmegroup.com/markets/metals/precious/gold.html",
+  },
+  {
+    label: { en: "LBMA — precious metal prices", ar: "LBMA — أسعار المعادن النفيسة", tr: "LBMA — değerli metal fiyatları", hi: "LBMA — कीमती धातुओं के भाव" },
+    href: "https://www.lbma.org.uk/prices-and-data/lbma-precious-metal-prices",
+  },
 ];
 
 export async function generateMetadata({
@@ -21,12 +40,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "InfoPage" });
-  return {
+  return withSocial({
     title: t("methodologyH1"),
     description: t("methodologyIntro"),
     alternates: buildAlternates(locale, "/methodology"),
     openGraph: buildOpenGraph(locale, "/methodology"),
-  };
+  });
 }
 
 export default async function MethodologyPage({
@@ -85,7 +104,7 @@ export default async function MethodologyPage({
                     rel="noopener noreferrer"
                     className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
                   >
-                    {s.label} ↗
+                    {pick(locale, s.label)} ↗
                   </a>
                 </li>
               ))}

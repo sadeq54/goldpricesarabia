@@ -3,62 +3,42 @@ import type React from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AdSensePlacement } from "@/components/AdSensePlacement";
-import { BidAskGauge } from "@/components/BidAskGauge";
 import { Calculator } from "@/components/Calculator";
 import { CurrencyTable } from "@/components/CurrencyTable";
 import { DebugConsole } from "@/components/DebugConsole";
 import { Faq } from "@/components/Faq";
-import { Flag } from "@/components/Flag";
 import { Header } from "@/components/Header";
-import { HeroBoard } from "@/components/HeroBoard";
 import { HomepageSeoHeader } from "@/components/HomepageSeoHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { LazyMount } from "@/components/LazyMount";
-import { MetalsStrip } from "@/components/MetalsStrip";
-import { PriceChart } from "@/components/PriceChart";
-import { Sidebar } from "@/components/Sidebar";
 import { FollowCta } from "@/components/FollowCta";
-// Renders only a button until tapped; tv.js loads on demand.
-import { TradingViewChart } from "@/components/TradingViewChart";
-import {
-  BidAskGaugeSkeleton,
-  CalculatorSkeleton,
-  PriceChartSkeleton,
-} from "@/components/skeletons";
+import { CalculatorSkeleton } from "@/components/skeletons";
+import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { Link } from "@/i18n/navigation";
-import {
-  getCachedAllHistory,
-  getCachedFxRates,
-  getCachedMetals,
-} from "@/lib/cached-fetchers";
+import { getCachedFxRates, getCachedMetals } from "@/lib/cached-fetchers";
+import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import type { FxRates } from "@/lib/fx";
 import type { MetalsBundle } from "@/lib/goldapi";
-import { chartHistory, type MetalHistory } from "@/lib/history";
 import { pick } from "@/lib/i18n-text";
 import { hasCountryPage } from "@/lib/karat-pages";
-import { buildAlternates, buildOpenGraph, SITE_URL } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, SITE_URL } from "@/lib/metadata";
 
 import { homeText } from "./page.i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Page" });
-  return {
+  return withSocial({
     title: t("title"), description: t("description"),
     alternates: buildAlternates(locale, "/"),
     openGraph: buildOpenGraph(locale, "/"),
-  };
+  });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Streaming sections — each awaits its own promise, falls back to a skeleton
 // while data resolves. Same fetch URL across sections is deduped by Next cache.
 // ─────────────────────────────────────────────────────────────────────────────
-
-async function HeroBoardSection({ promise }: { promise: Promise<MetalsBundle> }) {
-  const m = await promise;
-  return <HeroBoard initialSpot={m.XAU} />;
-}
 
 async function CurrencyTableSection({
   mPromise,
@@ -71,28 +51,6 @@ async function CurrencyTableSection({
 }) {
   const [m, fx] = await Promise.all([mPromise, fxPromise]);
   return <CurrencyTable spot={m.XAU} fx={fx} locale={locale} />;
-}
-
-
-async function MetalsStripSection({ promise }: { promise: Promise<MetalsBundle> }) {
-  const m = await promise;
-  return <MetalsStrip metals={m} />;
-}
-
-async function PriceChartSection({
-  hPromise,
-  fxPromise,
-}: {
-  hPromise: Promise<MetalHistory>;
-  fxPromise: Promise<FxRates>;
-}) {
-  const [h, fx] = await Promise.all([hPromise, fxPromise]);
-  return <PriceChart histories={chartHistory(h)} fx={fx} />;
-}
-
-async function BidAskSection({ promise }: { promise: Promise<MetalsBundle> }) {
-  const m = await promise;
-  return <BidAskGauge spot={m.XAU} />;
 }
 
 
@@ -147,20 +105,21 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // raw fetch() caches don't persist across lambda instances.
   const metalsPromise = getCachedMetals();
   const fxPromise = getCachedFxRates();
-  const historyPromise = getCachedAllHistory("1y");
+  const metals = await metalsPromise;
 
 
-  const countries = [
-    { slug: "jordan", c: t("country.jordan"), cc: "JO", url: "/jordan/gold-price/21k", note: t("country.jordanNote") },
-    { slug: "saudi-arabia", c: t("country.saudi"), cc: "SA", url: "/saudi-arabia/gold-price/21k", note: t("country.saudiNote") },
-    { slug: "uae", c: t("country.uae"), cc: "AE", url: "/uae/gold-price/21k", note: t("country.uaeNote") },
-    { slug: "egypt", c: t("country.egypt"), cc: "EG", url: "/egypt/gold-price/21k", note: t("country.egyptNote") },
-  ].filter((x) => hasCountryPage(locale, x.slug));
+  // Arab markets first in the dashboard's side list; every link is the country's 21K page.
+  const sideLinks = [
+    "saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qatar", "bahrain", "oman",
+    "iraq", "morocco", "algeria", "tunisia", "libya", "lebanon", "palestine", "syria",
+  ]
+    .filter((slug) => COUNTRY_BY_SLUG[slug] && hasCountryPage(locale, slug))
+    .map((slug) => ({ href: `/${slug}/gold-price/21k`, label: countryName(COUNTRY_BY_SLUG[slug], locale) }));
   const allCountries = pick(locale, {
-    en: "All countries",
-    ar: "كل الدول",
-    tr: "Tüm ülkeler",
-    hi: "सभी देश",
+    en: "All 53 countries",
+    ar: "كل الدول (53)",
+    tr: "Tüm ülkeler (53)",
+    hi: "सभी देश (53)",
   });
 
   return (
@@ -171,60 +130,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <Header />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
-          <section className="min-w-0 space-y-8">
+        <div className="space-y-8">
             <HomepageSeoHeader locale={locale} part="intro" />
 
-            {/* Inline (data is "use cache"): a Suspense boundary here streamed the
-                board in later and pushed the country list down (CLS 0.28). */}
-            <HeroBoardSection promise={metalsPromise} />
-
-            {/* Country chooser, right under the live price. This replaces the
-                old automatic IP-based redirect (GeoRedirect), which loaded the
-                whole homepage, sent the visitor's IP to ipapi.co, then loaded
-                the country page as well. One tap, no lookup, normal links. */}
-            <section aria-labelledby="countries-heading">
-              <h2 id="countries-heading" className="text-xl font-semibold text-[var(--color-text)]">
-                {t("countriesH2")}
-              </h2>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                {countries.map((row) => (
-                  <Link
-                    key={row.url}
-                    href={row.url}
-                    className="flex min-h-11 flex-col justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-3 transition hover:border-[var(--color-gold)]/40 sm:p-4"
-                  >
-                    <span className="flex items-center gap-2 text-sm font-semibold text-[var(--color-gold)]">
-                      <Flag cc={row.cc} size={14} alt="" />
-                      {row.c}
-                    </span>
-                    <span className="mt-1 hidden text-xs text-[var(--color-text-muted)] sm:block">{row.note}</span>
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/gold-price"
-                className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-[var(--color-gold)] hover:underline"
-              >
-                {allCountries}
-              </Link>
-            </section>
-
-            <MetalsStripSection promise={metalsPromise} />
-
-            <LazyMount minHeight={400} fallback={<PriceChartSkeleton />}>
-              <Suspense fallback={<PriceChartSkeleton />}>
-                <PriceChartSection hPromise={historyPromise} fxPromise={fxPromise} />
-              </Suspense>
-            </LazyMount>
-
-            <TradingViewChart />
-
-            <LazyMount minHeight={200} fallback={<BidAskGaugeSkeleton />}>
-              <Suspense fallback={<BidAskGaugeSkeleton />}>
-                <BidAskSection promise={metalsPromise} />
-              </Suspense>
-            </LazyMount>
+            <PriceDashboard
+              locale={locale}
+              gold={metals.XAU}
+              currency="USD"
+              unit="oz"
+              karat="24k"
+              sideTitle={t("countriesH2")}
+              sideLinks={sideLinks}
+              sideMore={{ href: "/gold-price", label: allCountries }}
+            />
 
             <CurrencyTableSection mPromise={metalsPromise} fxPromise={fxPromise} locale={locale} />
 
@@ -242,72 +160,33 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             <HomepageSeoHeader locale={locale} part="content" />
 
-            <section aria-labelledby="about-heading">
-              <h2 id="about-heading" className="text-xl font-semibold text-[var(--color-text)]">
-                {t("aboutH2")}
-              </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                <p>
-                  {t.rich("aboutP1", {
-                    b: (chunks) => <strong className="text-[var(--color-text)]">{chunks}</strong>,
-                    ar: (chunks) => (
-                      <span lang={locale === "ar" ? "en" : "ar"} className="text-[var(--color-gold)]">
-                        {chunks}
-                      </span>
-                    ),
-                  })}
-                </p>
-                <p>{t("aboutP2")}</p>
-              </div>
-            </section>
+            {/* "About" and "why trust us" moved off the homepage (2026-11-30, owner):
+                /about, /methodology and /editorial-standards carry them in full. */}
+            <p className="text-[14px] text-[var(--color-text-muted)]">
+              <Link href="/about" className="text-[var(--color-gold)] hover:underline">
+                {pick(locale, { en: "About us", ar: "من نحن", tr: "Hakkımızda", hi: "हमारे बारे में" })}
+              </Link>
+              {" · "}
+              <Link href="/methodology" className="text-[var(--color-gold)] hover:underline">
+                {pick(locale, { en: "How we calculate prices", ar: "كيف نحسب الأسعار", tr: "Fiyatları nasıl hesaplıyoruz", hi: "हम भाव कैसे निकालते हैं" })}
+              </Link>
+              {" · "}
+              <Link href="/editorial-standards" className="text-[var(--color-gold)] hover:underline">
+                {pick(locale, { en: "Editorial standards", ar: "معايير التحرير", tr: "Yayın ilkeleri", hi: "संपादकीय मानक" })}
+              </Link>
+            </p>
 
-            <section
-              aria-labelledby="how-it-works-heading"
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5"
-            >
-              <h2
-                id="how-it-works-heading"
-                className="text-xl font-semibold text-[var(--color-text)]"
-              >
-                {h.howH2}
-              </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                <p>{h.howP1}</p>
-                <p>{h.howP2}</p>
-                <p>{h.howP3}</p>
-              </div>
-            </section>
-
-            <section aria-labelledby="why-trust-heading">
-              <h2
-                id="why-trust-heading"
-                className="text-xl font-semibold text-[var(--color-text)]"
-              >
-                {h.trustH2}
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                {h.trustBullets.map((b) => (
-                  <li key={b.label}>
-                    <strong className="text-[var(--color-text)]">{b.label}</strong>
-                    {b.text}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* The reader has their answer; give them a reason to come back
-                daily rather than re-search each morning. */}
             <FollowCta locale={locale} />
 
             <Faq />
 
             <section
               aria-labelledby="sources-heading"
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5"
+              className="max-w-3xl"
             >
               <h2
                 id="sources-heading"
-                className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-dim)]"
+                className="text-[18px] font-semibold text-[var(--color-text)]"
               >
                 {h.sourcesH2}
               </h2>
@@ -352,7 +231,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     rel="noopener noreferrer"
                     className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
                   >
-                    COMEX Gold Futures (CME) ↗
+                    {pick(locale, { en: "COMEX gold futures (CME)", ar: "عقود الذهب الآجلة في COMEX (CME)", tr: "COMEX altın vadeli işlemleri (CME)", hi: "COMEX सोना वायदा (CME)" })} ↗
                   </a>
                 </li>
                 <li>
@@ -360,16 +239,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     href="/shanghai-gold-exchange"
                     className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
                   >
-                    Shanghai Gold Exchange
+                    {pick(locale, { en: "Shanghai Gold Exchange", ar: "بورصة شنغهاي للذهب", tr: "Şanghay Altın Borsası", hi: "शंघाई गोल्ड एक्सचेंज" })}
                   </Link>
                 </li>
               </ul>
             </section>
-          </section>
-
-          <LazyMount minHeight={300} className="hidden lg:block">
-            <Sidebar />
-          </LazyMount>
         </div>
       </main>
 

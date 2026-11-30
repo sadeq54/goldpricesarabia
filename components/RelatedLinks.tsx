@@ -42,7 +42,7 @@ export function RelatedLinks({
     >
       <h2
         id="related-links-heading"
-        className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-dim)]"
+        className="text-[15px] font-semibold text-[var(--color-text-dim)]"
       >
         {heading}
       </h2>
@@ -52,7 +52,7 @@ export function RelatedLinks({
             <Link
               href={item.href as never}
               prefetch={false}
-              className="group flex items-start gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-3 text-sm transition hover:border-[var(--color-gold)]/40"
+              className="group flex items-start gap-2 py-1.5 text-sm hover:text-[var(--color-gold)]"
             >
               {item.flag ? (
                 <Flag cc={item.flag} size={16} className="mt-0.5 flex-shrink-0" />

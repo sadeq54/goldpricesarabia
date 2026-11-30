@@ -605,20 +605,20 @@ export type Region =
   | "americas"
   | "oceania";
 
-export type RegionMeta = { id: Region; en: string; ar: string };
+export type RegionMeta = { id: Region; en: string; ar: string; tr: string; hi: string };
 
 /** Hub display order — MENA-first to match the site's primary audience. */
 export const REGIONS: RegionMeta[] = [
   // Not "GCC": Yemen is on the Arabian Peninsula but not in the bloc, and a
   // label that says GCC while listing Yemen is simply wrong.
-  { id: "gcc", en: "Gulf & Arabian Peninsula", ar: "الخليج وشبه الجزيرة العربية" },
-  { id: "levant", en: "Levant", ar: "بلاد الشام" },
-  { id: "north-africa", en: "North Africa", ar: "شمال أفريقيا" },
-  { id: "africa", en: "Sub-Saharan Africa", ar: "أفريقيا جنوب الصحراء" },
-  { id: "asia", en: "Asia", ar: "آسيا" },
-  { id: "europe", en: "Europe", ar: "أوروبا" },
-  { id: "americas", en: "Americas", ar: "الأمريكتان" },
-  { id: "oceania", en: "Oceania", ar: "أوقيانوسيا" },
+  { id: "gcc", en: "Gulf & Arabian Peninsula", ar: "الخليج وشبه الجزيرة العربية", tr: "Körfez ve Arap Yarımadası", hi: "खाड़ी और अरब प्रायद्वीप" },
+  { id: "levant", en: "Levant", ar: "بلاد الشام", tr: "Levant", hi: "लेवांत" },
+  { id: "north-africa", en: "North Africa", ar: "شمال أفريقيا", tr: "Kuzey Afrika", hi: "उत्तरी अफ़्रीका" },
+  { id: "africa", en: "Sub-Saharan Africa", ar: "أفريقيا جنوب الصحراء", tr: "Sahra Altı Afrika", hi: "उप-सहारा अफ़्रीका" },
+  { id: "asia", en: "Asia", ar: "آسيا", tr: "Asya", hi: "एशिया" },
+  { id: "europe", en: "Europe", ar: "أوروبا", tr: "Avrupa", hi: "यूरोप" },
+  { id: "americas", en: "Americas", ar: "الأمريكتان", tr: "Amerika", hi: "अमेरिका महाद्वीप" },
+  { id: "oceania", en: "Oceania", ar: "أوقيانوسيا", tr: "Okyanusya", hi: "ओशिनिया" },
 ];
 
 /** Country slug → region. Every COUNTRIES entry is mapped exactly once. */

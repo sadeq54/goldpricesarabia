@@ -4,7 +4,7 @@ import { Calculator } from "@/components/Calculator";
 import { HeroSpot } from "@/components/HeroSpot";
 import { PageShell } from "@/components/PageShell";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { PageFaq } from "@/components/PageFaq";
 import { FAQ_HEADING, OUNCE_FAQ, toolFaq } from "@/content/tool-faqs";
 import { faqPageSchema } from "@/lib/schemas";
@@ -17,11 +17,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("perOzH1"), description: t("perOzIntro"),
     alternates: buildAlternates(locale, "/gold-price-per-ounce"),
     openGraph: buildOpenGraph(locale, "/gold-price-per-ounce"),
-  };
+  });
 }
 
 export default async function PerOzPage({

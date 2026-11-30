@@ -6,9 +6,9 @@ import remarkGfm from "remark-gfm";
 
 import { AuthorByline } from "@/components/AuthorByline";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { Sidebar } from "@/components/Sidebar";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n-text";
 import { buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
@@ -130,10 +130,10 @@ export default async function NewsArticlePage({
           locale={locale}
           items={[homeCrumb, newsCrumb, { name: title, href: pageUrl }]}
         />
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
+        <div className="mx-auto max-w-3xl">
           <article className="min-w-0">
             <header className="mb-6">
-              <h1 className="text-3xl font-bold tracking-tight text-[var(--color-gold)] sm:text-4xl">
+              <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[30px]">
                 {title}
               </h1>
               <p className="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
@@ -243,6 +243,8 @@ export default async function NewsArticlePage({
               </ReactMarkdown>
             </div>
 
+            <AdSensePlacement name="inContent" />
+
             {article.sources?.length ? (
               <section aria-labelledby="article-sources" className="mt-10">
                 <h2 id="article-sources" className="text-lg font-semibold text-[var(--color-text)]">
@@ -266,7 +268,7 @@ export default async function NewsArticlePage({
             ) : null}
 
             <section className="mt-12 border-t border-[var(--color-border)] pt-6">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <h2 className="text-[15px] font-semibold text-[var(--color-text-dim)]">
                 {pick(locale, {
                   en: "Related articles",
                   ar: "مقالات ذات صلة",
@@ -292,7 +294,6 @@ export default async function NewsArticlePage({
               </ul>
             </section>
           </article>
-          <Sidebar />
         </div>
       </main>
     </>

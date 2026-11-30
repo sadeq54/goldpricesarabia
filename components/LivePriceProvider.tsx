@@ -59,11 +59,17 @@ const EMPTY: LivePrice = {
 };
 
 const Ctx = createContext<LivePrice>(EMPTY);
+/** Lets a consumer ask for the feed; nothing connects until one does. */
+const WantCtx = createContext<() => void>(() => {});
 
 /** Longest a tick waits before the UI shows it. */
 const FLUSH_MS = 1000;
 
 export function useLivePrice(): LivePrice {
+  const want = useContext(WantCtx);
+  useEffect(() => {
+    want();
+  }, [want]);
   return useContext(Ctx);
 }
 
@@ -123,6 +129,12 @@ export function LivePriceProvider({ children }: { children: React.ReactNode }) {
   // warnings in HeroSpot, BidAskGauge, KaratGrid, Calculator. After mount, the
   // real live values take over.
   const [hydrated, setHydrated] = useState(false);
+  // Open the exchange WebSockets only when a component on the page shows the
+  // live price (HeroSpot, KaratGrid, MetalsStrip, BidAskGauge). The homepage and
+  // country pages show the server quote, so they skip three sockets and their
+  // parsing while the page is still loading.
+  const [wanted, setWanted] = useState(false);
+  const want = useCallback(() => setWanted(true), []);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration gate by design (see above)
     setHydrated(true);
@@ -176,6 +188,7 @@ export function LivePriceProvider({ children }: { children: React.ReactNode }) {
     // rate-limits — embeds use the polling ticker (EmbedTicker) instead. Skip
     // all WS work when we are not the top-level window.
     if (typeof window !== "undefined" && window.self !== window.top) return;
+    if (!wanted) return;
 
     let stopped = false;
     const sockets: WebSocket[] = [];
@@ -339,7 +352,7 @@ export function LivePriceProvider({ children }: { children: React.ReactNode }) {
         }
       });
     };
-  }, [patch, setStatus]);
+  }, [patch, setStatus, wanted]);
 
   const value = useMemo<LivePrice>(() => {
     const list = Object.values(sources);
@@ -374,5 +387,9 @@ export function LivePriceProvider({ children }: { children: React.ReactNode }) {
     };
   }, [sources]);
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <WantCtx.Provider value={want}>
+      <Ctx.Provider value={value}>{children}</Ctx.Provider>
+    </WantCtx.Provider>
+  );
 }

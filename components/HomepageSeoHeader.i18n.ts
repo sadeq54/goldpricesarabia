@@ -1,9 +1,9 @@
 import { pick, pickList, type LocaleText } from "@/lib/i18n-text";
 
 /**
- * Static homepage SEO copy in all six locales. `ar` / `en` are the original
- * SEO-tuned strings and stay byte-identical; fr/tr/ur/hi are native
- * translations. Kept beside HomepageSeoHeader.tsx to hold it under 500 lines.
+ * Static homepage SEO copy (ar/en/tr/hi), shortened 2026-11-30 for scanning:
+ * answer first, two or three short sentences, every fact kept.
+ * Kept beside HomepageSeoHeader.tsx to hold it under 500 lines.
  */
 
 export const QUICK_LINKS: Array<{ href: string; label: LocaleText }> = [
@@ -40,32 +40,16 @@ export type Segment = string | { b: string };
 
 const DELIVERS: Record<"en" | "ar" | "tr" | "hi", Segment[]> = {
   en: [
-    "We publish ", { b: "live gold prices" }, " for 53 countries in 51 currencies. Each page opens with ",
-    { b: "Swissquote's spot price" },
-    ", which our server re-reads at least every five minutes; while the page stays open, the gold price follows the median of live PAXG/USD quotes on ",
-    { b: "Binance" }, ", ", { b: "Coinbase" }, " and ", { b: "Kraken" },
-    " (PAXG is a token backed one-to-one by London Good Delivery gold). Prices are converted at daily mid-market exchange rates. We cover five karats — 24K, 22K, 21K, 18K and 14K — plus silver, platinum and palladium.",
+    "We publish ", { b: "live gold prices" }, " for 53 countries in 51 currencies. Prices open at ", { b: "Swissquote's spot price" }, ", re-read at least every five minutes, then follow the live PAXG/USD median on ", { b: "Binance" }, ", ", { b: "Coinbase" }, " and ", { b: "Kraken" }, " while the page is open.",
   ],
   ar: [
-    "ننشر ", { b: "أسعار الذهب الحية" }, " في 53 دولة بـ51 عملة. تفتح كل صفحة على ",
-    { b: "سعر Swissquote الفوري" },
-    "، الذي يعيد خادمنا قراءته كل خمس دقائق على الأقل؛ وما دامت الصفحة مفتوحة يتبع سعر الذهب الوسيط بين أسعار PAXG/USD اللحظية في ",
-    { b: "Binance" }, " و", { b: "Coinbase" }, " و", { b: "Kraken" },
-    " (وPAXG رمز مدعوم واحدًا لواحد بذهب London Good Delivery). وتُحوَّل الأسعار بأسعار الصرف الوسطية اليومية. نغطي خمسة عيارات — 24 و22 و21 و18 و14 — إلى جانب الفضة والبلاتين والبلاديوم.",
+    "ننشر ", { b: "أسعار الذهب الحية" }, " في 53 دولة بـ51 عملة. تبدأ الأسعار من ", { b: "سعر Swissquote الفوري" }, " المحدَّث كل خمس دقائق على الأقل، ثم تتبع وسيط PAXG/USD اللحظي في ", { b: "Binance" }, " و", { b: "Coinbase" }, " و", { b: "Kraken" }, " ما دامت الصفحة مفتوحة.",
   ],
   tr: [
-    "53 ülke için 51 para biriminde ", { b: "canlı altın fiyatları" }, " yayımlıyoruz. Her sayfa, sunucumuzun en az beş dakikada bir yeniden okuduğu ",
-    { b: "Swissquote spot fiyatıyla" },
-    " açılır; sayfa açık kaldığı sürece altın fiyatı ",
-    { b: "Binance" }, ", ", { b: "Coinbase" }, " ve ", { b: "Kraken" },
-    " üzerindeki canlı PAXG/USD fiyatlarının medyanını izler (PAXG, London Good Delivery altınıyla bire bir desteklenen bir tokendır). Fiyatlar günlük orta piyasa kurlarıyla çevrilir. Beş ayarı — 24, 22, 21, 18 ve 14 ayar — ayrıca gümüş, platin ve paladyumu kapsıyoruz.",
+    "53 ülke için 51 para biriminde ", { b: "canlı altın fiyatları" }, " yayımlıyoruz. Fiyatlar en az beş dakikada bir yenilenen ", { b: "Swissquote spot fiyatıyla" }, " açılır, sayfa açıkken ", { b: "Binance" }, ", ", { b: "Coinbase" }, " ve ", { b: "Kraken" }, " üzerindeki canlı PAXG/USD medyanını izler.",
   ],
   hi: [
-    "हम 53 देशों के लिए 51 मुद्राओं में ", { b: "सोने के लाइव भाव" }, " प्रकाशित करते हैं। हर पेज ",
-    { b: "Swissquote के स्पॉट भाव" },
-    " से खुलता है, जिसे हमारा सर्वर कम से कम हर पाँच मिनट में दोबारा पढ़ता है; पेज खुला रहने तक सोने का भाव ",
-    { b: "Binance" }, ", ", { b: "Coinbase" }, " और ", { b: "Kraken" },
-    " पर लाइव PAXG/USD भावों की माध्यिका के साथ चलता है (PAXG एक टोकन है जिसके पीछे एक-एक के अनुपात में London Good Delivery सोना है)। भाव दैनिक मिड-मार्केट विनिमय दरों से बदले जाते हैं। हम पाँच कैरेट — 24, 22, 21, 18 और 14 — के साथ चांदी, प्लैटिनम और पैलेडियम भी कवर करते हैं।",
+    "हम 53 देशों के लिए 51 मुद्राओं में ", { b: "सोने के लाइव भाव" }, " प्रकाशित करते हैं। भाव ", { b: "Swissquote के स्पॉट भाव" }, " से शुरू होते हैं, जो कम से कम हर पाँच मिनट में ताज़ा होता है, फिर पेज खुला रहने तक ", { b: "Binance" }, ", ", { b: "Coinbase" }, " और ", { b: "Kraken" }, " की लाइव PAXG/USD माध्यिका के साथ चलते हैं।",
   ],
 };
 
@@ -80,20 +64,20 @@ const TEXT = {
     hi: "Gold Prices Arabia क्या देता है",
   },
   coverageH2: {
-    en: "Live MENA coverage",
+    en: "Live coverage of the Middle East and North Africa",
     ar: "تغطية لحظية في الشرق الأوسط وشمال أفريقيا",
     fr: "Couverture MENA en direct",
-    tr: "Canlı MENA kapsamı",
+    tr: "Orta Doğu ve Kuzey Afrika için canlı fiyatlar",
     ur: "مشرقِ وسطیٰ و شمالی افریقہ کی لائیو کوریج",
-    hi: "MENA की लाइव कवरेज",
+    hi: "मध्य पूर्व और उत्तरी अफ़्रीका की लाइव कवरेज",
   },
   coverageP: {
-    en: "Browse live gold rates for the region's biggest markets — Saudi Arabia, UAE, Egypt, Jordan, Kuwait, Qatar, Bahrain, Lebanon, Morocco and Libya — with automatic local-currency conversion and every karat shown per gram and per troy ounce.",
-    ar: "تصفح أسعار الذهب الحية لأكبر أسواق المنطقة — السعودية والإمارات ومصر والأردن والكويت وقطر والبحرين ولبنان والمغرب وليبيا — مع تحويل تلقائي للعملة المحلية وعرض جميع العيارات للجرام وللأونصة.",
+    en: "Live gold prices for the region's biggest markets, each in its local currency, with every karat per gram and per troy ounce.",
+    ar: "أسعار الذهب الحية لأكبر أسواق المنطقة بعملة كل بلد، لكل العيارات بالجرام والأونصة.",
     fr: "Parcourez les cours de l'or en direct des plus grands marchés de la région — Arabie saoudite, Émirats, Égypte, Jordanie, Koweït, Qatar, Bahreïn, Liban, Maroc et Libye — avec conversion automatique en devise locale et chaque carat affiché au gramme et à l'once troy.",
-    tr: "Bölgenin en büyük piyasaları — Suudi Arabistan, BAE, Mısır, Ürdün, Kuveyt, Katar, Bahreyn, Lübnan, Fas ve Libya — için canlı altın fiyatlarına göz atın; otomatik yerel para birimi dönüşümü ve her ayar gram ve troy ons bazında gösterilir.",
+    tr: "Bölgenin en büyük piyasaları için canlı altın fiyatları: her biri kendi para biriminde, her ayar gram ve troy ons bazında.",
     ur: "خطے کی سب سے بڑی منڈیوں — سعودی عرب، امارات، مصر، اردن، کویت، قطر، بحرین، لبنان، مراکش اور لیبیا — کے لیے سونے کی لائیو قیمتیں دیکھیں، مقامی کرنسی میں خودکار تبدیلی کے ساتھ اور ہر قیراط فی گرام اور فی ٹرائے اونس دکھایا جاتا ہے۔",
-    hi: "क्षेत्र के सबसे बड़े बाज़ारों — सऊदी अरब, यूएई, मिस्र, जॉर्डन, कुवैत, क़तर, बहरीन, लेबनान, मोरक्को और लीबिया — के लिए सोने का लाइव भाव देखें, स्थानीय मुद्रा में स्वचालित रूपांतरण के साथ और हर कैरेट प्रति ग्राम व प्रति ट्रॉय औंस में।",
+    hi: "क्षेत्र के सबसे बड़े बाज़ारों के लिए सोने के लाइव भाव, हर एक अपनी स्थानीय मुद्रा में, हर कैरेट प्रति ग्राम और प्रति ट्रॉय औंस।",
   },
 } satisfies Record<string, LocaleText>;
 

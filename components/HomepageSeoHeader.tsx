@@ -41,10 +41,10 @@ export function HomepageSeoHeader({
     <>
       {showIntro ? (
       <header>
-        <h1 className="text-3xl font-bold tracking-tight text-[var(--color-gold)]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
           {t("h1")}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">
+        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[var(--color-text-muted)]">
           {t.rich("intro", {
             // The <ar> tag wraps the *other* language: English inside the
             // Arabic intro, Arabic inside every other locale's intro.
@@ -60,13 +60,13 @@ export function HomepageSeoHeader({
         </p>
         <nav
           aria-label={s.quickLinks}
-          className="mt-4 flex flex-wrap gap-2 text-sm"
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]"
         >
           {QUICK_LINKS.map((item) => (
             <a
               key={item.href}
               href={canonicalPath(locale, item.href)}
-              className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/5 px-4 py-2 font-medium text-[var(--color-gold)] transition hover:bg-[var(--color-gold)]/15"
+              className="inline-flex min-h-8 items-center text-[var(--color-gold)] hover:underline"
             >
               {pick(locale, item.label)}
             </a>
@@ -83,15 +83,15 @@ export function HomepageSeoHeader({
           biggest lever on Page Quality + Page Structure scores. */}
       <section
         aria-labelledby="why-heading"
-        className="mt-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+        className="mt-10 max-w-3xl"
       >
         <h2
           id="why-heading"
-          className="text-xl font-bold tracking-tight text-[var(--color-gold)]"
+          className="text-[18px] font-semibold text-[var(--color-text)]"
         >
           {s.deliversH2}
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+        <p className="mt-3 text-[15px] leading-[1.85] text-[var(--color-text-muted)]">
           {s.delivers.map((seg, i) =>
             typeof seg === "string" ? seg : <strong key={i}>{seg.b}</strong>,
           )}
@@ -100,23 +100,23 @@ export function HomepageSeoHeader({
 
       <section
         aria-labelledby="coverage-heading"
-        className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+        className="mt-10 max-w-3xl"
       >
         <h2
           id="coverage-heading"
-          className="text-xl font-bold tracking-tight text-[var(--color-gold)]"
+          className="text-[18px] font-semibold text-[var(--color-text)]"
         >
           {s.coverageH2}
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+        <p className="mt-3 text-[15px] leading-[1.85] text-[var(--color-text-muted)]">
           {s.coverageP}
         </p>
-        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+        <ul className="mt-3 columns-2 gap-6 text-[14px] sm:columns-3 md:columns-5">
           {MENA_COUNTRIES.filter((c) => hasCountryPage(locale, c.slug)).map((c) => (
             <li key={c.slug}>
               <a
                 href={canonicalPath(locale, `/${c.slug}/gold-price/21k`)}
-                className="flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] px-3 py-2 text-sm text-[var(--color-text)] hover:border-[var(--color-gold)]/40 hover:text-[var(--color-gold)]"
+                className="flex min-h-8 items-center gap-2 text-[var(--color-gold)] hover:underline"
               >
                 <Flag cc={c.cc} size={14} />
                 <span>{pick(locale, c.name)}</span>

@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { BrandMark } from "@/components/BrandMark";
-import { HeaderTicker } from "@/components/HeaderTicker";
+import { HeaderNav } from "@/components/HeaderNav";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Link } from "@/i18n/navigation";
@@ -31,6 +31,10 @@ export async function Header({ country }: { country?: string } = {}) {
 
   const siteLinks = [
     {
+      href: "/gold-price",
+      label: pick(locale, { en: "Prices", ar: "الأسعار", fr: "Prix", tr: "Fiyatlar", ur: "قیمتیں", hi: "भाव" }),
+    },
+    {
       href: "/gold-price-chart",
       label: pick(locale, { en: "Charts", ar: "الرسم البياني", fr: "Graphiques", tr: "Grafikler", ur: "چارٹس", hi: "चार्ट" }),
     },
@@ -39,8 +43,8 @@ export async function Header({ country }: { country?: string } = {}) {
       label: pick(locale, { en: "Calculator", ar: "الحاسبة", fr: "Calculateur", tr: "Hesaplayıcı", ur: "کیلکولیٹر", hi: "कैलकुलेटर" }),
     },
     {
-      href: "/research",
-      label: pick(locale, { en: "Research", ar: "الأبحاث", fr: "Recherche", tr: "Araştırma", ur: "تحقیق", hi: "शोध" }),
+      href: "/precious-metals",
+      label: pick(locale, { en: "Metals", ar: "المعادن", fr: "Métaux", tr: "Metaller", ur: "دھاتیں", hi: "धातुएँ" }),
     },
     {
       href: "/news",
@@ -48,63 +52,25 @@ export async function Header({ country }: { country?: string } = {}) {
     },
   ];
 
+
   return (
-    <header className="glass-header sticky top-0 z-50">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-        <Link
-          href="/"
-          aria-label="Gold Prices Arabia"
-          className="flex min-w-0 shrink-0 items-center"
-        >
-          <BrandMark height={38} className="h-[38px] w-auto" />
+    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:px-6">
+        <Link href="/" aria-label="Gold Prices Arabia" className="flex min-w-0 shrink-0 items-center">
+          <BrandMark height={34} className="h-[34px] w-auto" />
         </Link>
 
-        <span className="hidden items-center gap-1.5 rounded-full border border-[var(--color-up)]/40 bg-[var(--color-up)]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-up)] sm:inline-flex">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-up)]" />
-          {t("live")}
-        </span>
+        <HeaderNav
+          label={pick(locale, { en: "Main menu", ar: "القائمة الرئيسية", tr: "Ana menü", hi: "मुख्य मेनू" })}
+          links={[...siteLinks, { href: "/historical-gold-prices", label: t("historical") }]}
+          karats={navItems}
+        />
 
-        <nav className="ms-auto hidden items-center md:flex" aria-label="Primary">
-          <div
-            dir="ltr"
-            className="flex items-center gap-0.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] p-1"
-          >
-            {navItems.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href as never}
-                className="num rounded-full px-2.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-gold)]/15 hover:text-[var(--color-gold)]"
-              >
-                {n.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="ms-5 hidden items-center gap-5 text-sm text-[var(--color-text-muted)] lg:flex">
-            {siteLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href as never}
-                className="transition-colors hover:text-[var(--color-text)]"
-              >
-                {l.label}
-              </Link>
-            ))}
-            <Link
-              href="/historical-gold-prices"
-              className="hidden transition-colors hover:text-[var(--color-text)] xl:inline"
-            >
-              {t("historical")}
-            </Link>
-          </div>
-        </nav>
-
-        <div className="ms-auto flex items-center gap-2 md:ms-4">
-          <HeaderTicker />
-          <span className="hidden md:inline-flex">
+        <div className="ms-auto flex items-center gap-4">
+          <span className="hidden lg:inline-flex">
             <LanguageSwitcher locale={locale} label={languageLabel} />
           </span>
-          <span className="md:hidden">
+          <span className="lg:hidden">
             <MobileMenu
               navItems={navItems}
               siteLinks={siteLinks}

@@ -12,7 +12,7 @@ export function PageFaq({ id, heading, items }: { id: string; heading: string; i
   return (
     <section
       aria-labelledby={id}
-      className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+      className="max-w-3xl"
     >
       <h2 id={id} className="text-lg font-semibold text-[var(--color-text)]">
         {heading}

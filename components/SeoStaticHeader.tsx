@@ -1,6 +1,7 @@
 import { createTranslator } from "next-intl";
 
 import { canonicalPath, SITE_URL } from "@/lib/metadata";
+import { pick } from "@/lib/i18n-text";
 import { staticMessages } from "@/lib/static-messages";
 
 /**
@@ -39,7 +40,7 @@ export function SeoStaticHeader({
   return (
     <header className="mb-6">
       {breadcrumb && breadcrumb.length > 0 ? (
-        <nav aria-label="Breadcrumb" className="mb-2 text-xs text-[var(--color-text-dim)]">
+        <nav aria-label={pick(locale, { en: "Breadcrumb", ar: "مسار التنقل", tr: "Gezinti yolu", hi: "ब्रेडक्रंब" })} className="mb-2 text-xs text-[var(--color-text-dim)]">
           <ol className="flex flex-wrap items-center gap-1">
             {breadcrumb.map((b, i) => {
               const last = i === breadcrumb.length - 1;
@@ -63,7 +64,7 @@ export function SeoStaticHeader({
           </ol>
         </nav>
       ) : null}
-      <h1 className="text-3xl font-bold tracking-tight text-[var(--color-gold)]">
+      <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
         {t(titleKey, titleVars)}
       </h1>
       {introKey ? (

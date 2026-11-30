@@ -4,7 +4,7 @@ import { Calculator } from "@/components/Calculator";
 import { KaratGrid } from "@/components/KaratGrid";
 import { PageShell } from "@/components/PageShell";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { PageFaq } from "@/components/PageFaq";
 import { FAQ_HEADING, GRAM_FAQ, toolFaq } from "@/content/tool-faqs";
 import { faqPageSchema } from "@/lib/schemas";
@@ -17,11 +17,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("perGramH1"), description: t("perGramIntro"),
     alternates: buildAlternates(locale, "/gold-price-per-gram"),
     openGraph: buildOpenGraph(locale, "/gold-price-per-gram"),
-  };
+  });
 }
 
 export default async function PerGramPage({

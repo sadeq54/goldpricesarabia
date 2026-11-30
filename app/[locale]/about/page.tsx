@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n-text";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -12,12 +12,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "InfoPage" });
-  return {
+  return withSocial({
     title: t("aboutH1"),
     description: t("aboutIntro"),
     alternates: buildAlternates(locale, "/about"),
     openGraph: buildOpenGraph(locale, "/about"),
-  };
+  });
 }
 
 export default async function AboutPage({

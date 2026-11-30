@@ -7,7 +7,7 @@ import { METALS_EXPLAINER } from "@/content/explainers";
 import { Link } from "@/i18n/navigation";
 import { getCachedMetals } from "@/lib/cached-fetchers";
 import { pick, type LocaleText } from "@/lib/i18n-text";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 const METALS: Array<{ slug: string; id: "XAU" | "XAG" | "XPT" | "XPD"; name: LocaleText }> = [
   { slug: "gold", id: "XAU", name: { en: "Gold", ar: "ذهب", fr: "Or", tr: "Altın", ur: "سونا", hi: "सोना" } },
@@ -23,11 +23,17 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Footer" });
-  return {
+  return withSocial({
     title: t("metalsHeading"),
+    description: pick(locale, {
+      en: "Live spot prices for gold, silver, platinum and palladium per ounce, with daily change, from Swissquote.",
+      ar: "أسعار الذهب والفضة والبلاتين والبلاديوم الفورية للأونصة مع تغيّر اليوم، من Swissquote.",
+      tr: "Altın, gümüş, platin ve paladyumun ons başına canlı spot fiyatları ve günlük değişim, Swissquote verisiyle.",
+      hi: "सोना, चांदी, प्लैटिनम और पैलेडियम के प्रति औंस लाइव स्पॉट भाव और आज का बदलाव, Swissquote से।",
+    }),
     alternates: buildAlternates(locale, "/precious-metals"),
     openGraph: buildOpenGraph(locale, "/precious-metals"),
-  };
+  });
 }
 
 export default async function PreciousMetalsPage({

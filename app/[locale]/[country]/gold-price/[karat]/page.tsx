@@ -3,6 +3,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { AdSensePlacement } from "@/components/AdSensePlacement";
+import { AnnualChangeTable } from "@/components/dashboard/AnnualChangeTable";
+import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { FollowCta } from "@/components/FollowCta";
 import { CountryGoldPriceHeader } from "@/components/CountryGoldPriceHeader";
 import { countryPageText } from "@/components/CountryGoldPriceHeader.i18n";
@@ -13,8 +15,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { KaratGuide } from "@/components/KaratGuide";
 import { KaratSwitcher } from "@/components/KaratSwitcher";
 import { RelatedLinks } from "@/components/RelatedLinks";
-import { Sidebar } from "@/components/Sidebar";
-import { TradingViewChart } from "@/components/TradingViewChart";
 import {
   COUNTRIES,
   COUNTRY_BY_SLUG,
@@ -23,23 +23,20 @@ import {
 } from "@/lib/countries";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
-import { buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 import { countryKaratHref, countryKarats, hasCountryKaratPage, hasCountryPage } from "@/lib/karat-pages";
 import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
 import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
 import {
-  KaratHeroSection,
   PriceTableSection,
   RecentPricesSection,
-  BidAskSection,
   CalculatorSection,
 } from "./sections";
 import {
   countryKaratFaqs,
   homeLabel,
-  inCurrency,
   karatCrumb,
   nearbyText,
   relatedPageLinks,
@@ -99,12 +96,12 @@ export async function generateMetadata({
     slug,
   };
 
-  return {
+  return withSocial({
     title: { absolute: priceTitle(seo) },
     description: priceDescription(seo),
     alternates: buildAlternates(locale, `/${slug}/gold-price/${karat}`),
     openGraph: buildOpenGraph(locale, `/${slug}/gold-price/${karat}`),
-  };
+  });
 }
 
 /**
@@ -177,6 +174,7 @@ export default async function CountryKaratPage({
   const spotPromise = getCachedSpot("XAU");
   const fxPromise = getCachedFxRates();
   const historyPromise = getCachedAllHistory("1y");
+  const spot = await spotPromise;
 
 
   const pageUrl = canonicalPath(locale, `/${slug}/gold-price/${karat}`);
@@ -218,34 +216,40 @@ export default async function CountryKaratPage({
             { name: leaf, href: `/${slug}/gold-price/${karat}` },
           ]}
         />
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
-          <section className="min-w-0 space-y-8">
+        <div className="space-y-8">
             <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="intro" />
 
-            {/* The number the reader searched for, first: this karat, per gram,
-                in the local currency. No Suspense around these three: the
-                layout already defers the whole body to request time, and an
-                inner boundary streamed them after the footer, outside <main>,
-                where a crawler that does not run JS never sees them in place.
-                Their data is "use cache", so waiting for it costs ~nothing. */}
-            <KaratHeroSection
-              promise={spotPromise}
-              fxPromise={fxPromise}
-              currency={country.currency}
-              altCurrency={country.alsoQuoted}
-              karat={karat}
+            {/* Answer first, goldprice.org style: the dashboard opens on this karat,
+                per gram, in the local currency, with the karat table right under
+                the price (before the charts), so phones see the number and the
+                table on the first screens. One quote feeds the dashboard and
+                every table below. */}
+            <PriceDashboard
               locale={locale}
-            />
-            <PriceTableSection
-              promise={spotPromise}
-              fxPromise={fxPromise}
+              gold={spot}
               currency={country.currency}
-              altCurrency={country.alsoQuoted}
-              locale={locale}
-              countryName={name}
-              slug={slug}
+              unit="g"
               karat={karat}
+              afterQuotes={
+                <PriceTableSection
+                  promise={spotPromise}
+                  fxPromise={fxPromise}
+                  currency={country.currency}
+                  altCurrency={country.alsoQuoted}
+                  locale={locale}
+                  countryName={name}
+                  slug={slug}
+                  karat={karat}
+                />
+              }
+              sideTitle={nearby.heading}
+              sideLinks={relatedCountries(slug, 16)
+                .filter((nb) => hasCountryPage(locale, nb.slug))
+                .slice(0, 12)
+                .map((nb) => ({ href: countryKaratHref(locale, nb.slug, karat), label: countryName(nb, locale) }))}
+              sideMore={{ href: "/gold-price", label: nearby.allLabel }}
             />
+
             <RecentPricesSection
               hPromise={historyPromise}
               fxPromise={fxPromise}
@@ -255,6 +259,7 @@ export default async function CountryKaratPage({
               countryName={name}
             />
             <AdSensePlacement name="inContent" />
+            <AnnualChangeTable locale={locale} spot={spot?.price} />
             <ChartImage
               currency={country.currency}
               locale={locale}
@@ -281,43 +286,11 @@ export default async function CountryKaratPage({
               }
             />
 
-            <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="method" />
-
-            {/* Trader tools last: day range / spread and the TradingView chart
-                (loads only when tapped). Shoppers have their answer above. */}
-            <BidAskSection
-              promise={spotPromise}
-              fxPromise={fxPromise}
-              displayCurrency={country.currency}
-            />
-            <TradingViewChart currency={country.currency} />
-
             <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="content" faqItems={ckFaqs} />
-
-            {/* After the price, before the FAQ: the reader has their answer and
-                is deciding whether to leave. */}
-            <FollowCta locale={locale} countrySlug={slug} />
-
 
             <RelatedLinks heading={related.heading} items={related.items} />
 
-            <RelatedLinks
-              heading={nearby.heading}
-              items={[
-                ...relatedCountries(slug, 12)
-                  .filter((nb) => hasCountryPage(locale, nb.slug))
-                  .slice(0, 4)
-                  .map((nb) => ({
-                  href: countryKaratHref(locale, nb.slug, karat),
-                  label: countryName(nb, locale),
-                  note: inCurrency(locale, nb.currency),
-                  flag: nb.cc,
-                })),
-                { href: "/gold-price", label: nearby.allLabel, note: nearby.allNote },
-              ]}
-            />
-          </section>
-          <Sidebar />
+            <FollowCta locale={locale} countrySlug={slug} />
         </div>
       </main>
     </>

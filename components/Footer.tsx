@@ -190,7 +190,7 @@ export async function Footer() {
 
       <div className="border-t border-[var(--color-border)] px-4 py-5 sm:px-6">
         <nav
-          aria-label="Editorial"
+          aria-label={pick(locale, { en: "Editorial", ar: "التحرير", tr: "Editoryal", hi: "संपादकीय" })}
           className="mx-auto mb-3 flex max-w-7xl flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-[var(--color-text-dim)]"
         >
           {EDITORIAL.map((l) => (

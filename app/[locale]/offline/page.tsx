@@ -76,7 +76,7 @@ export default async function OfflinePage({
 
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+      <p className="text-[12.5px] font-semibold text-[var(--color-text-dim)]">
         Gold Prices Arabia
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--color-gold)]">
@@ -100,7 +100,7 @@ export default async function OfflinePage({
         })}
       </p>
       <nav
-        aria-label="Offline"
+        aria-label={pick(locale, { en: "Offline", ar: "غير متصل", tr: "Çevrimdışı", hi: "ऑफ़लाइन" })}
         className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm"
       >
         {links.map((l, i) => (
@@ -109,8 +109,8 @@ export default async function OfflinePage({
             href={l.href}
             className={
               i === 0
-                ? "rounded-full bg-[var(--color-gold)] px-4 py-2 font-semibold text-[var(--color-bg)] transition-opacity hover:opacity-90"
-                : "rounded-full border border-[var(--color-border)] px-4 py-2 font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                ? "rounded-md bg-[var(--color-gold)] px-4 py-2 font-semibold text-[var(--color-bg)] transition-opacity hover:opacity-90"
+                : "rounded-md border border-[var(--color-border)] px-4 py-2 font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
             }
           >
             {l.label}

@@ -45,7 +45,7 @@ export function AuthorByline({ name, photo, profileUrl, publishedAt, updatedAt, 
       />
       <div className="flex-1 text-sm">
         <div className="text-[var(--color-text)]">
-          <span className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+          <span className="text-[12px] text-[var(--color-text-dim)]">
             {by}
           </span>{" "}
           <Link

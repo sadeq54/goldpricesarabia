@@ -3,21 +3,12 @@
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { useLivePrice } from "@/components/LivePriceProvider";
 import { LuxuryNumberInput } from "@/components/LuxuryNumberInput";
 import { LuxurySelect } from "@/components/LuxurySelect";
 import { localeMeta } from "@/i18n/routing";
 import { ALL_CURRENCIES } from "@/lib/countries";
 import type { FxRates } from "@/lib/fx";
 
-const OZ_TO_GRAM = 31.1034768;
-const PURITY: Record<string, number> = {
-  price_gram_24k: 1.0,
-  price_gram_22k: 0.9167,
-  price_gram_21k: 0.875,
-  price_gram_18k: 0.75,
-  price_gram_14k: 0.583,
-};
 
 const KARATS = [
   { key: "24K", field: "price_gram_24k" as const },
@@ -60,26 +51,22 @@ export function Calculator({
 }) {
   const t = useTranslations("Calculator");
   const intl = localeMeta(useLocale()).intl;
-  const live = useLivePrice();
   const [karatField, setKaratField] = useState<typeof KARATS[number]["field"]>(defaultKarat);
   const [unit, setUnit] = useState<typeof UNITS[number]["id"]>("g");
   const [currency, setCurrency] = useState(defaultCurrency);
   const [qty, setQty] = useState(10);
 
   const result = useMemo(() => {
-    const purity = PURITY[karatField] ?? 1;
-    // Derive per-gram from live XAU when streaming.
-    const perGramUsd =
-      live.xau !== null
-        ? (live.xau / OZ_TO_GRAM) * purity
-        : spot[karatField] ?? 0;
+    // The page's own server quote (same number as its tables), not the live
+    // PAXG stream: one price per page.
+    const perGramUsd = spot[karatField] ?? 0;
     const factor = UNITS.find((u) => u.id === unit)?.factor ?? 1;
     const grams = qty * factor;
     const usd = grams * perGramUsd;
     const rate = fx[currency as keyof FxRates] as number | undefined;
     const fxRate = typeof rate === "number" ? rate : 1;
     return { usd, value: usd * fxRate, perGramUsd, grams };
-  }, [karatField, unit, currency, qty, spot, fx, live.xau]);
+  }, [karatField, unit, currency, qty, spot, fx]);
 
   const symbol = CURRENCY_SYMBOLS[currency] ?? `${currency}`;
   const currencyOptions = ["USD", ...ALL_CURRENCIES.filter((c) => c !== "USD")].sort();
@@ -87,7 +74,7 @@ export function Calculator({
   return (
     <section
       aria-labelledby="calc-heading"
-      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+      className="border-t border-[var(--color-border)] pt-6"
     >
       <h2 id="calc-heading" className="text-xl font-semibold text-[var(--color-text)]">
         {t("heading")}
@@ -134,8 +121,8 @@ export function Calculator({
         </Field>
       </div>
 
-      <div className="mt-5 rounded-lg border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/5 p-4">
-        <div className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+      <div className="mt-5 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+        <div className="text-[12px] text-[var(--color-text-dim)]">
           {t("estimated")}
         </div>
         <div className="mt-1 font-mono text-3xl font-bold text-[var(--color-gold)]">
@@ -157,7 +144,7 @@ export function Calculator({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+      <span className="mb-1 block text-[12px] font-medium text-[var(--color-text-dim)]">
         {label}
       </span>
       {children}

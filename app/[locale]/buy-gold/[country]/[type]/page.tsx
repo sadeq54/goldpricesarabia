@@ -12,7 +12,7 @@ import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import { pick, type LocaleText } from "@/lib/i18n-text";
 import { buyGoldTarget, hasBuyGoldPage } from "@/lib/buy-gold-pages";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 
 const SUPPORTED_COUNTRIES = [
   "usa", "uk", "canada", "australia",
@@ -88,12 +88,12 @@ export async function generateMetadata({
   if (!c || !SUPPORTED_TYPES.includes(type as Type)) return {};
   const t = await getTranslations({ locale, namespace: "SubPage" });
   const name = countryName(c, locale);
-  return {
+  return withSocial({
     title: titleFor(type as Type, t, name),
     description: introFor(type as Type, t, name),
     alternates: buildAlternates(locale, `/buy-gold/${slug}/${type}`),
     openGraph: buildOpenGraph(locale, `/buy-gold/${slug}/${type}`),
-  };
+  });
 }
 
 export default async function BuyGoldTypePage({
@@ -175,13 +175,13 @@ function DenomTable({
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-[var(--color-border)] text-left">
-            <th className="py-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+            <th className="py-2 text-[12px] font-medium text-[var(--color-text-dim)]">
               {pick(locale, DENOM_TH)}
             </th>
-            <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+            <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
               USD
             </th>
-            <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+            <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
               {currency}
             </th>
           </tr>

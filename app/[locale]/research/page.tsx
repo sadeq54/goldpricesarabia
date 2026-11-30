@@ -49,7 +49,7 @@ function PaperRow({ p, cited }: { p: ResearchPaper; cited: string }) {
           {p.title}
         </a>
         {p.citations !== null ? (
-          <span className="num shrink-0 rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-gold)]">
+          <span className="num shrink-0 rounded-md border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-gold)]">
             {fmtCitations(p.citations)} {cited}
           </span>
         ) : null}
@@ -257,7 +257,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           aria-labelledby="method-note"
           className="mt-12 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
         >
-          <h2 id="method-note" className="text-sm font-bold uppercase tracking-wider text-[var(--color-text-dim)]">
+          <h2 id="method-note" className="text-[15px] font-semibold text-[var(--color-text-dim)]">
             {t.methodHeading}
           </h2>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[var(--color-text-muted)]">

@@ -75,7 +75,7 @@ export function RecentPricesTable({
   const frac = rate * (valid[valid.length - 1].close / OZ_G) > 500 ? 0 : 2;
   const heading = recentHeading(locale, countryName);
 
-  const th = "px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]";
+  const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
   const td = "num px-3 py-2.5 font-mono text-sm";
 
   return (
@@ -92,7 +92,7 @@ export function RecentPricesTable({
         })}
       </p>
 
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="mt-3 overflow-x-auto border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         {/* Phones: date · this page's karat · change. The other karat columns
             appear from md up (still in the HTML for crawlers). */}
         <table className="w-full border-collapse md:min-w-[520px]">

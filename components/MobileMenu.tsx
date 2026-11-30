@@ -171,7 +171,7 @@ export function MobileMenu({
         <div className="my-3 h-px bg-[var(--color-border)]" />
 
         <section aria-label={languageLabel}>
-          <h2 className="mb-2 flex items-center gap-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+          <h2 className="mb-2 flex items-center gap-2 px-3 text-[12.5px] font-semibold text-[var(--color-text-dim)]">
             <Languages size={14} aria-hidden />
             {languageLabel}
           </h2>

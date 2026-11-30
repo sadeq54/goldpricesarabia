@@ -83,7 +83,7 @@ export function KaratPriceHero({
   return (
     <section
       aria-labelledby="karat-price-heading"
-      className="hero-spot-bg card-shadow rounded-2xl border border-[var(--color-border)] p-5 sm:p-6"
+      className="hero-spot-bg border border-[var(--color-border)] p-5 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 id="karat-price-heading" className="text-sm font-semibold text-[var(--color-text-muted)]">

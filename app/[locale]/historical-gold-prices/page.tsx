@@ -226,13 +226,13 @@ async function YearTable({ locale }: { locale: string }) {
   const rows = yearlyRows(hist.XAU);
   if (rows.length === 0) {
     return (
-      <p className="mt-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 text-sm text-[var(--color-text-muted)]">
+      <p className="mt-8 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 text-sm text-[var(--color-text-muted)]">
         {t.unavailable}
       </p>
     );
   }
   const allTimeHigh = rows.reduce((m, r) => (r.high > m.high ? r : m), rows[0]);
-  const th = "px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]";
+  const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
   const td = "num px-3 py-2.5 text-end font-mono text-sm";
 
   const dataset = {
@@ -263,7 +263,7 @@ async function YearTable({ locale }: { locale: string }) {
       <p className="mt-6 max-w-[70ch] text-sm leading-relaxed text-[var(--color-text-muted)]">
         {t.allTimeHigh(allTimeHigh.year, fmtNum(allTimeHigh.high, 0), rows.length)}
       </p>
-      <div className="mt-4 overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="mt-4 overflow-x-auto border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full min-w-[620px] border-collapse">
           <caption className="sr-only">{t.caption}</caption>
           <thead className="border-b border-[var(--color-border)]">
@@ -324,7 +324,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ]}
         />
         <header className="max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight text-[var(--color-gold)] sm:text-4xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
             {t.h1}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">

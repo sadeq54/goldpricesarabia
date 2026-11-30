@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -11,12 +11,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "InfoPage" });
-  return {
+  return withSocial({
     title: t("editorialH1"),
     description: t("editorialIntro"),
     alternates: buildAlternates(locale, "/editorial-standards"),
     openGraph: buildOpenGraph(locale, "/editorial-standards"),
-  };
+  });
 }
 
 export default async function EditorialPage({

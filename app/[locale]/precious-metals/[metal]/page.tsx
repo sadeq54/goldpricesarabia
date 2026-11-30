@@ -13,7 +13,7 @@ import {
 } from "@/lib/cached-fetchers";
 import { chartHistory } from "@/lib/history";
 import { pick } from "@/lib/i18n-text";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { faqPageSchema } from "@/lib/schemas";
 
 import { METAL_SLUGS, metalFaqs, metalName, type MetalSlug } from "./faq.i18n";
@@ -41,12 +41,12 @@ export async function generateMetadata({
   if (!isMetal(metal)) return {};
   const t = await getTranslations({ locale, namespace: "SubPage" });
   const name = metalName(metal, locale);
-  return {
+  return withSocial({
     title: t("metalH1", { metal: name }),
     description: t("metalIntro", { metal: name }),
     alternates: buildAlternates(locale, `/precious-metals/${metal}`),
     openGraph: buildOpenGraph(locale, `/precious-metals/${metal}`),
-  };
+  });
 }
 
 export default async function MetalPage({

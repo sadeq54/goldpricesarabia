@@ -65,7 +65,7 @@ export function BidAskGauge({
     <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-[var(--color-text)]">{t("heading")}</h3>
-        <span className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+        <span className="text-[12px] text-[var(--color-text-dim)]">
           XAU/{ccy}
         </span>
       </div>
@@ -117,7 +117,7 @@ export function BidAskGauge({
 function Stat({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <div className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] p-2 text-center">
-      <div className="text-[9px] uppercase tracking-wider text-[var(--color-text-dim)]">{label}</div>
+      <div className="text-[12px] text-[var(--color-text-dim)]">{label}</div>
       <div className="mt-0.5 font-mono text-sm font-semibold" style={{ color }}>
         {value}
       </div>

@@ -22,7 +22,9 @@ export function Flag({
   // Default alt = "{CC} flag" so SF / Lighthouse stop flagging empty alts.
   // Callers can pass alt="" explicitly for genuinely decorative cases (next to
   // visible country-name text — most uses) and the screen reader will skip it.
-  const resolvedAlt = alt === undefined ? `${cc.toUpperCase()} flag` : alt;
+  // Flags always sit next to the written country name, so they are decorative
+  // by default (empty alt; screen readers skip them). Pass alt to describe one.
+  const resolvedAlt = alt ?? "";
   return (
     <img
       src={`/flags/${code}.svg`}

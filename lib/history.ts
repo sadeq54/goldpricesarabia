@@ -109,3 +109,38 @@ export async function fetchHistory(
     return [];
   }
 }
+
+export type IntradayPoint = { t: number; close: number };
+
+/**
+ * Today's gold path for the dashboard's small "today" chart: the COMEX future
+ * (GC=F) in 5-minute steps for the current session. Same source family as the
+ * daily history. Empty on any failure; the chart then falls back to 7 days.
+ */
+export async function fetchIntraday(): Promise<IntradayPoint[]> {
+  try {
+    const url = `${YAHOO_BASE}/${encodeURIComponent("GC=F")}?range=1d&interval=5m`;
+    const r = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; GoldPricesArabiaBot/1.0)",
+        Accept: "application/json",
+      },
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!r.ok) return [];
+    const data = (await r.json()) as YahooResponse;
+    const result = data.chart?.result?.[0];
+    const ts = result?.timestamp ?? [];
+    const q = result?.indicators?.quote?.[0];
+    if (!q) return [];
+    const out: IntradayPoint[] = [];
+    for (let i = 0; i < ts.length; i++) {
+      const c = q.close[i];
+      if (c != null && Number.isFinite(c)) out.push({ t: ts[i] * 1000, close: c });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}

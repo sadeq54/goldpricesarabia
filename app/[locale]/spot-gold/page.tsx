@@ -10,7 +10,7 @@ import {
   getCachedSpot,
 } from "@/lib/cached-fetchers";
 import { chartHistory } from "@/lib/history";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { PageFaq } from "@/components/PageFaq";
 import { FAQ_HEADING, SPOT_FAQ, toolFaq } from "@/content/tool-faqs";
 import { faqPageSchema } from "@/lib/schemas";
@@ -23,12 +23,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("spotGoldH1"),
     description: t("spotGoldIntro"),
     alternates: buildAlternates(locale, "/spot-gold"),
     openGraph: buildOpenGraph(locale, "/spot-gold"),
-  };
+  });
 }
 
 export default async function SpotGoldPage({

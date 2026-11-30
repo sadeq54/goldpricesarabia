@@ -11,8 +11,8 @@
     "h1": "Altın Fiyatları Bugün Canlı",
     "intro": "53 ülke için 51 para biriminde gram ve ons başına canlı altın fiyatları; gümüş, platin ve paladyum dahil.",
     "aboutH2": "Gold Prices Arabia Hakkında — MENA için Canlı Altın",
-    "aboutP1": "<b>Gold Prices Arabia</b>, canlı değerli metal fiyatlarını Arap dünyasına ve ötesine taşır: saf spot veri, marj yok, dolgu yok. Suudi Arabistan'dan Mısır'a ve küresel piyasalara — doğrudan kaynağından.",
-    "aboutP2": "Gold Prices Arabia; altın (XAU), gümüş (XAG), platin (XPT) ve paladyum (XPD) için canlı spot fiyatları, ayar bazlı fiyatlarla (24, 22, 21, 18 ve 14 ayar) birlikte sunar — Arap ve Güney Asya kuyumculuğunun satıldığı ayarlar.",
+    "aboutP1": "<b>Gold Prices Arabia</b>, canlı değerli metal fiyatlarını Arap dünyasına ve ötesine taşır: saf spot veri, marj yok.",
+    "aboutP2": "Altın (XAU), gümüş (XAG), platin (XPT) ve paladyumun (XPD) spot fiyatını; altını da Arap ve Güney Asya kuyumculuğunun satıldığı beş ayarda gösteriyoruz.",
     "countriesH2": "Ülkelere Göre Altın Fiyatları",
     "country": {
       "jordan": "Ürdün",
@@ -59,7 +59,7 @@
     "high": "En Yüksek",
     "low": "En Düşük",
     "prevClose": "Önceki Kapanış",
-    "unavailable": "Spot fiyat alınamıyor. GOLDAPI_KEY değerini kontrol edin."
+    "unavailable": "Fiyat şu an alınamadı. Lütfen birazdan sayfayı yenileyin."
   },
   "MetalsStrip": {
     "heading": "Değerli Metaller · Canlı Spot · Troy Ons Başına",
@@ -156,7 +156,7 @@
     "perKilo": "Kilo Altın Fiyatı",
     "history": "Altın Fiyatı Geçmişi",
     "goldSilverRatio": "Altın Gümüş Oranı",
-    "sge": "Shanghai Gold Exchange",
+    "sge": "Şanghay Altın Borsası",
     "calculator": "Altın Fiyatı Hesaplayıcıları",
     "widgets": "Web Siteleri İçin Altın Fiyatı Grafikleri",
     "gold": "Altın",
@@ -178,7 +178,7 @@
     "ratioH1": "Altın Gümüş Oranı",
     "ratioIntro": "Altının gümüşe canlı oranı: bir ons altının kaç ons gümüşe eşit olduğu.",
     "ratioCurrent": "Güncel oran",
-    "sgeH1": "Shanghai Gold Exchange Altın Fiyatı",
+    "sgeH1": "Şanghay Altın Borsası Altın Fiyatı",
     "sgeIntro": "Çin yuanı (CNY) cinsinden canlı altın fiyatı: spot XAU/USD'den (Swissquote, ardından canlı PAXG/USD kotasyonları) günün orta piyasa kuruyla türetilir. Şanghay Altın Borsası için bir göstergedir, resmi fiyatı değildir.",
     "calcH1": "Altın Fiyatı Hesaplama",
     "calcIntro": "Herhangi bir altın ağırlığının (gram, ons, kilogram) değerini istediğiniz ayar ve para biriminde hesaplayın.",
@@ -220,23 +220,23 @@
     "items": [
       {
         "q": "Gold Prices Arabia altın fiyatlarını ne sıklıkla günceller?",
-        "a": "Sayfa, Swissquote'tan alınan ve en az beş dakikada bir yenilenen XAU/USD spot fiyatıyla açılır. Sayfa açık kaldıkça fiyat, Binance, Coinbase ve Kraken'deki canlı PAXG/USD kotasyonlarıyla (üçünün medyanı) hareket eder; PAXG, tahsisli altın külçelerle 1:1 desteklenen bir tokendir. Döviz kurları günlük orta piyasa kurlarıdır."
+        "a": "Swissquote'tan en az beş dakikada bir; sayfa açıkken de Binance, Coinbase ve Kraken'deki PAXG/USD medyanıyla canlı olarak."
       },
       {
         "q": "Hangi ayarları takip edebilirim?",
-        "a": "Beş ayar: 24 ayar (%99,9 altın), 22 ayar (%91,7), 21 ayar (%87,5), 18 ayar (%75) ve 14 ayar (%58,3); her biri gram, ons ve kilo olarak, Körfez ve Güney Asya pazarlarında ayrıca tola olarak."
+        "a": "Beş ayar: 24 ayar (%99,9 altın), 22 ayar (%91,7), 21 ayar (%87,5), 18 ayar (%75) ve 14 ayar (%58,3). Her biri gram, ons ve kilo olarak, Körfez ve Güney Asya için ayrıca tola olarak verilir."
       },
       {
         "q": "Hangi para birimleri destekleniyor?",
-        "a": "Kapsadığımız 53 pazarın her birinin yerel para birimi, toplam 51 para birimi (Suudi riyalinden Mısır lirasına ve Filipin pesosuna kadar), ayrıca ABD doları. Kurlar piyasa kurlarıdır; bankanızın kuru farklı olacaktır, işlemden önce teyit edin."
+        "a": "53 pazarımız için 51 yerel para birimi (Suudi riyalinden Mısır lirasına ve Filipin pesosuna kadar), ayrıca ABD doları. Kurlar günlük orta piyasa kurlarıdır; bankanızın kuru farklı olur, işlemden önce teyit edin."
       },
       {
         "q": "Fiyatlar nereden geliyor?",
-        "a": "Ons fiyatı uluslararası spot altındır (Swissquote, ardından canlı PAXG medyanı). Bir ayarın gram fiyatı, ons fiyatının 31,1035 grama bölünüp ayarın saflığıyla çarpılması ve kurla çevrilmesiyle bulunur. Bu, işçilik, bayi marjı ve vergi öncesi spot değerdir; kuyumcu fiyatı daha yüksek olur."
+        "a": "Swissquote'taki spot altından (XAU/USD), ardından tahsisli London Good Delivery altınıyla 1:1 desteklenen bir token olan PAXG'nin canlı medyanından. Ons fiyatını 31,1035'e bölüp saflık ve kurla çarpıyoruz. Kuyumcu fiyatı daha yüksektir: işçilik, marj ve vergi ekler."
       },
       {
         "q": "Gold Prices Arabia ücretsiz mi?",
-        "a": "Evet. Gold Prices Arabia kişisel ve bilgilendirme amaçlı kullanım için ücretsizdir. Alım satım öncesinde her zaman lisanslı bir kuyumcu veya külçe satıcısıyla teyit edin."
+        "a": "Evet, kişisel ve bilgilendirme amaçlı kullanım için. Alım satımdan önce lisanslı bir kuyumcu veya külçe satıcısıyla teyit edin."
       }
     ]
   },

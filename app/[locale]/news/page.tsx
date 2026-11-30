@@ -9,6 +9,7 @@ import {
   buildOpenGraph,
   canonicalPath,
   SITE_URL,
+  withSocial,
 } from "@/lib/metadata";
 import { ARTICLES } from "@/content/news/articles";
 
@@ -19,11 +20,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("newsH1"), description: t("newsIntro"),
     alternates: buildAlternates(locale, "/news"),
     openGraph: buildOpenGraph(locale, "/news"),
-  };
+  });
 }
 
 export default async function NewsPage({
@@ -76,7 +77,7 @@ export default async function NewsPage({
       />
       {editorial.length > 0 ? (
         <section className="mb-10">
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-gold)]">
+          <h2 className="mb-4 text-[13px] font-semibold text-[var(--color-gold)]">
             {pick(locale, {
               en: "Editorial articles",
               ar: "مقالات تحريرية",
@@ -93,7 +94,7 @@ export default async function NewsPage({
                 className="rounded-xl border border-[var(--color-gold)]/30 bg-[var(--color-bg-card)] p-5 transition hover:border-[var(--color-gold)]/60"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-gold)]">
+                  <span className="text-[12px] font-medium text-[var(--color-gold)]">
                     {pick(locale, {
                       en: "Editorial",
                       ar: "تحرير",
@@ -123,7 +124,7 @@ export default async function NewsPage({
                   href={`/news/${a.slug}` as never}
                   className="mt-2 inline-block text-xs text-[var(--color-gold)] hover:underline"
                 >
-                  {t("newsReadMore")} →
+                  {t("newsReadMore")}
                 </Link>
               </li>
             ))}

@@ -85,7 +85,7 @@ export function PriceTable({
 
   const heading = priceTableHeading(locale, countryName);
 
-  const th = "px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]";
+  const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
   const td = "num px-3 py-2.5 font-mono text-sm text-[var(--color-text)]";
   // Phones get karat · gram · ounce (+ tola where it is the trade unit). Spot
   // buy/sell per gram differ from the gram price by cents and the kilo price is
@@ -110,7 +110,7 @@ export function PriceTable({
         ) : null}
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="overflow-x-auto border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full border-collapse text-start md:min-w-[560px]">
           <caption className="sr-only">
             {priceTableCaption(locale, cur)}

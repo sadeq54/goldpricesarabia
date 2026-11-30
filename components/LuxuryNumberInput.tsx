@@ -1,6 +1,9 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import { useLocale } from "next-intl";
+
+import { pick } from "@/lib/i18n-text";
 import { useRef } from "react";
 
 export function LuxuryNumberInput({
@@ -41,12 +44,13 @@ export function LuxuryNumberInput({
     requestAnimationFrame(() => inputRef.current?.focus());
   }
 
+  const locale = useLocale();
   return (
     <div className="lux-number">
       <button
         type="button"
         className="lux-number-btn"
-        aria-label="decrease"
+        aria-label={pick(locale, { en: "Decrease", ar: "إنقاص", tr: "Azalt", hi: "घटाएँ" })}
         onClick={() => nudge(-1)}
       >
         <Minus size={14} />
@@ -72,7 +76,7 @@ export function LuxuryNumberInput({
       <button
         type="button"
         className="lux-number-btn"
-        aria-label="increase"
+        aria-label={pick(locale, { en: "Increase", ar: "زيادة", tr: "Artır", hi: "बढ़ाएँ" })}
         onClick={() => nudge(1)}
       >
         <Plus size={14} />

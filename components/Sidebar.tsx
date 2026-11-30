@@ -33,7 +33,7 @@ export function Sidebar() {
   return (
     <aside className="space-y-4 lg:sticky lg:top-[96px] lg:self-start">
       <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
-        <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+        <h2 className="mb-3 text-[12.5px] font-semibold text-[var(--color-text-dim)]">
           {t("quickLinks")}
         </h2>
         <nav className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3 lg:grid-cols-1">

@@ -72,7 +72,7 @@ export function FollowCta({
   return (
     <section
       aria-labelledby="follow-cta"
-      className="mt-10 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-7"
+      className="mt-10 border-t border-[var(--color-border)] pt-5"
     >
       <h2
         id="follow-cta"
@@ -87,7 +87,7 @@ export function FollowCta({
         href={profile.url}
         target="_blank"
         rel="me noopener noreferrer"
-        className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--color-gold)] px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition-opacity hover:opacity-90"
+        className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-gold)] hover:underline"
       >
         {pick(locale, CTA)}
         <span aria-hidden="true">@{profile.handle}</span>

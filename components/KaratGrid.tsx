@@ -7,6 +7,7 @@ import { KaratGridSkeleton } from "@/components/skeletons";
 import { isRtl } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import type { FxRates } from "@/lib/fx";
+import { pick } from "@/lib/i18n-text";
 
 const KARATS = [
   { key: "24K", field: "price_gram_24k" as const, purityNum: 1.0 },
@@ -57,7 +58,7 @@ export function KaratGrid({
           <h2 id="karat-heading" className="text-xl font-semibold text-[var(--color-text)]">
             {t("heading")}
           </h2>
-          <span className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+          <span className="text-[12px] text-[var(--color-text-dim)]">
             {t("currencies")}
           </span>
         </div>
@@ -82,7 +83,7 @@ export function KaratGrid({
         <h2 id="karat-heading" className="text-xl font-semibold text-[var(--color-text)]">
           {t("heading")}
         </h2>
-        <span className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+        <span className="text-[12px] text-[var(--color-text-dim)]">
           {t("currencies")}
         </span>
       </div>
@@ -108,34 +109,20 @@ export function KaratGrid({
           return (
             <div
               key={k.key}
-              className="hover-gold-card-strong group relative min-w-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 transition-transform duration-300 motion-safe:hover:-translate-y-1"
+              className="group relative min-w-0 overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4"
             >
-              <div
-                aria-hidden
-                className="absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-[0.55]"
-                style={{ background: "radial-gradient(circle, var(--color-gold) 0%, transparent 70%)" }}
-              />
 
               {/* Cards render ~170px wide at xl (5 across beside the sidebar), so
                   every row below is built to hold at that width: fixed-size
                   badge, title on its own row, unit glued to the price, change
                   chip beside the ounce line, one currency per row. */}
               <div className="flex items-center gap-2.5">
-                <div
-                  aria-hidden
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-extrabold leading-none text-black transition-transform duration-300 motion-safe:hover:-rotate-6 motion-safe:hover:scale-[1.08]"
-                  style={{
-                    background: `linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-soft) ${k.purityNum * 100}%, #4a3a12 100%)`,
-                  }}
-                >
-                  {k.key.replace("K", "")}
-                </div>
                 <div className="min-w-0">
                   <div className="text-sm font-semibold leading-tight text-[var(--color-text)]">
                     {/* Arabic-script locales word the karat ("عيار 21" / "21 قیراط"), so the K is dropped. */}
                     {t("karatGold", { karat: isRtl(locale) ? k.key.replace("K", "") : k.key })}
                   </div>
-                  <div className="mt-0.5 text-[10px] leading-tight text-[var(--color-text-dim)]">
+                  <div className="mt-0.5 text-[12px] leading-tight text-[var(--color-text-dim)]">
                     {t(`purity.${k.key}` as `purity.24K`)}
                   </div>
                 </div>
@@ -155,7 +142,7 @@ export function KaratGrid({
                 <span
                   className="num rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none"
                   style={{ color: trend, background: `${trend}1a` }}
-                  title="24h"
+                  title={pick(locale, { en: "24 hours", ar: "24 ساعة", tr: "24 saat", hi: "24 घंटे" })}
                 >
                   {up ? "+" : ""}
                   {ch.toFixed(2)}

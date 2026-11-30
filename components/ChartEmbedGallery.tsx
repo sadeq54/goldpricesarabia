@@ -182,7 +182,7 @@ export function ChartEmbedGallery({ locale }: { locale: string }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const label = "text-xs font-semibold uppercase tracking-wider text-[var(--color-text-dim)]";
+  const label = "text-[13px] font-semibold text-[var(--color-text-dim)]";
   const field =
     "mt-1.5 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] px-3 py-2 text-sm text-[var(--color-text)]";
   const pill = (on: boolean) =>

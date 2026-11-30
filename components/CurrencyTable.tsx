@@ -51,22 +51,22 @@ export function CurrencyTable({
 
   if (rows.length === 0) return null;
 
-  const th = "px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]";
+  const th = "px-3 py-2 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
 
   return (
     <section aria-labelledby="currency-table-heading">
-      <h2 id="currency-table-heading" className="text-xl font-semibold text-[var(--color-text)]">
+      <h2 id="currency-table-heading" className="text-[18px] font-semibold text-[var(--color-text)]">
         {tableText(locale, "currencyHeading")}
       </h2>
       <p className="mt-1 text-sm text-[var(--color-text-muted)]">
         {currencyIntro(locale, fmtNum(spot.price, 2))}
       </p>
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+      <div className="mt-3 border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full border-collapse md:min-w-[560px]">
           <caption className="sr-only">
             {tableText(locale, "currencyCaption")}
           </caption>
-          <thead className="border-b border-[var(--color-border)]">
+          <thead className="border-b border-[var(--color-border)] bg-[var(--color-bg-card-hover)]">
             <tr>
               <th scope="col" className={`${th} text-start`}>{tableText(locale, "currency")}</th>
               {COLS.map((k) => (
@@ -89,7 +89,7 @@ export function CurrencyTable({
               );
               return (
                 <tr key={code}>
-                  <th scope="row" className="px-3 py-2.5 text-start text-sm font-medium">
+                  <th scope="row" className="px-3 py-2 text-start text-sm font-medium">
                     {country && hasCountryPage(locale, country.slug) ? (
                       <Link
                         href={`/${country.slug}/gold-price/21k` as never}
@@ -102,11 +102,11 @@ export function CurrencyTable({
                     )}
                   </th>
                   {COLS.map((k) => (
-                    <td key={k} dir="ltr" className={`num px-3 py-2.5 text-end font-mono text-sm text-[var(--color-text)] ${phoneHidden(k)}`}>
+                    <td key={k} dir="ltr" className={`num px-3 py-2 text-end text-sm text-[var(--color-text)] ${phoneHidden(k)}`}>
                       {fmtNum(gramUsd(spot, k) * rate, frac)}
                     </td>
                   ))}
-                  <td dir="ltr" className="num hidden px-3 py-2.5 text-end font-mono text-sm text-[var(--color-text-muted)] md:table-cell">
+                  <td dir="ltr" className="num hidden px-3 py-2 text-end text-sm text-[var(--color-text-muted)] md:table-cell">
                     {fmtNum(gramUsd(spot, "24k") * rate * OZ_G, 0)}
                   </td>
                 </tr>

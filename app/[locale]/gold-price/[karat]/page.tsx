@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AdSensePlacement } from "@/components/AdSensePlacement";
-import { BidAskGauge } from "@/components/BidAskGauge";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Calculator } from "@/components/Calculator";
 import { ChartImage } from "@/components/ChartImage";
@@ -12,21 +11,21 @@ import { Header } from "@/components/Header";
 import { KaratGuide } from "@/components/KaratGuide";
 import { KaratSwitcher } from "@/components/KaratSwitcher";
 import { RelatedLinks } from "@/components/RelatedLinks";
-import { KaratPriceHero } from "@/components/KaratPriceHero";
-import { Sidebar } from "@/components/Sidebar";
+import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { PriceTable } from "@/components/PriceTable";
 import { RecentPricesTable } from "@/components/RecentPricesTable";
 import { FollowCta } from "@/components/FollowCta";
-import { TradingViewChart } from "@/components/TradingViewChart";
 import { JsonLd } from "@/components/JsonLd";
 import { PageFaq } from "@/components/PageFaq";
 import { SeoStaticHeader } from "@/components/SeoStaticHeader";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import type { MetalHistory } from "@/lib/history";
+import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { pick } from "@/lib/i18n-text";
+import { countryKaratHref, hasCountryPage } from "@/lib/karat-pages";
 import { karatLabel } from "@/lib/karat-label";
-import { buildAlternates, canonicalPath, SITE_URL, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, canonicalPath, SITE_URL, buildOpenGraph } from "@/lib/metadata";
 import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
 import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
@@ -63,24 +62,12 @@ export async function generateMetadata({
     gram: spot ? gramUsd(spot, karat) : null,
     date: spotDate(spot),
   };
-  return {
+  return withSocial({
     title: { absolute: priceTitle(seo) },
     description: priceDescription(seo),
     alternates: buildAlternates(locale, `/gold-price/${karat}`),
     openGraph: buildOpenGraph(locale, `/gold-price/${karat}`),
-  };
-}
-
-async function KaratHeroSection({
-  promise,
-  karat,
-  locale,
-}: {
-  promise: Promise<GoldApiResponse | null>;
-  karat: string;
-  locale: string;
-}) {
-  return <KaratPriceHero spot={await promise} rate={1} currency="USD" karat={karat} locale={locale} />;
+  });
 }
 
 async function PriceTableSection({
@@ -127,11 +114,6 @@ async function CurrencyTableSection({
 }
 
 
-async function BidAskSection({ promise }: { promise: Promise<GoldApiResponse | null> }) {
-  return <BidAskGauge spot={await promise} />;
-}
-
-
 async function CalculatorSection({
   sPromise,
   fxPromise,
@@ -170,6 +152,7 @@ export default async function KaratPage({
 
   // Cached: an uncached call waited on the upstream timeout on every request.
   const spotPromise = getCachedSpot("XAU");
+  const spot = await spotPromise;
   const fxPromise = getCachedFxRates();
   const historyPromise = getCachedAllHistory("1y");
 
@@ -209,7 +192,7 @@ export default async function KaratPage({
           locale={locale}
           items={[homeCrumb, karatCrumb]}
         />
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
+        <div>
           <section className="min-w-0 space-y-8">
             <SeoStaticHeader
               locale={locale}
@@ -224,12 +207,25 @@ export default async function KaratPage({
             {/* Primary data rendered inline, not in a Suspense boundary: the layout
                 already defers the body, and an inner boundary streamed this after the
                 footer, outside <main>. The data is "use cache". */}
-            <KaratHeroSection promise={spotPromise} karat={karat} locale={locale} />
-            <PriceTableSection
-              promise={spotPromise}
-              fxPromise={fxPromise}
+            <PriceDashboard
               locale={locale}
+              gold={spot}
+              currency="USD"
+              unit="g"
               karat={karat}
+              afterQuotes={
+                <PriceTableSection
+                  promise={spotPromise}
+                  fxPromise={fxPromise}
+                  locale={locale}
+                  karat={karat}
+                />
+              }
+              sideTitle={pick(locale, { en: "By country", ar: "حسب الدولة", tr: "Ülkeye göre", hi: "देश के अनुसार" })}
+              sideLinks={["saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qatar", "bahrain", "oman", "iraq", "morocco", "india", "pakistan"]
+                .filter((sl) => COUNTRY_BY_SLUG[sl] && hasCountryPage(locale, sl))
+                .map((sl) => ({ href: countryKaratHref(locale, sl, karat), label: countryName(COUNTRY_BY_SLUG[sl], locale) }))}
+              sideMore={{ href: "/gold-price", label: pick(locale, { en: "All countries", ar: "كل الدول", tr: "Tüm ülkeler", hi: "सभी देश" }) }}
             />
             {/* Below the price and the karat table (it used to sit above the H1,
                 pushing the price to the bottom of the first phone screen). */}
@@ -252,8 +248,6 @@ export default async function KaratPage({
             <CurrencyTableSection promise={spotPromise} fxPromise={fxPromise} locale={locale} />
             {/* Karat cards and the interactive chart were removed 2026-10-15:
                 they repeated the karat table and the chart image above. */}
-            <BidAskSection promise={spotPromise} />
-            <TradingViewChart />
             <CalculatorSection sPromise={spotPromise} fxPromise={fxPromise} />
             <FollowCta locale={locale} />
             <PageFaq
@@ -265,7 +259,6 @@ export default async function KaratPage({
 
             <RelatedLinks heading={pick(locale, RELATED_HEADING)} items={relatedLinks(locale)} />
           </section>
-          <Sidebar />
         </div>
       </main>
     </>

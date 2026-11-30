@@ -97,10 +97,10 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         hi: `आज ${country} में ${k} सोने का भाव क्या है?`,
       }),
       a: pick(locale, {
-        en: `The table above shows it in ${currency}, per gram and before making charges and VAT. It follows the international spot price while the page is open; the method is explained below.`,
-        ar: `يعرضه الجدول أعلاه بـ${currency} للجرام، قبل المصنعية والضريبة. ويتبع السعر الفوري العالمي ما دامت الصفحة مفتوحة، وطريقة الحساب مشروحة أدناه.`,
-        tr: `Yukarıdaki tablo bunu ${currency} cinsinden, gram başına ve işçilik ile KDV hariç gösterir. Sayfa açıkken uluslararası spot fiyatı izler; hesaplama yöntemi aşağıda açıklanmıştır.`,
-        hi: `ऊपर की तालिका इसे ${currency} में, प्रति ग्राम और मेकिंग चार्ज व टैक्स से पहले दिखाती है। पेज खुला रहने तक यह अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है; गणना का तरीका नीचे समझाया गया है।`,
+        en: `The table above shows it per gram in ${currency}, before making charges and VAT. It moves live with the international spot price.`,
+        ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتحرك لحظيًا مع السعر الفوري العالمي.`,
+        tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotla canlı hareket eder.`,
+        hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ लाइव चलता है।`,
       }),
     },
     {
@@ -113,12 +113,12 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         hi: `क्या ${country} के सोने के भाव में मेकिंग चार्ज और VAT शामिल है?`,
       }),
       a: pick(locale, {
-        en: `No. The displayed price is the raw spot-equivalent gold value only. ${vat}Jewellery shops add a making charge, which each shop sets, and their own margin.`,
-        ar: `لا. السعر المعروض هو السعر الفوري للذهب الخام فقط. ${vat}وتضيف محلات المجوهرات مصنعية يحددها كل محل وهامش ربحها.`,
+        en: `No, only the spot value of the raw gold. ${vat}Each shop adds its own making charge and margin.`,
+        ar: `لا، هو سعر الذهب الخام الفوري فقط. ${vat}ثم يضيف كل محل مصنعيته وهامش ربحه.`,
         fr: `Non. Le prix affiché correspond uniquement à la valeur spot de l'or brut. ${vat}Les bijouteries ajoutent la façon (généralement 5 à 30 unités monétaires locales par gramme pour les pièces complexes) et une marge de détail (3 à 10 %).`,
-        tr: `Hayır. Gösterilen fiyat yalnızca ham altının spot karşılığıdır. ${vat}Kuyumcular buna her dükkânın belirlediği işçilik ücretini ve kendi marjını ekler.`,
+        tr: `Hayır, yalnızca ham altının spot değeridir. ${vat}Her kuyumcu kendi işçilik ücretini ve marjını ekler.`,
         ur: `نہیں۔ دکھائی گئی قیمت صرف خام سونے کی اسپاٹ قیمت ہے۔ ${vat}جیولرز اس میں بناوائی (پیچیدہ زیورات کے لیے عموماً فی گرام 5-30 مقامی کرنسی یونٹ) اور خوردہ منافع (3-10%) شامل کرتے ہیں۔`,
-        hi: `नहीं। दिखाया गया भाव सिर्फ़ कच्चे सोने का स्पॉट मूल्य है। ${vat}ज्वेलर्स इसमें हर दुकान का अपना मेकिंग चार्ज और अपना मार्जिन जोड़ते हैं।`,
+        hi: `नहीं, यह सिर्फ़ कच्चे सोने का स्पॉट मूल्य है। ${vat}हर दुकान अपना मेकिंग चार्ज और मार्जिन जोड़ती है।`,
       }),
     },
   ];
@@ -140,14 +140,14 @@ export function relatedPageLinks(locale: string, { country, currency, slug }: Om
         ? [
             {
               href: `/${slug}/gold-price/24k`,
-              label: `${country} 24K`,
+              label: `${country} · ${karatLabel(locale, "24k")}`,
               note: pick(locale, { en: "Highest purity", ar: "أعلى نقاء", fr: "Pureté maximale", tr: "En yüksek saflık", ur: "سب سے زیادہ خلوص", hi: "सर्वोच्च शुद्धता" }),
             },
           ]
         : []),
       {
         href: `/${slug}/gold-price/21k`,
-        label: `${country} 21K`,
+        label: `${country} · ${karatLabel(locale, "21k")}`,
         note: pick(locale, { en: "Most traded", ar: "الأكثر تداولاً", fr: "Le plus négocié", tr: "En çok işlem gören", ur: "سب سے زیادہ رائج", hi: "सबसे ज़्यादा कारोबार" }),
       },
       {

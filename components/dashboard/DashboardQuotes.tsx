@@ -1,0 +1,258 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { Flag } from "@/components/Flag";
+import { LuxurySelect } from "@/components/LuxurySelect";
+import { Link } from "@/i18n/navigation";
+import {
+  DASH_KARATS,
+  KARAT_PURITY,
+  OZ_G,
+  UNIT_GRAMS,
+  fmtNum,
+  fmtPrice,
+  metalLabel,
+  signed,
+  trendClass,
+  unitLabel,
+  type MetalId,
+  type UnitId,
+} from "@/lib/dashboard";
+import { pick } from "@/lib/i18n-text";
+import { karatLabel } from "@/lib/karat-label";
+
+export type QuoteMetal = { usdOz: number; ch: number; chp: number } | null;
+/** Time zone → the visitor's likely country (no IP lookup, nothing leaves the browser). */
+export type GeoSuggest = Record<string, { href: string; label: string; currency: string; karat: string }>;
+
+const SAVED_KEY = "ga.currency";
+
+/**
+ * The two quotes at the top of the dashboard: gold with one-tap karat and unit
+ * choices and a currency menu, plus a second metal in the same currency and
+ * unit. Every number comes from the server's Swissquote quote, the same one the
+ * tables below use, so the page never shows two prices for the same thing.
+ *
+ * Where the page opens in dollars (homepage, karat hubs), the browser's time
+ * zone picks the visitor's currency and offers a link to their country page.
+ * No redirect: the page stays one cached URL for search engines and the
+ * reader decides (Google's advice for locale-adaptive sites).
+ */
+export function DashboardQuotes({
+  locale,
+  currencyNames,
+  currencyFlags,
+  metals,
+  fx,
+  currencies,
+  initialCurrency,
+  initialUnit,
+  initialKarat,
+  updated,
+  geo,
+}: {
+  locale: string;
+  /** Localised currency names, resolved on the server so SSR and hydration match. */
+  currencyNames: Record<string, string>;
+  /** Currency → country code for the flag beside the price. */
+  currencyFlags: Record<string, string>;
+  metals: Record<MetalId, QuoteMetal>;
+  fx: Record<string, number>;
+  currencies: string[];
+  initialCurrency: string;
+  initialUnit: UnitId;
+  initialKarat: string;
+  updated: string;
+  /** Only on pages that open in dollars. */
+  geo?: GeoSuggest;
+}) {
+  const [currency, setCurrency] = useState(initialCurrency);
+  const [unit, setUnit] = useState<UnitId>(initialUnit);
+  const [karat, setKarat] = useState(initialKarat);
+  const [metal, setMetal] = useState<MetalId>("XAG");
+  const [here, setHere] = useState<{ href: string; label: string } | null>(null);
+  const [synced, setSynced] = useState(false);
+
+  useEffect(() => {
+    if (!geo) return;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(SAVED_KEY);
+    } catch {
+      saved = null;
+    }
+    let tz = "";
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    } catch {
+      tz = "";
+    }
+    const g = geo[tz];
+    const next = saved && fx[saved] ? saved : g && fx[g.currency] ? g.currency : null;
+    // One-time sync from browser-only facts after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (next) setCurrency(next);
+    if (g) {
+      // What people there actually look up: the gram price of their usual karat.
+      setUnit("g");
+      setKarat(g.karat);
+      setHere({ href: g.href, label: g.label });
+    }
+    setSynced(true);
+  }, [geo, fx]);
+
+  // The pre-paint preview (PriceDashboard) showed this same quote; once ours is
+  // on screen with the visitor's currency, drop it.
+  useEffect(() => {
+    if (synced) document.documentElement.removeAttribute("data-geo");
+  }, [synced]);
+
+  const chooseCurrency = (c: string) => {
+    setCurrency(c);
+    try {
+      localStorage.setItem(SAVED_KEY, c);
+    } catch {
+      /* private mode: the choice just isn't remembered */
+    }
+  };
+
+  const rate = fx[currency] ?? 1;
+  const factor = (purity: number) => (UNIT_GRAMS[unit] / OZ_G) * purity * rate;
+  const gold = metals.XAU;
+  const other = metals[metal];
+  const name = currencyNames[currency] ?? currency;
+  const per = `${name} / ${unitLabel(locale, unit)}`;
+  const units = Object.keys(UNIT_GRAMS) as UnitId[];
+
+  return (
+    <div className="geo-default grid gap-6 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
+          {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} size={16} /> : null}
+          <span>
+            {metalLabel(locale, "XAU")} · {karatLabel(locale, karat)} · {per}
+          </span>
+        </p>
+        {gold ? (
+          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
+            <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">
+              {fmtPrice(gold.usdOz * factor(KARAT_PURITY[karat] ?? 1))}
+            </span>
+            <span dir="ltr" className={`num text-[15px] font-medium ${trendClass(gold.ch)}`}>
+              {signed(gold.ch * factor(KARAT_PURITY[karat] ?? 1))} ({signed(gold.chp)}%)
+            </span>
+          </p>
+        ) : null}
+
+        <div className="mt-3 space-y-2">
+          <Choice
+            label={pick(locale, { en: "Karat", ar: "العيار", tr: "Ayar", hi: "कैरेट" })}
+            options={DASH_KARATS.map((k) => ({ value: k, label: k.replace("k", "") }))}
+            value={karat}
+            onChange={setKarat}
+            numeric
+          />
+          <Choice
+            label={pick(locale, { en: "Unit", ar: "الوحدة", tr: "Birim", hi: "इकाई" })}
+            options={units.map((u) => ({ value: u, label: unitLabel(locale, u) }))}
+            value={unit}
+            onChange={(v) => setUnit(v as UnitId)}
+          />
+          <div className="flex items-center gap-3">
+            <span className="w-14 shrink-0 text-[12.5px] text-[var(--color-text-dim)]">
+              {pick(locale, { en: "Currency", ar: "العملة", tr: "Para", hi: "मुद्रा" })}
+            </span>
+            <span className="w-64 max-w-full">
+              <LuxurySelect
+                ariaLabel={pick(locale, { en: "Currency", ar: "العملة", tr: "Para birimi", hi: "मुद्रा" })}
+                searchPlaceholder={pick(locale, { en: "Search currency or country code", ar: "ابحث باسم العملة أو رمزها", tr: "Para birimi ara", hi: "मुद्रा खोजें" })}
+                value={currency}
+                onChange={chooseCurrency}
+                options={currencies.map((c) => ({ value: c, label: currencyNames[c] ?? c, hint: c, icon: currencyFlags[c] ? `/flags/${currencyFlags[c].toLowerCase()}.svg` : undefined }))}
+              />
+            </span>
+          </div>
+        </div>
+
+        {here ? (
+          <p className="mt-3 text-[14px]">
+            <Link href={here.href as never} className="font-medium text-[var(--color-gold)] hover:underline">
+              {here.label} ‹
+            </Link>
+          </p>
+        ) : null}
+        <p className="mt-2 text-[12px] text-[var(--color-text-dim)]">{updated}</p>
+      </div>
+
+      <div className="hidden min-w-0 sm:block">
+        <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
+          {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} size={16} /> : null}
+          <span>
+            {metalLabel(locale, metal)} · {per}
+          </span>
+        </p>
+        {other ? (
+          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
+            <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">
+              {other.usdOz * factor(1) < 10 ? fmtNum(other.usdOz * factor(1), 3) : fmtPrice(other.usdOz * factor(1))}
+            </span>
+            <span dir="ltr" className={`num text-[15px] font-medium ${trendClass(other.ch)}`}>
+              {signed(other.ch * factor(1), other.usdOz * factor(1) < 10 ? 3 : 2)} ({signed(other.chp)}%)
+            </span>
+          </p>
+        ) : null}
+        <div className="mt-3">
+          <Choice
+            label={pick(locale, { en: "Metal", ar: "المعدن", tr: "Metal", hi: "धातु" })}
+            options={(["XAG", "XPT", "XPD"] as MetalId[]).map((m) => ({ value: m, label: metalLabel(locale, m) }))}
+            value={metal}
+            onChange={(v) => setMetal(v as MetalId)}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** One-tap choice row: plain words, the active one underlined in gold. */
+function Choice({
+  label,
+  options,
+  value,
+  onChange,
+  numeric = false,
+}: {
+  label: string;
+  options: Array<{ value: string; label: string }>;
+  value: string;
+  onChange: (v: string) => void;
+  numeric?: boolean;
+}) {
+  return (
+    <div className="flex items-center gap-3" role="radiogroup" aria-label={label}>
+      <span className="w-14 shrink-0 text-[12.5px] text-[var(--color-text-dim)]">{label}</span>
+      <span className="flex flex-wrap gap-x-4 gap-y-1">
+        {options.map((o) => {
+          const on = o.value === value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => onChange(o.value)}
+              className={`min-h-8 border-b-2 text-[14px] transition-colors ${numeric ? "num" : ""} ${
+                on
+                  ? "border-[var(--color-gold)] font-semibold text-[var(--color-text)]"
+                  : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+              }`}
+            >
+              {o.label}
+            </button>
+          );
+        })}
+      </span>
+    </div>
+  );
+}

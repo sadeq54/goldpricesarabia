@@ -2,9 +2,9 @@ import { createTranslator } from "next-intl";
 
 import { staticMessages } from "@/lib/static-messages";
 
+import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Faq } from "@/components/Faq";
 import { Header } from "@/components/Header";
-import { Sidebar } from "@/components/Sidebar";
 import { TradingViewChart } from "@/components/TradingViewChart";
 
 type PageShellBase = {
@@ -52,48 +52,32 @@ export function PageShell(props: PageShellProps) {
     badge,
     children,
     showFaq = false,
-    showChart = true,
+    showChart = false,
     chartCurrency,
   } = props;
   return (
     <>
       <Header />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
-          <section className="min-w-0 space-y-8">
-            {props.locale && props.namespace && props.titleKey ? (
-              <CachedPageHero
-                locale={props.locale}
-                namespace={props.namespace}
-                titleKey={props.titleKey}
-                introKey={props.introKey}
-                titleVars={props.titleVars}
-                introVars={props.introVars}
-                badge={badge}
-              />
-            ) : (
-              <header>
-                {badge ? (
-                  <div className="mb-2 inline-block rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-                    {badge}
-                  </div>
-                ) : null}
-                <h1 className="text-3xl font-bold tracking-tight text-[var(--color-gold)]">
-                  {props.title}
-                </h1>
-                {props.intro ? (
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">
-                    {props.intro}
-                  </p>
-                ) : null}
-              </header>
-            )}
-            {showChart ? <TradingViewChart currency={chartCurrency} /> : null}
-            {children}
-            {showFaq ? <Faq /> : null}
-          </section>
-          <Sidebar />
-        </div>
+        <section className="min-w-0 space-y-8">
+          {props.locale && props.namespace && props.titleKey ? (
+            <CachedPageHero
+              locale={props.locale}
+              namespace={props.namespace}
+              titleKey={props.titleKey}
+              introKey={props.introKey}
+              titleVars={props.titleVars}
+              introVars={props.introVars}
+              badge={badge}
+            />
+          ) : (
+            <PageHero title={props.title ?? ""} intro={props.intro} badge={badge} />
+          )}
+          {showChart ? <TradingViewChart currency={chartCurrency} /> : null}
+          {children}
+          <AdSensePlacement name="inContent" />
+          {showFaq ? <Faq /> : null}
+        </section>
       </main>
     </>
   );
@@ -127,20 +111,17 @@ function CachedPageHero({
   // inlined directly into the static prerender. Messages are static imports,
   // createTranslator is sync → zero perf cost.
   const t = createTranslator({ locale, namespace, messages: staticMessages(locale) });
+  return <PageHero title={t(titleKey, titleVars)} intro={introKey ? t(introKey, introVars) : undefined} badge={badge} />;
+}
+
+/** Plain page heading: optional eyebrow line, H1, one intro paragraph. No pills. */
+function PageHero({ title, intro, badge }: { title: string; intro?: React.ReactNode; badge?: React.ReactNode }) {
   return (
     <header>
-      {badge ? (
-        <div className="mb-2 inline-block rounded-full border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-gold)]">
-          {badge}
-        </div>
-      ) : null}
-      <h1 className="text-3xl font-bold tracking-tight text-[var(--color-gold)]">
-        {t(titleKey, titleVars)}
-      </h1>
-      {introKey ? (
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">
-          {t(introKey, introVars)}
-        </p>
+      {badge ? <p className="mb-1 text-[13px] text-[var(--color-text-dim)]">{badge}</p> : null}
+      <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">{title}</h1>
+      {intro ? (
+        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[var(--color-text-muted)]">{intro}</p>
       ) : null}
     </header>
   );

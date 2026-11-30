@@ -43,7 +43,7 @@ export function MetalsStrip({ metals }: { metals: MetalsBundle }) {
     <section aria-labelledby="metals-heading">
       <h2
         id="metals-heading"
-        className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-dim)]"
+        className="mb-3 text-[13px] font-semibold text-[var(--color-text-dim)]"
       >
         {t("heading")}
       </h2>
@@ -60,24 +60,13 @@ export function MetalsStrip({ metals }: { metals: MetalsBundle }) {
           return (
             <div
               key={key}
-              className="hover-gold-card rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 motion-safe:hover:-translate-y-[3px]"
+              className="border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4"
             >
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span
-                      className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-black"
-                      style={{ background: meta.tint }}
-                    >
-                      {meta.symbol}
-                    </span>
                     <span className="text-sm font-semibold text-[var(--color-text)]">{localizedName}</span>
                   </div>
-                  {locale !== "ar" && (
-                    <div className="mt-0.5 text-[10px] text-[var(--color-text-dim)]" lang="ar">
-                      {meta.nameAr}
-                    </div>
-                  )}
                 </div>
               </div>
 

@@ -1,11 +1,12 @@
 "use client";
 
 import { Radio, TrendingDown, TrendingUp } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { useLivePrice } from "@/components/LivePriceProvider";
 import { HeroSpotSkeleton } from "@/components/skeletons";
 import type { FxRates } from "@/lib/fx";
+import { pick } from "@/lib/i18n-text";
 import type { GoldApiResponse } from "@/lib/goldapi";
 
 /** Final formatted price (the old CountUp tween from 0 is gone; SSR shows the value). */
@@ -37,6 +38,8 @@ export function HeroSpot({
   fx?: FxRates;
 }) {
   const t = useTranslations("HeroSpot");
+  const locale = useLocale();
+  const liveWord = pick(locale, { en: "Live", ar: "مباشر", tr: "Canlı", hi: "लाइव" });
 
   const feed = useLivePrice();
 
@@ -76,19 +79,14 @@ export function HeroSpot({
   const localSpread = +(localAsk - localBid).toFixed(3);
 
   return (
-    <div className="hero-spot-bg card-shadow relative overflow-hidden rounded-2xl border border-[var(--color-border)] p-6">
-      {/* Static glow at the old pulse's resting opacity (the endless motion loop is gone). */}
-      <div
-        aria-hidden
-        className="gold-glow absolute -right-12 -top-12 h-44 w-44 rounded-full opacity-[0.22] blur-3xl"
-      />
+    <div className="hero-spot-bg card-shadow relative overflow-hidden border border-[var(--color-border)] p-6">
 
       <div className="flex items-start justify-between gap-6">
         <div>
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
-            {t("label", { exchange: `${live.isLive ? "LIVE" : spot.exchange} · ${ccy}` })}
+          <div className="text-[12px] font-medium text-[var(--color-text-dim)]">
+            {t("label", { exchange: `${live.isLive ? liveWord : spot.exchange} · ${ccy}` })}
             {live.isLive ? (
-              <span className="ms-2 inline-flex items-center gap-1 rounded-full border border-[var(--color-up)]/40 bg-[var(--color-up)]/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--color-up)]">
+              <span className="ms-2 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--color-up)]">
                 <Radio size={9} aria-hidden />
                 {t("streamBadge")}
               </span>
@@ -125,7 +123,7 @@ export function HeroSpot({
         </div>
 
         <div className="hidden text-right md:block">
-          <div className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+          <div className="text-[12px] text-[var(--color-text-dim)]">
             {t("bidAsk")}
           </div>
           <div className="mt-1 font-mono text-sm text-[var(--color-text)]">
@@ -160,8 +158,8 @@ function Stat({
   accent?: string;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] p-3">
-      <dt className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">{label}</dt>
+    <div className="border-s border-[var(--color-border)] ps-3">
+      <dt className="text-[12px] text-[var(--color-text-dim)]">{label}</dt>
       <dd
         className="mt-1 font-mono text-sm font-semibold"
         style={{ color: accent ?? "var(--color-text)" }}

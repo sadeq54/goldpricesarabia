@@ -80,7 +80,7 @@ export function CountryGoldPriceHeader({
         <Flag cc={country.cc} size={12} className="me-1" />
         {name}
       </a>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--color-gold)] sm:text-3xl">
+      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
         {text.h1}
       </h1>
       </header>
@@ -108,12 +108,12 @@ export function CountryGoldPriceHeader({
       {note ? (
         <section
           aria-label={market.aria}
-          className="border-s-2 border-[var(--color-gold)]/50 ps-4"
+          className="max-w-3xl"
         >
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-gold)]">
+          <h2 className="text-[18px] font-semibold text-[var(--color-text)]">
             {market.heading}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          <p className="mt-2 text-[15px] leading-[1.85] text-[var(--color-text-muted)]">
             {note}
           </p>
         </section>
@@ -124,7 +124,7 @@ export function CountryGoldPriceHeader({
           pages, not just an empty <main> + the prices that stream via RSC. */}
       <section
         aria-labelledby={`country-faq-heading-${slug}-${karat}`}
-        className="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+        className="mt-10 max-w-3xl"
       >
         <h2
           id={`country-faq-heading-${slug}-${karat}`}

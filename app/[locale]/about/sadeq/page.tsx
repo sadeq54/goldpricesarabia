@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n-text";
-import { buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/sadeq-sayed-ahmad-309101233/";
 const AUTHOR_EMAIL = "support@goldpricesarabia.com";
@@ -19,12 +19,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "AuthorPage" });
-  return {
+  return withSocial({
     title: t("title"),
     description: t("description"),
     alternates: buildAlternates(locale, "/about/sadeq"),
     openGraph: buildOpenGraph(locale, "/about/sadeq"),
-  };
+  });
 }
 
 export default async function AuthorPage({

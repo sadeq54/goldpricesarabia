@@ -173,6 +173,7 @@ export function TradingViewChart({
   const resolvedSymbol =
     symbol ?? (effectiveCurrency ? symbolForCurrency(effectiveCurrency) : "TVC:GOLD");
   const locale = useLocale();
+  const unavailable = pick(locale, { en: "Chart unavailable", ar: "الرسم البياني غير متاح الآن", tr: "Grafik şu an kullanılamıyor", hi: "चार्ट अभी उपलब्ध नहीं है" });
   const ref = useRef<HTMLDivElement>(null);
   const idSuffix = useId().replace(/[^a-zA-Z0-9]/g, "");
   const containerId = useRef(`tv_${idSuffix}`);
@@ -228,14 +229,14 @@ export function TradingViewChart({
         clearChildren(node);
         const msg = document.createElement("div");
         msg.style.cssText = "display:flex;align-items:center;justify-content:center;height:100%;color:#888;font-size:14px";
-        msg.textContent = "Chart unavailable";
+        msg.textContent = unavailable;
         node.appendChild(msg);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [active, resolvedSymbol, interval, theme, locale, watchlist]);
+  }, [active, resolvedSymbol, interval, theme, locale, watchlist, unavailable]);
 
   const frame =
     className ??

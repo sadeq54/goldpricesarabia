@@ -8,7 +8,6 @@ export function HeroSpotSkeleton() {
       className="hero-spot-bg relative overflow-hidden rounded-2xl border border-[var(--color-border)] p-6"
       role="status"
       aria-busy="true"
-      aria-label="Loading spot price"
     >
       <div className="flex items-start justify-between gap-6">
         <div className="flex-1 space-y-3">
@@ -44,7 +43,6 @@ export function KaratPriceHeroSkeleton() {
       className="hero-spot-bg rounded-2xl border border-[var(--color-border)] p-5 sm:p-6"
       role="status"
       aria-busy="true"
-      aria-label="Loading gold price"
     >
       <div className="flex h-6 items-center justify-between">
         <Skel className="h-4 w-36" />
@@ -67,7 +65,7 @@ export function KaratPriceHeroSkeleton() {
 
 export function MetalsStripSkeleton() {
   return (
-    <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading metals">
+    <div className="space-y-3" role="status" aria-busy="true">
       <Skel className="h-3 w-56" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
@@ -94,7 +92,6 @@ export function PriceChartSkeleton() {
       className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 space-y-4"
       role="status"
       aria-busy="true"
-      aria-label="Loading chart"
     >
       <div className="flex items-center justify-between">
         <Skel className="h-5 w-48" />
@@ -116,7 +113,6 @@ export function BidAskGaugeSkeleton() {
       className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 space-y-4"
       role="status"
       aria-busy="true"
-      aria-label="Loading range"
     >
       <Skel className="h-4 w-40" />
       <Skel className="h-2 w-full rounded-full" />
@@ -131,7 +127,7 @@ export function BidAskGaugeSkeleton() {
 
 export function KaratGridSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5" role="status" aria-busy="true" aria-label="Loading karat prices">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5" role="status" aria-busy="true">
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           key={i}
@@ -163,7 +159,6 @@ export function CalculatorSkeleton() {
       className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 space-y-4"
       role="status"
       aria-busy="true"
-      aria-label="Loading calculator"
     >
       <Skel className="h-6 w-44" />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -181,7 +176,7 @@ export function CalculatorSkeleton() {
 
 export function SidebarSkeleton() {
   return (
-    <div className="space-y-4" role="status" aria-busy="true" aria-label="Loading sidebar">
+    <div className="space-y-4" role="status" aria-busy="true">
       <Skel className="h-44 rounded-xl" />
       <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 space-y-3">
         <Skel className="h-3 w-24" />

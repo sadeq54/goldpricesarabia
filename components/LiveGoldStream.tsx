@@ -55,7 +55,7 @@ export function LiveGoldStream({ initialSpot }: { initialSpot?: GoldApiResponse 
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+          <div className="flex items-center gap-2 text-[12px] font-medium text-[var(--color-text-dim)]">
             <Radio
               size={12}
               className={connected > 0 ? "text-[var(--color-up)]" : "text-[var(--color-down)]"}

@@ -4,7 +4,7 @@ import { ChartEmbedGallery } from "@/components/ChartEmbedGallery";
 import { PageShell } from "@/components/PageShell";
 import { WidgetBuilder } from "@/components/WidgetBuilder";
 import { pick } from "@/lib/i18n-text";
-import { SITE_URL, buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { SITE_URL, buildAlternates, buildOpenGraph, withSocial } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -12,7 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  return {
+  return withSocial({
     title: pick(locale, {
       en: "Free Gold Price Widgets & Chart Embeds for Websites",
       ar: "ودجات ومخططات أسعار الذهب المجانية لمواقع الويب",
@@ -31,7 +31,7 @@ export async function generateMetadata({
     }),
     alternates: buildAlternates(locale, "/widgets"),
     openGraph: buildOpenGraph(locale, "/widgets"),
-  };
+  });
 }
 
 /** "Free data for developers" — the two public endpoints + the one rule. */

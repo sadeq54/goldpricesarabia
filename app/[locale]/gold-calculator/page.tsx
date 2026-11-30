@@ -7,7 +7,7 @@ import { PageShell } from "@/components/PageShell";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
 import { ExplainerSection } from "@/components/ExplainerSection";
 import { CALC_EXPLAINER } from "@/content/explainers";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { bundleSchemas, faqPageSchema, webApplicationSchema } from "@/lib/schemas";
 import { calcFaqs, calcWebAppText } from "./calculator.i18n";
 
@@ -18,11 +18,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("calcH1"), description: t("calcIntro"),
     alternates: buildAlternates(locale, "/gold-calculator"),
     openGraph: buildOpenGraph(locale, "/gold-calculator"),
-  };
+  });
 }
 
 export default async function GoldCalculatorPage({

@@ -38,7 +38,7 @@ export function KaratGuide({
   return (
     <section
       aria-labelledby={id}
-      className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+      className="max-w-3xl"
     >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 id={id} className="text-lg font-semibold text-[var(--color-text)]">

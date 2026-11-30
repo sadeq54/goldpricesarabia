@@ -1,6 +1,7 @@
 import { routing } from "@/i18n/routing";
 import { SOCIAL_URLS } from "@/lib/social";
 import type { GoldApiResponse } from "@/lib/goldapi";
+import { pick } from "@/lib/i18n-text";
 
 /** Every site language, for `inLanguage` / `availableLanguage` lists. */
 const SITE_LANGS: readonly string[] = routing.locales;
@@ -67,6 +68,8 @@ export function JsonLd({
    *  render `usdValue × fxRate`. */
   fxRate?: number;
 }) {
+  // Language of this page's descriptive schema text (names, quote text, breadcrumb).
+  const L = locale ?? (pageUrl ? langFromPath(pageUrl) : "ar");
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -193,8 +196,18 @@ export function JsonLd({
         "@context": "https://schema.org",
         "@type": "FinancialProduct",
         "@id": `${siteUrl}/#product-${karat}`,
-        name: `${KARAT_TO_NAME[karat] ?? `${karat} Gold`} — Live Spot Price`,
-        description: `Live spot price of ${KARAT_TO_NAME[karat]} (${KARAT_PURITY[karat]} purity) per gram and per troy ounce, derived from the Swissquote XAU/USD spot price.`,
+        name: pick(L, {
+          en: `${KARAT_TO_NAME[karat] ?? `${karat} Gold`} — Live Spot Price`,
+          ar: `سعر الذهب عيار ${karat.replace(/k/i, "")} المباشر`,
+          tr: `${karat.replace(/k/i, "")} ayar altın — canlı fiyat`,
+          hi: `${karat.replace(/k/i, "")} कैरेट सोना — लाइव भाव`,
+        }),
+        description: pick(L, {
+          en: `Live spot price of ${KARAT_TO_NAME[karat]} (${KARAT_PURITY[karat]} purity) per gram and per troy ounce, derived from the Swissquote XAU/USD spot price.`,
+          ar: `السعر الفوري المباشر للذهب عيار ${karat.replace(/k/i, "")} (نقاء ${KARAT_PURITY[karat]}) للجرام والأونصة، محسوبًا من سعر Swissquote الفوري.`,
+          tr: `${karat.replace(/k/i, "")} ayar altının (saflık ${KARAT_PURITY[karat]}) gram ve ons başına canlı spot fiyatı; Swissquote spot fiyatından hesaplanır.`,
+          hi: `${karat.replace(/k/i, "")} कैरेट सोने (शुद्धता ${KARAT_PURITY[karat]}) का प्रति ग्राम और प्रति औंस लाइव स्पॉट भाव, Swissquote स्पॉट भाव से निकाला गया।`,
+        }),
         category: "Commodity",
         provider: { "@id": `${siteUrl}/#org` },
         additionalProperty: [
@@ -222,8 +235,13 @@ export function JsonLd({
         "@context": "https://schema.org",
         "@type": "FinancialProduct",
         "@id": `${siteUrl}/#xau`,
-        name: "Spot Gold (XAU/USD)",
-        description: "Spot gold price (XAU/USD) from Swissquote, refreshed at least every five minutes.",
+        name: pick(L, { en: "Spot Gold (XAU/USD)", ar: "الذهب الفوري (XAU/USD)", tr: "Spot altın (XAU/USD)", hi: "स्पॉट सोना (XAU/USD)" }),
+        description: pick(L, {
+          en: "Spot gold price (XAU/USD) from Swissquote, refreshed at least every five minutes.",
+          ar: "سعر الذهب الفوري (XAU/USD) من Swissquote، يتحدث كل خمس دقائق على الأقل.",
+          tr: "Swissquote'tan spot altın fiyatı (XAU/USD), en az beş dakikada bir güncellenir.",
+          hi: "Swissquote से स्पॉट सोने का भाव (XAU/USD), कम से कम हर पाँच मिनट में अपडेट।",
+        }),
         provider: { "@id": `${siteUrl}/#org` },
         category: "Commodity",
         feesAndCommissionsSpecification: "Free of charge",
@@ -256,7 +274,7 @@ export function JsonLd({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 1, name: pick(L, { en: "Home", ar: "الرئيسية", tr: "Ana sayfa", hi: "होम" }), item: siteUrl },
         ],
       };
 
@@ -315,9 +333,14 @@ export function JsonLd({
         "@id": `${siteUrl}/#quote-xau`,
         spokenByCharacter: { "@id": `${siteUrl}/#org` },
         about: { "@id": `${siteUrl}/#xau` },
-        text: `Spot gold (XAU/USD): ${spot.price.toFixed(2)} per troy ounce, updated ${new Date(spot.timestamp * 1000).toISOString()}.`,
+        text: pick(L, {
+          en: `Spot gold (XAU/USD): ${spot.price.toFixed(2)} per troy ounce, updated ${new Date(spot.timestamp * 1000).toISOString()}.`,
+          ar: `الذهب الفوري (XAU/USD): ${spot.price.toFixed(2)} دولار للأونصة، آخر تحديث ${new Date(spot.timestamp * 1000).toISOString()}.`,
+          tr: `Spot altın (XAU/USD): ons başına ${spot.price.toFixed(2)} USD, güncelleme ${new Date(spot.timestamp * 1000).toISOString()}.`,
+          hi: `स्पॉट सोना (XAU/USD): ${spot.price.toFixed(2)} USD प्रति औंस, अपडेट ${new Date(spot.timestamp * 1000).toISOString()}.`,
+        }),
         dateCreated: new Date(spot.timestamp * 1000).toISOString(),
-        inLanguage: SITE_LANGS,
+        inLanguage: L,
       }
     : null;
 

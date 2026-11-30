@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { Header } from "@/components/Header";
-import { Sidebar } from "@/components/Sidebar";
-import { TradingViewChart } from "@/components/TradingViewChart";
+import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Link } from "@/i18n/navigation";
 import { isRtl } from "@/i18n/routing";
 import { YEAR_CONTEXT, YEAR_CONTEXT_HEADING } from "@/content/year-context";
@@ -13,7 +12,7 @@ import { pick } from "@/lib/i18n-text";
 import type { HistoricalPoint, MetalHistory } from "@/lib/history";
 import { pointsForYear, yearStats, type YearStats } from "@/lib/year-stats";
 import { faqPageSchema } from "@/lib/schemas";
-import { buildAlternates, buildOpenGraph, SITE_URL } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, SITE_URL } from "@/lib/metadata";
 
 import {
   monthName,
@@ -49,12 +48,12 @@ export async function generateMetadata({
     stats = null; // upstream down → neutral archive title
   }
   const t = yearPageText(locale, year, stats);
-  return {
+  return withSocial({
     title: t.title,
     description: t.description,
     alternates: buildAlternates(locale, `/historical-gold-prices/${year}`),
     openGraph: buildOpenGraph(locale, `/historical-gold-prices/${year}`),
-  };
+  });
 }
 
 export default async function HistoricalPage({
@@ -125,13 +124,13 @@ export default async function HistoricalPage({
       />
       <Header />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
-          <section className="min-w-0 space-y-8">
+        <div>
+          <section className="min-w-0 space-y-10">
             <header>
               <Link href="/" className="text-xs text-[var(--color-text-dim)] hover:text-[var(--color-gold)]">
                 {isRtl(locale) ? "→" : "←"} Gold Prices Arabia
               </Link>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--color-gold)]">
+              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
                 {t.h1}
               </h1>
             </header>
@@ -145,32 +144,31 @@ export default async function HistoricalPage({
 
             {context ? (
               <section aria-labelledby="year-context-heading" className="space-y-2">
-                <h2 id="year-context-heading" className="text-xl font-semibold text-[var(--color-text)]">
+                <h2 id="year-context-heading" className="text-[18px] font-semibold text-[var(--color-text)]">
                   {pick(locale, YEAR_CONTEXT_HEADING).replace("{year}", String(yearNum))}
                 </h2>
-                <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">{context}</p>
+                <p className="max-w-3xl text-[15px] leading-[1.85] text-[var(--color-text-muted)]">{context}</p>
               </section>
             ) : null}
 
-            <TradingViewChart />
+            <AdSensePlacement name="inContent" />
 
             <MonthlyTable yearNum={yearNum} promise={histPromise} locale={locale} />
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]" dir="ltr">
               {VALID_YEARS.filter((y) => y !== yearNum).map((y) => (
                 <Link
                   key={y}
                   href={`/historical-gold-prices/${y}`}
-                  className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-center transition hover:border-[var(--color-gold)]/40"
+                  className="num text-[var(--color-gold)] hover:underline"
                 >
-                  <div className="text-sm font-semibold text-[var(--color-gold)]">{y}</div>
+                  {y}
                 </Link>
               ))}
             </div>
 
             <YearFaq yearNum={yearNum} promise={histPromise} locale={locale} year={year} />
           </section>
-          <Sidebar />
         </div>
       </main>
     </>
@@ -220,7 +218,7 @@ async function YearFaq({
     "@id": `${SITE_URL}/historical-gold-prices/${year}#year-faq`,
   };
   return (
-    <section aria-labelledby="year-faq-heading" className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6">
+    <section aria-labelledby="year-faq-heading" className="max-w-3xl">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -268,7 +266,7 @@ async function YearStats({
   return (
     <section
       aria-labelledby="stats-heading"
-      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+      className="border-t border-[var(--color-border)] pt-5"
     >
       <h2 id="stats-heading" className="mb-4 text-lg font-semibold text-[var(--color-text)]">
         XAU/USD · {yearNum}
@@ -330,7 +328,7 @@ async function MonthlyTable({
   return (
     <section
       aria-labelledby="monthly-heading"
-      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
+      className="border-t border-[var(--color-border)] pt-5"
     >
       <h2
         id="monthly-heading"
@@ -342,22 +340,22 @@ async function MonthlyTable({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--color-border)] text-left">
-              <th className="py-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <th className="py-2 text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.month}
               </th>
-              <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.open}
               </th>
-              <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.high}
               </th>
-              <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.low}
               </th>
-              <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.close}
               </th>
-              <th className="py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+              <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.change}
               </th>
             </tr>
@@ -410,8 +408,8 @@ function Stat({
   accent?: string;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] p-3">
-      <dt className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+    <div className="border-s border-[var(--color-border)] ps-3">
+      <dt className="text-[12px] text-[var(--color-text-dim)]">
         {label}
       </dt>
       <dd

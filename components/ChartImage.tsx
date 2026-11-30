@@ -83,7 +83,7 @@ export function ChartImage({
   const ranges: ChartRange[] = ["1m", "1y", "5y", "10y", "max"];
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+    <figure className="overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-card)]">
       <Image
         src={src}
         alt={alt}
@@ -102,9 +102,9 @@ export function ChartImage({
               href={`/charts/gold/${currency.toLowerCase()}/${r}?lang=${locale}&unit=${unit}`}
               target="_blank"
               rel="noopener"
-              className={`num rounded-full px-2 py-0.5 font-mono ${r === range ? "bg-[var(--color-gold)]/15 text-[var(--color-gold)]" : "hover:text-[var(--color-text)]"}`}
+              className={`num px-1 py-0.5 ${r === range ? "border-b-2 border-[var(--color-gold)] font-semibold text-[var(--color-text)]" : "hover:text-[var(--color-text)]"}`}
             >
-              {r.toUpperCase()}
+              {pick(locale, RANGE_LABEL[r])}
             </a>
           ))}
         </span>

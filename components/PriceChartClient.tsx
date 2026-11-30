@@ -304,7 +304,7 @@ function Selector({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+      <span className="mb-1 block text-[12px] font-medium text-[var(--color-text-dim)]">
         {label}
       </span>
       <LuxurySelect value={value} onChange={onChange} options={options} ariaLabel={label} />

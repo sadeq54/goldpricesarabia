@@ -57,12 +57,12 @@ const TRUST_BULLETS: Bullet[] = [
       hi: "पारदर्शी डेटा: ",
     },
     text: {
-      en: "Every calculation documented at /methodology. No hidden numbers, no secret pricing margins.",
-      ar: "كل حساب موثق في /methodology. لا أرقام مخفية، لا هوامش تسعير سرية.",
+      en: "Every calculation is written out on our methodology page.",
+      ar: "كل حساب مشروح في صفحة المنهجية.",
       fr: "Chaque calcul est documenté sur /methodology. Aucun chiffre caché, aucune marge secrète.",
-      tr: "Her hesaplama /methodology sayfasında belgelenmiştir. Gizli rakam yok, gizli fiyat marjı yok.",
+      tr: "Her hesaplama yöntem sayfamızda açıklanır.",
       ur: "ہر حساب /methodology پر درج ہے۔ نہ کوئی چھپا ہوا عدد، نہ کوئی خفیہ مارجن۔",
-      hi: "हर गणना /methodology पर दर्ज है। न कोई छिपा आंकड़ा, न कोई गुप्त मार्जिन।",
+      hi: "हर गणना हमारे कार्यप्रणाली पेज पर लिखी है।",
     },
   },
   {
@@ -75,12 +75,12 @@ const TRUST_BULLETS: Bullet[] = [
       hi: "ज्ञात लेखक: ",
     },
     text: {
-      en: "Site founded by Sadeq Sayed Ahmad. LinkedIn contact available for identity verification.",
-      ar: "أسس الموقع صادق سيد أحمد. التواصل عبر LinkedIn متاح للتحقق من الهوية.",
+      en: "Founded by Sadeq Sayed Ahmad, verifiable on LinkedIn.",
+      ar: "أسسه صادق سيد أحمد، ويمكن التحقق منه عبر LinkedIn.",
       fr: "Site fondé par Sadeq Sayed Ahmad. Contact LinkedIn disponible pour vérifier l'identité.",
-      tr: "Site Sadeq Sayed Ahmad tarafından kuruldu. Kimlik doğrulaması için LinkedIn iletişimi mevcut.",
+      tr: "Kurucusu Sadeq Sayed Ahmad; LinkedIn'de doğrulanabilir.",
       ur: "یہ سائٹ صادق سید احمد نے قائم کی۔ شناخت کی تصدیق کے لیے LinkedIn رابطہ دستیاب ہے۔",
-      hi: "साइट की स्थापना सादिक़ सैयद अहमद ने की। पहचान सत्यापन के लिए LinkedIn संपर्क उपलब्ध है।",
+      hi: "संस्थापक सादिक़ सैयद अहमद, जिनकी पहचान LinkedIn पर जाँची जा सकती है।",
     },
   },
   {
@@ -93,12 +93,12 @@ const TRUST_BULLETS: Bullet[] = [
       hi: "वित्तीय सलाह नहीं: ",
     },
     text: {
-      en: "We publish prices, not recommendations. Consult a licensed financial advisor before investment decisions.",
-      ar: "ننشر الأسعار، لا التوصيات. استشر مستشاراً مالياً مرخّصاً قبل اتخاذ قرارات الاستثمار.",
+      en: "We publish prices, not recommendations. Ask a licensed adviser before investing.",
+      ar: "ننشر الأسعار لا التوصيات. استشر مستشارًا مرخّصًا قبل الاستثمار.",
       fr: "Nous publions des prix, pas des recommandations. Consultez un conseiller financier agréé avant toute décision d'investissement.",
-      tr: "Fiyat yayımlıyoruz, öneri değil. Yatırım kararlarından önce lisanslı bir finans danışmanına başvurun.",
+      tr: "Fiyat yayımlıyoruz, öneri değil. Yatırımdan önce lisanslı bir danışmana sorun.",
       ur: "ہم قیمتیں شائع کرتے ہیں، سفارشات نہیں۔ سرمایہ کاری کے فیصلوں سے پہلے لائسنس یافتہ مالی مشیر سے رجوع کریں۔",
-      hi: "हम भाव प्रकाशित करते हैं, सिफ़ारिशें नहीं। निवेश निर्णय से पहले लाइसेंस प्राप्त वित्तीय सलाहकार से परामर्श लें।",
+      hi: "हम भाव देते हैं, सिफ़ारिशें नहीं। निवेश से पहले लाइसेंसधारी सलाहकार से पूछें।",
     },
   },
   {
@@ -111,10 +111,10 @@ const TRUST_BULLETS: Bullet[] = [
       hi: "लगातार अपडेट: ",
     },
     text: {
-      en: "Gold opens at Swissquote's spot price, re-read at least every five minutes, then follows a live median of three exchanges while the page is open. Silver, platinum and palladium are re-read every five minutes.",
-      ar: "يبدأ الذهب بسعر Swissquote الفوري الذي يُعاد قراءته كل خمس دقائق على الأقل، ثم يتبع وسيطًا لحظيًا من ثلاث منصات ما دامت الصفحة مفتوحة. وتُعاد قراءة الفضة والبلاتين والبلاديوم كل خمس دقائق.",
-      tr: "Altın, en az beş dakikada bir yeniden okunan Swissquote spot fiyatıyla açılır, sayfa açık kaldığı sürece üç platformun canlı medyanını izler. Gümüş, platin ve paladyum beş dakikada bir yeniden okunur.",
-      hi: "सोना Swissquote के स्पॉट भाव से शुरू होता है, जिसे कम से कम हर पाँच मिनट में दोबारा पढ़ा जाता है, फिर पेज खुला रहने तक तीन प्लेटफ़ॉर्म की लाइव माध्यिका के साथ चलता है। चांदी, प्लैटिनम और पैलेडियम हर पाँच मिनट में दोबारा पढ़े जाते हैं।",
+      en: "Gold at least every five minutes, and live while the page is open. Silver, platinum and palladium every five minutes.",
+      ar: "الذهب كل خمس دقائق على الأقل، ولحظيًا ما دامت الصفحة مفتوحة. والفضة والبلاتين والبلاديوم كل خمس دقائق.",
+      tr: "Altın en az beş dakikada bir, sayfa açıkken canlı. Gümüş, platin ve paladyum beş dakikada bir.",
+      hi: "सोना कम से कम हर पाँच मिनट में, और पेज खुला रहने तक लाइव। चांदी, प्लैटिनम और पैलेडियम हर पाँच मिनट में।",
     },
   },
   {
@@ -127,12 +127,12 @@ const TRUST_BULLETS: Bullet[] = [
       hi: "सबके लिए मुफ़्त: ",
     },
     text: {
-      en: "No subscription, no login, no rate limits. A public service for the MENA region.",
-      ar: "لا اشتراك، لا تسجيل دخول، لا حد للاستخدام. خدمة عامة لمنطقة الشرق الأوسط وشمال أفريقيا.",
+      en: "No subscription, no login, no limits.",
+      ar: "بلا اشتراك أو تسجيل أو حدود.",
       fr: "Pas d'abonnement, pas de connexion, pas de limite d'usage. Un service public pour la région MENA.",
-      tr: "Abonelik yok, giriş yok, kullanım sınırı yok. MENA bölgesi için bir kamu hizmeti.",
+      tr: "Abonelik, giriş veya sınır yok.",
       ur: "نہ سبسکرپشن، نہ لاگ اِن، نہ استعمال کی حد۔ مشرقِ وسطیٰ اور شمالی افریقہ کے لیے ایک عوامی خدمت۔",
-      hi: "न सब्सक्रिप्शन, न लॉगिन, न उपयोग की सीमा। MENA क्षेत्र के लिए एक सार्वजनिक सेवा।",
+      hi: "न सब्सक्रिप्शन, न लॉगिन, न कोई सीमा।",
     },
   },
 ];
@@ -147,10 +147,10 @@ const SOURCES_H2: LocaleText = {
 };
 
 const SOURCES_P: LocaleText = {
-  en: "Our gold price comes from Swissquote's spot feed and live PAXG/USD quotes on Binance, Coinbase and Kraken; exchange rates are daily mid-market rates. Check the figures against these independent references:",
-  ar: "يأتي سعر الذهب لدينا من تغذية Swissquote الفورية وأسعار PAXG/USD اللحظية في Binance وCoinbase وKraken، وأسعار الصرف أسعار وسطية يومية. قارن الأرقام بهذه المراجع المستقلة:",
-  tr: "Altın fiyatımız Swissquote spot akışından ve Binance, Coinbase ve Kraken'deki canlı PAXG/USD fiyatlarından gelir; döviz kurları günlük orta piyasa kurlarıdır. Rakamları şu bağımsız kaynaklarla karşılaştırın:",
-  hi: "हमारा सोने का भाव Swissquote की स्पॉट फ़ीड और Binance, Coinbase व Kraken पर लाइव PAXG/USD भावों से आता है; विनिमय दरें दैनिक मिड-मार्केट दरें हैं। आंकड़ों को इन स्वतंत्र संदर्भों से मिलाएँ:",
+  en: "Our sources: Swissquote spot and the live PAXG/USD median on Binance, Coinbase and Kraken. Check them against these independent references:",
+  ar: "مصادرنا: سعر Swissquote الفوري ووسيط PAXG/USD اللحظي في Binance وCoinbase وKraken. قارنها بهذه المراجع المستقلة:",
+  tr: "Kaynaklarımız: Swissquote spot fiyatı ve Binance, Coinbase ve Kraken'deki canlı PAXG/USD medyanı. Şu bağımsız kaynaklarla karşılaştırın:",
+  hi: "हमारे स्रोत: Swissquote स्पॉट और Binance, Coinbase व Kraken की लाइव PAXG/USD माध्यिका। इन्हें इन स्वतंत्र संदर्भों से मिलाएँ:",
 };
 
 /** Resolve every inline homepage string for one locale. */

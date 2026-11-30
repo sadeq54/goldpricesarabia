@@ -6,7 +6,7 @@ import { KaratGrid } from "@/components/KaratGrid";
 import { PageShell } from "@/components/PageShell";
 import { SGE_EXPLAINER } from "@/content/explainers";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -15,11 +15,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("sgeH1"), description: t("sgeIntro"),
     alternates: buildAlternates(locale, "/shanghai-gold-exchange"),
     openGraph: buildOpenGraph(locale, "/shanghai-gold-exchange"),
-  };
+  });
 }
 
 export default async function ShanghaiGoldPage({

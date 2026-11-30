@@ -1,0 +1,333 @@
+import { AdSensePlacement } from "@/components/AdSensePlacement";
+import { DashboardQuotes, type GeoSuggest, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
+import { Sparkline } from "@/components/dashboard/Sparkline";
+import { Link } from "@/i18n/navigation";
+import {
+  getCachedAllHistory,
+  getCachedFxRates,
+  getCachedIntraday,
+  getCachedMetals,
+} from "@/lib/cached-fetchers";
+import { ALL_CURRENCIES, COUNTRIES, COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
+import { Flag } from "@/components/Flag";
+import { countryKaratHref, hasCountryPage } from "@/lib/karat-pages";
+import { KARAT_PURITY, OZ_G, fmtNum, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
+import { karatLabel } from "@/lib/karat-label";
+import { pick } from "@/lib/i18n-text";
+import { localeMeta } from "@/i18n/routing";
+import type { GoldApiResponse } from "@/lib/goldapi";
+
+/** Currencies offered first in the menu (the site's main markets), then the rest A-Z. */
+const FIRST = ["USD", "SAR", "AED", "EGP", "JOD", "KWD", "QAR", "BHD", "OMR", "IQD", "MAD", "DZD", "TND", "LYD", "EUR", "GBP", "TRY", "INR", "PKR"];
+
+export type DashboardLink = { href: string; label: string };
+
+/** Markets where 21K is the everyday jewellery karat. */
+const ARAB_21K = new Set(["saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qatar", "bahrain", "iraq", "lebanon", "palestine", "syria", "yemen", "libya"]);
+
+/** Browser time zone → country page. Read in the browser only; no IP lookup. */
+const TZ_COUNTRY: Record<string, string> = {
+  "Asia/Riyadh": "saudi-arabia", "Asia/Dubai": "uae", "Africa/Cairo": "egypt", "Asia/Amman": "jordan",
+  "Asia/Kuwait": "kuwait", "Asia/Qatar": "qatar", "Asia/Bahrain": "bahrain", "Asia/Baghdad": "iraq",
+  "Africa/Casablanca": "morocco", "Africa/Algiers": "algeria", "Africa/Tunis": "tunisia", "Africa/Tripoli": "libya",
+  "Asia/Beirut": "lebanon", "Asia/Hebron": "palestine", "Asia/Gaza": "palestine", "Asia/Damascus": "syria",
+  "Asia/Aden": "yemen", "Europe/Istanbul": "turkey", "Asia/Kolkata": "india", "Asia/Calcutta": "india",
+  "Asia/Karachi": "pakistan", "Asia/Manila": "philippines", "Asia/Jakarta": "indonesia", "Asia/Kuala_Lumpur": "malaysia",
+  "Asia/Singapore": "singapore", "Asia/Bangkok": "thailand", "Asia/Ho_Chi_Minh": "vietnam", "Asia/Saigon": "vietnam",
+  "Asia/Shanghai": "china", "Asia/Hong_Kong": "hong-kong", "Asia/Macau": "macau", "Asia/Taipei": "taiwan",
+  "Asia/Seoul": "south-korea", "Asia/Tokyo": "japan", "Asia/Yangon": "myanmar", "Europe/London": "uk",
+  "Europe/Moscow": "russia", "Africa/Lagos": "nigeria", "Africa/Johannesburg": "south-africa",
+  "Europe/Zurich": "switzerland", "Europe/Stockholm": "sweden", "Europe/Oslo": "norway", "Europe/Copenhagen": "denmark",
+  "Europe/Budapest": "hungary", "Europe/Belgrade": "serbia", "Europe/Zagreb": "croatia", "Europe/Skopje": "north-macedonia",
+  "Europe/Paris": "europe", "Europe/Berlin": "europe", "Europe/Madrid": "europe", "Europe/Rome": "europe",
+  "Europe/Amsterdam": "europe", "Europe/Brussels": "europe", "Europe/Vienna": "europe", "Europe/Dublin": "europe",
+  "Europe/Lisbon": "europe", "Europe/Athens": "europe", "Europe/Helsinki": "europe",
+  "America/Toronto": "canada", "America/Vancouver": "canada", "America/Mexico_City": "mexico", "America/Sao_Paulo": "brazil",
+  "America/Argentina/Buenos_Aires": "argentina", "America/Bogota": "colombia", "Australia/Sydney": "australia",
+  "Australia/Melbourne": "australia", "Pacific/Auckland": "new-zealand",
+};
+
+/**
+ * goldprice.org-style dashboard: two quotes with menus, two small charts
+ * (today, 60 days), and a side column with the performance table, one ad and
+ * country links. `afterQuotes` lets a page put its key table right under the
+ * price (country pages: the karat table), so phones still see the answer first.
+ */
+export async function PriceDashboard({
+  locale,
+  currency = "USD",
+  unit = "oz",
+  karat = "24k",
+  afterQuotes,
+  sideTitle,
+  sideLinks = [],
+  sideMore,
+  gold,
+}: {
+  locale: string;
+  /** The gold quote the page's own tables use, so the dashboard shows the same number. */
+  gold?: GoldApiResponse | null;
+  currency?: string;
+  unit?: UnitId;
+  karat?: string;
+  afterQuotes?: React.ReactNode;
+  sideTitle?: string;
+  sideLinks?: DashboardLink[];
+  sideMore?: DashboardLink;
+}) {
+  // Daily closes for 60 days / 30 days / 6 months / 1 year come from the 1y series:
+  // Yahoo thins "max" to monthly points, which only suits the 5- and 20-year rows.
+  const [metals, fxAll, history, longHistory, intraday] = await Promise.all([
+    getCachedMetals(),
+    getCachedFxRates(),
+    getCachedAllHistory("1y"),
+    getCachedAllHistory("max"),
+    getCachedIntraday(),
+  ]);
+  const intl = localeMeta(locale).intl;
+
+  const fx: Record<string, number> = { USD: 1 };
+  for (const [k, v] of Object.entries(fxAll)) if (typeof v === "number" && Number.isFinite(v)) fx[k] = v;
+  const codes = Array.from(new Set(["USD", ...ALL_CURRENCIES])).filter((c) => fx[c]);
+  const currencies = [...FIRST.filter((c) => codes.includes(c)), ...codes.filter((c) => !FIRST.includes(c)).sort()];
+  let dn: Intl.DisplayNames | null = null;
+  try {
+    dn = new Intl.DisplayNames([intl], { type: "currency" });
+  } catch {
+    dn = null;
+  }
+  const currencyNames = Object.fromEntries(currencies.map((c) => [c, dn?.of(c) ?? c]));
+
+  const toQuote = (m: MetalId): QuoteMetal => {
+    const r = m === "XAU" && gold ? gold : metals[m];
+    return r && r.price > 0 ? { usdOz: r.price, ch: r.ch, chp: r.chp } : null;
+  };
+  const quoteMetals: Record<MetalId, QuoteMetal> = { XAU: toQuote("XAU"), XAG: toQuote("XAG"), XPT: toQuote("XPT"), XPD: toQuote("XPD") };
+
+  const spot = gold ?? metals.XAU;
+
+  // Flag shown beside every price: the first country that uses each currency.
+  const currencyFlags: Record<string, string> = { USD: "US", EUR: "EU" };
+  for (const c of COUNTRIES) if (!currencyFlags[c.currency]) currencyFlags[c.currency] = c.cc;
+
+  // Pages that open in dollars suggest the visitor's own currency and country page.
+  let geo: GeoSuggest | undefined;
+  if (currency === "USD") {
+    geo = {};
+    const linkKarat = karat === "24k" ? "21k" : karat;
+    for (const [tz, slug] of Object.entries(TZ_COUNTRY)) {
+      const c = COUNTRY_BY_SLUG[slug];
+      if (!c || !hasCountryPage(locale, slug) || !fx[c.currency]) continue;
+      const n = countryName(c, locale);
+      geo[tz] = {
+        href: countryKaratHref(locale, slug, linkKarat),
+        currency: c.currency,
+        karat: ARAB_21K.has(slug) ? "21k" : slug === "india" || slug === "pakistan" ? "22k" : "24k",
+        label: pick(locale, {
+          en: `Gold price in ${n} today`,
+          ar: `سعر الذهب في ${n} اليوم`,
+          tr: `${n} altın fiyatı bugün`,
+          hi: `${n} में आज सोने का भाव`,
+        }),
+      };
+    }
+  }
+  // Ready-made local quotes for visitors whose time zone we know: an inline
+  // script picks one before the first paint (no dollar flash, no waiting for
+  // the page's JavaScript); the live component takes over with the same numbers.
+  type Preview = { key: string; tzs: string[]; value: string; change: string; chp: number; label: string; cc: string; href: string; link: string };
+  const previews: Preview[] = [];
+  if (geo && spot) {
+    const byKey = new Map<string, Preview>();
+    for (const [tz, g] of Object.entries(geo)) {
+      const key = `${g.currency}-${g.karat}`;
+      const ex = byKey.get(key);
+      if (ex) {
+        ex.tzs.push(tz);
+        continue;
+      }
+      const f = (1 / OZ_G) * (KARAT_PURITY[g.karat] ?? 1) * (fx[g.currency] ?? 1);
+      byKey.set(key, {
+        key,
+        tzs: [tz],
+        value: fmtPrice(spot.price * f),
+        change: `${signed(spot.ch * f)} (${signed(spot.chp)}%)`,
+        chp: spot.chp,
+        label: `${metalLabel(locale, "XAU")} · ${karatLabel(locale, g.karat)} · ${currencyNames[g.currency] ?? g.currency} / ${unitLabel(locale, "g")}`,
+        cc: currencyFlags[g.currency] ?? "",
+        href: g.href,
+        link: g.label,
+      });
+    }
+    previews.push(...byKey.values());
+  }
+  const tzToKey: Record<string, string> = {};
+  for (const pv of previews) for (const tz of pv.tzs) tzToKey[tz] = pv.key;
+  const ts = spot ? new Date(spot.timestamp * 1000) : null;
+  const time = ts
+    ? new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Riyadh" }).format(ts)
+    : "";
+  const updated = ts
+    ? pick(locale, {
+        en: `Updated ${time} Mecca time · Swissquote spot`,
+        ar: `آخر تحديث ${time} بتوقيت مكة المكرمة · سعر Swissquote الفوري`,
+        tr: `Güncelleme ${time} Mekke saati · Swissquote spot`,
+        hi: `अपडेट ${time} मक्का समय · Swissquote स्पॉट`,
+      })
+    : "";
+
+  // Today: 5-minute COMEX path rescaled onto the spot quote; falls back to 7 days.
+  const goldHist = history.XAU;
+  const scale = (vals: number[]) => {
+    const last = vals[vals.length - 1];
+    return spot && last ? vals.map((v) => (v * spot.price) / last) : vals;
+  };
+  const dateFmt = new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" });
+  const hourFmt = new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Riyadh" });
+  let todayVals: number[];
+  let todayX: string[];
+  let todayTitle: string;
+  if (intraday.length >= 6) {
+    todayVals = scale(intraday.map((p) => p.close));
+    const pickAt = (f: number) => intraday[Math.min(intraday.length - 1, Math.round(f * (intraday.length - 1)))].t;
+    todayX = [0, 0.5, 1].map((f) => hourFmt.format(new Date(pickAt(f))));
+    todayTitle = pick(locale, { en: "Gold today", ar: "الذهب اليوم", tr: "Altın bugün", hi: "आज सोना" });
+  } else {
+    const wk = goldHist.slice(-7);
+    todayVals = scale(wk.map((p) => p.close));
+    todayX = [wk[0], wk[wk.length - 1]].filter(Boolean).map((p) => dateFmt.format(new Date(p.date)));
+    todayTitle = pick(locale, { en: "Gold, 7 days", ar: "الذهب خلال 7 أيام", tr: "Altın, 7 gün", hi: "सोना, 7 दिन" });
+  }
+  const d60 = goldHist.slice(-60);
+  const d60Vals = scale(d60.map((p) => p.close));
+  const d60X = [0, 0.5, 1].map((f) => d60[Math.round(f * (d60.length - 1))]).filter(Boolean).map((p) => dateFmt.format(new Date(p.date)));
+  const perUsdOz = pick(locale, { en: "USD per ounce", ar: "دولار للأونصة", tr: "USD / ons", hi: "USD प्रति औंस" });
+
+  const perf = spot ? performanceRows(locale, goldHist, longHistory.XAU, spot, new Date(spot.timestamp * 1000)) : [];
+
+  const sideHead = "mb-2 text-[14px] font-semibold text-[var(--color-text)]";
+
+  return (
+    <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
+      <div className="min-w-0 space-y-5">
+        {previews.length ? (
+          <>
+            <style
+              // Static per build: hide the dollar quote and show the visitor's own one
+              // while html[data-geo] is set (cleared by DashboardQuotes once it is live).
+              dangerouslySetInnerHTML={{
+                __html:
+                  ".geo-preview{display:none}html[data-geo] .geo-default{display:none}" +
+                  previews.map((pv) => `html[data-geo="${pv.key}"] .geo-${pv.key}{display:block}`).join(""),
+              }}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `(function(){try{if(localStorage.getItem("ga.currency"))return;var k=${JSON.stringify(tzToKey)}[Intl.DateTimeFormat().resolvedOptions().timeZone];if(k)document.documentElement.setAttribute("data-geo",k)}catch(e){}})();`,
+              }}
+            />
+            {previews.map((pv) => (
+              <div key={pv.key} className={`geo-preview geo-${pv.key}`} aria-hidden="true">
+                <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
+                  {pv.cc ? <Flag cc={pv.cc} size={16} /> : null}
+                  <span>{pv.label}</span>
+                </p>
+                <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
+                  <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">{pv.value}</span>
+                  <span dir="ltr" className={`num text-[15px] font-medium ${trendClass(pv.chp)}`}>{pv.change}</span>
+                </p>
+                <p className="mt-3 text-[14px]">
+                  <Link href={pv.href as never} className="font-medium text-[var(--color-gold)] hover:underline">
+                    {pv.link} ‹
+                  </Link>
+                </p>
+              </div>
+            ))}
+          </>
+        ) : null}
+        <DashboardQuotes
+          locale={locale}
+          currencyFlags={currencyFlags}
+          currencyNames={currencyNames}
+          metals={quoteMetals}
+          fx={fx}
+          currencies={currencies}
+          initialCurrency={fx[currency] ? currency : "USD"}
+          initialUnit={unit}
+          initialKarat={karat}
+          updated={updated}
+          geo={geo}
+        />
+        {afterQuotes}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            { title: todayTitle, vals: todayVals, x: todayX },
+            { title: pick(locale, { en: "Gold, 60 days", ar: "الذهب خلال 60 يومًا", tr: "Altın, 60 gün", hi: "सोना, 60 दिन" }), vals: d60Vals, x: d60X },
+          ].map((c) => (
+            <figure key={c.title} className="border border-[var(--color-border)] bg-[var(--color-bg-card)] px-3 pb-3 pt-2">
+              <figcaption className="mb-1 flex justify-between gap-2 text-[12px] text-[var(--color-text-dim)]">
+                <span>{c.title}</span>
+                <span>{perUsdOz}</span>
+              </figcaption>
+              <Sparkline values={c.vals} xLabels={c.x} label={`${c.title}, ${perUsdOz}`} />
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <aside className="space-y-5">
+        {perf.length ? (
+          <table className="dtable">
+            <caption>{pick(locale, { en: "Gold price performance (USD)", ar: "أداء سعر الذهب (بالدولار)", tr: "Altın fiyatı performansı (USD)", hi: "सोने के भाव का प्रदर्शन (USD)" })}</caption>
+            <thead>
+              <tr>
+                <th>{pick(locale, { en: "Period", ar: "الفترة", tr: "Dönem", hi: "अवधि" })}</th>
+                <th>{pick(locale, { en: "Change", ar: "التغيّر", tr: "Değişim", hi: "बदलाव" })}</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              {perf.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.label}</td>
+                  <td className={`n num ${trendClass(r.amount)}`} dir="ltr">
+                    {signed(r.amount)}
+                  </td>
+                  <td className={`n num ${trendClass(r.pct)}`} dir="ltr">
+                    {signed(r.pct)}%
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : null}
+        {spot ? (
+          <p className="num -mt-3 text-[12px] text-[var(--color-text-dim)]" dir="auto">
+            {pick(locale, { en: "Spot", ar: "السعر الفوري", tr: "Spot", hi: "स्पॉट" })} {fmtNum(spot.price)} ·{" "}
+            {pick(locale, { en: "range", ar: "النطاق", tr: "aralık", hi: "दायरा" })} {fmtNum(spot.low_price)}–{fmtNum(spot.high_price)}
+          </p>
+        ) : null}
+        <AdSensePlacement name="sidebar" />
+        {sideLinks.length ? (
+          <nav aria-label={sideTitle}>
+            {sideTitle ? <h2 className={sideHead}>{sideTitle}</h2> : null}
+            <ul className="columns-2 gap-4 text-[14px]">
+              {sideLinks.map((l) => (
+                <li key={l.href} className="py-0.5">
+                  <Link href={l.href as never} className="text-[var(--color-gold)] hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {sideMore ? (
+              <Link href={sideMore.href as never} className="more-link mt-2 inline-block">
+                {sideMore.label}
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
+      </aside>
+    </section>
+  );
+}

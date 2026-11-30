@@ -95,7 +95,7 @@ export function HeroBoard({ initialSpot }: { initialSpot: GoldApiResponse | null
       <div className="relative grid gap-8 p-6 md:p-8 lg:grid-cols-[1.55fr_1fr]">
         {/* ── Live spot ───────────────────────────────────────── */}
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+          <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-semibold text-[var(--color-text-dim)]">
             <Radio
               size={12}
               aria-hidden
@@ -151,7 +151,7 @@ export function HeroBoard({ initialSpot }: { initialSpot: GoldApiResponse | null
           <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-[var(--color-border)] pt-4">
             {stats.map((s) => (
               <div key={s.label} className="min-w-[5.5rem]">
-                <dt className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+                <dt className="text-[12px] text-[var(--color-text-dim)]">
                   {s.label}
                 </dt>
                 <dd
@@ -168,7 +168,7 @@ export function HeroBoard({ initialSpot }: { initialSpot: GoldApiResponse | null
 
         {/* ── Per-gram rail: the answer above the fold ────────── */}
         <div className="lg:border-s lg:border-[var(--color-border)] lg:ps-8">
-          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+          <h2 className="text-[12.5px] font-semibold text-[var(--color-text-dim)]">
             {pick(locale, {
               en: "Per gram right now · USD",
               ar: "سعر الجرام الآن · دولار",

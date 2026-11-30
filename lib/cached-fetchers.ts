@@ -14,7 +14,13 @@ import {
   type GoldApiResponse,
   type MetalsBundle,
 } from "./goldapi";
-import { fetchAllHistory, type HistoryRange, type MetalHistory } from "./history";
+import {
+  fetchAllHistory,
+  fetchIntraday,
+  type HistoryRange,
+  type IntradayPoint,
+  type MetalHistory,
+} from "./history";
 import { fetchResearch, type ResearchDigest } from "./research";
 
 // Spot/metals — revalidate >= 300s qualifies for static prerender shell on
@@ -53,6 +59,13 @@ export async function getCachedAllHistory(
 
 // Scholarly digest — four open academic APIs, deduped + citation-ranked.
 // Academic literature moves slowly: daily revalidate, week-long expiry.
+/** Today's 5-minute gold path (dashboard "today" chart). */
+export async function getCachedIntraday(): Promise<IntradayPoint[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 1800 });
+  return fetchIntraday();
+}
+
 export async function getCachedResearch(): Promise<ResearchDigest> {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 86400, expire: 604800 });

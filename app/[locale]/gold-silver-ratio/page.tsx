@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { ExplainerSection } from "@/components/ExplainerSection";
 import { RATIO_EXPLAINER } from "@/content/explainers";
 import { getCachedMetals } from "@/lib/cached-fetchers";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -13,11 +13,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("ratioH1"), description: t("ratioIntro"),
     alternates: buildAlternates(locale, "/gold-silver-ratio"),
     openGraph: buildOpenGraph(locale, "/gold-silver-ratio"),
-  };
+  });
 }
 
 export default async function GoldSilverRatioPage({
@@ -42,7 +42,7 @@ export default async function GoldSilverRatioPage({
       introKey="ratioIntro"
     >
       <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6">
-        <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)]">
+        <div className="text-[12px] font-medium text-[var(--color-text-dim)]">
           {t("ratioCurrent")}
         </div>
         <div className="mt-2 font-mono text-5xl font-bold text-[var(--color-gold)]">
@@ -50,7 +50,7 @@ export default async function GoldSilverRatioPage({
         </div>
         <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[var(--color-border)] pt-4 text-sm">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+            <div className="text-[12px] text-[var(--color-text-dim)]">
               XAU/USD
             </div>
             <div className="font-mono text-lg font-semibold text-[var(--color-text)]">
@@ -58,7 +58,7 @@ export default async function GoldSilverRatioPage({
             </div>
           </div>
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)]">
+            <div className="text-[12px] text-[var(--color-text-dim)]">
               XAG/USD
             </div>
             <div className="font-mono text-lg font-semibold text-[var(--color-text)]">

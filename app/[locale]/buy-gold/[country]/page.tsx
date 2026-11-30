@@ -12,7 +12,7 @@ import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { buyGoldTarget, hasBuyGoldPage } from "@/lib/buy-gold-pages";
 import { BUY_GOLD_EDITORIAL } from "@/lib/content/buy-gold-editorial";
 import { pick } from "@/lib/i18n-text";
-import { buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { faqPageSchema } from "@/lib/schemas";
 
 import { buyGoldFaqs } from "./faq.i18n";
@@ -35,12 +35,12 @@ export async function generateMetadata({
   const c = COUNTRY_BY_SLUG[slug];
   if (!c) return {};
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("buyH1", { country: countryName(c, locale) }),
     description: t("buyIntro", { country: countryName(c, locale) }),
     alternates: buildAlternates(locale, `/buy-gold/${slug}`),
     openGraph: buildOpenGraph(locale, `/buy-gold/${slug}`),
-  };
+  });
 }
 
 export default async function BuyGoldCountryPage({

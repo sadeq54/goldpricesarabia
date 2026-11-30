@@ -14,6 +14,7 @@ import {
   buildOpenGraph,
   canonicalPath,
   SITE_URL,
+  withSocial,
 } from "@/lib/metadata";
 
 /**
@@ -66,12 +67,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  return {
+  return withSocial({
     title: pick(locale, TITLE),
     description: pick(locale, INTRO),
     alternates: buildAlternates(locale, "/gold-price"),
     openGraph: buildOpenGraph(locale, "/gold-price"),
-  };
+  });
 }
 
 export default async function GoldPriceHubPage({
@@ -117,9 +118,8 @@ export default async function GoldPriceHubPage({
               <section key={region.id} aria-labelledby={`region-${region.id}`}>
                 <h2
                   id={`region-${region.id}`}
-                  className="flex items-baseline gap-2 text-sm font-bold uppercase tracking-wider text-[var(--color-gold)]"
+                  className="flex items-baseline gap-2 text-[15px] font-semibold text-[var(--color-gold)]"
                 >
-                  {/* REGIONS carries en/ar only — other locales fall back to English. */}
                   {pick(locale, region)}
                   <span className="text-xs font-normal text-[var(--color-text-dim)]">
                     {list.length}
@@ -133,7 +133,7 @@ export default async function GoldPriceHubPage({
                       <li key={c.slug}>
                         <CountryCard
                           href={hasCountryPage(locale, c.slug) ? `/${c.slug}/gold-price/21k` : null}
-                          className="group flex items-center gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-3 transition hover:border-[var(--color-gold)]/40"
+                          className="group flex items-center gap-3 border-b border-[var(--color-border)] py-2 transition hover:text-[var(--color-gold)]"
                         >
                           <Flag cc={c.cc} size={18} />
                           <span className="min-w-0 flex-1">

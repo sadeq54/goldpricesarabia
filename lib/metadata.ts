@@ -97,6 +97,23 @@ export function buildAlternates(locale: string, path: string) {
  *
  *   openGraph: buildOpenGraph("ar", "/gold-price/24k")
  */
+/**
+ * Fill the page's Open Graph and X/Twitter title + description from its own
+ * metadata, so shared links show the page's language instead of the layout's
+ * English defaults (Next keeps a parent's `twitter` block when a page sets none).
+ */
+export function withSocial<T extends { title?: unknown; description?: unknown; openGraph?: Record<string, unknown> }>(m: T): T {
+  const t = m.title as string | { absolute?: string; default?: string } | undefined;
+  const title = typeof t === "string" ? t : t?.absolute ?? t?.default;
+  const description = typeof m.description === "string" ? m.description : undefined;
+  if (!title) return m;
+  return {
+    ...m,
+    openGraph: { ...(m.openGraph ?? {}), title, ...(description ? { description } : {}) },
+    twitter: { card: "summary_large_image", title, ...(description ? { description } : {}) },
+  };
+}
+
 export function buildOpenGraph(locale: string, path: string) {
   return { url: canonicalPath(locale, path) } as const;
 }

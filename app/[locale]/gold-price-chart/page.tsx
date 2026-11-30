@@ -6,7 +6,7 @@ import { CHART_EXPLAINER } from "@/content/explainers";
 import { PriceChart } from "@/components/PriceChart";
 import { getCachedAllHistory, getCachedFxRates } from "@/lib/cached-fetchers";
 import { chartHistory } from "@/lib/history";
-import { buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -15,11 +15,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
-  return {
+  return withSocial({
     title: t("priceChartH1"), description: t("priceChartIntro"),
     alternates: buildAlternates(locale, "/gold-price-chart"),
     openGraph: buildOpenGraph(locale, "/gold-price-chart"),
-  };
+  });
 }
 
 export default async function GoldPriceChartPage({
