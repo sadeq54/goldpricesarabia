@@ -545,7 +545,7 @@ html.light .glass-header {
   font-weight: 400;
 }
 .qa details[open] summary::after {
-  content: "2";
+  content: "−";
 }
 .qa details > p,
 .qa details > div {
