@@ -656,3 +656,47 @@ html.light .card-shadow,
 [dir="rtl"] .tracking-widest {
   letter-spacing: 0 !important;
 }
+
+/* Arabic pages show Arabic-Indic numerals (owner, 2026-12-01). A 1 KB font that
+   only covers the ASCII digits draws them as the digits of IBM Plex Sans
+   Arabic, equal width so table columns line up. The HTML keeps Latin digits,
+   so titles, search snippets, copy-paste and structured data are unchanged.
+   Code samples keep Latin digits. */
+@font-face {
+  font-family: "GPA Arabic Digits";
+  src: url("/fonts/ar-digits-400.woff2") format("woff2");
+  font-weight: 100 449;
+  font-display: block;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "GPA Arabic Digits";
+  src: url("/fonts/ar-digits-500.woff2") format("woff2");
+  font-weight: 450 549;
+  font-display: block;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "GPA Arabic Digits";
+  src: url("/fonts/ar-digits-600.woff2") format("woff2");
+  font-weight: 550 649;
+  font-display: block;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "GPA Arabic Digits";
+  src: url("/fonts/ar-digits-700.woff2") format("woff2");
+  font-weight: 650 900;
+  font-display: block;
+  unicode-range: U+0030-0039;
+}
+html[lang="ar"] {
+  --font-sans: "GPA Arabic Digits", var(--font-geist), var(--font-arabic), var(--font-devanagari), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "GPA Arabic Digits", var(--font-geist), var(--font-arabic), var(--font-devanagari), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[lang="ar"] pre,
+html[lang="ar"] code,
+html[lang="ar"] input,
+html[lang="ar"] .latin-digits {
+  font-family: var(--font-geist), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+}

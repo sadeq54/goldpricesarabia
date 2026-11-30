@@ -685,6 +685,13 @@ export default async function LocaleLayout({
             strategy="beforeInteractive"
           />
         )}
+        {/* Arabic pages draw numbers with a 1 KB Arabic-numeral font (globals.css);
+            preloading the weights in use keeps digits from appearing late. */}
+        {locale === "ar"
+          ? [400, 500, 600].map((w) => (
+              <link key={w} rel="preload" as="font" type="font/woff2" href={`/fonts/ar-digits-${w}.woff2`} crossOrigin="anonymous" />
+            ))
+          : null}
         {/* Consent defaults must execute before the ad loader below. */}
         <ConsentDefaultsScript />
         {/* AdSense loader, rendered SYNCHRONOUSLY here inside <head>.
