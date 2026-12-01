@@ -148,7 +148,7 @@ export function MobileMenu({
               href={item.href as never}
               className="rounded-md px-3 py-3 text-base font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-bg-card-hover)] hover:text-[var(--color-gold)]"
             >
-              {item.label}
+              {pick(locale, { en: item.label, ar: `عيار ${item.label}`, tr: item.label, hi: item.label })}
             </Link>
           ))}
           {siteLinks.map((item) => (

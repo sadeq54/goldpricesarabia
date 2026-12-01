@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import { Flag } from "@/components/Flag";
 import { LuxurySelect } from "@/components/LuxurySelect";
@@ -73,6 +73,7 @@ export function DashboardQuotes({
   const [metal, setMetal] = useState<MetalId>("XAG");
   const [here, setHere] = useState<{ href: string; label: string } | null>(null);
   const [synced, setSynced] = useState(false);
+  const currencyMenuId = useId();
 
   useEffect(() => {
     if (!geo) return;
@@ -128,12 +129,19 @@ export function DashboardQuotes({
   return (
     <div className="geo-default grid gap-6 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div className="min-w-0">
-        <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
+        {/* Tapping the flag or this line opens the currency menu: visitors try it (Clarity, Dec 2026). */}
+        <button
+          type="button"
+          onClick={() => document.getElementById(currencyMenuId)?.click()}
+          className="flex items-center gap-2 text-start text-[13px] text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
+          aria-label={pick(locale, { en: "Change currency", ar: "تغيير العملة", tr: "Para birimini değiştir", hi: "मुद्रा बदलें" })}
+        >
           {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} size={16} /> : null}
           <span>
             {metalLabel(locale, "XAU")} · {karatLabel(locale, karat)} · {per}
           </span>
-        </p>
+          <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
         {gold ? (
           <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
             <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">
@@ -165,6 +173,7 @@ export function DashboardQuotes({
             </span>
             <span className="w-64 max-w-full">
               <LuxurySelect
+                triggerId={currencyMenuId}
                 ariaLabel={pick(locale, { en: "Currency", ar: "العملة", tr: "Para birimi", hi: "मुद्रा" })}
                 searchPlaceholder={pick(locale, { en: "Search currency or country code", ar: "ابحث باسم العملة أو رمزها", tr: "Para birimi ara", hi: "मुद्रा खोजें" })}
                 value={currency}

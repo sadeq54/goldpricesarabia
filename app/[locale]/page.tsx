@@ -158,7 +158,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 nanoparticles) was removed from the homepage 2026-11-23: off-topic for
                 a price page and English text on the Arabic homepage. /research keeps it. */}
 
-            <HomepageSeoHeader locale={locale} part="content" />
 
             {/* "About" and "why trust us" moved off the homepage (2026-11-30, owner):
                 /about, /methodology and /editorial-standards carry them in full. */}

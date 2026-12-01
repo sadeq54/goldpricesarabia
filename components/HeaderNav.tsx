@@ -10,7 +10,7 @@ export type NavLink = { href: string; label: string };
  * server header stays static (reading the request path there made every page
  * dynamic).
  */
-export function HeaderNav({ links, karats, label }: { links: NavLink[]; karats: NavLink[]; label: string }) {
+export function HeaderNav({ links, karats, label, karatWord }: { links: NavLink[]; karats: NavLink[]; label: string; karatWord?: string }) {
   const path = usePathname();
   const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   // Karat links win over the section link on karat pages (e.g. /saudi-arabia/gold-price/21k).
@@ -30,6 +30,7 @@ export function HeaderNav({ links, karats, label }: { links: NavLink[]; karats: 
         );
       })}
       <span aria-hidden className="h-4 w-px bg-[var(--color-border-strong)]" />
+      {karatWord ? <span className="text-[13px] text-[var(--color-text-dim)]">{karatWord}</span> : null}
       <span dir="ltr" className="flex items-center gap-3">
         {karats.map((k) => {
           const active = karatActive?.href === k.href;

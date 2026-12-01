@@ -26,7 +26,8 @@ export async function Header({ country }: { country?: string } = {}) {
   // A country's own page where one exists (lib/karat-pages.ts), else the global karat page.
   const navItems = ["24k", "22k", "21k", "18k", "14k"].map((k) => ({
     href: country && hasCountryKaratPage(locale, country, k) ? `/${country}/gold-price/${k}` : `/gold-price/${k}`,
-    label: k.toUpperCase(),
+    // Arabic: plain numbers under one "عيار" word (no "٢٤K" mixed-script labels).
+    label: pick(locale, { en: k.toUpperCase(), ar: k.replace("k", ""), tr: k.toUpperCase(), hi: k.toUpperCase() }),
   }));
 
   const siteLinks = [
@@ -64,6 +65,7 @@ export async function Header({ country }: { country?: string } = {}) {
           label={pick(locale, { en: "Main menu", ar: "القائمة الرئيسية", tr: "Ana menü", hi: "मुख्य मेनू" })}
           links={[...siteLinks, { href: "/historical-gold-prices", label: t("historical") }]}
           karats={navItems}
+          karatWord={pick(locale, { en: "", ar: "عيار", tr: "", hi: "" })}
         />
 
         <div className="ms-auto flex items-center gap-4">

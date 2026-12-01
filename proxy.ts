@@ -152,6 +152,24 @@ function redirectMergedBuyGold(req: NextRequest): NextResponse | null {
  * A country's other karats were merged into its 21K page, which prices all five
  * (lib/karat-pages.ts). Their URLs 308 there so links and indexed URLs keep working.
  */
+/**
+ * Strip a stray "-1" / "-2" suffix from price and article URLs.
+ *
+ * Search Console listed 313 "Not found (404)" URLs (Nov 2026), every one a real
+ * page with a numeric suffix: /saudi-arabia/gold-price/21k-2, /gold-price/21k-1,
+ * /news/<slug>-2. Something outside the site links them that way. No real
+ * karat or article slug ends in -<digits>, so the suffix is always junk: 308 to
+ * the page itself (a merged karat then takes its usual second hop).
+ */
+function redirectSuffixedDuplicate(req: NextRequest): NextResponse | null {
+  const path = req.nextUrl.pathname;
+  const m = path.match(/^(.*\/(?:gold-price\/(?:24|22|21|18|14)k|news\/[a-z0-9-]+?))-\d{1,2}\/?$/);
+  if (!m) return null;
+  const url = req.nextUrl.clone();
+  url.pathname = m[1];
+  return withForwardedOrigin(req, NextResponse.redirect(url, 308));
+}
+
 function redirectMergedKarat(req: NextRequest): NextResponse | null {
   const segments = req.nextUrl.pathname.split("/").filter(Boolean);
   const prefixed = segments.length === 4 && LOCALES.has(segments[0]);
@@ -255,6 +273,9 @@ export default function middleware(req: NextRequest) {
 
   const removedSection = redirectRemovedSection(req);
   if (removedSection) return removedSection;
+
+  const suffixed = redirectSuffixedDuplicate(req);
+  if (suffixed) return suffixed;
 
   const merged = redirectMergedKarat(req) ?? redirectMergedBuyGold(req);
   if (merged) return merged;

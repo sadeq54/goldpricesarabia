@@ -50,6 +50,9 @@ export async function GET(
   const langParam = req.nextUrl.searchParams.get("lang") ?? "en";
   const lang = (routing.locales as readonly string[]).includes(langParam) ? langParam : "en";
   const rtl = isRtl(lang);
+  // Arabic charts print Arabic-Indic numerals, like the Arabic pages.
+  const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  const nd = (v: string) => (lang === "ar" ? v.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]) : v);
   const unit = req.nextUrl.searchParams.get("unit") === "g" ? "g" : "oz";
 
   const [hist, fx] = await Promise.all([getCachedAllHistory(range.yahoo), getCachedFxRates()]);
@@ -96,7 +99,7 @@ export async function GET(
     ur: `${curName} میں سونے کی قیمت ${unitLabel} · ${rangeLabel}`,
     hi: `${curName} में सोने का भाव ${unitLabel} · ${rangeLabel}`,
   });
-  const sub = `${dateLabel(lang, new Date(first.date))} → ${dateLabel(lang, new Date(last.date))}`;
+  const sub = nd(`${dateLabel(lang, new Date(first.date))} → ${dateLabel(lang, new Date(last.date))}`);
   const gridYs = [0, 0.25, 0.5, 0.75, 1].map((f) => PAD.t + plotH * f);
 
   const fonts = await loadFontsFor(lang);
@@ -135,9 +138,9 @@ export async function GET(
             <div style={{ fontSize: 20, color: "#8f8875", marginTop: 6 }}>{rtlWords(sub, rtl)}</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: rtl ? "flex-start" : "flex-end", flexShrink: 0 }}>
-            <div style={{ fontSize: 56, fontWeight: 600, color: "#e2b54e", lineHeight: 1 }}>{fmtNum(last.v, frac)}</div>
+            <div style={{ fontSize: 56, fontWeight: 600, color: "#e2b54e", lineHeight: 1 }}>{nd(fmtNum(last.v, frac))}</div>
             <div style={{ fontSize: 22, color: up ? "#22c55e" : "#ef4444", marginTop: 6 }}>
-              {`${up ? "+" : ""}${fmtNum(change, frac)} (${up ? "+" : ""}${changePct.toFixed(1)}%)`}
+              {nd(`${up ? "+" : "-"}${fmtNum(Math.abs(change), frac)} (${up ? "+" : ""}${changePct.toFixed(1)}%)`)}
             </div>
           </div>
         </div>
@@ -152,10 +155,10 @@ export async function GET(
         </svg>
 
         <div style={{ position: "absolute", left: PAD.l, right: PAD.r, top: PAD.t - 26, display: "flex", justifyContent: "space-between", fontSize: 18, color: "#8f8875" }}>
-          <div>{fmtNum(max, frac)}</div>
+          <div>{nd(fmtNum(max, frac))}</div>
         </div>
         <div style={{ position: "absolute", left: PAD.l, right: PAD.r, top: PAD.t + plotH + 8, display: "flex", justifyContent: "space-between", fontSize: 18, color: "#8f8875" }}>
-          <div>{fmtNum(min, frac)}</div>
+          <div>{nd(fmtNum(min, frac))}</div>
           <div style={{ color: "#e2b54e" }}>goldpricesarabia.com</div>
         </div>
       </div>

@@ -30,12 +30,15 @@ export function LuxurySelect({
   options,
   ariaLabel,
   searchPlaceholder,
+  triggerId,
 }: {
   value: string;
   onChange: (v: string) => void;
   options: LuxOption[];
   ariaLabel?: string;
   searchPlaceholder?: string;
+  /** id on the trigger button, so a label elsewhere can open the menu. */
+  triggerId?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -117,6 +120,7 @@ export function LuxurySelect({
     <div ref={containerRef} className="lux-select">
       <button
         ref={buttonRef}
+        id={triggerId}
         type="button"
         className="lux-trigger"
         aria-label={ariaLabel}
