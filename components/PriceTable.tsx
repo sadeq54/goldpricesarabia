@@ -118,15 +118,15 @@ export function PriceTable({
           <thead className="border-b border-[var(--color-border)]">
             <tr className="text-start">
               <th scope="col" className={`${th} text-start`}>{tableText(locale, "karat")}</th>
-              <th scope="col" className={`${th} text-end`}>{gramHeader(locale, currency)}</th>
+              <th scope="col" className={`${th} text-right`}>{gramHeader(locale, currency)}</th>
               {altRate && altCurrency ? (
-                <th scope="col" className={`${th} text-end`}>{gramHeader(locale, altCurrency)}</th>
+                <th scope="col" className={`${th} text-right`}>{gramHeader(locale, altCurrency)}</th>
               ) : null}
-              <th scope="col" className={`${th} ${wide} text-end`}>{tableText(locale, "bid")}</th>
-              <th scope="col" className={`${th} ${wide} text-end`}>{tableText(locale, "ask")}</th>
-              <th scope="col" className={`${th} ${ozCls} text-end`}>{tableText(locale, "ounce")}</th>
-              {showTola ? <th scope="col" className={`${th} text-end`}>{tableText(locale, "tola")}</th> : null}
-              <th scope="col" className={`${th} ${wide} text-end`}>{tableText(locale, "kilo")}</th>
+              <th scope="col" className={`${th} ${wide} text-right`}>{tableText(locale, "bid")}</th>
+              <th scope="col" className={`${th} ${wide} text-right`}>{tableText(locale, "ask")}</th>
+              <th scope="col" className={`${th} ${ozCls} text-right`}>{tableText(locale, "ounce")}</th>
+              {showTola ? <th scope="col" className={`${th} text-right`}>{tableText(locale, "tola")}</th> : null}
+              <th scope="col" className={`${th} ${wide} text-right`}>{tableText(locale, "kilo")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--color-border)]">
@@ -142,15 +142,15 @@ export function PriceTable({
                     {karatLabel(locale, r.label)}
                     <span className="ms-2 text-[10px] font-medium text-[var(--color-text-dim)]">{r.pct}</span>
                   </th>
-                  <td dir="ltr" className={`${td} text-end font-bold`}>{fmtNum(r.gram, frac)}</td>
+                  <td dir="ltr" className={`${td} text-right font-bold`}>{fmtNum(r.gram, frac)}</td>
                   {altRate ? (
-                    <td dir="ltr" className={`${td} text-end font-bold`}>{fmtNum((r.gram / rate) * altRate, 2)}</td>
+                    <td dir="ltr" className={`${td} text-right font-bold`}>{fmtNum((r.gram / rate) * altRate, 2)}</td>
                   ) : null}
-                  <td dir="ltr" className={`${td} ${wide} text-end text-[var(--color-up)]`}>{fmtNum(r.bid, frac)}</td>
-                  <td dir="ltr" className={`${td} ${wide} text-end text-[var(--color-down)]`}>{fmtNum(r.ask, frac)}</td>
-                  <td dir="ltr" className={`${td} ${ozCls} text-end`}>{fmtNum(r.oz, frac)}</td>
-                  {showTola ? <td dir="ltr" className={`${td} text-end`}>{fmtNum(r.tola, frac)}</td> : null}
-                  <td dir="ltr" className={`${td} ${wide} text-end`}>{fmtNum(r.kg, 0)}</td>
+                  <td dir="ltr" className={`${td} ${wide} text-right text-[var(--color-up)]`}>{fmtNum(r.bid, frac)}</td>
+                  <td dir="ltr" className={`${td} ${wide} text-right text-[var(--color-down)]`}>{fmtNum(r.ask, frac)}</td>
+                  <td dir="ltr" className={`${td} ${ozCls} text-right`}>{fmtNum(r.oz, frac)}</td>
+                  {showTola ? <td dir="ltr" className={`${td} text-right`}>{fmtNum(r.tola, frac)}</td> : null}
+                  <td dir="ltr" className={`${td} ${wide} text-right`}>{fmtNum(r.kg, 0)}</td>
                 </tr>
               );
             })}

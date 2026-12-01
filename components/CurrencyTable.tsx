@@ -70,11 +70,11 @@ export function CurrencyTable({
             <tr>
               <th scope="col" className={`${th} text-start`}>{tableText(locale, "currency")}</th>
               {COLS.map((k) => (
-                <th key={k} scope="col" className={`${th} ${phoneHidden(k)} text-end`}>
+                <th key={k} scope="col" className={`${th} ${phoneHidden(k)} text-right`}>
                   {karatLabel(locale, k)}
                 </th>
               ))}
-              <th scope="col" className={`${th} hidden text-end md:table-cell`}>{tableText(locale, "oz24k")}</th>
+              <th scope="col" className={`${th} hidden text-right md:table-cell`}>{tableText(locale, "oz24k")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--color-border)]">
@@ -102,11 +102,11 @@ export function CurrencyTable({
                     )}
                   </th>
                   {COLS.map((k) => (
-                    <td key={k} dir="ltr" className={`num px-3 py-2 text-end text-sm text-[var(--color-text)] ${phoneHidden(k)}`}>
+                    <td key={k} dir="ltr" className={`num px-3 py-2 text-right text-sm text-[var(--color-text)] ${phoneHidden(k)}`}>
                       {fmtNum(gramUsd(spot, k) * rate, frac)}
                     </td>
                   ))}
-                  <td dir="ltr" className="num hidden px-3 py-2 text-end text-sm text-[var(--color-text-muted)] md:table-cell">
+                  <td dir="ltr" className="num hidden px-3 py-2 text-right text-sm text-[var(--color-text-muted)] md:table-cell">
                     {fmtNum(gramUsd(spot, "24k") * rate * OZ_G, 0)}
                   </td>
                 </tr>

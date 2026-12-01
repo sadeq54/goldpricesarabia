@@ -106,12 +106,12 @@ export function RecentPricesTable({
                 <th
                   key={k.key}
                   scope="col"
-                  className={`${th} text-end ${k.key === kDef.key ? "" : "hidden md:table-cell"}`}
+                  className={`${th} text-right ${k.key === kDef.key ? "" : "hidden md:table-cell"}`}
                 >
                   {karatLabel(locale, k.label)}
                 </th>
               ))}
-              <th scope="col" className={`${th} text-end`}>
+              <th scope="col" className={`${th} text-right`}>
                 {changeHeader(locale, kDef.label)}
               </th>
             </tr>
@@ -132,14 +132,14 @@ export function RecentPricesTable({
                     <td
                       key={cols[i].key}
                       dir="ltr"
-                      className={`${td} text-end ${cols[i].key === kDef.key ? "font-bold text-[var(--color-text)]" : "hidden text-[var(--color-text-muted)] md:table-cell"}`}
+                      className={`${td} text-right ${cols[i].key === kDef.key ? "font-bold text-[var(--color-text)]" : "hidden text-[var(--color-text-muted)] md:table-cell"}`}
                     >
                       {fmtNum(v, frac)}
                     </td>
                   ))}
                   <td
                     dir="ltr"
-                    className={`${td} text-end font-semibold`}
+                    className={`${td} text-right font-semibold`}
                     style={{ color: up ? "var(--color-up)" : "var(--color-down)" }}
                   >
                     {r.change === null
