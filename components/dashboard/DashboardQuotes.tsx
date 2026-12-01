@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 
 import { Flag } from "@/components/Flag";
 import { LuxurySelect } from "@/components/LuxurySelect";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import {
   DASH_KARATS,
   KARAT_PURITY,
@@ -51,6 +51,7 @@ export function DashboardQuotes({
   initialKarat,
   updated,
   geo,
+  currencyPages,
 }: {
   locale: string;
   /** Localised currency names, resolved on the server so SSR and hydration match. */
@@ -66,6 +67,9 @@ export function DashboardQuotes({
   updated: string;
   /** Only on pages that open in dollars. */
   geo?: GeoSuggest;
+  /** Country pages: currency → that country's page. Picking another country's
+   *  currency opens its page, so title, flag, table and price always match. */
+  currencyPages?: Record<string, string>;
 }) {
   const [currency, setCurrency] = useState(initialCurrency);
   const [unit, setUnit] = useState<UnitId>(initialUnit);
@@ -109,7 +113,13 @@ export function DashboardQuotes({
     if (synced) document.documentElement.removeAttribute("data-geo");
   }, [synced]);
 
+  const router = useRouter();
   const chooseCurrency = (c: string) => {
+    const page = currencyPages?.[c];
+    if (page && c !== initialCurrency) {
+      router.push(page as never);
+      return;
+    }
     setCurrency(c);
     try {
       localStorage.setItem(SAVED_KEY, c);

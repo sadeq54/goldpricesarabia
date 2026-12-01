@@ -227,6 +227,7 @@ export default async function CountryKaratPage({
             <PriceDashboard
               locale={locale}
               gold={spot}
+              countryMode
               currency={country.currency}
               unit="g"
               karat={karat}

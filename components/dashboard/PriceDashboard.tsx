@@ -80,10 +80,13 @@ export async function PriceDashboard({
   sideLinks = [],
   sideMore,
   gold,
+  countryMode = false,
 }: {
   locale: string;
   /** The gold quote the page's own tables use, so the dashboard shows the same number. */
   gold?: GoldApiResponse | null;
+  /** Country page: other countries' currencies open those countries' pages. */
+  countryMode?: boolean;
   currency?: string;
   unit?: UnitId;
   karat?: string;
@@ -177,6 +180,15 @@ export async function PriceDashboard({
       });
     }
     previews.push(...byKey.values());
+  }
+  let currencyPages: Record<string, string> | undefined;
+  if (countryMode) {
+    currencyPages = {};
+    for (const c of COUNTRIES) {
+      // Dollars stay a conversion: people check a local price in USD; they don't mean the US page.
+      if (c.currency === "USD" || currencyPages[c.currency] || !hasCountryPage(locale, c.slug)) continue;
+      currencyPages[c.currency] = countryKaratHref(locale, c.slug, karat);
+    }
   }
   const tzToKey: Record<string, string> = {};
   for (const pv of previews) for (const tz of pv.tzs) tzToKey[tz] = pv.key;
@@ -274,6 +286,7 @@ export async function PriceDashboard({
           initialKarat={karat}
           updated={updated}
           geo={geo}
+          currencyPages={currencyPages}
         />
         {afterQuotes}
         <div className="grid gap-4 sm:grid-cols-2">
