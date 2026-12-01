@@ -81,12 +81,15 @@ export async function PriceDashboard({
   sideMore,
   gold,
   countryMode = false,
+  pageCountry,
 }: {
   locale: string;
   /** The gold quote the page's own tables use, so the dashboard shows the same number. */
   gold?: GoldApiResponse | null;
   /** Country page: other countries' currencies open those countries' pages. */
   countryMode?: boolean;
+  /** Country page slug (with countryMode). */
+  pageCountry?: string;
   currency?: string;
   unit?: UnitId;
   karat?: string;
@@ -181,14 +184,18 @@ export async function PriceDashboard({
     }
     previews.push(...byKey.values());
   }
-  let currencyPages: Record<string, string> | undefined;
-  if (countryMode) {
-    currencyPages = {};
+  // Country pages: any currency converts in place (expats check the local price in
+  // their home currency); the quote then says whose price it is, links to the
+  // currency's own country page and offers the way back.
+  let countryContext: { name: string; currency: string; others: Record<string, { href: string; name: string }> } | undefined;
+  if (countryMode && pageCountry) {
+    const others: Record<string, { href: string; name: string }> = {};
     for (const c of COUNTRIES) {
-      // Dollars stay a conversion: people check a local price in USD; they don't mean the US page.
-      if (c.currency === "USD" || currencyPages[c.currency] || !hasCountryPage(locale, c.slug)) continue;
-      currencyPages[c.currency] = countryKaratHref(locale, c.slug, karat);
+      if (c.currency === currency || others[c.currency] || c.slug === pageCountry || !hasCountryPage(locale, c.slug)) continue;
+      others[c.currency] = { href: countryKaratHref(locale, c.slug, karat), name: countryName(c, locale) };
     }
+    const own = COUNTRY_BY_SLUG[pageCountry];
+    countryContext = { name: own ? countryName(own, locale) : pageCountry, currency, others };
   }
   const tzToKey: Record<string, string> = {};
   for (const pv of previews) for (const tz of pv.tzs) tzToKey[tz] = pv.key;
@@ -286,7 +293,7 @@ export async function PriceDashboard({
           initialKarat={karat}
           updated={updated}
           geo={geo}
-          currencyPages={currencyPages}
+          countryContext={countryContext}
         />
         {afterQuotes}
         <div className="grid gap-4 sm:grid-cols-2">
@@ -343,8 +350,8 @@ export async function PriceDashboard({
             {sideTitle ? <h2 className={sideHead}>{sideTitle}</h2> : null}
             <ul className="columns-2 gap-4 text-[14px]">
               {sideLinks.map((l) => (
-                <li key={l.href} className="py-0.5">
-                  <Link href={l.href as never} className="text-[var(--color-gold)] hover:underline">
+                <li key={l.href}>
+                  <Link href={l.href as never} className="inline-flex min-h-9 items-center text-[var(--color-gold)] hover:underline">
                     {l.label}
                   </Link>
                 </li>

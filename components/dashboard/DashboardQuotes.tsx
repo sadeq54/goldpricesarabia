@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 
 import { Flag } from "@/components/Flag";
 import { LuxurySelect } from "@/components/LuxurySelect";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import {
   DASH_KARATS,
   KARAT_PURITY,
@@ -51,7 +51,7 @@ export function DashboardQuotes({
   initialKarat,
   updated,
   geo,
-  currencyPages,
+  countryContext,
 }: {
   locale: string;
   /** Localised currency names, resolved on the server so SSR and hydration match. */
@@ -67,9 +67,9 @@ export function DashboardQuotes({
   updated: string;
   /** Only on pages that open in dollars. */
   geo?: GeoSuggest;
-  /** Country pages: currency → that country's page. Picking another country's
-   *  currency opens its page, so title, flag, table and price always match. */
-  currencyPages?: Record<string, string>;
+  /** Country pages: whose price this is, its own currency, and other countries'
+   *  pages by currency (for the "shown in another currency" line). */
+  countryContext?: { name: string; currency: string; others: Record<string, { href: string; name: string }> };
 }) {
   const [currency, setCurrency] = useState(initialCurrency);
   const [unit, setUnit] = useState<UnitId>(initialUnit);
@@ -113,13 +113,7 @@ export function DashboardQuotes({
     if (synced) document.documentElement.removeAttribute("data-geo");
   }, [synced]);
 
-  const router = useRouter();
   const chooseCurrency = (c: string) => {
-    const page = currencyPages?.[c];
-    if (page && c !== initialCurrency) {
-      router.push(page as never);
-      return;
-    }
     setCurrency(c);
     try {
       localStorage.setItem(SAVED_KEY, c);
@@ -143,7 +137,7 @@ export function DashboardQuotes({
         <button
           type="button"
           onClick={() => document.getElementById(currencyMenuId)?.click()}
-          className="flex items-center gap-2 text-start text-[13px] text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
+          className="flex min-h-9 items-center gap-2 text-start text-[13px] text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
           aria-label={pick(locale, { en: "Change currency", ar: "تغيير العملة", tr: "Para birimini değiştir", hi: "मुद्रा बदलें" })}
         >
           {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} size={16} /> : null}
@@ -194,6 +188,40 @@ export function DashboardQuotes({
           </div>
         </div>
 
+        {countryContext && currency !== countryContext.currency ? (
+          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+            <span className="text-[var(--color-text-muted)]">
+              {pick(locale, {
+                en: `Gold price in ${countryContext.name}, shown in ${name}`,
+                ar: `سعر الذهب في ${countryContext.name} محوّلًا إلى ${name}`,
+                tr: `${countryContext.name} altın fiyatı, ${name} cinsinden`,
+                hi: `${countryContext.name} में सोने का भाव, ${name} में`,
+              })}
+            </span>
+            <button
+              type="button"
+              onClick={() => chooseCurrency(countryContext.currency)}
+              className="min-h-8 font-medium text-[var(--color-gold)] hover:underline"
+            >
+              {pick(locale, {
+                en: `Back to ${currencyNames[countryContext.currency] ?? countryContext.currency}`,
+                ar: `العودة إلى ${currencyNames[countryContext.currency] ?? countryContext.currency}`,
+                tr: `${currencyNames[countryContext.currency] ?? countryContext.currency} ile göster`,
+                hi: `${currencyNames[countryContext.currency] ?? countryContext.currency} पर लौटें`,
+              })}
+            </button>
+            {countryContext.others[currency] ? (
+              <Link href={countryContext.others[currency].href as never} className="min-h-8 font-medium text-[var(--color-gold)] hover:underline">
+                {pick(locale, {
+                  en: `${countryContext.others[currency].name} page ›`,
+                  ar: `صفحة ${countryContext.others[currency].name} ‹`,
+                  tr: `${countryContext.others[currency].name} sayfası ›`,
+                  hi: `${countryContext.others[currency].name} पेज ›`,
+                })}
+              </Link>
+            ) : null}
+          </p>
+        ) : null}
         {here ? (
           <p className="mt-3 text-[14px]">
             <Link href={here.href as never} className="font-medium text-[var(--color-gold)] hover:underline">

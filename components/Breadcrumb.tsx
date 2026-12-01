@@ -48,7 +48,7 @@ export function Breadcrumb({ items, locale }: { items: Crumb[]; locale: string }
               ) : (
                 <Link
                   href={item.href as never}
-                  className="hover:text-[var(--color-gold)]"
+                  className="inline-flex min-h-8 items-center hover:text-[var(--color-gold)]"
                 >
                   {item.name}
                 </Link>

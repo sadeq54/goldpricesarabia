@@ -233,7 +233,7 @@ async function YearTable({ locale }: { locale: string }) {
   }
   const allTimeHigh = rows.reduce((m, r) => (r.high > m.high ? r : m), rows[0]);
   const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
-  const td = "num px-3 py-2.5 text-end font-mono text-sm";
+  const td = "num px-3 py-2.5 text-right font-mono text-sm";
 
   const dataset = {
     "@context": "https://schema.org",
@@ -269,11 +269,11 @@ async function YearTable({ locale }: { locale: string }) {
           <thead className="border-b border-[var(--color-border)]">
             <tr>
               <th scope="col" className={`${th} text-start`}>{t.th.year}</th>
-              <th scope="col" className={`${th} text-end`}>{t.th.open}</th>
-              <th scope="col" className={`${th} text-end`}>{t.th.close}</th>
-              <th scope="col" className={`${th} text-end`}>{t.th.high}</th>
-              <th scope="col" className={`${th} text-end`}>{t.th.low}</th>
-              <th scope="col" className={`${th} text-end`}>{t.th.change}</th>
+              <th scope="col" className={`${th} text-right`}>{t.th.open}</th>
+              <th scope="col" className={`${th} text-right`}>{t.th.close}</th>
+              <th scope="col" className={`${th} text-right`}>{t.th.high}</th>
+              <th scope="col" className={`${th} text-right`}>{t.th.low}</th>
+              <th scope="col" className={`${th} text-right`}>{t.th.change}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--color-border)]">

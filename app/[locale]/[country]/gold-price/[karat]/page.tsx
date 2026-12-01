@@ -228,6 +228,7 @@ export default async function CountryKaratPage({
               locale={locale}
               gold={spot}
               countryMode
+              pageCountry={slug}
               currency={country.currency}
               unit="g"
               karat={karat}

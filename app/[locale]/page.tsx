@@ -124,9 +124,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <Suspense fallback={null}>
-        <MetaSection mPromise={metalsPromise} fxPromise={fxPromise} />
-      </Suspense>
+      <MetaSection mPromise={metalsPromise} fxPromise={fxPromise} />
       <Header />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

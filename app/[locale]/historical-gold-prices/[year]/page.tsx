@@ -340,7 +340,7 @@ async function MonthlyTable({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--color-border)] text-left">
-              <th className="py-2 text-[12px] font-medium text-[var(--color-text-dim)]">
+              <th className="py-2 text-start text-[12px] font-medium text-[var(--color-text-dim)]">
                 {headers.month}
               </th>
               <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
