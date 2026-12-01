@@ -28,6 +28,17 @@ export type GeoSuggest = Record<string, { href: string; label: string; currency:
 
 const SAVED_KEY = "ga.currency";
 
+/** Which choices people make (GTM dataLayer for GA4, Clarity custom event). */
+function track(event: string, value: string) {
+  try {
+    const w = window as unknown as { dataLayer?: unknown[]; clarity?: (...a: unknown[]) => void };
+    w.dataLayer?.push({ event, choice: value });
+    w.clarity?.("event", event);
+  } catch {
+    /* analytics blocked: nothing to do */
+  }
+}
+
 /**
  * The two quotes at the top of the dashboard: gold with one-tap karat and unit
  * choices and a currency menu, plus a second metal in the same currency and
@@ -115,6 +126,7 @@ export function DashboardQuotes({
 
   const chooseCurrency = (c: string) => {
     setCurrency(c);
+    track("currency_change", c);
     try {
       localStorage.setItem(SAVED_KEY, c);
     } catch {
@@ -157,19 +169,63 @@ export function DashboardQuotes({
           </p>
         ) : null}
 
+        {countryContext && currency !== countryContext.currency ? (
+          <div role="note" className="mt-3 border-s-2 border-[var(--color-gold)] bg-[var(--color-bg-card)] px-3 py-2.5 text-[13.5px] leading-6">
+            <p className="text-[var(--color-text)]">
+              {pick(locale, {
+                en: `Shown in ${name}. Local currency in ${countryContext.name}: ${currencyNames[countryContext.currency] ?? countryContext.currency}.`,
+                ar: `العملة المعروضة: ${name}. العملة المحلية في ${countryContext.name}: ${currencyNames[countryContext.currency] ?? countryContext.currency}.`,
+                tr: `Gösterilen para birimi: ${name}. Yerel para birimi (${countryContext.name}): ${currencyNames[countryContext.currency] ?? countryContext.currency}.`,
+                hi: `दिखाई गई मुद्रा: ${name}। स्थानीय मुद्रा (${countryContext.name}): ${currencyNames[countryContext.currency] ?? countryContext.currency}।`,
+              })}
+            </p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <button
+                type="button"
+                onClick={() => chooseCurrency(countryContext.currency)}
+                className="inline-flex min-h-9 items-center gap-2 border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 font-medium text-[var(--color-text)] hover:border-[var(--color-gold)]"
+              >
+                {currencyFlags[countryContext.currency] ? <Flag cc={currencyFlags[countryContext.currency]} size={16} /> : null}
+                {pick(locale, {
+                  en: "Show in local currency",
+                  ar: "عرض بالعملة المحلية",
+                  tr: "Yerel para birimiyle göster",
+                  hi: "स्थानीय मुद्रा में दिखाएँ",
+                })}
+              </button>
+              {countryContext.others[currency] ? (
+                <Link href={countryContext.others[currency].href as never} className="inline-flex min-h-9 items-center font-medium text-[var(--color-gold)] hover:underline">
+                  {pick(locale, {
+                    en: `Gold price in ${countryContext.others[currency].name} ›`,
+                    ar: `سعر الذهب في ${countryContext.others[currency].name} ‹`,
+                    tr: `${countryContext.others[currency].name} altın fiyatı ›`,
+                    hi: `${countryContext.others[currency].name} में सोने का भाव ›`,
+                  })}
+                </Link>
+              ) : null}
+            </p>
+          </div>
+        ) : null}
+
         <div className="mt-3 space-y-2">
           <Choice
             label={pick(locale, { en: "Karat", ar: "العيار", tr: "Ayar", hi: "कैरेट" })}
             options={DASH_KARATS.map((k) => ({ value: k, label: k.replace("k", "") }))}
             value={karat}
-            onChange={setKarat}
+            onChange={(v) => {
+              setKarat(v);
+              track("karat_change", v);
+            }}
             numeric
           />
           <Choice
             label={pick(locale, { en: "Unit", ar: "الوحدة", tr: "Birim", hi: "इकाई" })}
             options={units.map((u) => ({ value: u, label: unitLabel(locale, u) }))}
             value={unit}
-            onChange={(v) => setUnit(v as UnitId)}
+            onChange={(v) => {
+              setUnit(v as UnitId);
+              track("unit_change", v);
+            }}
           />
           <div className="flex items-center gap-3">
             <span className="w-14 shrink-0 text-[12.5px] text-[var(--color-text-dim)]">
@@ -188,40 +244,6 @@ export function DashboardQuotes({
           </div>
         </div>
 
-        {countryContext && currency !== countryContext.currency ? (
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
-            <span className="text-[var(--color-text-muted)]">
-              {pick(locale, {
-                en: `Gold price in ${countryContext.name}, shown in ${name}`,
-                ar: `سعر الذهب في ${countryContext.name} محوّلًا إلى ${name}`,
-                tr: `${countryContext.name} altın fiyatı, ${name} cinsinden`,
-                hi: `${countryContext.name} में सोने का भाव, ${name} में`,
-              })}
-            </span>
-            <button
-              type="button"
-              onClick={() => chooseCurrency(countryContext.currency)}
-              className="min-h-8 font-medium text-[var(--color-gold)] hover:underline"
-            >
-              {pick(locale, {
-                en: `Back to ${currencyNames[countryContext.currency] ?? countryContext.currency}`,
-                ar: `العودة إلى ${currencyNames[countryContext.currency] ?? countryContext.currency}`,
-                tr: `${currencyNames[countryContext.currency] ?? countryContext.currency} ile göster`,
-                hi: `${currencyNames[countryContext.currency] ?? countryContext.currency} पर लौटें`,
-              })}
-            </button>
-            {countryContext.others[currency] ? (
-              <Link href={countryContext.others[currency].href as never} className="min-h-8 font-medium text-[var(--color-gold)] hover:underline">
-                {pick(locale, {
-                  en: `${countryContext.others[currency].name} page ›`,
-                  ar: `صفحة ${countryContext.others[currency].name} ‹`,
-                  tr: `${countryContext.others[currency].name} sayfası ›`,
-                  hi: `${countryContext.others[currency].name} पेज ›`,
-                })}
-              </Link>
-            ) : null}
-          </p>
-        ) : null}
         {here ? (
           <p className="mt-3 text-[14px]">
             <Link href={here.href as never} className="font-medium text-[var(--color-gold)] hover:underline">
@@ -254,7 +276,10 @@ export function DashboardQuotes({
             label={pick(locale, { en: "Metal", ar: "المعدن", tr: "Metal", hi: "धातु" })}
             options={(["XAG", "XPT", "XPD"] as MetalId[]).map((m) => ({ value: m, label: metalLabel(locale, m) }))}
             value={metal}
-            onChange={(v) => setMetal(v as MetalId)}
+            onChange={(v) => {
+              setMetal(v as MetalId);
+              track("metal_change", v);
+            }}
           />
         </div>
       </div>

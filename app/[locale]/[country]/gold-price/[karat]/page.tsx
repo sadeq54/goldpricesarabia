@@ -101,7 +101,7 @@ export async function generateMetadata({
     description: priceDescription(seo),
     alternates: buildAlternates(locale, `/${slug}/gold-price/${karat}`),
     openGraph: buildOpenGraph(locale, `/${slug}/gold-price/${karat}`),
-  });
+  }, { defaultImage: false });
 }
 
 /**

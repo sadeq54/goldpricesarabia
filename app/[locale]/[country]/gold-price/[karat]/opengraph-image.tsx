@@ -9,7 +9,10 @@ import { currencyName, dateLabel, fmtNum, gramUsd, karatDef, spotDate } from "@/
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Gold price today by country";
+
+// One static alt for every locale (generateImageMetadata broke the build's
+// page-data collection): Arabic first, the site's main language, then English.
+export const alt = "سعر الذهب اليوم للجرام · Gold price today per gram";
 
 // Font bytes come from lib/og-font.ts (fs read, traced into the bundle).
 

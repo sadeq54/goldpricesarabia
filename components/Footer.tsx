@@ -62,7 +62,7 @@ const EDITORIAL: Array<{ href: string; label: LocaleText }> = [
 
 const COLUMN_TITLE = "mb-3 text-xs font-bold uppercase tracking-wider text-[var(--color-gold)]";
 const COLUMN_LINK =
-  "block py-0.5 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-gold)] hover:underline";
+  "block py-1.5 md:py-0.5 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-gold)] hover:underline";
 
 const LEARN: LocaleText = {
   en: "History & research",
@@ -147,7 +147,7 @@ export async function Footer() {
                 );
               })}
               <li>
-                <Link href="/gold-price" className="block py-0.5 text-sm font-semibold text-[var(--color-gold)] hover:underline">
+                <Link href="/gold-price" className="block py-1.5 md:py-0.5 text-sm font-semibold text-[var(--color-gold)] hover:underline">
                   {pick(locale, BY_COUNTRY)}
                 </Link>
               </li>

@@ -67,7 +67,7 @@ export async function generateMetadata({
     description: priceDescription(seo),
     alternates: buildAlternates(locale, `/gold-price/${karat}`),
     openGraph: buildOpenGraph(locale, `/gold-price/${karat}`),
-  });
+  }, { defaultImage: false });
 }
 
 async function PriceTableSection({

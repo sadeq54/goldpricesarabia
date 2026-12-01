@@ -12,7 +12,7 @@ import { pick } from "@/lib/i18n-text";
 import type { HistoricalPoint, MetalHistory } from "@/lib/history";
 import { pointsForYear, yearStats, type YearStats } from "@/lib/year-stats";
 import { faqPageSchema } from "@/lib/schemas";
-import { withSocial, buildAlternates, buildOpenGraph, SITE_URL } from "@/lib/metadata";
+import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 import {
   monthName,
@@ -77,42 +77,43 @@ export default async function HistoricalPage({
   // Recent years come from the 5y feed; older years from the full series (GC=F since 2000).
   const histPromise = getCachedAllHistory(yearNum >= CURRENT_YEAR - 4 ? "5y" : "max");
 
+  // In the page's language, and only what the page really offers: monthly
+  // open/high/low/close in USD per ounce, built from COMEX daily closes.
+  const pageUrl = `${SITE_URL}${canonicalPath(locale, `/historical-gold-prices/${year}`)}`;
   const datasetSchema = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    "@id": `${SITE_URL}/historical-gold-prices/${year}#dataset`,
-    name: `Historical Gold Price ${year} — Daily OHLC`,
-    description: `Daily open / high / low / close gold price (XAU/USD) data for ${year}, sourced from COMEX gold futures (GC=F) and LBMA spot equivalents. Aggregated by Gold Prices Arabia.`,
-    url: `${SITE_URL}/historical-gold-prices/${year}`,
+    "@id": `${pageUrl}#dataset`,
+    inLanguage: locale,
+    name: pick(locale, {
+      en: `Gold price history ${year}: monthly open, high, low and close`,
+      ar: `أسعار الذهب في ${year}: الافتتاح والأعلى والأدنى والإغلاق لكل شهر`,
+      tr: `${year} altın fiyatı geçmişi: aylık açılış, en yüksek, en düşük ve kapanış`,
+      hi: `${year} सोने के भाव का इतिहास: हर महीने का शुरुआती, उच्चतम, न्यूनतम और समापन भाव`,
+    }),
+    description: pick(locale, {
+      en: `Monthly gold prices for ${year} in US dollars per troy ounce, built from the daily closes of COMEX gold futures (GC=F).`,
+      ar: `أسعار الذهب الشهرية لعام ${year} بالدولار الأمريكي للأونصة، محسوبة من أسعار الإغلاق اليومية لعقود الذهب الآجلة في بورصة كومكس (GC=F).`,
+      tr: `${year} yılı aylık altın fiyatları, ons başına ABD doları cinsinden; COMEX altın vadeli işlemlerinin (GC=F) günlük kapanışlarından hesaplandı.`,
+      hi: `${year} के मासिक सोने के भाव, अमेरिकी डॉलर प्रति ट्रॉय औंस में, COMEX गोल्ड फ्यूचर्स (GC=F) के दैनिक समापन भावों से निकाले गए।`,
+    }),
+    url: pageUrl,
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
-    keywords: [
-      "gold price history",
-      "gold OHLC",
-      "XAU/USD historical",
-      `gold price ${year}`,
-      "COMEX gold futures",
-      "LBMA spot gold",
-    ],
     temporalCoverage: `${year}-01-01/${year}-12-31`,
-    variableMeasured: [
-      { "@type": "PropertyValue", name: "Open", unitText: "USD per troy ounce" },
-      { "@type": "PropertyValue", name: "High", unitText: "USD per troy ounce" },
-      { "@type": "PropertyValue", name: "Low", unitText: "USD per troy ounce" },
-      { "@type": "PropertyValue", name: "Close", unitText: "USD per troy ounce" },
-      { "@type": "PropertyValue", name: "Volume", unitText: "contracts" },
-    ],
-    measurementTechnique:
-      "COMEX gold futures (GC=F) daily settlement; cross-verified against LBMA AM/PM fix.",
+    variableMeasured: (["open", "high", "low", "close"] as const).map((k) => ({
+      "@type": "PropertyValue",
+      name: pick(locale, {
+        en: { open: "Open", high: "High", low: "Low", close: "Close" }[k],
+        ar: { open: "الافتتاح", high: "الأعلى", low: "الأدنى", close: "الإغلاق" }[k],
+        tr: { open: "Açılış", high: "En yüksek", low: "En düşük", close: "Kapanış" }[k],
+        hi: { open: "शुरुआती", high: "उच्चतम", low: "न्यूनतम", close: "समापन" }[k],
+      }),
+      unitText: "USD/oz",
+    })),
+    measurementTechnique: "COMEX GC=F daily close",
     creator: { "@id": `${SITE_URL}/#org` },
     publisher: { "@id": `${SITE_URL}/#org` },
-    distribution: [
-      {
-        "@type": "DataDownload",
-        encodingFormat: "application/json",
-        contentUrl: `${SITE_URL}/api/spot?symbol=XAU&year=${year}`,
-      },
-    ],
   };
 
   return (

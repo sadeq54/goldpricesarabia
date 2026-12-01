@@ -31,7 +31,7 @@ export function HeaderNav({ links, karats, label, karatWord }: { links: NavLink[
       })}
       <span aria-hidden className="h-4 w-px bg-[var(--color-border-strong)]" />
       {karatWord ? <span className="text-[13px] text-[var(--color-text-dim)]">{karatWord}</span> : null}
-      <span dir="ltr" className="flex items-center gap-3">
+      <span className="flex items-center gap-3">
         {karats.map((k) => {
           const active = karatActive?.href === k.href;
           return (

@@ -189,26 +189,39 @@ export async function PriceDashboard({
   // currency's own country page and offers the way back.
   let countryContext: { name: string; currency: string; others: Record<string, { href: string; name: string }> } | undefined;
   if (countryMode && pageCountry) {
+    // Only currencies that belong to one country get a "that country's page" link:
+    // the dollar and the euro (and the CFA francs) are no single country's price.
+    const users = new Map<string, typeof COUNTRIES>();
+    for (const c of COUNTRIES) users.set(c.currency, [...(users.get(c.currency) ?? []), c]);
     const others: Record<string, { href: string; name: string }> = {};
-    for (const c of COUNTRIES) {
-      if (c.currency === currency || others[c.currency] || c.slug === pageCountry || !hasCountryPage(locale, c.slug)) continue;
-      others[c.currency] = { href: countryKaratHref(locale, c.slug, karat), name: countryName(c, locale) };
+    for (const [cur, list] of users) {
+      const c = list[0];
+      if (cur === currency || cur === "USD" || list.length !== 1 || !hasCountryPage(locale, c.slug)) continue;
+      others[cur] = { href: countryKaratHref(locale, c.slug, karat), name: countryName(c, locale) };
     }
     const own = COUNTRY_BY_SLUG[pageCountry];
     countryContext = { name: own ? countryName(own, locale) : pageCountry, currency, others };
   }
   const tzToKey: Record<string, string> = {};
   for (const pv of previews) for (const tz of pv.tzs) tzToKey[tz] = pv.key;
+  // One clock per page: the country's own time on country pages, otherwise the
+  // readers' usual one (Mecca for Arabic and English, Türkiye, India).
+  const ownTz = pageCountry ? Object.keys(TZ_COUNTRY).find((z) => TZ_COUNTRY[z] === pageCountry) : undefined;
+  const ownName = pageCountry && COUNTRY_BY_SLUG[pageCountry] ? countryName(COUNTRY_BY_SLUG[pageCountry], locale) : "";
+  const clockTz = ownTz ?? pick(locale, { en: "Asia/Riyadh", ar: "Asia/Riyadh", tr: "Europe/Istanbul", hi: "Asia/Kolkata" });
+  const clockName = ownTz
+    ? pick(locale, { en: `${ownName} time`, ar: `بتوقيت ${ownName}`, tr: `${ownName} saati`, hi: `${ownName} समय` })
+    : pick(locale, { en: "Mecca time", ar: "بتوقيت مكة المكرمة", tr: "Türkiye saati", hi: "भारतीय समय" });
   const ts = spot ? new Date(spot.timestamp * 1000) : null;
   const time = ts
-    ? new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Riyadh" }).format(ts)
+    ? new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: clockTz }).format(ts)
     : "";
   const updated = ts
     ? pick(locale, {
-        en: `Updated ${time} Mecca time · Swissquote spot`,
-        ar: `آخر تحديث ${time} بتوقيت مكة المكرمة · سعر Swissquote الفوري`,
-        tr: `Güncelleme ${time} Mekke saati · Swissquote spot`,
-        hi: `अपडेट ${time} मक्का समय · Swissquote स्पॉट`,
+        en: `Updated ${time} ${clockName} · Swissquote spot`,
+        ar: `آخر تحديث ${time} ${clockName} · سعر Swissquote الفوري`,
+        tr: `Güncelleme ${time} ${clockName} · Swissquote spot`,
+        hi: `अपडेट ${time} ${clockName} · Swissquote स्पॉट`,
       })
     : "";
 
@@ -219,7 +232,7 @@ export async function PriceDashboard({
     return spot && last ? vals.map((v) => (v * spot.price) / last) : vals;
   };
   const dateFmt = new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" });
-  const hourFmt = new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Riyadh" });
+  const hourFmt = new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: clockTz });
   let todayVals: number[];
   let todayX: string[];
   let todayTitle: string;

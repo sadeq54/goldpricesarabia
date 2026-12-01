@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n-text";
 import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
 
+import { isoDayLabel } from "@/lib/seo";
 export async function generateMetadata({
   params,
 }: {
@@ -43,7 +44,7 @@ export default async function AboutPage({
               {t("aboutH1")}
             </h1>
             <p className="mt-2 text-xs text-[var(--color-text-dim)]">
-              {t("lastUpdated")}: <time dateTime={now}>{now}</time>
+              {t("lastUpdated")}: <time dateTime={now}>{isoDayLabel(locale, now)}</time>
             </p>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-text)]">
               {t("aboutIntro")}

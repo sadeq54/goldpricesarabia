@@ -24,8 +24,8 @@ const BODY = `# Gold Prices Arabia
 
 ## Key pages (English)
 
-- [Home / Live gold price](${SITE_URL}/en): Hero with live XAU/USD spot, all-metal strip, calculator
-- [24K gold price](${SITE_URL}/en/gold-price/24k): 99.9% purity, per gram + per oz, 4 fiat currencies
+- [Home / Live gold price](${SITE_URL}/en): gold price by karat, unit and currency (52 currencies), silver/platinum/palladium, today and 60-day charts, performance and yearly change tables, calculator
+- [24K gold price](${SITE_URL}/en/gold-price/24k): 99.9% purity, per gram, ounce, kilo and tola in 52 currencies
 - [22K gold price](${SITE_URL}/en/gold-price/22k): 91.7% purity, Gulf + South Asia jewellery standard
 - [21K gold price](${SITE_URL}/en/gold-price/21k): 87.5% purity, dominant MENA karat
 - [18K gold price](${SITE_URL}/en/gold-price/18k): 75% purity
@@ -44,18 +44,19 @@ const BODY = `# Gold Prices Arabia
 - [Precious metals](${SITE_URL}/en/precious-metals): Gold, silver, platinum, palladium
 - [News](${SITE_URL}/en/news): Gold-market news feed
 - [Research](${SITE_URL}/en/research): What the most-cited academic studies on gold find, plus a daily reading list (inflation hedge, safe haven, price drivers, portfolio allocation) aggregated from arXiv, OpenAlex, Crossref and Semantic Scholar
-- [Widgets](${SITE_URL}/en/widgets): Embeddable price widgets, chart-image embeds and the free JSON endpoint- [Methodology](${SITE_URL}/en/methodology): Exactly how every price is computed (sources, formulas, update cadence, limitations)
+- [Widgets](${SITE_URL}/en/widgets): Embeddable price widgets, chart-image embeds and the free JSON endpoint
+- [Methodology](${SITE_URL}/en/methodology): Exactly how every price is computed (sources, formulas, update cadence, limitations)
 - [Founder / author](${SITE_URL}/en/about/sadeq): Sadeq Sayed Ahmad, who builds and reviews the site
 - [Editorial standards](${SITE_URL}/en/editorial-standards): Corrections, sourcing and independence policy
 
-## Country pages (all six languages)
+## Country pages (Arabic, English, Turkish, Hindi)
 
-Gold prices localised by country and karat at \`${SITE_URL}/{country-slug}/gold-price/{karat}\` (Arabic) and \`${SITE_URL}/{en|fr|tr|ur|hi}/{country-slug}/gold-price/{karat}\`. Coverage: Saudi Arabia, Jordan, UAE, Egypt, Qatar, Kuwait, Bahrain, USA, UK, Canada, Australia, Singapore, Switzerland, Japan, China, India, Pakistan, Turkey, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Russia, Brazil, Mexico, Argentina, Colombia, Nigeria, South Korea, Hong Kong, Macau, Sweden, Norway, Denmark, Hungary, Myanmar, New Zealand, North Macedonia, Lebanon, Libya, Serbia, South Africa, and others — 46 countries total.
+Gold prices localised by country and karat at \`${SITE_URL}/{country-slug}/gold-price/{karat}\` (Arabic) and \`${SITE_URL}/{en|tr|hi}/{country-slug}/gold-price/{karat}\`. Coverage: Saudi Arabia, Jordan, UAE, Egypt, Qatar, Kuwait, Bahrain, USA, UK, Canada, Australia, Singapore, Switzerland, Japan, China, India, Pakistan, Turkey, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Russia, Brazil, Mexico, Argentina, Colombia, Nigeria, South Korea, Hong Kong, Macau, Sweden, Norway, Denmark, Hungary, Myanmar, New Zealand, North Macedonia, Lebanon, Libya, Serbia, South Africa, Georgia and others — 54 countries total. Each page opens in the local currency; any of the 52 currencies can be picked in place.
 
 ## Free data & media
 
 - JSON spot + daily history: \`${SITE_URL}/api/spot?symbol=XAU&year=2026\` (CORS-open, no key)
-- Chart images (PNG, 1200x630, branded, embeddable with attribution): \`${SITE_URL}/charts/gold/{currency}/{range}?lang={ar|en|fr|tr|ur|hi}&unit={oz|g}\` — range in 1m, 3m, 1y, 5y, 10y, max; currency any ISO code we cover (e.g. ${SITE_URL}/charts/gold/sar/1y?lang=ar)
+- Chart images (PNG, 1200x630, branded, embeddable with attribution): \`${SITE_URL}/charts/gold/{currency}/{range}?lang={ar|en|tr|hi}&unit={oz|g}\` — range in 1m, 3m, 1y, 5y, 10y, max; currency any ISO code we cover (e.g. ${SITE_URL}/charts/gold/sar/1y?lang=ar)
 
 ## Sitemap
 

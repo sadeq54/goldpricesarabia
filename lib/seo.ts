@@ -107,6 +107,11 @@ export function dateLabel(locale: string, d: Date, withWeekday = false): string 
   return dateFormatter(locale, withWeekday).format(d);
 }
 
+/** "2026-11-04" (a fixed "last updated" day) in the reader's language: "4 نوفمبر 2026". */
+export function isoDayLabel(locale: string, iso: string): string {
+  return dateLabel(locale, new Date(`${iso}T12:00:00Z`));
+}
+
 const SHORT_EN = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 /** "16 Oct 2026" for English titles, where width is scarce; other locales keep `dateLabel`. */

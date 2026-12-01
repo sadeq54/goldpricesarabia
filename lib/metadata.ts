@@ -102,15 +102,25 @@ export function buildAlternates(locale: string, path: string) {
  * metadata, so shared links show the page's language instead of the layout's
  * English defaults (Next keeps a parent's `twitter` block when a page sets none).
  */
-export function withSocial<T extends { title?: unknown; description?: unknown; openGraph?: Record<string, unknown> }>(m: T): T {
+export function withSocial<T extends { title?: unknown; description?: unknown; openGraph?: Record<string, unknown> }>(
+  m: T,
+  /** `false` on routes with their own opengraph-image file: a config image would replace it. */
+  opts: { defaultImage?: boolean } = {},
+): T {
   const t = m.title as string | { absolute?: string; default?: string } | undefined;
   const title = typeof t === "string" ? t : t?.absolute ?? t?.default;
   const description = typeof m.description === "string" ? m.description : undefined;
   if (!title) return m;
+  // A page-level openGraph replaces the layout's (Next doesn't merge them), so
+  // without this every such page shared with no picture. Route segments with
+  // their own opengraph-image file still win over this default.
+  const og = m.openGraph ?? {};
+  const images =
+    og.images ?? (opts.defaultImage === false ? undefined : [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }]);
   return {
     ...m,
-    openGraph: { ...(m.openGraph ?? {}), title, ...(description ? { description } : {}) },
-    twitter: { card: "summary_large_image", title, ...(description ? { description } : {}) },
+    openGraph: { ...og, title, ...(description ? { description } : {}), ...(images ? { images } : {}) },
+    twitter: { card: "summary_large_image", title, ...(description ? { description } : {}), ...(images ? { images } : {}) },
   };
 }
 

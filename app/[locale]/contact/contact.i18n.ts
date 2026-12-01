@@ -102,12 +102,12 @@ export const WHO_H: LocaleText = {
 };
 
 export const WHO_BODY: LocaleText = {
-  en: "The site is built and run by Sadeq Alsayed, its founder and sole editor. There is no newsroom behind this — one person reads the mail, fixes the code and issues the correction. His background, and why the site exists, are on the founder page.",
-  ar: "الموقع من بناء وإدارة صادق السيد، مؤسسه ومحرره الوحيد. لا توجد غرفة أخبار خلف هذا — شخص واحد يقرأ البريد ويصلح الكود ويصدر التصحيح. خلفيته وسبب وجود الموقع موضحان في صفحة المؤسس.",
-  fr: "Le site est conçu et géré par Sadeq Alsayed, son fondateur et unique rédacteur. Il n'y a pas de rédaction derrière : une seule personne lit le courrier, corrige le code et publie la correction. Son parcours et la raison d'être du site figurent sur la page du fondateur.",
-  tr: "Site, kurucusu ve tek editörü Sadeq Alsayed tarafından yapıldı ve yönetiliyor. Arkada bir haber merkezi yok — tek kişi postaları okur, kodu düzeltir ve düzeltmeyi yayımlar. Geçmişi ve sitenin varlık nedeni kurucu sayfasındadır.",
-  ur: "سائٹ اس کے بانی اور واحد مدیر صادق السید نے بنائی اور وہی چلاتے ہیں۔ اس کے پیچھے کوئی نیوز روم نہیں — ایک ہی شخص میل پڑھتا ہے، کوڈ ٹھیک کرتا ہے اور تصحیح جاری کرتا ہے۔ ان کا پس منظر اور سائٹ کی وجہ بانی کے صفحے پر ہے۔",
-  hi: "साइट को इसके संस्थापक और एकमात्र संपादक Sadeq Alsayed ने बनाया है और वही चलाते हैं। इसके पीछे कोई न्यूज़रूम नहीं — एक ही व्यक्ति मेल पढ़ता है, कोड ठीक करता है और सुधार जारी करता है। उनकी पृष्ठभूमि और साइट के अस्तित्व का कारण संस्थापक पेज पर है।",
+  en: "The site is built and run by Sadeq Sayed Ahmad, its founder and sole editor. There is no newsroom behind this — one person reads the mail, fixes the code and issues the correction. His background, and why the site exists, are on the founder page.",
+  ar: "الموقع من بناء وإدارة صادق سيد أحمد، مؤسسه ومحرره الوحيد. لا توجد غرفة أخبار خلف هذا — شخص واحد يقرأ البريد ويصلح الكود ويصدر التصحيح. خلفيته وسبب وجود الموقع موضحان في صفحة المؤسس.",
+  fr: "Le site est conçu et géré par Sadeq Sayed Ahmad, son fondateur et unique rédacteur. Il n'y a pas de rédaction derrière : une seule personne lit le courrier, corrige le code et publie la correction. Son parcours et la raison d'être du site figurent sur la page du fondateur.",
+  tr: "Site, kurucusu ve tek editörü Sadeq Sayed Ahmad tarafından yapıldı ve yönetiliyor. Arkada bir haber merkezi yok — tek kişi postaları okur, kodu düzeltir ve düzeltmeyi yayımlar. Geçmişi ve sitenin varlık nedeni kurucu sayfasındadır.",
+  ur: "سائٹ اس کے بانی اور واحد مدیر صادق سید احمد نے بنائی اور وہی چلاتے ہیں۔ اس کے پیچھے کوئی نیوز روم نہیں — ایک ہی شخص میل پڑھتا ہے، کوڈ ٹھیک کرتا ہے اور تصحیح جاری کرتا ہے۔ ان کا پس منظر اور سائٹ کی وجہ بانی کے صفحے پر ہے۔",
+  hi: "साइट को इसके संस्थापक और एकमात्र संपादक Sadeq Sayed Ahmad ने बनाया है और वही चलाते हैं। इसके पीछे कोई न्यूज़रूम नहीं — एक ही व्यक्ति मेल पढ़ता है, कोड ठीक करता है और सुधार जारी करता है। उनकी पृष्ठभूमि और साइट के अस्तित्व का कारण संस्थापक पेज पर है।",
 };
 
 export const NOT_H: LocaleText = {

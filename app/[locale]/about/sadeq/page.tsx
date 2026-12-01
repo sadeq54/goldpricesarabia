@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n-text";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 
+import { isoDayLabel } from "@/lib/seo";
 const LINKEDIN_URL = "https://www.linkedin.com/in/sadeq-sayed-ahmad-309101233/";
 const AUTHOR_EMAIL = "support@goldpricesarabia.com";
 const PHOTO_PATH = "/author/sadeq.jpeg";
@@ -115,7 +116,7 @@ export default async function AuthorPage({
                 {t("role")}
               </p>
               <p className="mt-2 text-xs text-[var(--color-text-dim)]">
-                {tInfo("lastUpdated")}: <time dateTime={now}>{now}</time>
+                {tInfo("lastUpdated")}: <time dateTime={now}>{isoDayLabel(locale, now)}</time>
               </p>
             </div>
           </header>

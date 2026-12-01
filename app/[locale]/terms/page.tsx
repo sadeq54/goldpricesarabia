@@ -9,6 +9,7 @@ import { buildPageMetadata, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 import { TERMS_UPDATED, termsText } from "./terms.i18n";
 
+import { isoDayLabel } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = termsText(locale);
@@ -47,7 +48,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
             <h1 className="text-4xl font-bold tracking-tight text-[var(--color-gold)]">{t.title}</h1>
             <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">{t.intro}</p>
             <p className="mt-2 text-xs text-[var(--color-text-dim)]">
-              {tInfo("lastUpdated")}: <time dateTime={TERMS_UPDATED}>{TERMS_UPDATED}</time>
+              {tInfo("lastUpdated")}: <time dateTime={TERMS_UPDATED}>{isoDayLabel(locale, TERMS_UPDATED)}</time>
             </p>
           </header>
 

@@ -42,8 +42,9 @@ const DIRECT_XAU: Record<string, string> = {
 
 /**
  * TradingView widget UI locale. Supported codes (tv.js `locale` param):
- * ar_AE, en, fr, tr, de_DE, es, it, ja, ru, zh_CN, … — no Urdu, and Hindi
- * is not in the documented list, so both fall back to English.
+ * ar_AE, en, in (English, India), fr, tr, de_DE, es, it, ja, ru, zh_CN, … —
+ * there is no Hindi UI: Hindi pages get "in" (Indian dates and numbers) and
+ * the button says the chart is in English.
  */
 const TV_LOCALE: Record<string, string> = {
   ar: "ar_AE",
@@ -51,7 +52,7 @@ const TV_LOCALE: Record<string, string> = {
   fr: "fr",
   tr: "tr",
   ur: "en",
-  hi: "en",
+  hi: "in",
 };
 
 function symbolForCurrency(currency: string): string {
@@ -255,7 +256,7 @@ export function TradingViewChart({
               en: "Open the interactive chart (TradingView)",
               ar: "افتح الرسم البياني التفاعلي (TradingView)",
               tr: "Etkileşimli grafiği aç (TradingView)",
-              hi: "इंटरैक्टिव चार्ट खोलें (TradingView)",
+              hi: "इंटरैक्टिव चार्ट खोलें (TradingView, अंग्रेज़ी में)",
             })}
           </span>
           <span className="text-xs text-[var(--color-text-dim)]">

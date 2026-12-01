@@ -9,6 +9,7 @@ import { buildPageMetadata, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 import { PRIVACY_UPDATED, privacyText, SUPPORT_EMAIL } from "./privacy.i18n";
 
+import { isoDayLabel } from "@/lib/seo";
 /**
  * Addresses the policy names, made clickable. Google asks for a prominent link
  * to how it uses partner-site data, so these must be links, not plain text.
@@ -81,7 +82,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           <header className="mb-8">
             <h1 className="text-4xl font-bold tracking-tight text-[var(--color-gold)]">{t.title}</h1>
             <p className="mt-2 text-xs text-[var(--color-text-dim)]">
-              {tInfo("lastUpdated")}: <time dateTime={PRIVACY_UPDATED}>{PRIVACY_UPDATED}</time>
+              {tInfo("lastUpdated")}: <time dateTime={PRIVACY_UPDATED}>{isoDayLabel(locale, PRIVACY_UPDATED)}</time>
             </p>
           </header>
 

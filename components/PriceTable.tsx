@@ -12,7 +12,6 @@ import {
   dateLabel,
   fmtNum,
   spotDate,
-  timeLabelUtc,
 } from "@/lib/seo";
 
 import { karatLabel } from "@/lib/karat-label";
@@ -104,8 +103,6 @@ export function PriceTable({
         {when ? (
           <p className="text-xs text-[var(--color-text-dim)]">
             <time dateTime={when.toISOString()}>{dateLabel(locale, when, true)}</time>
-            {" · "}
-            {tableText(locale, "updated")} {timeLabelUtc(when)}
           </p>
         ) : null}
       </div>
@@ -140,7 +137,7 @@ export function PriceTable({
                 >
                   <th scope="row" className="px-3 py-2.5 text-start text-sm font-semibold text-[var(--color-text)]">
                     {karatLabel(locale, r.label)}
-                    <span className="ms-2 text-[10px] font-medium text-[var(--color-text-dim)]">{r.pct}</span>
+                    <span dir="ltr" className="ms-2 text-[10px] font-medium text-[var(--color-text-dim)]">{r.pct}</span>
                   </th>
                   <td dir="ltr" className={`${td} text-right font-bold`}>{fmtNum(r.gram, frac)}</td>
                   {altRate ? (

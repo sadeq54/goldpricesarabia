@@ -10,6 +10,7 @@ import { buildPageMetadata, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 import { CONTACT_UPDATED, contactText } from "./contact.i18n";
 
+import { isoDayLabel } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = contactText(locale);
@@ -48,7 +49,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <h1 className="text-4xl font-bold tracking-tight text-[var(--color-gold)]">{t.title}</h1>
             <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">{t.intro}</p>
             <p className="mt-2 text-xs text-[var(--color-text-dim)]">
-              {tInfo("lastUpdated")}: <time dateTime={CONTACT_UPDATED}>{CONTACT_UPDATED}</time>
+              {tInfo("lastUpdated")}: <time dateTime={CONTACT_UPDATED}>{isoDayLabel(locale, CONTACT_UPDATED)}</time>
             </p>
           </header>
 

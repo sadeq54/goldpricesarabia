@@ -35,6 +35,14 @@ export function MobileMenu({
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  // The page you are on is marked, as in the desktop header.
+  const current = (href: string, exact = false) =>
+    pathname === href || (!exact && href !== "/" && pathname.startsWith(`${href}/`));
+  const karatOn = navItems.some((i) => current(i.href, true));
+  const itemCls = (on: boolean) =>
+    `rounded-md border-s-2 px-3 py-3 text-base font-semibold transition hover:bg-[var(--color-bg-card-hover)] hover:text-[var(--color-gold)] ${
+      on ? "border-[var(--color-gold)] bg-[var(--color-bg-card)] text-[var(--color-gold)]" : "border-transparent text-[var(--color-text)]"
+    }`;
   const closeLabel = pick(locale, {
     en: "Close menu",
     ar: "إغلاق القائمة",
@@ -138,7 +146,8 @@ export function MobileMenu({
         <nav className="flex flex-col">
           <Link
             href="/"
-            className="rounded-md px-3 py-3 text-base font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-bg-card-hover)] hover:text-[var(--color-gold)]"
+            aria-current={current("/", true) ? "page" : undefined}
+            className={itemCls(current("/", true))}
           >
             {homeLabel}
           </Link>
@@ -146,7 +155,8 @@ export function MobileMenu({
             <Link
               key={item.href}
               href={item.href as never}
-              className="rounded-md px-3 py-3 text-base font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-bg-card-hover)] hover:text-[var(--color-gold)]"
+              aria-current={current(item.href, true) ? "page" : undefined}
+              className={itemCls(current(item.href, true))}
             >
               {pick(locale, { en: item.label, ar: `عيار ${item.label}`, tr: item.label, hi: item.label })}
             </Link>
@@ -155,14 +165,16 @@ export function MobileMenu({
             <Link
               key={item.href}
               href={item.href as never}
-              className="rounded-md px-3 py-3 text-base font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-bg-card-hover)] hover:text-[var(--color-gold)]"
+              aria-current={!karatOn && current(item.href) ? "page" : undefined}
+              className={itemCls(!karatOn && current(item.href))}
             >
               {item.label}
             </Link>
           ))}
           <Link
             href="/historical-gold-prices"
-            className="rounded-md px-3 py-3 text-base font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-bg-card-hover)] hover:text-[var(--color-gold)]"
+            aria-current={current("/historical-gold-prices") ? "page" : undefined}
+            className={itemCls(current("/historical-gold-prices"))}
           >
             {historicalLabel}
           </Link>

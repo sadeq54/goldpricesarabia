@@ -8,7 +8,10 @@ import { dateLabel, fmtNum, gramUsd, karatDef, spotDate } from "@/lib/seo";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Live gold price";
+
+// One static alt for every locale (generateImageMetadata broke the build's
+// page-data collection): Arabic first, the site's main language, then English.
+export const alt = "سعر الذهب اليوم للجرام · Live gold price per gram";
 
 // Script-capable fonts for Satori — without them, Arabic glyphs crash the
 // render ("lookupType 5 … not supported" from the auto-fetched fallback font).

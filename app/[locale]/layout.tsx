@@ -692,6 +692,9 @@ export default async function LocaleLayout({
               <link key={w} rel="preload" as="font" type="font/woff2" href={`/fonts/ar-digits-${w}.woff2`} crossOrigin="anonymous" />
             ))
           : null}
+        {locale === "tr" ? (
+          <link rel="preload" as="font" type="font/woff2" href="/fonts/tr-numbers.woff2" crossOrigin="anonymous" />
+        ) : null}
         {/* Consent defaults must execute before the ad loader below. */}
         <ConsentDefaultsScript />
         {/* AdSense loader, rendered SYNCHRONOUSLY here inside <head>.

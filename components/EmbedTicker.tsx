@@ -111,10 +111,19 @@ export function EmbedTicker({
       maximumFractionDigits: 2,
     });
   const up = data.changePct >= 0;
-  const time = new Date(data.updatedAt).toLocaleTimeString(localeMeta(locale).intl, {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  // The server has no idea of the reader's clock: render UTC first (same text on
+  // server and client, no hydration error), then switch to the reader's time.
+  const [localClock, setLocalClock] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLocalClock(true);
+  }, []);
+  const time =
+    new Date(data.updatedAt).toLocaleTimeString(localeMeta(locale).intl, {
+      hour: "2-digit",
+      minute: "2-digit",
+      ...(localClock ? {} : { timeZone: "UTC" }),
+    }) + (localClock ? "" : " UTC");
 
   return (
     <div
