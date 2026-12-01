@@ -89,7 +89,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `كم مرة يتم تحديث سعر عيار ${kNum}؟`,
-          a: `يُقرأ السعر الفوري من Swissquote كل خمس دقائق على الأقل، وما دامت الصفحة مفتوحة يتبع أسعار PAXG/USD اللحظية من Binance وCoinbase وKraken (الوسيط بين الثلاث). أما أسعار الصرف فهي أسعار متوسطة يومية.`,
+          a: `يُقرأ السعر الفوري من Swissquote كل خمس دقائق على الأقل. أما أسعار الصرف فهي أسعار متوسطة يومية.`,
         },
       ];
     case "fr":
@@ -135,7 +135,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `${kl} fiyatı ne sıklıkla güncellenir?`,
-          a: `Spot fiyat Swissquote'tan en az beş dakikada bir okunur ve sayfa açıkken Binance, Coinbase ve Kraken'deki canlı PAXG/USD kotasyonlarını (üçünün medyanı) izler. Döviz kurları günlük orta piyasa kurlarıdır.`,
+          a: `Spot fiyat Swissquote'tan en az beş dakikada bir okunur. Döviz kurları günlük orta piyasa kurlarıdır.`,
         },
       ];
     case "ur":
@@ -181,7 +181,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `${kl} का भाव कितनी बार अपडेट होता है?`,
-          a: `स्पॉट भाव Swissquote से कम से कम हर पाँच मिनट में पढ़ा जाता है और पेज खुला रहने तक Binance, Coinbase और Kraken के लाइव PAXG/USD भावों (तीनों की माध्यिका) के साथ चलता है। विनिमय दरें दैनिक मध्य-बाज़ार दरें हैं।`,
+          a: `स्पॉट भाव Swissquote से कम से कम हर पाँच मिनट में पढ़ा जाता है। विनिमय दरें दैनिक मध्य-बाज़ार दरें हैं।`,
         },
       ];
     default:
@@ -204,7 +204,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `How often is the ${upper} price updated?`,
-          a: `The spot price is read from Swissquote at least every five minutes and, while the page is open, follows live PAXG/USD quotes from Binance, Coinbase and Kraken (the median of the three). Exchange rates are daily mid-market rates.`,
+          a: `The spot price is read from Swissquote at least every five minutes. Exchange rates are daily mid-market rates.`,
         },
       ];
   }

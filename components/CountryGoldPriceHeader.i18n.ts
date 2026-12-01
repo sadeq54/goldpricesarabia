@@ -34,12 +34,12 @@ export function countryPageText(locale: string, { karat, country, currency }: Co
       hi: "यह भाव कैसे निकाला जाता है",
     }),
     intro: pick(locale, {
-      en: `Today's ${k} price in ${country} is the spot ounce in ${currency}, divided by 31.1035 g and scaled by purity. The ounce comes from Swissquote XAU/USD, then live PAXG/USD quotes on Binance, Coinbase and Kraken while the page is open.`,
-      ar: `سعر الذهب ${k} اليوم في ${country} هو سعر الأونصة الفوري بـ${currency}، مقسومًا على 31.1035 جرامًا ومضروبًا بنسبة النقاء. ويأتي سعر الأونصة من Swissquote (XAU/USD)، ثم من أسعار PAXG/USD اللحظية في Binance وCoinbase وKraken ما دامت الصفحة مفتوحة.`,
+      en: `Today's ${k} price in ${country} is the spot ounce in ${currency}, divided by 31.1035 g and scaled by purity. The ounce is the Swissquote XAU/USD spot price, refreshed at least every five minutes.`,
+      ar: `سعر الذهب ${k} اليوم في ${country} هو سعر الأونصة الفوري بـ${currency}، مقسومًا على 31.1035 جرامًا ومضروبًا بنسبة النقاء. وسعر الأونصة هو السعر الفوري من Swissquote (XAU/USD)، ويُحدَّث كل خمس دقائق على الأقل.`,
       fr: `Prix de l'or ${k} aujourd'hui – ${country}, en ${currency} : l'once spot mondiale (médiane en direct de Binance, Coinbase et Kraken via PAXG/USD) convertie en ${currency} au taux de change horaire, divisée par 31,1035 g et pondérée par la pureté.`,
-      tr: `Bugün ${country} için ${k} altın fiyatı, ${currency} cinsinden spot onsun 31,1035 grama bölünüp saflık oranıyla çarpılmasıdır. Ons fiyatı Swissquote XAU/USD'den gelir; sayfa açıkken Binance, Coinbase ve Kraken'deki canlı PAXG/USD kotasyonlarını izler.`,
+      tr: `Bugün ${country} için ${k} altın fiyatı, ${currency} cinsinden spot onsun 31,1035 grama bölünüp saflık oranıyla çarpılmasıdır. Ons fiyatı Swissquote XAU/USD spot fiyatıdır ve en az beş dakikada bir yenilenir.`,
       ur: `${country} میں آج ${k} سونے کی قیمت ${currency} میں: عالمی اسپاٹ اونس (Binance، Coinbase اور Kraken کا PAXG/USD کے ذریعے لائیو میڈین) گھنٹہ وار شرحِ مبادلہ پر ${currency} میں تبدیل، پھر 31.1035 گرام پر تقسیم اور خلوص کے تناسب سے ضرب۔`,
-      hi: `आज ${country} में ${k} सोने का भाव ${currency} में स्पॉट औंस को 31.1035 ग्राम से भाग देकर शुद्धता से गुणा करके निकलता है। औंस भाव Swissquote XAU/USD से आता है, फिर पेज खुला रहने तक Binance, Coinbase और Kraken के लाइव PAXG/USD भावों के साथ चलता है।`,
+      hi: `आज ${country} में ${k} सोने का भाव ${currency} में स्पॉट औंस को 31.1035 ग्राम से भाग देकर शुद्धता से गुणा करके निकलता है। औंस भाव Swissquote XAU/USD का स्पॉट भाव है, जो कम से कम हर पाँच मिनट में ताज़ा होता है।`,
     }),
     currencyNote: pick(locale, {
       en: `All prices are in ${currency} at the day's mid-market rate from open data, before making charges and tax.`,
@@ -97,12 +97,12 @@ export function headerFaq(locale: string, { karat, country, currency }: CountryP
           hi: `${country} में ${k} सोने का भाव कैसे निकाला जाता है?`,
         }),
         a: pick(locale, {
-          en: `Spot ounce (XAU/USD) ÷ 31.1035 g × purity × ${currency}/USD rate. The spot price comes from Swissquote, refreshed at least every five minutes, then follows live PAXG/USD quotes on Binance, Coinbase and Kraken while the page is open.`,
-          ar: `سعر الأونصة الفوري (XAU/USD) ÷ 31.1035 جرام × نسبة النقاء × سعر صرف ${currency}/USD. يأتي السعر الفوري من Swissquote ويُحدَّث كل خمس دقائق على الأقل، ثم يتبع أسعار PAXG/USD اللحظية في Binance وCoinbase وKraken ما دامت الصفحة مفتوحة.`,
+          en: `Spot ounce (XAU/USD) ÷ 31.1035 g × purity × ${currency}/USD rate. The spot price comes from Swissquote, refreshed at least every five minutes.`,
+          ar: `سعر الأونصة الفوري (XAU/USD) ÷ 31.1035 جرام × نسبة النقاء × سعر صرف ${currency}/USD. يأتي السعر الفوري من Swissquote ويُحدَّث كل خمس دقائق على الأقل.`,
           fr: `Le prix au gramme de l'or ${k} pour ${country} se calcule ainsi : prix spot de l'once (XAU/USD) ÷ 31,1035 g × taux de pureté × taux de change ${currency}/USD. Le prix spot provient de Binance, Coinbase et Kraken via PAXG/USD et est actualisé chaque seconde.`,
-          tr: `Spot ons fiyatı (XAU/USD) ÷ 31,1035 g × saflık oranı × ${currency}/USD kuru. Spot fiyat Swissquote'tan gelir ve en az beş dakikada bir yenilenir; sayfa açıkken Binance, Coinbase ve Kraken'deki canlı PAXG/USD kotasyonlarını izler.`,
+          tr: `Spot ons fiyatı (XAU/USD) ÷ 31,1035 g × saflık oranı × ${currency}/USD kuru. Spot fiyat Swissquote'tan gelir ve en az beş dakikada bir yenilenir.`,
           ur: `${country} میں ${k} فی گرام قیمت یوں نکلتی ہے: اسپاٹ اونس قیمت (XAU/USD) ÷ 31.1035 گرام × خلوص کا تناسب × ${currency}/USD شرحِ مبادلہ۔ اسپاٹ قیمت Binance، Coinbase اور Kraken سے PAXG/USD کے ذریعے لی جاتی ہے اور ہر سیکنڈ تازہ ہوتی ہے۔`,
-          hi: `स्पॉट औंस भाव (XAU/USD) ÷ 31.1035 ग्राम × शुद्धता अनुपात × ${currency}/USD दर। स्पॉट भाव Swissquote से आता है और कम से कम हर पाँच मिनट में ताज़ा होता है, फिर पेज खुला रहने तक Binance, Coinbase और Kraken के लाइव PAXG/USD भावों के साथ चलता है।`,
+          hi: `स्पॉट औंस भाव (XAU/USD) ÷ 31.1035 ग्राम × शुद्धता अनुपात × ${currency}/USD दर। स्पॉट भाव Swissquote से आता है और कम से कम हर पाँच मिनट में ताज़ा होता है।`,
         }),
       },
       {

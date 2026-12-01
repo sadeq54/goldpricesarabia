@@ -27,7 +27,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "كم مرة تُحدّث الأسعار؟",
-      a: "يُقرأ السعر الفوري للذهب (XAU/USD) من Swissquote كل خمس دقائق على الأقل، ويتبع أسعار PAXG/USD اللحظية من Binance وCoinbase وKraken ما دامت الصفحة مفتوحة. أما أسعار الصرف فهي أسعار متوسطة يومية من fawazahmed0/currency-api.",
+      a: "يُقرأ السعر الفوري للذهب (XAU/USD) من Swissquote كل خمس دقائق على الأقل. أما أسعار الصرف فهي أسعار متوسطة يومية من fawazahmed0/currency-api.",
     },
   ],
   en: [
@@ -49,7 +49,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "How often are gold prices updated?",
-      a: "Spot gold (XAU/USD) is read from Swissquote at least every five minutes and follows live PAXG/USD quotes from Binance, Coinbase and Kraken while the page is open. Exchange rates are daily mid-market rates from fawazahmed0/currency-api.",
+      a: "Spot gold (XAU/USD) is read from Swissquote at least every five minutes. Exchange rates are daily mid-market rates from fawazahmed0/currency-api.",
     },
   ],
   fr: [
@@ -93,7 +93,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "Altın fiyatları ne sıklıkla güncellenir?",
-      a: "Spot altın (XAU/USD) Swissquote'tan en az beş dakikada bir okunur ve sayfa açıkken Binance, Coinbase ve Kraken'deki canlı PAXG/USD kotasyonlarını izler. Döviz kurları fawazahmed0/currency-api'den alınan günlük orta piyasa kurlarıdır.",
+      a: "Spot altın (XAU/USD) Swissquote'tan en az beş dakikada bir okunur. Döviz kurları fawazahmed0/currency-api'den alınan günlük orta piyasa kurlarıdır.",
     },
   ],
   ur: [
@@ -137,7 +137,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "सोने के भाव कितनी बार अपडेट होते हैं?",
-      a: "स्पॉट गोल्ड (XAU/USD) Swissquote से कम से कम हर पाँच मिनट में पढ़ा जाता है और पेज खुला रहने तक Binance, Coinbase और Kraken के लाइव PAXG/USD भावों के साथ चलता है। विनिमय दरें fawazahmed0/currency-api की दैनिक मध्य-बाज़ार दरें हैं।",
+      a: "स्पॉट गोल्ड (XAU/USD) Swissquote से कम से कम हर पाँच मिनट में पढ़ा जाता है। विनिमय दरें fawazahmed0/currency-api की दैनिक मध्य-बाज़ार दरें हैं।",
     },
   ],
 };

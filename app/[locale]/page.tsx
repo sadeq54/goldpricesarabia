@@ -196,7 +196,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     href="https://www.lbma.org.uk/prices-and-data/precious-metal-prices"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                    className="inline-flex min-h-8 items-center text-[var(--color-gold)] hover:underline"
                   >
                     LBMA — London Bullion Market Association ↗
                   </a>
@@ -206,19 +206,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     href="https://www.gold.org/goldhub/data/gold-prices"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                    className="inline-flex min-h-8 items-center text-[var(--color-gold)] hover:underline"
                   >
                     World Gold Council ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://paxos.com/paxg/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
-                  >
-                    Paxos — PAXG Trust ↗
                   </a>
                 </li>
                 <li>
@@ -226,7 +216,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     href="https://www.cmegroup.com/markets/metals/precious/gold.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                    className="inline-flex min-h-8 items-center text-[var(--color-gold)] hover:underline"
                   >
                     {pick(locale, { en: "COMEX gold futures (CME)", ar: "عقود الذهب الآجلة في COMEX (CME)", tr: "COMEX altın vadeli işlemleri (CME)", hi: "COMEX सोना वायदा (CME)" })} ↗
                   </a>
@@ -234,7 +224,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <li>
                   <Link
                     href="/shanghai-gold-exchange"
-                    className="inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline"
+                    className="inline-flex min-h-8 items-center text-[var(--color-gold)] hover:underline"
                   >
                     {pick(locale, { en: "Shanghai Gold Exchange", ar: "بورصة شنغهاي للذهب", tr: "Şanghay Altın Borsası", hi: "शंघाई गोल्ड एक्सचेंज" })}
                   </Link>

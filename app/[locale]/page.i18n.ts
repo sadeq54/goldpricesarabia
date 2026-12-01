@@ -15,10 +15,10 @@ const HOW_H2: LocaleText = {
 };
 
 const HOW_P1: LocaleText = {
-  en: "Spot gold (XAU/USD) is the global price of one troy ounce in US dollars. Each page opens with Swissquote's XAU/USD spot quote, which our server re-reads at least every five minutes. While the page stays open, the price follows the median of live PAXG/USD quotes on Binance, Coinbase and Kraken; PAXG is a token backed one-to-one by allocated London Good Delivery gold and trades close to spot, usually within a few dollars an ounce.",
-  ar: "السعر الفوري للذهب (XAU/USD) هو السعر العالمي للأونصة الترويسية بالدولار الأمريكي. تفتح كل صفحة على سعر Swissquote الفوري لزوج XAU/USD، الذي يعيد خادمنا قراءته كل خمس دقائق على الأقل. وما دامت الصفحة مفتوحة يتبع السعر الوسيط بين أسعار PAXG/USD اللحظية في Binance وCoinbase وKraken؛ وPAXG رمز مدعوم واحدًا لواحد بذهب مخصص من فئة London Good Delivery، ويتداول قريبًا من السعر الفوري، عادةً بفارق بضعة دولارات للأونصة.",
-  tr: "Spot altın (XAU/USD), bir troy onsun ABD doları cinsinden küresel fiyatıdır. Her sayfa, sunucumuzun en az beş dakikada bir yeniden okuduğu Swissquote XAU/USD spot fiyatıyla açılır. Sayfa açık kaldığı sürece fiyat, Binance, Coinbase ve Kraken'deki canlı PAXG/USD fiyatlarının medyanını izler; PAXG, tahsisli London Good Delivery altınıyla bire bir desteklenen bir tokendır ve spota yakın, genellikle ons başına birkaç dolar farkla işlem görür.",
-  hi: "स्पॉट गोल्ड (XAU/USD) अमेरिकी डॉलर में एक ट्रॉय औंस का वैश्विक भाव है। हर पेज Swissquote के XAU/USD स्पॉट भाव से खुलता है, जिसे हमारा सर्वर कम से कम हर पाँच मिनट में दोबारा पढ़ता है। पेज खुला रहने तक भाव Binance, Coinbase और Kraken पर लाइव PAXG/USD भावों की माध्यिका के साथ चलता है; PAXG आवंटित London Good Delivery सोने से एक-एक के अनुपात में समर्थित टोकन है और स्पॉट के क़रीब, आमतौर पर प्रति औंस कुछ डॉलर के अंतर से ट्रेड होता है।",
+  en: "Spot gold (XAU/USD) is the global price of one troy ounce in US dollars. Each page opens with Swissquote's XAU/USD spot quote, which our server re-reads at least every five minutes.",
+  ar: "السعر الفوري للذهب (XAU/USD) هو السعر العالمي للأونصة الترويسية بالدولار الأمريكي. تفتح كل صفحة على سعر Swissquote الفوري لزوج XAU/USD، الذي يعيد خادمنا قراءته كل خمس دقائق على الأقل.",
+  tr: "Spot altın (XAU/USD), bir troy onsun ABD doları cinsinden küresel fiyatıdır. Her sayfa, sunucumuzun en az beş dakikada bir yeniden okuduğu Swissquote XAU/USD spot fiyatıyla açılır.",
+  hi: "स्पॉट गोल्ड (XAU/USD) अमेरिकी डॉलर में एक ट्रॉय औंस का वैश्विक भाव है। हर पेज Swissquote के XAU/USD स्पॉट भाव से खुलता है, जिसे हमारा सर्वर कम से कम हर पाँच मिनट में दोबारा पढ़ता है।",
 };
 
 const HOW_P2: LocaleText = {
@@ -147,10 +147,10 @@ const SOURCES_H2: LocaleText = {
 };
 
 const SOURCES_P: LocaleText = {
-  en: "Our sources: Swissquote spot and the live PAXG/USD median on Binance, Coinbase and Kraken. Check them against these independent references:",
-  ar: "مصادرنا: سعر Swissquote الفوري ووسيط PAXG/USD اللحظي في Binance وCoinbase وKraken. قارنها بهذه المراجع المستقلة:",
-  tr: "Kaynaklarımız: Swissquote spot fiyatı ve Binance, Coinbase ve Kraken'deki canlı PAXG/USD medyanı. Şu bağımsız kaynaklarla karşılaştırın:",
-  hi: "हमारे स्रोत: Swissquote स्पॉट और Binance, Coinbase व Kraken की लाइव PAXG/USD माध्यिका। इन्हें इन स्वतंत्र संदर्भों से मिलाएँ:",
+  en: "Our source: the Swissquote spot price. Check it against these independent references:",
+  ar: "مصدرنا: سعر Swissquote الفوري. قارنه بهذه المراجع المستقلة:",
+  tr: "Kaynağımız: Swissquote spot fiyatı. Şu bağımsız kaynaklarla karşılaştırın:",
+  hi: "हमारा स्रोत: Swissquote स्पॉट भाव। इसे इन स्वतंत्र संदर्भों से मिलाएँ:",
 };
 
 /** Resolve every inline homepage string for one locale. */
