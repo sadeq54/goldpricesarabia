@@ -156,7 +156,7 @@ export default async function HistoricalPage({
 
             <MonthlyTable yearNum={yearNum} promise={histPromise} locale={locale} />
 
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]" dir="ltr">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 max-md:gap-y-4 text-[14px]" dir="ltr">
               {VALID_YEARS.filter((y) => y !== yearNum).map((y) => (
                 <Link
                   key={y}

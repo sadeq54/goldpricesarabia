@@ -1,3 +1,4 @@
+import { LiveNum, LiveScope } from "@/components/live/LiveNum";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import {
@@ -10,7 +11,6 @@ import {
   TOLA_MARKETS,
   currencyName,
   dateLabel,
-  fmtNum,
   spotDate,
 } from "@/lib/seo";
 
@@ -23,6 +23,9 @@ import {
   priceTableHeading,
   tableText,
 } from "./tables.i18n";
+
+/** Nine significant digits: enough for any price, and a shorter page payload. */
+const n9 = (v: number) => Number(v.toPrecision(9));
 
 /**
  * Crawler- and AI-friendly price matrix: every karat (24/22/21/18/14) × every
@@ -95,6 +98,7 @@ export function PriceTable({
   const ozCls = altRate ? wide : "";
 
   return (
+    <LiveScope price={spot.price} ts={spot.timestamp}>
     <section aria-labelledby="price-table-heading">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <h2 id="price-table-heading" className="text-xl font-semibold text-[var(--color-text)]">
@@ -139,15 +143,15 @@ export function PriceTable({
                     {karatLabel(locale, r.label)}
                     <span dir="ltr" className="ms-2 text-[10px] font-medium text-[var(--color-text-dim)]">{r.pct}</span>
                   </th>
-                  <td dir="ltr" className={`${td} text-right font-bold`}>{fmtNum(r.gram, frac)}</td>
+                  <td dir="ltr" className={`${td} text-right font-bold`}><LiveNum v={n9(r.gram)} d={frac} /></td>
                   {altRate ? (
-                    <td dir="ltr" className={`${td} text-right font-bold`}>{fmtNum((r.gram / rate) * altRate, 2)}</td>
+                    <td dir="ltr" className={`${td} text-right font-bold`}><LiveNum v={n9((r.gram / rate) * altRate)} /></td>
                   ) : null}
-                  <td dir="ltr" className={`${td} ${wide} text-right text-[var(--color-up)]`}>{fmtNum(r.bid, frac)}</td>
-                  <td dir="ltr" className={`${td} ${wide} text-right text-[var(--color-down)]`}>{fmtNum(r.ask, frac)}</td>
-                  <td dir="ltr" className={`${td} ${ozCls} text-right`}>{fmtNum(r.oz, frac)}</td>
-                  {showTola ? <td dir="ltr" className={`${td} text-right`}>{fmtNum(r.tola, frac)}</td> : null}
-                  <td dir="ltr" className={`${td} ${wide} text-right`}>{fmtNum(r.kg, 0)}</td>
+                  <td dir="ltr" className={`${td} ${wide} text-right text-[var(--color-up)]`}><LiveNum v={n9(r.bid)} d={frac} /></td>
+                  <td dir="ltr" className={`${td} ${wide} text-right text-[var(--color-down)]`}><LiveNum v={n9(r.ask)} d={frac} /></td>
+                  <td dir="ltr" className={`${td} ${ozCls} text-right`}><LiveNum v={n9(r.oz)} d={frac} /></td>
+                  {showTola ? <td dir="ltr" className={`${td} text-right`}><LiveNum v={n9(r.tola)} d={frac} /></td> : null}
+                  <td dir="ltr" className={`${td} ${wide} text-right`}><LiveNum v={n9(r.kg)} d={0} /></td>
                 </tr>
               );
             })}
@@ -159,7 +163,7 @@ export function PriceTable({
         <p className="mt-2 text-sm text-[var(--color-text-muted)]">
           {tableText(locale, "goldPound")}
           <strong dir="ltr" className="num font-mono text-[var(--color-text)]">
-            {fmtNum(k21.gram * GOLD_POUND_G, frac)} {currency}
+            <LiveNum v={n9(k21.gram * GOLD_POUND_G)} d={frac} /> {currency}
           </strong>
         </p>
       ) : null}
@@ -168,5 +172,6 @@ export function PriceTable({
         {priceTableFootnote(locale, cur)}
       </p>
     </section>
+    </LiveScope>
   );
 }

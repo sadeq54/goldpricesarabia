@@ -3,6 +3,7 @@ import { Calculator } from "@/components/Calculator";
 import { KaratPriceHero } from "@/components/KaratPriceHero";
 import { PriceTable } from "@/components/PriceTable";
 import { RecentPricesTable } from "@/components/RecentPricesTable";
+import { calculatorQuote } from "@/lib/calculator-quote";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import type { MetalHistory } from "@/lib/history";
@@ -142,15 +143,7 @@ export async function CalculatorSection({
   defaultKarat: "price_gram_24k" | "price_gram_21k" | "price_gram_18k" | "price_gram_14k";
 }) {
   const [s, fx] = await Promise.all([sPromise, fxPromise]);
-  const calcSpot = s
-    ? {
-        price_gram_24k: s.price_gram_24k,
-        price_gram_22k: s.price_gram_22k,
-        price_gram_21k: s.price_gram_21k,
-        price_gram_18k: s.price_gram_18k,
-        price_gram_14k: s.price_gram_14k,
-      }
-    : { price_gram_24k: 0, price_gram_22k: 0, price_gram_21k: 0, price_gram_18k: 0, price_gram_14k: 0 };
+  const calcSpot = calculatorQuote(s);
   return (
     <Calculator
       spot={calcSpot}

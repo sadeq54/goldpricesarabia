@@ -16,34 +16,28 @@ import {
   signed,
   trendClass,
   unitLabel,
+  updatedLabel,
   type MetalId,
   type UnitId,
 } from "@/lib/dashboard";
 import { pick } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
+import { useLiveSnapshot, useNewerQuote } from "@/lib/live-quote";
+import { track } from "@/lib/track";
 
-export type QuoteMetal = { usdOz: number; ch: number; chp: number } | null;
+export type QuoteMetal = { usdOz: number; ch: number; chp: number; ts: number } | null;
 /** Time zone → the visitor's likely country (no IP lookup, nothing leaves the browser). */
 export type GeoSuggest = Record<string, { href: string; label: string; currency: string; karat: string }>;
 
 const SAVED_KEY = "ga.currency";
 
-/** Which choices people make (GTM dataLayer for GA4, Clarity custom event). */
-function track(event: string, value: string) {
-  try {
-    const w = window as unknown as { dataLayer?: unknown[]; clarity?: (...a: unknown[]) => void };
-    w.dataLayer?.push({ event, choice: value });
-    w.clarity?.("event", event);
-  } catch {
-    /* analytics blocked: nothing to do */
-  }
-}
-
 /**
  * The two quotes at the top of the dashboard: gold with one-tap karat and unit
  * choices and a currency menu, plus a second metal in the same currency and
- * unit. Every number comes from the server's Swissquote quote, the same one the
- * tables below use, so the page never shows two prices for the same thing.
+ * unit. Every number comes from our Swissquote quote, the same one the tables
+ * below use, so the page never shows two prices for the same thing. While the
+ * page is open the quote is refreshed every minute (lib/live-quote.ts): the
+ * first days after the redesign had a frozen price and shorter visits.
  *
  * Where the page opens in dollars (homepage, karat hubs), the browser's time
  * zone picks the visitor's currency and offers a link to their country page.
@@ -60,7 +54,7 @@ export function DashboardQuotes({
   initialCurrency,
   initialUnit,
   initialKarat,
-  updated,
+  clock,
   geo,
   countryContext,
 }: {
@@ -75,7 +69,8 @@ export function DashboardQuotes({
   initialCurrency: string;
   initialUnit: UnitId;
   initialKarat: string;
-  updated: string;
+  /** How to print the quote's time: the page's one clock. */
+  clock: { intl: string; tz: string; name: string };
   /** Only on pages that open in dollars. */
   geo?: GeoSuggest;
   /** Country pages: whose price this is, its own currency, and other countries'
@@ -136,8 +131,12 @@ export function DashboardQuotes({
 
   const rate = fx[currency] ?? 1;
   const factor = (purity: number) => (UNIT_GRAMS[unit] / OZ_G) * purity * rate;
-  const gold = metals.XAU;
-  const other = metals[metal];
+  const live = useLiveSnapshot();
+  const newGold = useNewerQuote("XAU", metals.XAU?.ts);
+  const newOther = useNewerQuote(metal, metals[metal]?.ts);
+  const gold = newGold ? { usdOz: newGold.price, ch: newGold.ch, chp: newGold.chp, ts: newGold.ts } : metals.XAU;
+  const other = newOther ? { usdOz: newOther.price, ch: newOther.ch, chp: newOther.chp, ts: newOther.ts } : metals[metal];
+  const tick = newGold && newGold.dir !== 0 ? (newGold.dir > 0 ? " tick-up" : " tick-down") : "";
   const name = currencyNames[currency] ?? currency;
   const per = `${name} / ${unitLabel(locale, unit)}`;
   const units = Object.keys(UNIT_GRAMS) as UnitId[];
@@ -160,7 +159,8 @@ export function DashboardQuotes({
         </button>
         {gold ? (
           <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
-            <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">
+            {/* The key restarts the short colour flash on each new quote. */}
+            <span key={newGold?.ts ?? 0} dir="ltr" className={`num text-[36px] font-semibold leading-tight text-[var(--color-text)]${tick}`}>
               {fmtPrice(gold.usdOz * factor(KARAT_PURITY[karat] ?? 1))}
             </span>
             <span dir="ltr" className={`num text-[15px] font-medium ${trendClass(gold.ch)}`}>
@@ -251,7 +251,11 @@ export function DashboardQuotes({
             </Link>
           </p>
         ) : null}
-        <p className="mt-2 text-[12px] text-[var(--color-text-dim)]">{updated}</p>
+        {gold ? (
+          <p className="mt-2 text-[12px] text-[var(--color-text-dim)]">
+            {updatedLabel(locale, gold.ts, clock, live?.closed ?? false)}
+          </p>
+        ) : null}
       </div>
 
       <div className="hidden min-w-0 sm:block">

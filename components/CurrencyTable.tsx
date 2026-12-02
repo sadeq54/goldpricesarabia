@@ -1,10 +1,11 @@
 import { Flag } from "@/components/Flag";
+import { LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
 import { hasCountryPage } from "@/lib/karat-pages";
 import { COUNTRIES } from "@/lib/countries";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
-import { OZ_G, currencyName, fmtNum, gramUsd } from "@/lib/seo";
+import { OZ_G, currencyName, gramUsd } from "@/lib/seo";
 
 import { karatLabel } from "@/lib/karat-label";
 
@@ -20,6 +21,8 @@ const COLS = ["24k", "22k", "21k", "18k"] as const;
 /** Columns a 412px phone shows; the rest appear from md up (still in the HTML). */
 const PHONE_COLS: ReadonlySet<string> = new Set(["24k", "21k"]);
 const phoneHidden = (k: string) => (PHONE_COLS.has(k) ? "" : "hidden md:table-cell");
+
+const n9 = (v: number) => Number(v.toPrecision(9));
 
 /**
  * "Gold price in every currency" table — goldprice.org's core promise, done
@@ -51,15 +54,20 @@ export function CurrencyTable({
 
   if (rows.length === 0) return null;
 
+  // The sentence's price follows the table's: split the text around it.
+  const [introBefore, introAfter] = currencyIntro(locale, "|").split("|");
   const th = "px-3 py-2 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
 
   return (
+    <LiveScope price={spot.price} ts={spot.timestamp}>
     <section aria-labelledby="currency-table-heading">
       <h2 id="currency-table-heading" className="text-[18px] font-semibold text-[var(--color-text)]">
         {tableText(locale, "currencyHeading")}
       </h2>
       <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-        {currencyIntro(locale, fmtNum(spot.price, 2))}
+        {introBefore}
+        <LiveNum v={n9(spot.price)} />
+        {introAfter}
       </p>
       <div className="mt-3 border border-[var(--color-border)] bg-[var(--color-bg-card)]">
         <table className="w-full border-collapse md:min-w-[560px]">
@@ -103,11 +111,11 @@ export function CurrencyTable({
                   </th>
                   {COLS.map((k) => (
                     <td key={k} dir="ltr" className={`num px-3 py-2 text-right text-sm text-[var(--color-text)] ${phoneHidden(k)}`}>
-                      {fmtNum(gramUsd(spot, k) * rate, frac)}
+                      <LiveNum v={n9(gramUsd(spot, k) * rate)} d={frac} />
                     </td>
                   ))}
                   <td dir="ltr" className="num hidden px-3 py-2 text-right text-sm text-[var(--color-text-muted)] md:table-cell">
-                    {fmtNum(gramUsd(spot, "24k") * rate * OZ_G, 0)}
+                    <LiveNum v={n9(gramUsd(spot, "24k") * rate * OZ_G)} d={0} />
                   </td>
                 </tr>
               );
@@ -116,5 +124,6 @@ export function CurrencyTable({
         </table>
       </div>
     </section>
+    </LiveScope>
   );
 }

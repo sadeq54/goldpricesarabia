@@ -138,6 +138,8 @@ const NAMES = new Map<string, Intl.DisplayNames>();
  * "Rouble", which would silently change live English titles.
  */
 export function currencyName(code: string, locale: string): string {
+  // The browsers' Arabic data says "جنيه لبناني"; nobody in Lebanon does.
+  if (locale === "ar" && code === "LBP") return "ليرة لبنانية";
   try {
     const tag = locale === "en" ? "en" : localeMeta(locale).intl;
     let dn = NAMES.get(tag);

@@ -144,3 +144,18 @@ export async function fetchIntraday(): Promise<IntradayPoint[]> {
     return [];
   }
 }
+
+/**
+ * Daily closes up to yesterday, then the spot price as today's point. The
+ * newest COMEX bar is unfinished and, being a future, sits above the spot price
+ * the page shows; ending on the spot keeps one price per page.
+ */
+export function closesWithSpot(
+  daily: HistoricalPoint[],
+  spot: { price: number; timestamp: number } | null | undefined,
+): Array<{ date: string; close: number }> {
+  const good = daily.filter((p) => Number.isFinite(p.close) && p.close > 0).map((p) => ({ date: p.date, close: p.close }));
+  if (!spot || !(spot.price > 0)) return good;
+  const today = new Date(spot.timestamp * 1000).toISOString().slice(0, 10);
+  return [...good.filter((p) => p.date < today), { date: today, close: spot.price }];
+}

@@ -1,3 +1,4 @@
+import { calculatorQuote } from "@/lib/calculator-quote";
 import { withLocales } from "@/lib/static-params";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -5,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Calculator } from "@/components/Calculator";
-import { ChartImage } from "@/components/ChartImage";
+import { GoldChart } from "@/components/charts/GoldChart";
 import { CurrencyTable } from "@/components/CurrencyTable";
 import { Header } from "@/components/Header";
 import { KaratGuide } from "@/components/KaratGuide";
@@ -122,15 +123,7 @@ async function CalculatorSection({
   fxPromise: Promise<FxRates>;
 }) {
   const [s, fx] = await Promise.all([sPromise, fxPromise]);
-  const calcSpot = s
-    ? {
-        price_gram_24k: s.price_gram_24k,
-        price_gram_22k: s.price_gram_22k,
-        price_gram_21k: s.price_gram_21k,
-        price_gram_18k: s.price_gram_18k,
-        price_gram_14k: s.price_gram_14k,
-      }
-    : { price_gram_24k: 0, price_gram_22k: 0, price_gram_21k: 0, price_gram_18k: 0, price_gram_14k: 0 };
+  const calcSpot = calculatorQuote(s);
   return <Calculator spot={calcSpot} fx={fx} />;
 }
 
@@ -244,7 +237,7 @@ export default async function KaratPage({
             <AdSensePlacement name="inContent" />
             {/* The one place the full karat guide is printed (country pages link here). */}
             <KaratGuide locale={locale} karat={karat} />
-            <ChartImage currency="USD" locale={locale} pagePath={`/gold-price/${karat}`} range="1y" />
+            <GoldChart currency="USD" locale={locale} pagePath={`/gold-price/${karat}`} range="1y" karat={karat} />
             <CurrencyTableSection promise={spotPromise} fxPromise={fxPromise} locale={locale} />
             {/* Karat cards and the interactive chart were removed 2026-10-15:
                 they repeated the karat table and the chart image above. */}

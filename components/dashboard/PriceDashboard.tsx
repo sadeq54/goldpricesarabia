@@ -1,6 +1,7 @@
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { DashboardQuotes, type GeoSuggest, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
 import { Sparkline } from "@/components/dashboard/Sparkline";
+import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
 import {
   getCachedAllHistory,
@@ -11,10 +12,12 @@ import {
 import { ALL_CURRENCIES, COUNTRIES, COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { Flag } from "@/components/Flag";
 import { countryKaratHref, hasCountryPage } from "@/lib/karat-pages";
-import { KARAT_PURITY, OZ_G, fmtNum, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
+import { KARAT_PURITY, OZ_G, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
 import { karatLabel } from "@/lib/karat-label";
+import { closesWithSpot } from "@/lib/history";
+import { currencyName } from "@/lib/seo";
 import { pick } from "@/lib/i18n-text";
-import { localeMeta } from "@/i18n/routing";
+import { isRtl, localeMeta } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";
 
 /** Currencies offered first in the menu (the site's main markets), then the rest A-Z. */
@@ -98,12 +101,13 @@ export async function PriceDashboard({
   sideLinks?: DashboardLink[];
   sideMore?: DashboardLink;
 }) {
-  // Daily closes for 60 days / 30 days / 6 months / 1 year come from the 1y series:
-  // Yahoo thins "max" to monthly points, which only suits the 5- and 20-year rows.
-  const [metals, fxAll, history, longHistory, intraday] = await Promise.all([
+  // Daily closes for 60 days / 30 days / 6 months / 1 year come from the 1y series
+  // and for 5 years from the 10y one; "max" is monthly and only suits 20 years.
+  const [metals, fxAll, history, tenYears, longHistory, intraday] = await Promise.all([
     getCachedMetals(),
     getCachedFxRates(),
     getCachedAllHistory("1y"),
+    getCachedAllHistory("10y"),
     getCachedAllHistory("max"),
     getCachedIntraday(),
   ]);
@@ -119,11 +123,11 @@ export async function PriceDashboard({
   } catch {
     dn = null;
   }
-  const currencyNames = Object.fromEntries(currencies.map((c) => [c, dn?.of(c) ?? c]));
+  const currencyNames = Object.fromEntries(currencies.map((c) => [c, locale === "ar" && c === "LBP" ? currencyName(c, locale) : (dn?.of(c) ?? c)]));
 
   const toQuote = (m: MetalId): QuoteMetal => {
     const r = m === "XAU" && gold ? gold : metals[m];
-    return r && r.price > 0 ? { usdOz: r.price, ch: r.ch, chp: r.chp } : null;
+    return r && r.price > 0 ? { usdOz: r.price, ch: r.ch, chp: r.chp, ts: r.timestamp } : null;
   };
   const quoteMetals: Record<MetalId, QuoteMetal> = { XAU: toQuote("XAU"), XAG: toQuote("XAG"), XPT: toQuote("XPT"), XPD: toQuote("XPD") };
 
@@ -212,19 +216,6 @@ export async function PriceDashboard({
   const clockName = ownTz
     ? pick(locale, { en: `${ownName} time`, ar: `بتوقيت ${ownName}`, tr: `${ownName} saati`, hi: `${ownName} समय` })
     : pick(locale, { en: "Mecca time", ar: "بتوقيت مكة المكرمة", tr: "Türkiye saati", hi: "भारतीय समय" });
-  const ts = spot ? new Date(spot.timestamp * 1000) : null;
-  const time = ts
-    ? new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: clockTz }).format(ts)
-    : "";
-  const updated = ts
-    ? pick(locale, {
-        en: `Updated ${time} ${clockName} · Swissquote spot`,
-        ar: `آخر تحديث ${time} ${clockName} · سعر Swissquote الفوري`,
-        tr: `Güncelleme ${time} ${clockName} · Swissquote spot`,
-        hi: `अपडेट ${time} ${clockName} · Swissquote स्पॉट`,
-      })
-    : "";
-
   // Today: 5-minute COMEX path rescaled onto the spot quote; falls back to 7 days.
   const goldHist = history.XAU;
   const scale = (vals: number[]) => {
@@ -234,29 +225,39 @@ export async function PriceDashboard({
   const dateFmt = new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" });
   const hourFmt = new Intl.DateTimeFormat(intl, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: clockTz });
   let todayVals: number[];
+  /** One time per point: minutes (today) or days (longer charts) since 1970. */
+  let todayT: number[];
+  let todayStep: "min" | "day";
   let todayX: string[];
   let todayTitle: string;
+  const dayOf = (iso: string) => Math.round(Date.parse(iso) / 86_400_000);
   if (intraday.length >= 6) {
-    todayVals = scale(intraday.map((p) => p.close));
-    const pickAt = (f: number) => intraday[Math.min(intraday.length - 1, Math.round(f * (intraday.length - 1)))].t;
+    // 10-minute steps are enough for a phone-wide chart (half the payload).
+    const path = intraday.filter((_, i) => i % 2 === (intraday.length - 1) % 2);
+    todayVals = scale(path.map((p) => p.close));
+    todayT = path.map((p) => Math.round(p.t / 60_000));
+    todayStep = "min";
+    const pickAt = (f: number) => path[Math.min(path.length - 1, Math.round(f * (path.length - 1)))].t;
     todayX = [0, 0.5, 1].map((f) => hourFmt.format(new Date(pickAt(f))));
     todayTitle = pick(locale, { en: "Gold today", ar: "الذهب اليوم", tr: "Altın bugün", hi: "आज सोना" });
   } else {
     const wk = goldHist.slice(-7);
     todayVals = scale(wk.map((p) => p.close));
+    todayT = wk.map((p) => dayOf(p.date));
+    todayStep = "day";
     todayX = [wk[0], wk[wk.length - 1]].filter(Boolean).map((p) => dateFmt.format(new Date(p.date)));
     todayTitle = pick(locale, { en: "Gold, 7 days", ar: "الذهب خلال 7 أيام", tr: "Altın, 7 gün", hi: "सोना, 7 दिन" });
   }
-  const d60 = goldHist.slice(-60);
-  const d60Vals = scale(d60.map((p) => p.close));
+  const d60 = closesWithSpot(goldHist, spot).slice(-60);
+  const d60Vals = d60.map((p) => p.close);
   const d60X = [0, 0.5, 1].map((f) => d60[Math.round(f * (d60.length - 1))]).filter(Boolean).map((p) => dateFmt.format(new Date(p.date)));
   const perUsdOz = pick(locale, { en: "USD per ounce", ar: "دولار للأونصة", tr: "USD / ons", hi: "USD प्रति औंस" });
 
-  const perf = spot ? performanceRows(locale, goldHist, longHistory.XAU, spot, new Date(spot.timestamp * 1000)) : [];
+  const perf = spot ? performanceRows(locale, goldHist, tenYears.XAU, longHistory.XAU, spot, new Date(spot.timestamp * 1000)) : [];
 
   const sideHead = "mb-2 text-[14px] font-semibold text-[var(--color-text)]";
 
-  return (
+  const body = (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
       <div className="min-w-0 space-y-5">
         {previews.length ? (
@@ -304,22 +305,30 @@ export async function PriceDashboard({
           initialCurrency={fx[currency] ? currency : "USD"}
           initialUnit={unit}
           initialKarat={karat}
-          updated={updated}
+          clock={{ intl, tz: clockTz, name: clockName }}
           geo={geo}
           countryContext={countryContext}
         />
         {afterQuotes}
         <div className="grid gap-4 sm:grid-cols-2">
           {[
-            { title: todayTitle, vals: todayVals, x: todayX },
-            { title: pick(locale, { en: "Gold, 60 days", ar: "الذهب خلال 60 يومًا", tr: "Altın, 60 gün", hi: "सोना, 60 दिन" }), vals: d60Vals, x: d60X },
+            { title: todayTitle, vals: todayVals, x: todayX, t: todayT, step: todayStep },
+            { title: pick(locale, { en: "Gold, 60 days", ar: "الذهب خلال 60 يومًا", tr: "Altın, 60 gün", hi: "सोना, 60 दिन" }), vals: d60Vals, x: d60X, t: d60.map((p) => dayOf(p.date)), step: "day" as const },
           ].map((c) => (
             <figure key={c.title} className="border border-[var(--color-border)] bg-[var(--color-bg-card)] px-3 pb-3 pt-2">
               <figcaption className="mb-1 flex justify-between gap-2 text-[12px] text-[var(--color-text-dim)]">
                 <span>{c.title}</span>
                 <span>{perUsdOz}</span>
               </figcaption>
-              <Sparkline values={c.vals} xLabels={c.x} label={`${c.title}, ${perUsdOz}`} />
+              <Sparkline
+                values={c.vals}
+                times={c.t}
+                step={c.step}
+                clock={{ intl, tz: clockTz }}
+                rtl={isRtl(locale)}
+                xLabels={c.x}
+                label={`${c.title}, ${perUsdOz}`}
+              />
             </figure>
           ))}
         </div>
@@ -340,11 +349,11 @@ export async function PriceDashboard({
               {perf.map((r) => (
                 <tr key={r.id}>
                   <td>{r.label}</td>
-                  <td className={`n num ${trendClass(r.amount)}`} dir="ltr">
-                    {signed(r.amount)}
+                  <td className="n num" dir="ltr">
+                    <LiveChange show="amount" amount={r.amount} pct={r.pct} from={r.from} />
                   </td>
-                  <td className={`n num ${trendClass(r.pct)}`} dir="ltr">
-                    {signed(r.pct)}%
+                  <td className="n num" dir="ltr">
+                    <LiveChange show="pct" amount={r.amount} pct={r.pct} from={r.from} />
                   </td>
                 </tr>
               ))}
@@ -353,8 +362,8 @@ export async function PriceDashboard({
         ) : null}
         {spot ? (
           <p className="num -mt-3 text-[12px] text-[var(--color-text-dim)]" dir="auto">
-            {pick(locale, { en: "Spot", ar: "السعر الفوري", tr: "Spot", hi: "स्पॉट" })} {fmtNum(spot.price)} ·{" "}
-            {pick(locale, { en: "range", ar: "النطاق", tr: "aralık", hi: "दायरा" })} {fmtNum(spot.low_price)}–{fmtNum(spot.high_price)}
+            {pick(locale, { en: "Spot", ar: "السعر الفوري", tr: "Spot", hi: "स्पॉट" })} <LiveNum v={spot.price} /> ·{" "}
+            {pick(locale, { en: "range", ar: "النطاق", tr: "aralık", hi: "दायरा" })} <LiveNum v={spot.low_price} f="low" />–<LiveNum v={spot.high_price} f="high" />
           </p>
         ) : null}
         <AdSensePlacement name="sidebar" />
@@ -379,5 +388,12 @@ export async function PriceDashboard({
         ) : null}
       </aside>
     </section>
+  );
+  return spot ? (
+    <LiveScope price={spot.price} ts={spot.timestamp}>
+      {body}
+    </LiveScope>
+  ) : (
+    body
   );
 }

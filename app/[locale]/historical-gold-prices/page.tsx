@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ChartImage } from "@/components/ChartImage";
+import { GoldChart } from "@/components/charts/GoldChart";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { getCachedAllHistory } from "@/lib/cached-fetchers";
@@ -247,11 +247,6 @@ async function YearTable({ locale }: { locale: string }) {
     license: "https://creativecommons.org/licenses/by/4.0/",
     temporalCoverage: `${rows[rows.length - 1].year}/${rows[0].year}`,
     variableMeasured: ["open", "close", "high", "low", "yearly change"],
-    distribution: rows.slice(0, 6).map((r) => ({
-      "@type": "DataDownload",
-      encodingFormat: "application/json",
-      contentUrl: `${SITE_URL}/api/spot?symbol=XAU&year=${r.year}`,
-    })),
   };
 
   return (
@@ -333,7 +328,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </header>
 
         <div className="mt-8">
-          <ChartImage currency="USD" locale={locale} pagePath="/historical-gold-prices" range="max" />
+          <GoldChart currency="USD" locale={locale} pagePath="/historical-gold-prices" range="max" />
         </div>
 
         {/* Inline, not in Suspense: an inner boundary streamed this after the footer,

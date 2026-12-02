@@ -7,7 +7,9 @@ import { LuxuryNumberInput } from "@/components/LuxuryNumberInput";
 import { LuxurySelect } from "@/components/LuxurySelect";
 import { localeMeta } from "@/i18n/routing";
 import { ALL_CURRENCIES } from "@/lib/countries";
+import type { CalculatorQuote } from "@/lib/calculator-quote";
 import type { FxRates } from "@/lib/fx";
+import { useNewerQuote } from "@/lib/live-quote";
 
 
 const KARATS = [
@@ -36,7 +38,7 @@ const UNITS = [
   { id: "kg", factor: 1000 },
 ] as const;
 
-type Spot = Record<string, number>;
+type Spot = CalculatorQuote;
 
 export function Calculator({
   spot,
@@ -56,17 +58,20 @@ export function Calculator({
   const [currency, setCurrency] = useState(defaultCurrency);
   const [qty, setQty] = useState(10);
 
+  const live = useNewerQuote("XAU", spot.ts);
+  const ratio = live && spot.price > 0 ? live.price / spot.price : 1;
+
   const result = useMemo(() => {
-    // The page's own server quote (same number as its tables), not the live
-    // PAXG stream: one price per page.
-    const perGramUsd = spot[karatField] ?? 0;
+    // The page's own quote (same number as its tables), not the live PAXG
+    // stream: one price per page. A newer quote moves both by the same ratio.
+    const perGramUsd = (spot[karatField] ?? 0) * ratio;
     const factor = UNITS.find((u) => u.id === unit)?.factor ?? 1;
     const grams = qty * factor;
     const usd = grams * perGramUsd;
     const rate = fx[currency as keyof FxRates] as number | undefined;
     const fxRate = typeof rate === "number" ? rate : 1;
     return { usd, value: usd * fxRate, perGramUsd, grams };
-  }, [karatField, unit, currency, qty, spot, fx]);
+  }, [karatField, unit, currency, qty, spot, fx, ratio]);
 
   const symbol = CURRENCY_SYMBOLS[currency] ?? `${currency}`;
   const currencyOptions = ["USD", ...ALL_CURRENCIES.filter((c) => c !== "USD")].sort();
@@ -141,14 +146,15 @@ export function Calculator({
   );
 }
 
+/** Not a <label>: it would pass a click on the caption or the unit to the first button inside (the minus). */
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block">
-      <span className="mb-1 block text-[12px] font-medium text-[var(--color-text-dim)]">
+    <div role="group" aria-label={label}>
+      <span aria-hidden className="mb-1 block text-[12px] font-medium text-[var(--color-text-dim)]">
         {label}
       </span>
       {children}
-    </label>
+    </div>
   );
 }
 

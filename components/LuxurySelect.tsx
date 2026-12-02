@@ -173,7 +173,12 @@ export function LuxurySelect({
                   aria-selected={selected}
                   className={"lux-option" + (i === highlight ? " lux-option-active" : "") + (selected ? " lux-option-selected" : "")}
                   onMouseEnter={() => setHighlight(i)}
-                  onClick={() => choose(o.value)}
+                  onClick={(e) => {
+                    // Inside a <label> the click would also press the trigger and
+                    // reopen the menu that choosing an option has just closed.
+                    e.preventDefault();
+                    choose(o.value);
+                  }}
                 >
                   <span className="lux-option-text">
                     <span className="lux-option-label">

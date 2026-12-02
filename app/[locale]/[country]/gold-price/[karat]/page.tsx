@@ -9,7 +9,7 @@ import { FollowCta } from "@/components/FollowCta";
 import { CountryGoldPriceHeader } from "@/components/CountryGoldPriceHeader";
 import { countryPageText } from "@/components/CountryGoldPriceHeader.i18n";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ChartImage } from "@/components/ChartImage";
+import { GoldChart } from "@/components/charts/GoldChart";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { KaratGuide } from "@/components/KaratGuide";
@@ -262,11 +262,12 @@ export default async function CountryKaratPage({
             />
             <AdSensePlacement name="inContent" />
             <AnnualChangeTable locale={locale} spot={spot?.price} />
-            <ChartImage
+            <GoldChart
               currency={country.currency}
               locale={locale}
               pagePath={`/${slug}/gold-price/${karat}`}
               range="1y"
+              karat={karat}
             />
             {/* Summary only: the full karat guide lives once, on /gold-price/[karat]. */}
             <KaratGuide locale={locale} slug={slug} karat={karat} countryName={name} variant="summary" />

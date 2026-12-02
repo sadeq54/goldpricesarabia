@@ -96,7 +96,7 @@ const positive = (n: unknown): n is number => typeof n === "number" && Number.is
 async function fetchSpotQuote(metal: Metal): Promise<SpotQuote | null> {
   try {
     const r = await fetch(SWISSQUOTE(metal), {
-      next: { revalidate: 60 },
+      next: { revalidate: 30 },
       headers: { "User-Agent": "Mozilla/5.0 GoldPricesArabia/1.0" },
       signal: AbortSignal.timeout(2500),
     });

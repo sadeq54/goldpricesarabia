@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Calculator } from "@/components/Calculator";
 import { PageFaq } from "@/components/PageFaq";
+import { calculatorQuote } from "@/lib/calculator-quote";
 import { pick } from "@/lib/i18n-text";
 import { PageShell } from "@/components/PageShell";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
@@ -74,14 +75,7 @@ export default async function GoldCalculatorPage({
       />
       {(async () => {
         const [s, fx] = await Promise.all([spotPromise, fxPromise]);
-        const calcSpot = s
-          ? {
-              price_gram_24k: s.price_gram_24k,
-              price_gram_21k: s.price_gram_21k,
-              price_gram_18k: s.price_gram_18k,
-              price_gram_14k: s.price_gram_14k,
-            }
-          : { price_gram_24k: 0, price_gram_21k: 0, price_gram_18k: 0, price_gram_14k: 0 };
+        const calcSpot = calculatorQuote(s);
         return <Calculator spot={calcSpot} fx={fx} />;
       })()}
       <ExplainerSection id="calc-explainer" locale={locale} text={CALC_EXPLAINER} />

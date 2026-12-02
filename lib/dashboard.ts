@@ -45,7 +45,8 @@ export function metalLabel(locale: string, metal: MetalId): string {
   }
 }
 
-export type PerfRow = { id: string; label: string; amount: number; pct: number };
+/** `from`: the older close the change is measured against (absent on the "today" row). */
+export type PerfRow = { id: string; label: string; amount: number; pct: number; from?: number };
 
 /**
  * Change of the spot price against the daily close on or before each look-back
@@ -57,8 +58,13 @@ export function performanceRows(
   locale: string,
   /** Daily series (1y): used for 30 days, 6 months and 1 year. */
   history: HistoricalPoint[],
-  /** Long series (max; Yahoo returns it monthly): used for 5 and 20 years. */
-  longHistory: HistoricalPoint[],
+  /** Daily series (10y): used for 5 years. */
+  tenYears: HistoricalPoint[],
+  /**
+   * "max" series, used for 20 years. Yahoo returns it monthly: a bar is dated the
+   * first of the month but holds that month's last close.
+   */
+  monthly: HistoricalPoint[],
   spot: { price: number; ch: number; chp: number },
   /** The quote's own time (never `new Date()`: PPR prerender forbids reading the clock). */
   now: Date,
@@ -79,18 +85,20 @@ export function performanceRows(
     if (p.months) d.setUTCMonth(d.getUTCMonth() - p.months);
     if (p.years) d.setUTCFullYear(d.getUTCFullYear() - p.years);
     const iso = d.toISOString().slice(0, 10);
-    const series = p.years && p.years > 1 ? longHistory : history;
+    const isMonthly = p.id === "20y";
+    const series = isMonthly ? monthly : p.id === "5y" ? tenYears : history;
     // Last close on or before the look-back date; skip the row if history doesn't reach it.
     let base: number | null = null;
     for (let i = series.length - 1; i >= 0; i--) {
-      if (series[i].date <= iso) {
+      // A monthly bar counts once its month is over.
+      if (isMonthly ? series[i].date.slice(0, 7) < iso.slice(0, 7) : series[i].date <= iso) {
         base = series[i].close;
         break;
       }
     }
     if (base == null || series.length === 0 || series[0].date > iso) continue;
     const amount = spot.price - base;
-    rows.push({ id: p.id, label: p.label, amount, pct: (amount / base) * 100 });
+    rows.push({ id: p.id, label: p.label, amount, pct: (amount / base) * 100, from: base });
   }
   return rows;
 }
@@ -126,3 +134,27 @@ export const fmtPrice = (v: number) => fmtNum(v, Math.abs(v) >= 100000 ? 0 : 2);
 export const signed = (v: number, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmtNum(Math.abs(v), d);
 export const trendClass = (v: number) =>
   v > 0 ? "text-[var(--color-up)]" : v < 0 ? "text-[var(--color-down)]" : "text-[var(--color-text-dim)]";
+
+/** "Updated 14:05 Saudi Arabia time · refreshes every minute · Swissquote spot". `ts` in seconds. */
+export function updatedLabel(
+  locale: string,
+  ts: number,
+  clock: { intl: string; tz: string; name: string },
+  closed: boolean,
+): string {
+  const time = new Intl.DateTimeFormat(clock.intl, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: clock.tz,
+  }).format(new Date(ts * 1000));
+  const state = closed
+    ? pick(locale, { en: "market closed now", ar: "السوق مغلق الآن", tr: "piyasa şu an kapalı", hi: "बाज़ार अभी बंद है" })
+    : pick(locale, { en: "refreshes every minute", ar: "يتحدّث كل دقيقة", tr: "her dakika yenilenir", hi: "हर मिनट अपडेट होता है" });
+  return pick(locale, {
+    en: `Updated ${time} ${clock.name} · ${state} · Swissquote spot`,
+    ar: `آخر تحديث ${time} ${clock.name} · ${state} · سعر Swissquote الفوري`,
+    tr: `Güncelleme ${time} ${clock.name} · ${state} · Swissquote spot`,
+    hi: `अपडेट ${time} ${clock.name} · ${state} · Swissquote स्पॉट`,
+  });
+}

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Calculator } from "@/components/Calculator";
 import { KaratGrid } from "@/components/KaratGrid";
 import { PageShell } from "@/components/PageShell";
+import { calculatorQuote } from "@/lib/calculator-quote";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { PageFaq } from "@/components/PageFaq";
@@ -57,14 +58,7 @@ export default async function PerGramPage({
       })()}
       {(async () => {
         const [s, fx] = await Promise.all([spotPromise, fxPromise]);
-        const calcSpot = s
-          ? {
-              price_gram_24k: s.price_gram_24k,
-              price_gram_21k: s.price_gram_21k,
-              price_gram_18k: s.price_gram_18k,
-              price_gram_14k: s.price_gram_14k,
-            }
-          : { price_gram_24k: 0, price_gram_21k: 0, price_gram_18k: 0, price_gram_14k: 0 };
+        const calcSpot = calculatorQuote(s);
         return <Calculator spot={calcSpot} fx={fx} />;
       })()}
       <PageFaq id="gold-price-per-gram-faq" heading={locale === "ar" ? FAQ_HEADING.ar : FAQ_HEADING.en} items={faqs} />

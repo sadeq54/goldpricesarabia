@@ -40,16 +40,16 @@ export type Segment = string | { b: string };
 
 const DELIVERS: Record<"en" | "ar" | "tr" | "hi", Segment[]> = {
   en: [
-    "We publish ", { b: "live gold prices" }, " for 54 countries in 52 currencies. Prices open at ", { b: "Swissquote's spot price" }, ", re-read at least every five minutes, then follow the live PAXG/USD median on ", { b: "Binance" }, ", ", { b: "Coinbase" }, " and ", { b: "Kraken" }, " while the page is open.",
+    "We publish ", { b: "live gold prices" }, " for 54 countries in 52 currencies. Prices come from ", { b: "Swissquote's spot price" }, " and refresh every minute while the page is open.",
   ],
   ar: [
-    "ننشر ", { b: "أسعار الذهب الحية" }, " في 54 دولة بـ52 عملة. تبدأ الأسعار من ", { b: "سعر Swissquote الفوري" }, " المحدَّث كل خمس دقائق على الأقل، ثم تتبع وسيط PAXG/USD اللحظي في ", { b: "Binance" }, " و", { b: "Coinbase" }, " و", { b: "Kraken" }, " ما دامت الصفحة مفتوحة.",
+    "ننشر ", { b: "أسعار الذهب الحية" }, " في 54 دولة بـ52 عملة. تأتي الأسعار من ", { b: "سعر Swissquote الفوري" }, " وتتحدّث كل دقيقة ما دامت الصفحة مفتوحة.",
   ],
   tr: [
-    "54 ülke için 52 para biriminde ", { b: "canlı altın fiyatları" }, " yayımlıyoruz. Fiyatlar en az beş dakikada bir yenilenen ", { b: "Swissquote spot fiyatıyla" }, " açılır, sayfa açıkken ", { b: "Binance" }, ", ", { b: "Coinbase" }, " ve ", { b: "Kraken" }, " üzerindeki canlı PAXG/USD medyanını izler.",
+    "54 ülke için 52 para biriminde ", { b: "canlı altın fiyatları" }, " yayımlıyoruz. Fiyatlar ", { b: "Swissquote spot fiyatından" }, " gelir ve sayfa açıkken her dakika yenilenir.",
   ],
   hi: [
-    "हम 54 देशों के लिए 52 मुद्राओं में ", { b: "सोने के लाइव भाव" }, " प्रकाशित करते हैं। भाव ", { b: "Swissquote के स्पॉट भाव" }, " से शुरू होते हैं, जो कम से कम हर पाँच मिनट में ताज़ा होता है, फिर पेज खुला रहने तक ", { b: "Binance" }, ", ", { b: "Coinbase" }, " और ", { b: "Kraken" }, " की लाइव PAXG/USD माध्यिका के साथ चलते हैं।",
+    "हम 54 देशों के लिए 52 मुद्राओं में ", { b: "सोने के लाइव भाव" }, " प्रकाशित करते हैं। भाव ", { b: "Swissquote के स्पॉट भाव" }, " से आते हैं और पेज खुला रहने तक हर मिनट अपडेट होते हैं।",
   ],
 };
 

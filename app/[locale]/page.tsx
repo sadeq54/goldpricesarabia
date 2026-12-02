@@ -15,6 +15,7 @@ import { FollowCta } from "@/components/FollowCta";
 import { CalculatorSkeleton } from "@/components/skeletons";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { Link } from "@/i18n/navigation";
+import { calculatorQuote } from "@/lib/calculator-quote";
 import { getCachedFxRates, getCachedMetals } from "@/lib/cached-fetchers";
 import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import type { FxRates } from "@/lib/fx";
@@ -63,14 +64,7 @@ async function CalculatorSection({
 }) {
   const [m, fx] = await Promise.all([mPromise, fxPromise]);
   const spot = m.XAU;
-  const calcSpot = spot
-    ? {
-        price_gram_24k: spot.price_gram_24k,
-        price_gram_21k: spot.price_gram_21k,
-        price_gram_18k: spot.price_gram_18k,
-        price_gram_14k: spot.price_gram_14k,
-      }
-    : { price_gram_24k: 0, price_gram_21k: 0, price_gram_18k: 0, price_gram_14k: 0 };
+  const calcSpot = calculatorQuote(spot);
   return <Calculator spot={calcSpot} fx={fx} />;
 }
 

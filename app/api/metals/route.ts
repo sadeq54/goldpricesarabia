@@ -5,7 +5,8 @@ import { fetchMetals } from "@/lib/goldapi";
 
 async function getCachedMetals() {
   "use cache";
-  cacheLife({ stale: 60, revalidate: 60, expire: 300 });
+  // Polled once a minute by every open price page (lib/live-quote.ts).
+  cacheLife({ stale: 20, revalidate: 30, expire: 120 });
   return await fetchMetals();
 }
 

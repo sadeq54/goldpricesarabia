@@ -188,6 +188,29 @@ html:not(.light) .affiliate-bg {
   }
 }
 
+/* Price box: a short green or red flash when a newer quote arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .tick-up {
+    animation: tickUp 900ms ease-out;
+  }
+
+  .tick-down {
+    animation: tickDown 900ms ease-out;
+  }
+}
+
+@keyframes tickUp {
+  from {
+    color: var(--color-up);
+  }
+}
+
+@keyframes tickDown {
+  from {
+    color: var(--color-down);
+  }
+}
+
 @keyframes priceTick {
   from {
     transform: translateY(-0.15em);
@@ -624,6 +647,29 @@ html.light .glass-header {
 .more-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Phones: text links were 16 to 21 px tall. Give them a finger-sized hit area
+   without moving anything on the page. */
+@media (max-width: 767px) {
+  main :is(table, nav, li, header, section, div) > a:is([class*="text-[var(--color-gold)]"], .more-link),
+  main table a,
+  main nav > a,
+  main header > a {
+    position: relative;
+  }
+  main :is(table, nav, li, header, section, div) > a:is([class*="text-[var(--color-gold)]"], .more-link)::after,
+  main table a::after,
+  main nav > a::after,
+  main header > a::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+  /* Links inside a sentence: padding on an inline box takes no space. */
+  main p > a:not([class*="inline-"], [class*="flex"], [class*="block"]) {
+    padding-block: 6px;
+  }
 }
 
 /* Plain written sections below the data. */
