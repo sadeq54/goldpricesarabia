@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { Header } from "@/components/Header";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Link } from "@/i18n/navigation";
 import { isRtl } from "@/i18n/routing";
@@ -151,6 +152,8 @@ export default async function HistoricalPage({
                 <p className="max-w-3xl text-[15px] leading-[1.85] text-[var(--color-text-muted)]">{context}</p>
               </section>
             ) : null}
+
+            <TradingViewChart />
 
             <AdSensePlacement name="inContent" />
 

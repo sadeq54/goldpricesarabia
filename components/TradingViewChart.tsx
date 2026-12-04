@@ -241,7 +241,7 @@ export function TradingViewChart({
 
   const frame =
     className ??
-    "tradingview-widget-container w-full overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950";
+    "tradingview-widget-container w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-card)]";
 
   if (!active) {
     return (
@@ -253,10 +253,10 @@ export function TradingViewChart({
         >
           <span className="text-sm font-semibold text-[var(--color-gold)]">
             {pick(locale, {
-              en: "Open the interactive chart (TradingView)",
-              ar: "افتح الرسم البياني التفاعلي (TradingView)",
-              tr: "Etkileşimli grafiği aç (TradingView)",
-              hi: "इंटरैक्टिव चार्ट खोलें (TradingView, अंग्रेज़ी में)",
+              en: "Open the traders' chart (TradingView)",
+              ar: "افتح شارت المتداولين (TradingView)",
+              tr: "Yatırımcı grafiğini aç (TradingView)",
+              hi: "ट्रेडर्स चार्ट खोलें (TradingView, अंग्रेज़ी में)",
             })}
           </span>
           <span className="text-xs text-[var(--color-text-dim)]">

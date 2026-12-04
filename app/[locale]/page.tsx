@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LazyMount } from "@/components/LazyMount";
 import { FollowCta } from "@/components/FollowCta";
 import { CalculatorSkeleton } from "@/components/skeletons";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { Link } from "@/i18n/navigation";
 import { calculatorQuote } from "@/lib/calculator-quote";
@@ -135,6 +136,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               sideLinks={sideLinks}
               sideMore={{ href: "/gold-price", label: allCountries }}
             />
+
+            <TradingViewChart />
 
             <CurrencyTableSection mPromise={metalsPromise} fxPromise={fxPromise} locale={locale} />
 

@@ -52,7 +52,9 @@ export function PageShell(props: PageShellProps) {
     badge,
     children,
     showFaq = false,
-    showChart = false,
+    // TradingView for traders (loads only when tapped). Removed in the Nov 30
+    // redesign by mistake; Sadeq asked for it back on 2026-12-05.
+    showChart = true,
     chartCurrency,
   } = props;
   return (

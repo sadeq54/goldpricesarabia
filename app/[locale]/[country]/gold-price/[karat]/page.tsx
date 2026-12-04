@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { AnnualChangeTable } from "@/components/dashboard/AnnualChangeTable";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { FollowCta } from "@/components/FollowCta";
 import { CountryGoldPriceHeader } from "@/components/CountryGoldPriceHeader";
@@ -269,6 +270,7 @@ export default async function CountryKaratPage({
               range="1y"
               karat={karat}
             />
+            <TradingViewChart currency={country.currency} />
             {/* Summary only: the full karat guide lives once, on /gold-price/[karat]. */}
             <KaratGuide locale={locale} slug={slug} karat={karat} countryName={name} variant="summary" />
 
