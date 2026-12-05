@@ -126,7 +126,7 @@ export default async function BuyGoldTypePage({
       introKey={introKey}
       titleVars={{ country: name }}
       introVars={{ country: name }}
-      badge={<><Flag cc={c.cc} size={12} className="me-1" /> {name}</>}
+      badge={<><Flag cc={c.cc} name={name} locale={locale} size={12} className="me-1" /> {name}</>}
     >
       {(async () => {
         const [s, fx] = await Promise.all([spotPromise, fxPromise]);

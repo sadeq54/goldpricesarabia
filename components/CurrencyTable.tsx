@@ -90,7 +90,7 @@ export function CurrencyTable({
               const frac = rate * gramUsd(spot, "24k") > 500 ? 0 : 2;
               const label = (
                 <span className="flex items-center gap-2">
-                  {country ? <Flag cc={country.cc} size={14} /> : null}
+                  {country ? <Flag cc={country.cc} name={currencyName(code, locale)} locale={locale} size={14} /> : null}
                   <span className="font-semibold text-[var(--color-text)]">{code}</span>
                   <span className="hidden text-xs text-[var(--color-text-dim)] sm:inline">{currencyName(code, locale)}</span>
                 </span>

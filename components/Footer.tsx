@@ -31,6 +31,11 @@ const FOOTER_MARKETS = ["saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qat
 
 const BUY_GOLD_COUNTRIES = ["saudi-arabia", "uae", "egypt", "morocco"] as const;
 
+/** Link text for a buying guide: unlike the price page link, it says what it is. */
+function buyGoldIn(locale: string, n: string): string {
+  return pick(locale, { en: `Buy gold in ${n}`, ar: `شراء الذهب في ${n}`, tr: `${n}'da altın almak`, hi: `${n} में सोना खरीदना` });
+}
+
 const BUY_GOLD: LocaleText = {
   en: "Buying gold",
   ar: "شراء الذهب",
@@ -140,7 +145,7 @@ export async function Footer() {
                 return (
                   <li key={slug}>
                     <Link href={`/${slug}/gold-price/21k`} className={`${COLUMN_LINK} flex items-center gap-2`}>
-                      <Flag cc={c.cc} size={14} />
+                      <Flag cc={c.cc} name={countryName(c, locale)} locale={locale} size={14} />
                       <span className="truncate">{countryName(c, locale)}</span>
                     </Link>
                   </li>
@@ -179,7 +184,7 @@ export async function Footer() {
               <FooterColumn
                 title={pick(locale, BUY_GOLD)}
                 links={buyGold.map((slug) => ({
-                  label: countryName(COUNTRY_BY_SLUG[slug], locale),
+                  label: buyGoldIn(locale, countryName(COUNTRY_BY_SLUG[slug], locale)),
                   href: `/buy-gold/${slug}`,
                 }))}
               />

@@ -135,7 +135,7 @@ export default async function GoldPriceHubPage({
                           href={hasCountryPage(locale, c.slug) ? `/${c.slug}/gold-price/21k` : null}
                           className="group flex items-center gap-3 border-b border-[var(--color-border)] py-2 transition hover:text-[var(--color-gold)]"
                         >
-                          <Flag cc={c.cc} size={18} />
+                          <Flag cc={c.cc} name={countryName(c, locale)} locale={locale} size={18} />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-medium text-[var(--color-gold)]">
                               {countryName(c, locale)}

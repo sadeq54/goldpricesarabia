@@ -6,15 +6,27 @@
  *   <Flag cc="SA" /> — 24×16 default
  *   <Flag cc="SA" size={12} alt="Saudi Arabia flag" />
  */
+const FLAG_OF = {
+  en: (n: string) => `${n} flag`,
+  ar: (n: string) => `علم ${n}`,
+  tr: (n: string) => `${n} bayrağı`,
+  hi: (n: string) => `${n} का झंडा`,
+} as const;
+
 export function Flag({
   cc,
   className,
   alt,
+  name,
+  locale,
   size = 16,
 }: {
   cc: string;
   className?: string;
   alt?: string;
+  /** Country (or currency) name: the alt text becomes "flag of {name}". */
+  name?: string;
+  locale?: string;
   size?: number;
 }) {
   const code = cc.toLowerCase();
@@ -24,7 +36,10 @@ export function Flag({
   // visible country-name text — most uses) and the screen reader will skip it.
   // Flags always sit next to the written country name, so they are decorative
   // by default (empty alt; screen readers skip them). Pass alt to describe one.
-  const resolvedAlt = alt ?? "";
+  // SEO checkers (Seobility) count empty alts as missing, and a page has up to
+  // 80 flags, so every caller that knows the name passes it (2026-12-06).
+  const resolvedAlt =
+    alt ?? (name ? (FLAG_OF[(locale ?? "en") as keyof typeof FLAG_OF] ?? FLAG_OF.en)(name) : "");
   return (
     <img
       src={`/flags/${code}.svg`}

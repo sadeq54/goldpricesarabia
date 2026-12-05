@@ -55,7 +55,7 @@ export function RelatedLinks({
               className="group flex items-start gap-2 py-1.5 text-sm hover:text-[var(--color-gold)]"
             >
               {item.flag ? (
-                <Flag cc={item.flag} size={16} className="mt-0.5 flex-shrink-0" />
+                <Flag cc={item.flag} alt={item.label} size={16} className="mt-0.5 flex-shrink-0" />
               ) : null}
               <div className="flex-1 min-w-0">
                 <div className="font-medium text-[var(--color-gold)]">

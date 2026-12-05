@@ -89,7 +89,7 @@ export default async function BuyGoldCountryPage({
       introKey="buyIntro"
       titleVars={{ country: name }}
       introVars={{ country: name }}
-      badge={<><Flag cc={c.cc} size={12} className="me-1" /> {name}</>}
+      badge={<><Flag cc={c.cc} name={name} locale={locale} size={12} className="me-1" /> {name}</>}
     >
       <script
         type="application/ld+json"

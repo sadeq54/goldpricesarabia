@@ -118,7 +118,7 @@ export function HomepageSeoHeader({
                 href={canonicalPath(locale, `/${c.slug}/gold-price/21k`)}
                 className="flex min-h-8 items-center gap-2 text-[var(--color-gold)] hover:underline"
               >
-                <Flag cc={c.cc} size={14} />
+                <Flag cc={c.cc} name={pick(locale, c.name)} locale={locale} size={14} />
                 <span>{pick(locale, c.name)}</span>
               </a>
             </li>

@@ -279,7 +279,7 @@ export async function PriceDashboard({
             {previews.map((pv) => (
               <div key={pv.key} className={`geo-preview geo-${pv.key}`} aria-hidden="true">
                 <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
-                  {pv.cc ? <Flag cc={pv.cc} size={16} /> : null}
+                  {pv.cc ? <Flag cc={pv.cc} name={currencyNames[pv.key.split("-")[0]] ?? pv.key.split("-")[0]} locale={locale} size={16} /> : null}
                   <span>{pv.label}</span>
                 </p>
                 <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">

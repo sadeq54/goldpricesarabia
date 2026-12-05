@@ -9,7 +9,6 @@ import {
   countryName,
   countryNote,
 } from "@/lib/countries";
-import { canonicalPath } from "@/lib/metadata";
 
 /**
  * Country×karat page header — H1, intro, currency note, and the country
@@ -73,13 +72,10 @@ export function CountryGoldPriceHeader({
       <header>
       {/* Plain <a> not next-intl <Link> — Link reads request config (headers)
           to apply locale prefix, which Next 16 forbids inside "use cache". */}
-      <a
-        href={canonicalPath(locale, "/")}
-        className="text-xs text-[var(--color-text-dim)] hover:text-[var(--color-gold)]"
-      >
-        <Flag cc={country.cc} size={12} className="me-1" />
+      <p className="text-xs text-[var(--color-text-dim)]">
+        <Flag cc={country.cc} name={name} locale={locale} size={12} className="me-1" />
         {name}
-      </a>
+      </p>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
         {text.h1}
       </h1>

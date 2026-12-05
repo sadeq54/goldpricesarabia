@@ -151,7 +151,7 @@ export function DashboardQuotes({
           className="flex min-h-9 items-center gap-2 text-start text-[13px] text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
           aria-label={pick(locale, { en: "Change currency", ar: "تغيير العملة", tr: "Para birimini değiştir", hi: "मुद्रा बदलें" })}
         >
-          {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} size={16} /> : null}
+          {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} name={currencyNames[currency] ?? currency} locale={locale} size={16} /> : null}
           <span>
             {metalLabel(locale, "XAU")} · {karatLabel(locale, karat)} · {per}
           </span>
@@ -185,7 +185,7 @@ export function DashboardQuotes({
                 onClick={() => chooseCurrency(countryContext.currency)}
                 className="inline-flex min-h-9 items-center gap-2 border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 font-medium text-[var(--color-text)] hover:border-[var(--color-gold)]"
               >
-                {currencyFlags[countryContext.currency] ? <Flag cc={currencyFlags[countryContext.currency]} size={16} /> : null}
+                {currencyFlags[countryContext.currency] ? <Flag cc={currencyFlags[countryContext.currency]} name={currencyNames[countryContext.currency] ?? countryContext.currency} locale={locale} size={16} /> : null}
                 {pick(locale, {
                   en: "Show in local currency",
                   ar: "عرض بالعملة المحلية",
@@ -260,7 +260,7 @@ export function DashboardQuotes({
 
       <div className="hidden min-w-0 sm:block">
         <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
-          {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} size={16} /> : null}
+          {currencyFlags[currency] ? <Flag cc={currencyFlags[currency]} name={currencyNames[currency] ?? currency} locale={locale} size={16} /> : null}
           <span>
             {metalLabel(locale, metal)} · {per}
           </span>

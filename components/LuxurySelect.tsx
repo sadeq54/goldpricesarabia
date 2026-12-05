@@ -131,7 +131,7 @@ export function LuxurySelect({
         onClick={() => (open ? close(false) : setOpen(true))}
       >
         <span className="lux-current">
-          {current?.icon ? <img src={current.icon} alt="" width={18} height={12} className="lux-icon" /> : null}
+          {current?.icon ? <img src={current.icon} alt={current.label} width={18} height={12} className="lux-icon" /> : null}
           {current?.label ?? value}
         </span>
         <ChevronDown size={14} className={"lux-chev " + (open ? "lux-chev-open" : "")} aria-hidden />
@@ -182,7 +182,7 @@ export function LuxurySelect({
                 >
                   <span className="lux-option-text">
                     <span className="lux-option-label">
-                      {o.icon ? <img src={o.icon} alt="" width={18} height={12} loading="lazy" className="lux-icon" /> : null}
+                      {o.icon ? <img src={o.icon} alt={o.label} width={18} height={12} loading="lazy" className="lux-icon" /> : null}
                       {o.label}
                     </span>
                     {o.hint ? <span className="lux-hint">{o.hint}</span> : null}
