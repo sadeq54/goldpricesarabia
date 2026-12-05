@@ -13,6 +13,7 @@ import { KaratGuide } from "@/components/KaratGuide";
 import { KaratSwitcher } from "@/components/KaratSwitcher";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { TradingViewChart } from "@/components/TradingViewChart";
+import { NextSteps } from "@/components/NextSteps";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { PriceTable } from "@/components/PriceTable";
 import { RecentPricesTable } from "@/components/RecentPricesTable";
@@ -192,9 +193,7 @@ export default async function KaratPage({
               locale={locale}
               namespace="KaratPage"
               titleKey="h1"
-              introKey="intro"
               titleVars={{ karat: kLabel }}
-              introVars={{ karat: kLabel }}
             />
 
             {/* This karat, per gram, first (was the 24K ounce price). */}
@@ -208,12 +207,15 @@ export default async function KaratPage({
               unit="g"
               karat={karat}
               afterQuotes={
-                <PriceTableSection
-                  promise={spotPromise}
-                  fxPromise={fxPromise}
-                  locale={locale}
-                  karat={karat}
-                />
+                <>
+                  <PriceTableSection
+                    promise={spotPromise}
+                    fxPromise={fxPromise}
+                    locale={locale}
+                    karat={karat}
+                  />
+                  <NextSteps locale={locale} part="links" year={spot ? new Date(spot.timestamp * 1000).getUTCFullYear() : undefined} />
+                </>
               }
               sideTitle={pick(locale, { en: "By country", ar: "حسب الدولة", tr: "Ülkeye göre", hi: "देश के अनुसार" })}
               sideLinks={["saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qatar", "bahrain", "oman", "iraq", "morocco", "india", "pakistan"]
@@ -221,6 +223,9 @@ export default async function KaratPage({
                 .map((sl) => ({ href: countryKaratHref(locale, sl, karat), label: countryName(COUNTRY_BY_SLUG[sl], locale) }))}
               sideMore={{ href: "/gold-price", label: pick(locale, { en: "All countries", ar: "كل الدول", tr: "Tüm ülkeler", hi: "सभी देश" }) }}
             />
+            <NextSteps locale={locale} part="articles" />
+            {/* The intro sentence sits under the price now (it was above it). */}
+            <p className="max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">{t("intro", { karat: kLabel })}</p>
             {/* Below the price and the karat table (it used to sit above the H1,
                 pushing the price to the bottom of the first phone screen). */}
             <KaratSwitcher

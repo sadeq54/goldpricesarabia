@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { AnnualChangeTable } from "@/components/dashboard/AnnualChangeTable";
 import { TradingViewChart } from "@/components/TradingViewChart";
+import { NextSteps } from "@/components/NextSteps";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { FollowCta } from "@/components/FollowCta";
 import { CountryGoldPriceHeader } from "@/components/CountryGoldPriceHeader";
@@ -234,16 +235,19 @@ export default async function CountryKaratPage({
               unit="g"
               karat={karat}
               afterQuotes={
-                <PriceTableSection
-                  promise={spotPromise}
-                  fxPromise={fxPromise}
-                  currency={country.currency}
-                  altCurrency={country.alsoQuoted}
-                  locale={locale}
-                  countryName={name}
-                  slug={slug}
-                  karat={karat}
-                />
+                <>
+                  <PriceTableSection
+                    promise={spotPromise}
+                    fxPromise={fxPromise}
+                    currency={country.currency}
+                    altCurrency={country.alsoQuoted}
+                    locale={locale}
+                    countryName={name}
+                    slug={slug}
+                    karat={karat}
+                  />
+                  <NextSteps locale={locale} part="links" year={spot ? new Date(spot.timestamp * 1000).getUTCFullYear() : undefined} />
+                </>
               }
               sideTitle={nearby.heading}
               sideLinks={relatedCountries(slug, 16)
@@ -252,6 +256,8 @@ export default async function CountryKaratPage({
                 .map((nb) => ({ href: countryKaratHref(locale, nb.slug, karat), label: countryName(nb, locale) }))}
               sideMore={{ href: "/gold-price", label: nearby.allLabel }}
             />
+
+            <NextSteps locale={locale} part="articles" />
 
             <RecentPricesSection
               hPromise={historyPromise}

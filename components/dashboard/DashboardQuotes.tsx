@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 
+import { Arrow } from "@/components/Arrow";
 import { Flag } from "@/components/Flag";
 import { LuxurySelect } from "@/components/LuxurySelect";
 import { Link } from "@/i18n/navigation";
@@ -196,11 +197,12 @@ export function DashboardQuotes({
               {countryContext.others[currency] ? (
                 <Link href={countryContext.others[currency].href as never} className="inline-flex min-h-9 items-center font-medium text-[var(--color-gold)] hover:underline">
                   {pick(locale, {
-                    en: `Gold price in ${countryContext.others[currency].name} ›`,
-                    ar: `سعر الذهب في ${countryContext.others[currency].name} ‹`,
-                    tr: `${countryContext.others[currency].name} altın fiyatı ›`,
-                    hi: `${countryContext.others[currency].name} में सोने का भाव ›`,
-                  })}
+                    en: `Gold price in ${countryContext.others[currency].name}`,
+                    ar: `سعر الذهب في ${countryContext.others[currency].name}`,
+                    tr: `${countryContext.others[currency].name} altın fiyatı`,
+                    hi: `${countryContext.others[currency].name} में सोने का भाव`,
+                  })}{" "}
+                  <Arrow locale={locale} />
                 </Link>
               ) : null}
             </p>
@@ -247,7 +249,7 @@ export function DashboardQuotes({
         {here ? (
           <p className="mt-3 text-[14px]">
             <Link href={here.href as never} className="font-medium text-[var(--color-gold)] hover:underline">
-              {here.label} ‹
+              {here.label} <Arrow locale={locale} />
             </Link>
           </p>
         ) : null}

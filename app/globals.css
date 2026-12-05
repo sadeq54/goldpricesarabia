@@ -672,6 +672,10 @@ html.light .glass-header {
   }
 }
 
+h2[id] {
+  scroll-margin-top: 80px;
+}
+
 /* Plain written sections below the data. */
 .plain-prose p {
   color: var(--color-text-muted);

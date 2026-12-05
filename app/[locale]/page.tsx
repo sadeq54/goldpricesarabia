@@ -14,6 +14,7 @@ import { LazyMount } from "@/components/LazyMount";
 import { FollowCta } from "@/components/FollowCta";
 import { CalculatorSkeleton } from "@/components/skeletons";
 import { TradingViewChart } from "@/components/TradingViewChart";
+import { NextSteps } from "@/components/NextSteps";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
 import { Link } from "@/i18n/navigation";
 import { calculatorQuote } from "@/lib/calculator-quote";
@@ -124,7 +125,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <div className="space-y-8">
-            <HomepageSeoHeader locale={locale} part="intro" />
+            {/* The price first, like goldprice.org: only the title above it. */}
+            <HomepageSeoHeader locale={locale} part="title" />
 
             <PriceDashboard
               locale={locale}
@@ -135,7 +137,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               sideTitle={t("countriesH2")}
               sideLinks={sideLinks}
               sideMore={{ href: "/gold-price", label: allCountries }}
+              afterQuotes={<NextSteps locale={locale} part="links" home year={metals.XAU ? new Date(metals.XAU.timestamp * 1000).getUTCFullYear() : undefined} />}
             />
+
+            <NextSteps locale={locale} part="articles" />
+
+            <HomepageSeoHeader locale={locale} part="lead" />
 
             <TradingViewChart />
 

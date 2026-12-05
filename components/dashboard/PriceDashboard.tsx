@@ -1,4 +1,5 @@
 import { AdSensePlacement } from "@/components/AdSensePlacement";
+import { Arrow } from "@/components/Arrow";
 import { DashboardQuotes, type GeoSuggest, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
@@ -288,7 +289,7 @@ export async function PriceDashboard({
                 </p>
                 <p className="mt-3 text-[14px]">
                   <Link href={pv.href as never} className="font-medium text-[var(--color-gold)] hover:underline">
-                    {pv.link} ‹
+                    {pv.link} <Arrow locale={locale} />
                   </Link>
                 </p>
               </div>

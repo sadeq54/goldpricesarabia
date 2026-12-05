@@ -25,8 +25,11 @@ export function HomepageSeoHeader({
   part = "all",
 }: {
   locale: string;
-  /** "intro" = H1 + quick links only; "content" = the static SEO sections only. */
-  part?: "intro" | "content" | "all";
+  /**
+   * "intro" = H1 + intro + quick links; "title" = the H1 alone (above the price);
+   * "lead" = intro + quick links (below the price); "content" = the SEO sections.
+   */
+  part?: "intro" | "title" | "lead" | "content" | "all";
 }) {
   // SYNCHRONOUS. Async components stream as hidden Suspense reveals AFTER
   // </main>, which non-JS crawlers (Seobility, Bing fallback, AI bots) skip
@@ -34,17 +37,22 @@ export function HomepageSeoHeader({
   const t = createTranslator({ locale, namespace: "Page", messages: staticMessages(locale) });
   const s = seoHeaderText(locale);
 
-  const showIntro = part !== "content";
-  const showContent = part !== "intro";
+  const showTitle = part === "all" || part === "intro" || part === "title";
+  const showLead = part === "all" || part === "intro" || part === "lead";
+  const showContent = part === "all" || part === "content";
 
   return (
     <>
-      {showIntro ? (
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
-          {t("h1")}
-        </h1>
-        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[var(--color-text-muted)]">
+      {showTitle ? (
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-[28px]">
+            {t("h1")}
+          </h1>
+        </header>
+      ) : null}
+      {showLead ? (
+      <div>
+        <p className="max-w-3xl text-[15px] leading-relaxed text-[var(--color-text-muted)]">
           {t.rich("intro", {
             // The <ar> tag wraps the *other* language: English inside the
             // Arabic intro, Arabic inside every other locale's intro.
@@ -72,7 +80,7 @@ export function HomepageSeoHeader({
             </a>
           ))}
         </nav>
-      </header>
+      </div>
       ) : null}
 
       {showContent ? (
