@@ -676,6 +676,16 @@ h2[id] {
   scroll-margin-top: 80px;
 }
 
+/* TradingView frame: exactly the box's size. iPhone Safari widens a frame to its
+   content unless it starts at 1px; min-width brings it back to the box. */
+.tradingview-widget-container iframe {
+  display: block;
+  width: 1px !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+}
+
 /* Plain written sections below the data. */
 .plain-prose p {
   color: var(--color-text-muted);

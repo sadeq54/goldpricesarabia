@@ -61,6 +61,8 @@ function symbolForCurrency(currency: string): string {
   return `(OANDA:XAUUSD)*(FX_IDC:USD${cc})`;
 }
 
+const DEFAULT_WATCHLIST = ["TVC:GOLD", "TVC:SILVER", "TVC:PLATINUM", "TVC:PALLADIUM", "FX:EURUSD"];
+
 let scriptPromise: Promise<void> | null = null;
 function loadTV(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
@@ -143,7 +145,7 @@ export function TradingViewChart({
   currency,
   interval = "D",
   height = 560,
-  watchlist = ["TVC:GOLD", "TVC:SILVER", "TVC:PLATINUM", "TVC:PALLADIUM", "FX:EURUSD"],
+  watchlist = DEFAULT_WATCHLIST,
   className,
 }: Props) {
   const [active, setActive] = useState(false);
@@ -198,6 +200,7 @@ export function TradingViewChart({
       .then(() => {
         if (cancelled || !node || !window.TradingView) return;
         clearChildren(node);
+        const narrow = node.clientWidth < 700;
         const inner = document.createElement("div");
         inner.id = containerId.current;
         inner.style.height = "100%";
@@ -215,12 +218,12 @@ export function TradingViewChart({
           enable_publishing: false,
           allow_symbol_change: true,
           container_id: containerId.current,
-          hide_side_toolbar: false,
+          hide_side_toolbar: narrow,
           withdateranges: true,
-          details: true,
+          details: !narrow,
           hotlist: false,
           calendar: false,
-          watchlist,
+          ...(narrow ? {} : { watchlist }),
           studies: [],
           support_host: "https://www.tradingview.com",
         });
@@ -272,5 +275,5 @@ export function TradingViewChart({
     );
   }
 
-  return <div ref={ref} className={frame} style={{ height }} />;
+  return <div ref={ref} dir="ltr" className={frame} style={{ height }} />;
 }
