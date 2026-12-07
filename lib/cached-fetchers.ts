@@ -24,6 +24,7 @@ import {
   type IntradayPoint,
   type MetalHistory,
 } from "./history";
+import { routeHistoryYear } from "./history-years";
 import { fetchResearch, type ResearchDigest } from "./research";
 
 // Spot/metals — revalidate >= 300s qualifies for static prerender shell on
@@ -69,6 +70,17 @@ export async function getCachedGoldHistory(): Promise<HistoricalPoint[]> {
   cacheLife({ stale: 600, revalidate: 3600, expire: 21600 });
   const daily = await fetchGoldDaily();
   return daily.length > 1000 ? daily : fetchHistory("XAU", "max");
+}
+
+/**
+ * The newest year with a history page by the clock: the proxy's rule
+ * (lib/history-years.ts). A prerendered page may not read the clock, so the
+ * year page reads it here. The value can be a day old.
+ */
+export async function getCachedRouteHistoryYear(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+  return routeHistoryYear(Date.now());
 }
 
 

@@ -5,9 +5,12 @@
  *
  * Served as plain text with a long cache TTL.
  */
+import { getCachedGoldHistory } from "@/lib/cached-fetchers";
+import { latestHistoryYear } from "@/lib/history-years";
 import { SITE_URL } from "@/lib/metadata";
 
-const BODY = `# Gold Prices Arabia
+/** `year`: the newest year with a history page. */
+const body = (year: number) => `# Gold Prices Arabia
 
 > Live gold prices across 54 countries and 52 currencies. Tracks 24K, 22K, 21K, 18K and 14K gold per gram, ounce and kilogram. Free. Prices come from the Swissquote spot quote and refresh every minute while a page is open.
 
@@ -35,8 +38,8 @@ const BODY = `# Gold Prices Arabia
 - [Gold price per gram](${SITE_URL}/en/gold-price-per-gram)
 - [Gold price per ounce](${SITE_URL}/en/gold-price-per-ounce)
 - [Gold price per kilo](${SITE_URL}/en/gold-price-per-kilo)
-- [Gold price history 2000–2026](${SITE_URL}/en/historical-gold-prices): yearly open/close/high/low table + per-year pages since 2000
-- [Historical gold prices 2026](${SITE_URL}/en/historical-gold-prices/2026)
+- [Gold price history 2000–${year}](${SITE_URL}/en/historical-gold-prices): yearly open/close/high/low table + per-year pages since 2000
+- [Historical gold prices ${year}](${SITE_URL}/en/historical-gold-prices/${year})
 - [Gold–silver ratio](${SITE_URL}/en/gold-silver-ratio)
 - [Shanghai Gold Exchange](${SITE_URL}/en/shanghai-gold-exchange)
 - [Gold calculator](${SITE_URL}/en/gold-calculator)
@@ -55,7 +58,7 @@ Gold prices localised by country and karat at \`${SITE_URL}/{country-slug}/gold-
 
 ## Free data & media
 
-- JSON spot + daily history: \`${SITE_URL}/api/spot?symbol=XAU&year=2026\` (CORS-open, no key)
+- JSON spot + daily history: \`${SITE_URL}/api/spot?symbol=XAU&year=${year}\` (CORS-open, no key)
 - Chart images (PNG, 1200x630, branded, embeddable with attribution): \`${SITE_URL}/charts/gold/{currency}/{range}?lang={ar|en|tr|hi}&unit={oz|g}\` — range in 1m, 3m, 1y, 5y, 10y, max; currency any ISO code we cover (e.g. ${SITE_URL}/charts/gold/sar/1y?lang=ar)
 
 ## Sitemap
@@ -74,8 +77,10 @@ Public, free-to-cite data. Attribution: "Gold Prices Arabia (${SITE_URL})". Pric
 - Terms of use: \`${SITE_URL}/terms\`
 `;
 
-export function GET() {
-  return new Response(BODY, {
+export async function GET() {
+  // From the same cached feed the history pages read, so the file never names a year by hand.
+  const year = latestHistoryYear(await getCachedGoldHistory());
+  return new Response(body(year), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",

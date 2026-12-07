@@ -9,7 +9,8 @@ import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Link } from "@/i18n/navigation";
 import { isRtl, localeMeta } from "@/i18n/routing";
 import { YEAR_CONTEXT, YEAR_CONTEXT_HEADING } from "@/content/year-context";
-import { getCachedGoldHistory } from "@/lib/cached-fetchers";
+import { getCachedGoldHistory, getCachedRouteHistoryYear } from "@/lib/cached-fetchers";
+import { FIRST_HISTORY_YEAR, historyYears, latestHistoryYear } from "@/lib/history-years";
 import { pick } from "@/lib/i18n-text";
 import type { HistoricalPoint, MetalHistory } from "@/lib/history";
 import { pointsForYear, yearStats, type YearStats } from "@/lib/year-stats";
@@ -30,12 +31,15 @@ import {
 const goldHistory = (): Promise<MetalHistory> =>
   getCachedGoldHistory().then((XAU) => ({ XAU, XAG: [], XPT: [], XPD: [] }));
 
-const FIRST_YEAR = 2000;
-const CURRENT_YEAR = 2026;
-const VALID_YEARS = Array.from({ length: CURRENT_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
-
+/**
+ * Every year that has a page, read from the feed (lib/history-years.ts). No
+ * year is typed in here, so January needs no edit. A year that opens between
+ * two deploys is rendered on its first visit; which years exist is decided by
+ * the proxy (lib/valid-routes.ts).
+ */
 export async function generateStaticParams() {
-  return withLocales(VALID_YEARS.map((y) => ({ year: String(y) })));
+  const years = historyYears(latestHistoryYear(await getCachedGoldHistory()));
+  return withLocales(years.map((y) => ({ year: String(y) })));
 }
 
 export async function generateMetadata({
@@ -70,7 +74,16 @@ export default async function HistoricalPage({
 }) {
   const { locale, year } = await params;
   const yearNum = Number(year);
-  if (!VALID_YEARS.includes(yearNum)) notFound();
+  // The proxy rejects unknown years, but a path with a dot in it skips the
+  // proxy: "/2026.0" used to be served as a copy of the 2026 page, and
+  // "/2099.rsc" reaches this code. So the page checks again: four digits, and
+  // not past the year after the newest open one (the cached value can be a day
+  // old on the day a year opens).
+  const known =
+    /^\d{4}$/.test(year) &&
+    yearNum >= FIRST_HISTORY_YEAR &&
+    yearNum <= (await getCachedRouteHistoryYear()) + 1;
+  if (!known) notFound();
   setRequestLocale(locale);
 
   const t = yearPageText(locale, year);
@@ -83,6 +96,8 @@ export default async function HistoricalPage({
 
   // Every year from the same daily series (GC=F since 30 Aug 2000).
   const histPromise = goldHistory();
+  // The newest year the other pages link to (lib/history-years.ts).
+  const lastYear = latestHistoryYear((await histPromise).XAU);
 
   // In the page's language, and only what the page really offers: monthly
   // open/high/low/close in USD per ounce, built from COMEX daily closes.
@@ -168,7 +183,7 @@ export default async function HistoricalPage({
             <MonthlyTable yearNum={yearNum} promise={histPromise} locale={locale} />
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 max-md:gap-y-4 text-[14px]" dir="ltr">
-              {VALID_YEARS.filter((y) => y !== yearNum).map((y) => (
+              {historyYears(lastYear).filter((y) => y !== yearNum).map((y) => (
                 <Link
                   key={y}
                   href={`/historical-gold-prices/${y}`}

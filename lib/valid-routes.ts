@@ -14,6 +14,7 @@
  * Deliberately dependency-free: this is bundled into the edge middleware.
  */
 import { COUNTRIES } from "@/lib/countries";
+import { FIRST_HISTORY_YEAR, routeHistoryYear } from "@/lib/history-years";
 
 const COUNTRY_SLUGS = new Set(COUNTRIES.map((c) => c.slug));
 const KARATS = new Set(["24k", "22k", "21k", "18k", "14k"]);
@@ -64,10 +65,9 @@ const NEWS = new Set([
 ]);
 const BUY_GOLD_COUNTRIES = new Set(["usa", "uk", "canada", "australia", "saudi-arabia", "uae", "egypt", "morocco"]);
 const BUY_GOLD_TYPES = new Set(["coins", "small-coins", "bars"]);
-const FIRST_YEAR = 2000;
-const LAST_YEAR = 2026;
-
-const isYear = (s: string) => /^\d{4}$/.test(s) && +s >= FIRST_YEAR && +s <= LAST_YEAR;
+/** A year with a history page: 2000 up to the newest year the clock allows (lib/history-years.ts). */
+const isYear = (s: string) =>
+  /^\d{4}$/.test(s) && +s >= FIRST_HISTORY_YEAR && +s <= routeHistoryYear(Date.now());
 
 /**
  * `false` only when the path matches one of our dynamic route shapes with an

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import LASTMOD_JSON from "@/data/lastmod.json";
 import { routing } from "@/i18n/routing";
+import { historyYears, pageHistoryYear } from "@/lib/history-years";
 import { COUNTRIES as COUNTRY_DATA } from "@/lib/countries";
 import { canonicalPath, localesForPath, SITE_URL } from "@/lib/metadata";
 import { ARTICLES } from "@/content/news/articles";
@@ -55,7 +56,6 @@ function routeLastmod(path: string, fallback: Date = LATEST_CHANGE): Date {
 
 const KARATS = ["24k", "22k", "21k", "18k", "14k"];
 const COUNTRIES = COUNTRY_DATA.map((c) => c.slug);
-const YEARS = Array.from({ length: 2026 - 2000 + 1 }, (_, i) => 2000 + i);
 
 /** Priority MENA + flagship markets get higher sitemap priority. Long-tail
  *  countries get lower priority + lower change frequency to reduce index bloat
@@ -161,7 +161,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 9.4) and GA4 ranks "Historical Gold Prices · 2026" the #1 page by views.
   // They were tiered 0.3-0.55/yearly, i.e. the lowest on the site — fixed.
   out.push(...dual("historical-gold-prices", "weekly", 0.8));
-  for (const y of YEARS) {
+  for (const y of historyYears(pageHistoryYear(now.getTime()))) {
     const isCurrent = y === currentYear;
     const recent = currentYear - y <= 5;
     out.push(
