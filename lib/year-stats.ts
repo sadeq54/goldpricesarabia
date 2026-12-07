@@ -20,6 +20,10 @@ export type YearStats = {
   low: number;
   avg: number;
   yoyPct: number;
+  /** ISO dates of the year's highest and lowest traded price, and of its first bar. */
+  highDate: string;
+  lowDate: string;
+  firstDate: string;
   /** Per-gram USD at the year's average ounce price, by karat key. */
   gram: Record<string, number>;
 };
@@ -33,6 +37,8 @@ export function yearStats(hist: MetalHistory, yearNum: number): YearStats | null
   if (points.length === 0) return null;
 
   const closes = points.map((p) => p.close);
+  const hi = points.reduce((m, p) => (p.high > m.high ? p : m), points[0]);
+  const lo = points.reduce((m, p) => (p.low < m.low ? p : m), points[0]);
   const open = points[0].open;
   const close = points[points.length - 1].close;
   const avg = closes.reduce((a, b) => a + b, 0) / closes.length;
@@ -44,8 +50,11 @@ export function yearStats(hist: MetalHistory, yearNum: number): YearStats | null
     points: points.length,
     open,
     close,
-    high: Math.max(...points.map((p) => p.high)),
-    low: Math.min(...points.map((p) => p.low)),
+    high: hi.high,
+    low: lo.low,
+    highDate: hi.date,
+    lowDate: lo.date,
+    firstDate: points[0].date,
     avg,
     yoyPct: ((close - open) / open) * 100,
     gram,

@@ -26,3 +26,13 @@ export function pick(locale: string, text: LocaleText): string {
 export function pickList<T>(locale: string, lists: { en: T[] } & Partial<Record<LocaleKey, T[]>>): T[] {
   return lists[locale as LocaleKey] ?? lists.en;
 }
+
+/** English country names that take "the" in running text: "in the Philippines". */
+const THE_COUNTRIES = new Set(["USA", "Philippines", "United Kingdom", "United Arab Emirates"]);
+
+/**
+ * A country's English name as it reads inside a sentence or a heading. The
+ * `<title>` keeps the bare name ("...per Gram in Philippines Today"), which is
+ * how the query is typed.
+ */
+export const withThe = (name: string): string => (THE_COUNTRIES.has(name) ? `the ${name}` : name);

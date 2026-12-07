@@ -1,6 +1,8 @@
-import { pick, type LocaleText } from "@/lib/i18n-text";
-import { hasCountryKaratPage } from "@/lib/karat-pages";
+import { KARAT_GUIDE } from "@/content/karat-guide";
+import { pick, withThe, type LocaleText } from "@/lib/i18n-text";
+import { COUNTRY_HUB_KARAT, hasCountryKaratPage } from "@/lib/karat-pages";
 import { karatLabel } from "@/lib/karat-label";
+import { KARAT_DEFS, currencyName, fmtNum } from "@/lib/seo";
 
 /**
  * Per-country tax notes spliced into the FAQ. Checked against tax-authority
@@ -77,31 +79,54 @@ export function karatCrumb(locale: string, karat: string) {
 
 export type FaqCtx = { karat: string; country: string; currency: string; slug: string };
 
+/** Today's price of one gram of the page's karat in the page currency, and the decimals the page's tables use. */
+export type FaqPrice = { gram: number; frac: number };
+
+/** "7.5" / "9.167": grams of pure gold, at most three decimals. */
+export const fineGrams = (grams: number) => grams.toLocaleString("en-US", { maximumFractionDigits: 3 });
+
 /**
  * FAQPage block (also emitted as JSON-LD). Two questions since 2026-11-23: three
  * generic ones (why it differs, where to buy, update frequency) repeated the same
  * wording on every country page and the method section on the same page.
+ *
+ * Since 2026-12-07 the first answer gives today's number instead of pointing at
+ * the table, and a karat that kept its own page (18K in the Philippines, 14K in
+ * the USA...) adds a question about that karat, priced by weight: after the
+ * November trim a country's karat pages read 91% alike.
  */
-export function countryKaratFaqs(locale: string, { karat, country, currency, slug }: FaqCtx) {
+export function countryKaratFaqs(locale: string, { karat, country, currency, slug }: FaqCtx, price?: FaqPrice | null) {
   const k = karatLabel(locale, karat);
   const vatNote = COUNTRY_VAT[slug];
   const vat = vatNote ? `${pick(locale, vatNote)}. ` : "";
-  return [
+  const curAr = currencyName(currency, "ar");
+  const n = (v: number) => fmtNum(v, price?.frac ?? 2);
+  const def = KARAT_DEFS.find((d) => d.key === karat.toLowerCase());
+  const p1 = price ? n(price.gram) : "";
+
+  const faqs = [
     {
       q: pick(locale, {
-        en: `What is the ${k} gold price today in ${country}?`,
+        en: `What is the ${k} gold price today in ${withThe(country)}?`,
         ar: `كم سعر الذهب ${k} اليوم في ${country}؟`,
         fr: `Quel est le prix de l'or ${k} aujourd'hui (${country}) ?`,
         tr: `${country} için bugün ${k} altın fiyatı ne kadar?`,
         ur: `آج ${country} میں ${k} سونے کی قیمت کیا ہے؟`,
         hi: `आज ${country} में ${k} सोने का भाव क्या है?`,
       }),
-      a: pick(locale, {
-        en: `The table above shows it per gram in ${currency}, before making charges and VAT. It moves live with the international spot price.`,
-        ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتحرك لحظيًا مع السعر الفوري العالمي.`,
-        tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotla canlı hareket eder.`,
-        hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ लाइव चलता है।`,
-      }),
+      a: price
+        ? pick(locale, {
+            en: `About ${currency} ${p1} per gram right now. That is the value of the gold itself, before making charges and VAT, and it follows the international spot price.`,
+            ar: `نحو ${p1} ${curAr} للجرام الآن. هذا سعر الذهب الخام قبل المصنعية والضريبة، ويتحرك مع السعر الفوري العالمي.`,
+            tr: `Şu an gram başına yaklaşık ${p1} ${currency}. Bu, işçilik ve KDV hariç altının kendi değeridir ve uluslararası spot fiyatı izler.`,
+            hi: `अभी लगभग ${p1} ${currency} प्रति ग्राम। यह मेकिंग चार्ज और टैक्स से पहले सिर्फ़ सोने का मूल्य है और अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है।`,
+          })
+        : pick(locale, {
+            en: `The table above shows it per gram in ${currency}, before making charges and VAT. It moves live with the international spot price.`,
+            ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتحرك لحظيًا مع السعر الفوري العالمي.`,
+            tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotla canlı hareket eder.`,
+            hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ लाइव चलता है।`,
+          }),
     },
     {
       q: pick(locale, {
@@ -122,6 +147,57 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
       }),
     },
   ];
+
+  // A karat with a page of its own: what 5 and 10 grams of it are worth.
+  if (price && def && karat.toLowerCase() !== COUNTRY_HUB_KARAT) {
+    const p5 = n(price.gram * 5);
+    const p10 = n(price.gram * 10);
+    const fine10 = fineGrams(10 * def.purity);
+    const pctTr = `%${def.pct.replace("%", "")}`;
+    faqs.push({
+      q: pick(locale, {
+        en: `How much are 5 and 10 grams of ${k} gold in ${withThe(country)}?`,
+        ar: `كم سعر 5 جرامات و10 جرامات من الذهب ${k} في ${country}؟`,
+        tr: `${country} için 5 ve 10 gram ${k} altın ne kadar?`,
+        hi: `${country} में 5 और 10 ग्राम ${k} सोने का भाव कितना है?`,
+      }),
+      a: pick(locale, {
+        en: `At today's price 5 grams of ${k} gold are worth about ${currency} ${p5}, and 10 grams about ${currency} ${p10}. ${k} is ${def.pct} gold, so 10 grams hold ${fine10} grams of pure gold. A jeweller adds the making charge on top.`,
+        ar: `بسعر اليوم تساوي 5 جرامات من الذهب ${k} نحو ${p5} ${curAr}، و10 جرامات نحو ${p10} ${curAr}. ونقاء الذهب ${k} هو ${def.pct}، أي أن في كل 10 جرامات منه ${fine10} جرام من الذهب الخالص. ويضيف الصائغ المصنعية فوق ذلك.`,
+        tr: `Bugünkü fiyatla 5 gram ${k} altın yaklaşık ${p5} ${currency}, 10 gram yaklaşık ${p10} ${currency} eder. ${k} altın ${pctTr} saflıktadır; 10 gramında ${fine10} gram saf altın bulunur. Kuyumcu buna işçilik ekler.`,
+        hi: `आज के भाव पर 5 ग्राम ${k} सोना लगभग ${p5} ${currency} का और 10 ग्राम लगभग ${p10} ${currency} का है। ${k} सोना ${def.pct} शुद्ध होता है, यानी 10 ग्राम में ${fine10} ग्राम शुद्ध सोना। जौहरी इसके ऊपर मेकिंग चार्ज जोड़ता है।`,
+      }),
+    });
+  }
+  return faqs;
+}
+
+/** Texts of the "this karat by weight" table on a kept karat page. */
+export function karatWeightsText(locale: string, { karat, country, currency }: Omit<FaqCtx, "slug">) {
+  const k = karatLabel(locale, karat);
+  const guide = KARAT_GUIDE[karat.toLowerCase()];
+  const pct = guide?.purity ?? "";
+  const mark = guide?.hallmark ?? "";
+  const cur = currencyName(currency, locale);
+  return {
+    heading: pick(locale, {
+      en: `${k} gold price by weight in ${withThe(country)}`,
+      ar: `سعر الذهب ${k} بحسب الوزن في ${country}`,
+      tr: `${country}: ağırlığa göre ${k} altın fiyatı`,
+      hi: `${country} में वज़न के अनुसार ${k} सोने का भाव`,
+    }),
+    lead: pick(locale, {
+      en: `${k} gold is ${pct} pure gold, stamped ${mark}. These are today's prices for the gold itself in ${cur}, before making charges and tax, with the pure gold inside each weight.`,
+      ar: `نقاء الذهب ${k} هو ${pct} وختمه ${mark}. هذه أسعار اليوم للذهب نفسه بعملة ${cur} قبل المصنعية والضريبة، مع مقدار الذهب الخالص في كل وزن.`,
+      tr: `${k} altın %${pct.replace("%", "")} saflıktadır ve ${mark} damgası taşır. Aşağıda, işçilik ve vergi hariç altının bugünkü değeri (${cur}) ile her ağırlıktaki saf altın miktarı yer alır.`,
+      hi: `${k} सोना ${pct} शुद्ध होता है और उस पर ${mark} की मुहर लगती है। नीचे ${cur} में आज के भाव सिर्फ़ सोने के हैं, मेकिंग चार्ज और टैक्स से पहले; साथ में हर वज़न में शुद्ध सोने की मात्रा।`,
+    }),
+    weight: pick(locale, { en: "Weight", ar: "الوزن", tr: "Ağırlık", hi: "वज़न" }),
+    price: pick(locale, { en: `Price (${currency})`, ar: `السعر (${currency})`, tr: `Fiyat (${currency})`, hi: `भाव (${currency})` }),
+    fine: pick(locale, { en: "Pure gold", ar: "الذهب الخالص", tr: "Saf altın", hi: "शुद्ध सोना" }),
+    /** "5 g" / "5 جم": the abbreviation needs no plural form. */
+    grams: (v: string) => pick(locale, { en: `${v} g`, ar: `${v} جم`, tr: `${v} g`, hi: `${v} ग्राम` }),
+  };
 }
 
 /** "Related {country} pages" link block. */

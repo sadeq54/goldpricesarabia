@@ -6,6 +6,7 @@ import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
 import {
   getCachedAllHistory,
+  getCachedGoldHistory,
   getCachedFxRates,
   getCachedIntraday,
   getCachedMetals,
@@ -13,11 +14,12 @@ import {
 import { ALL_CURRENCIES, COUNTRIES, COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { Flag } from "@/components/Flag";
 import { countryKaratHref, hasCountryPage } from "@/lib/karat-pages";
-import { KARAT_PURITY, OZ_G, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
+import { KARAT_PURITY, OZ_G, UNIT_GRAMS, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
 import { karatLabel } from "@/lib/karat-label";
 import { closesWithSpot } from "@/lib/history";
 import { currencyName } from "@/lib/seo";
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
+import { canonicalPath } from "@/lib/metadata";
 import { isRtl, localeMeta } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";
 
@@ -69,6 +71,30 @@ const TZ_COUNTRY: Record<string, string> = {
 };
 
 /**
+ * Inline script: picks the visitor's quote by time zone, builds it inside
+ * #geo-preview (same markup as the live quote) and flags <html data-geo>, all
+ * before the first paint. Skipped when the visitor has chosen a currency before.
+ */
+function geoScript(zones: Record<string, string>, quotes: Record<string, unknown>, rtl: boolean): string {
+  const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
+  return (
+    `(function(){try{if(localStorage.getItem("ga.currency"))return;` +
+    `var k=${json(zones)}[Intl.DateTimeFormat().resolvedOptions().timeZone],p=k&&${json(quotes)}[k],b=document.getElementById("geo-preview");` +
+    `if(!p||!b)return;` +
+    `function m(t,c,x){var n=document.createElement(t);n.className=c;if(x)n.textContent=x;return n}` +
+    `var a=m("p","flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]");` +
+    `if(p[4]){var i=m("img","inline-block align-text-bottom");i.src="/flags/"+p[4]+".svg";i.alt="";i.width=24;i.height=16;a.appendChild(i)}` +
+    `a.appendChild(m("span","",p[0]));` +
+    `var v=m("p","mt-0.5 flex flex-wrap items-baseline gap-x-3"),n=m("span","num text-[36px] font-semibold leading-tight text-[var(--color-text)]",p[1]),` +
+    `c=m("span","num text-[15px] font-medium "+(p[3]>0?"text-[var(--color-up)]":p[3]<0?"text-[var(--color-down)]":"text-[var(--color-text-dim)]"),p[2]);` +
+    `n.dir=c.dir="ltr";v.appendChild(n);v.appendChild(c);` +
+    `var l=m("p","mt-3 text-[14px]"),h=m("a","font-medium text-[var(--color-gold)] hover:underline",p[6]+" "),s=m("span","","${rtl ? "\u2039" : "\u203a"}");` +
+    `s.dir="ltr";h.href=p[5];h.appendChild(s);l.appendChild(h);b.appendChild(a);b.appendChild(v);b.appendChild(l);` +
+    `document.documentElement.setAttribute("data-geo",k)}catch(x){}})();`
+  );
+}
+
+/**
  * goldprice.org-style dashboard: two quotes with menus, two small charts
  * (today, 60 days), and a side column with the performance table, one ad and
  * country links. `afterQuotes` lets a page put its key table right under the
@@ -86,8 +112,15 @@ export async function PriceDashboard({
   gold,
   countryMode = false,
   pageCountry,
+  geoMode,
 }: {
   locale: string;
+  /**
+   * What the visitor's time zone may change. "full" (homepage): currency, and
+   * the gram price of their usual karat. "currency" (karat pages): the currency
+   * only. Absent (country pages): nothing.
+   */
+  geoMode?: "full" | "currency";
   /** The gold quote the page's own tables use, so the dashboard shows the same number. */
   gold?: GoldApiResponse | null;
   /** Country page: other countries' currencies open those countries' pages. */
@@ -102,14 +135,14 @@ export async function PriceDashboard({
   sideLinks?: DashboardLink[];
   sideMore?: DashboardLink;
 }) {
-  // Daily closes for 60 days / 30 days / 6 months / 1 year come from the 1y series
-  // and for 5 years from the 10y one; "max" is monthly and only suits 20 years.
+  // Daily closes: 60 days / 30 days / 6 months / 1 year from the 1y series, 5 years
+  // from the 10y one, 20 years from the full series since 2000.
   const [metals, fxAll, history, tenYears, longHistory, intraday] = await Promise.all([
     getCachedMetals(),
     getCachedFxRates(),
     getCachedAllHistory("1y"),
     getCachedAllHistory("10y"),
-    getCachedAllHistory("max"),
+    getCachedGoldHistory(),
     getCachedIntraday(),
   ]);
   const intl = localeMeta(locale).intl;
@@ -138,9 +171,12 @@ export async function PriceDashboard({
   const currencyFlags: Record<string, string> = { USD: "US", EUR: "EU" };
   for (const c of COUNTRIES) if (!currencyFlags[c.currency]) currencyFlags[c.currency] = c.cc;
 
-  // Pages that open in dollars suggest the visitor's own currency and country page.
+  // Visitors whose time zone we know get their own currency, and on the homepage
+  // the gram price of their usual karat. A karat page keeps its karat: until
+  // 2026-12-07 /gold-price/18k opened in Riyadh showed the 21K price under an
+  // 18K title, and the USA 14K page showed 24K to Americans.
   let geo: GeoSuggest | undefined;
-  if (currency === "USD") {
+  if (geoMode && !countryMode) {
     geo = {};
     const linkKarat = karat === "24k" ? "21k" : karat;
     for (const [tz, slug] of Object.entries(TZ_COUNTRY)) {
@@ -150,9 +186,15 @@ export async function PriceDashboard({
       geo[tz] = {
         href: countryKaratHref(locale, slug, linkKarat),
         currency: c.currency,
-        karat: ARAB_21K.has(slug) ? "21k" : slug === "india" || slug === "pakistan" ? "22k" : "24k",
+        ...(geoMode === "full"
+          ? {
+              karat: ARAB_21K.has(slug) ? "21k" : slug === "india" || slug === "pakistan" ? "22k" : "24k",
+              // Americans price gold by the ounce; the other markets here by the gram.
+              unit: (slug === "usa" ? "oz" : "g") as UnitId,
+            }
+          : {}),
         label: pick(locale, {
-          en: `Gold price in ${n} today`,
+          en: `Gold price in ${withThe(n)} today`,
           ar: `سعر الذهب في ${n} اليوم`,
           tr: `${n} altın fiyatı bugün`,
           hi: `${n} में आज सोने का भाव`,
@@ -160,34 +202,38 @@ export async function PriceDashboard({
       };
     }
   }
-  // Ready-made local quotes for visitors whose time zone we know: an inline
-  // script picks one before the first paint (no dollar flash, no waiting for
-  // the page's JavaScript); the live component takes over with the same numbers.
-  type Preview = { key: string; tzs: string[]; value: string; change: string; chp: number; label: string; cc: string; href: string; link: string };
-  const previews: Preview[] = [];
+  // The same quotes, ready to show before the first paint (no dollar flash, no
+  // waiting for the page's JavaScript). They travel as data for one small inline
+  // script: 53 ready-made hidden blocks, each with a hidden link, used to sit in
+  // this HTML, more hidden words than visible ones on the homepage.
+  type PreviewCells = [label: string, value: string, change: string, sign: number, flag: string, href: string, link: string];
+  const previews = new Map<string, { tzs: string[]; cells: PreviewCells }>();
   if (geo && spot) {
-    const byKey = new Map<string, Preview>();
     for (const [tz, g] of Object.entries(geo)) {
-      const key = `${g.currency}-${g.karat}`;
-      const ex = byKey.get(key);
+      const k = g.karat ?? karat;
+      const u = g.unit ?? unit;
+      // Nothing to swap when the visitor's quote is the page's own (the USA on the homepage).
+      if (g.currency === currency && k === karat && u === unit) continue;
+      const key = `${g.currency}-${k}-${u}`;
+      const ex = previews.get(key);
       if (ex) {
         ex.tzs.push(tz);
         continue;
       }
-      const f = (1 / OZ_G) * (KARAT_PURITY[g.karat] ?? 1) * (fx[g.currency] ?? 1);
-      byKey.set(key, {
-        key,
+      const f = (UNIT_GRAMS[u] / OZ_G) * (KARAT_PURITY[k] ?? 1) * (fx[g.currency] ?? 1);
+      previews.set(key, {
         tzs: [tz],
-        value: fmtPrice(spot.price * f),
-        change: `${signed(spot.ch * f)} (${signed(spot.chp)}%)`,
-        chp: spot.chp,
-        label: `${metalLabel(locale, "XAU")} · ${karatLabel(locale, g.karat)} · ${currencyNames[g.currency] ?? g.currency} / ${unitLabel(locale, "g")}`,
-        cc: currencyFlags[g.currency] ?? "",
-        href: g.href,
-        link: g.label,
+        cells: [
+          `${metalLabel(locale, "XAU")} · ${karatLabel(locale, k)} · ${currencyNames[g.currency] ?? g.currency} / ${unitLabel(locale, u)}`,
+          fmtPrice(spot.price * f),
+          `${signed(spot.ch * f)} (${signed(spot.chp)}%)`,
+          Math.sign(spot.chp),
+          (currencyFlags[g.currency] ?? "").toLowerCase(),
+          canonicalPath(locale, g.href),
+          g.label,
+        ],
       });
     }
-    previews.push(...byKey.values());
   }
   // Country pages: any currency converts in place (expats check the local price in
   // their home currency); the quote then says whose price it is, links to the
@@ -208,7 +254,11 @@ export async function PriceDashboard({
     countryContext = { name: own ? countryName(own, locale) : pageCountry, currency, others };
   }
   const tzToKey: Record<string, string> = {};
-  for (const pv of previews) for (const tz of pv.tzs) tzToKey[tz] = pv.key;
+  const previewCells: Record<string, PreviewCells> = {};
+  for (const [key, pv] of previews) {
+    previewCells[key] = pv.cells;
+    for (const tz of pv.tzs) tzToKey[tz] = key;
+  }
   // One clock per page: the country's own time on country pages, otherwise the
   // readers' usual one (Mecca for Arabic and English, Türkiye, India).
   const ownTz = pageCountry ? Object.keys(TZ_COUNTRY).find((z) => TZ_COUNTRY[z] === pageCountry) : undefined;
@@ -254,46 +304,32 @@ export async function PriceDashboard({
   const d60X = [0, 0.5, 1].map((f) => d60[Math.round(f * (d60.length - 1))]).filter(Boolean).map((p) => dateFmt.format(new Date(p.date)));
   const perUsdOz = pick(locale, { en: "USD per ounce", ar: "دولار للأونصة", tr: "USD / ons", hi: "USD प्रति औंस" });
 
-  const perf = spot ? performanceRows(locale, goldHist, tenYears.XAU, longHistory.XAU, spot, new Date(spot.timestamp * 1000)) : [];
+  const perf = spot ? performanceRows(locale, goldHist, tenYears.XAU, longHistory, spot, new Date(spot.timestamp * 1000)) : [];
 
   const sideHead = "mb-2 text-[14px] font-semibold text-[var(--color-text)]";
 
   const body = (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
       <div className="min-w-0 space-y-5">
-        {previews.length ? (
+        {previews.size ? (
           <>
             <style
-              // Static per build: hide the dollar quote and show the visitor's own one
-              // while html[data-geo] is set (cleared by DashboardQuotes once it is live).
               dangerouslySetInnerHTML={{
                 __html:
-                  ".geo-preview{display:none}html[data-geo] .geo-default{display:none}" +
-                  previews.map((pv) => `html[data-geo="${pv.key}"] .geo-${pv.key}{display:block}`).join(""),
+                  ".geo-preview{display:none}html[data-geo] .geo-default{display:none}html[data-geo] .geo-preview{display:block}",
               }}
             />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `(function(){try{if(localStorage.getItem("ga.currency"))return;var k=${JSON.stringify(tzToKey)}[Intl.DateTimeFormat().resolvedOptions().timeZone];if(k)document.documentElement.setAttribute("data-geo",k)}catch(e){}})();`,
-              }}
+            {/* One empty box. The script below fills it with the visitor's own
+                quote and sets html[data-geo]; DashboardQuotes clears that once it
+                shows the same quote. React leaves the box's inside alone. */}
+            <div
+              id="geo-preview"
+              className="geo-preview"
+              aria-hidden="true"
+              suppressHydrationWarning
+              dangerouslySetInnerHTML={{ __html: "" }}
             />
-            {previews.map((pv) => (
-              <div key={pv.key} className={`geo-preview geo-${pv.key}`} aria-hidden="true">
-                <p className="flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]">
-                  {pv.cc ? <Flag cc={pv.cc} name={currencyNames[pv.key.split("-")[0]] ?? pv.key.split("-")[0]} locale={locale} size={16} /> : null}
-                  <span>{pv.label}</span>
-                </p>
-                <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
-                  <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">{pv.value}</span>
-                  <span dir="ltr" className={`num text-[15px] font-medium ${trendClass(pv.chp)}`}>{pv.change}</span>
-                </p>
-                <p className="mt-3 text-[14px]">
-                  <Link href={pv.href as never} className="font-medium text-[var(--color-gold)] hover:underline">
-                    {pv.link} <Arrow locale={locale} />
-                  </Link>
-                </p>
-              </div>
-            ))}
+            <script dangerouslySetInnerHTML={{ __html: geoScript(tzToKey, previewCells, isRtl(locale)) }} />
           </>
         ) : null}
         <DashboardQuotes

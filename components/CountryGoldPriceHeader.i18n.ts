@@ -1,4 +1,4 @@
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
 
 export type CountryPageCtx = {
@@ -20,7 +20,7 @@ export function countryPageText(locale: string, { karat, country, currency }: Co
   const k = karatLabel(locale, karat);
   return {
     h1: pick(locale, {
-      en: `Gold Price Today in ${country} (${k})`,
+      en: `Gold Price Today in ${withThe(country)} (${k})`,
       ar: `سعر الذهب اليوم في ${country} ${k}`,
       fr: `Cours de l'or aujourd'hui – ${country} (${k})`,
       tr: `Bugün ${country} altın fiyatı (${k})`,
@@ -34,7 +34,7 @@ export function countryPageText(locale: string, { karat, country, currency }: Co
       hi: "यह भाव कैसे निकाला जाता है",
     }),
     intro: pick(locale, {
-      en: `Today's ${k} price in ${country} is the spot ounce in ${currency}, divided by 31.1035 g and scaled by purity. The ounce is the Swissquote XAU/USD spot price, refreshed at least every five minutes.`,
+      en: `Today's ${k} price in ${withThe(country)} is the spot ounce in ${currency}, divided by 31.1035 g and scaled by purity. The ounce is the Swissquote XAU/USD spot price, refreshed at least every five minutes.`,
       ar: `سعر الذهب ${k} اليوم في ${country} هو سعر الأونصة الفوري بـ${currency}، مقسومًا على 31.1035 جرامًا ومضروبًا بنسبة النقاء. وسعر الأونصة هو السعر الفوري من Swissquote (XAU/USD)، ويُحدَّث كل خمس دقائق على الأقل.`,
       fr: `Prix de l'or ${k} aujourd'hui – ${country}, en ${currency} : l'once spot mondiale (médiane en direct de Binance, Coinbase et Kraken via PAXG/USD) convertie en ${currency} au taux de change horaire, divisée par 31,1035 g et pondérée par la pureté.`,
       tr: `Bugün ${country} için ${k} altın fiyatı, ${currency} cinsinden spot onsun 31,1035 grama bölünüp saflık oranıyla çarpılmasıdır. Ons fiyatı Swissquote XAU/USD spot fiyatıdır ve en az beş dakikada bir yenilenir.`,
@@ -79,7 +79,7 @@ export function headerFaq(locale: string, { karat, country, currency }: CountryP
   const k = karatLabel(locale, karat);
   return {
     heading: pick(locale, {
-      en: `Common questions about ${k} gold in ${country}`,
+      en: `Common questions about ${k} gold in ${withThe(country)}`,
       ar: `أسئلة شائعة عن سعر الذهب ${k} في ${country}`,
       fr: `Questions fréquentes sur l'or ${k} – ${country}`,
       tr: `${country} ${k} altın hakkında sık sorulan sorular`,
@@ -89,7 +89,7 @@ export function headerFaq(locale: string, { karat, country, currency }: CountryP
     items: [
       {
         q: pick(locale, {
-          en: `How is the ${k} gold price in ${country} calculated?`,
+          en: `How is the ${k} gold price in ${withThe(country)} calculated?`,
           ar: `كيف يُحسب سعر الذهب ${k} في ${country}؟`,
           fr: `Comment le prix de l'or ${k} est-il calculé pour ${country} ?`,
           tr: `${country} ${k} altın fiyatı nasıl hesaplanır?`,
@@ -107,7 +107,7 @@ export function headerFaq(locale: string, { karat, country, currency }: CountryP
       },
       {
         q: pick(locale, {
-          en: `Why does the gold price differ between shops in ${country}?`,
+          en: `Why does the gold price differ between shops in ${withThe(country)}?`,
           ar: `لماذا يختلف سعر الذهب بين محلات ${country}؟`,
           fr: `Pourquoi le prix de l'or varie-t-il d'une bijouterie à l'autre (${country}) ?`,
           tr: `${country} içinde altın fiyatı kuyumcudan kuyumcuya neden değişir?`,

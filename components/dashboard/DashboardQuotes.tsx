@@ -21,14 +21,15 @@ import {
   type MetalId,
   type UnitId,
 } from "@/lib/dashboard";
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
 import { useLiveSnapshot, useNewerQuote } from "@/lib/live-quote";
 import { track } from "@/lib/track";
 
 export type QuoteMetal = { usdOz: number; ch: number; chp: number; ts: number } | null;
 /** Time zone → the visitor's likely country (no IP lookup, nothing leaves the browser). */
-export type GeoSuggest = Record<string, { href: string; label: string; currency: string; karat: string }>;
+/** `karat` and `unit` only where the page lets the visitor's place change them (the homepage). */
+export type GeoSuggest = Record<string, { href: string; label: string; currency: string; karat?: string; unit?: UnitId }>;
 
 const SAVED_KEY = "ga.currency";
 
@@ -106,9 +107,10 @@ export function DashboardQuotes({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (next) setCurrency(next);
     if (g) {
-      // What people there actually look up: the gram price of their usual karat.
-      setUnit("g");
-      setKarat(g.karat);
+      // Homepage: what people there look up, the gram price of their usual karat.
+      // A karat page sends neither, so it keeps the karat it is about.
+      if (g.unit) setUnit(g.unit);
+      if (g.karat) setKarat(g.karat);
       setHere({ href: g.href, label: g.label });
     }
     setSynced(true);
@@ -197,7 +199,7 @@ export function DashboardQuotes({
               {countryContext.others[currency] ? (
                 <Link href={countryContext.others[currency].href as never} className="inline-flex min-h-9 items-center font-medium text-[var(--color-gold)] hover:underline">
                   {pick(locale, {
-                    en: `Gold price in ${countryContext.others[currency].name}`,
+                    en: `Gold price in ${withThe(countryContext.others[currency].name)}`,
                     ar: `سعر الذهب في ${countryContext.others[currency].name}`,
                     tr: `${countryContext.others[currency].name} altın fiyatı`,
                     hi: `${countryContext.others[currency].name} में सोने का भाव`,

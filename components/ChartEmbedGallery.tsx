@@ -5,7 +5,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { LOCALE_META, isRtl, localeMeta, routing } from "@/i18n/routing";
 import { COUNTRIES, countryName, type Country } from "@/lib/countries";
-import { pick, type LocaleText } from "@/lib/i18n-text";
+import { pick, withThe, type LocaleText } from "@/lib/i18n-text";
 import { SITE_URL, canonicalPath } from "@/lib/metadata";
 import { countryKaratHref } from "@/lib/karat-pages";
 
@@ -106,7 +106,7 @@ function localCurrencyName(code: string, locale: string): string {
 
 function goldPriceIn(country: string, locale: string): string {
   return pick(locale, {
-    en: `Gold price in ${country} today`,
+    en: `Gold price in ${withThe(country)} today`,
     ar: `سعر الذهب اليوم في ${country}`,
     fr: `Cours de l'or aujourd'hui — ${country}`,
     tr: `${country} bugün altın fiyatı`,

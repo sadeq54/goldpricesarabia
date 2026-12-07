@@ -38,13 +38,18 @@ export function CountryGoldPriceHeader({
   karat: string;
   /**
    * "intro" = flag + H1; "method" = how the price is calculated (intro text +
-   * currency note); "content" = market note + FAQ.
+   * currency note); "note" = the country's market note; "faq" = the questions;
+   * "content" = note + FAQ together.
+   *
+   * The note is the one paragraph written for this country. It sat seven
+   * screens down a ten-screen page, under tables every country page shares, so
+   * the page now places it ("note") right after the previous-days table.
    *
    * The method text used to sit between the H1 and the price, so a shopper
    * read PAXG / 31.1035 g arithmetic and a disclaimer box before the number
    * they came for (2026-10-15 mobile audit). It now renders after the tables.
    */
-  part?: "intro" | "method" | "content" | "all";
+  part?: "intro" | "method" | "content" | "note" | "faq" | "all";
   /** The page's FAQPage JSON-LD items; shown instead of the built-in questions so
    *  the visible FAQ and the structured data are the same text. */
   faqItems?: { q: string; a: string }[];
@@ -64,7 +69,8 @@ export function CountryGoldPriceHeader({
 
   const showIntro = part === "intro" || part === "all";
   const showMethod = part === "method" || part === "all";
-  const showContent = part === "content" || part === "all";
+  const showNote = part === "note" || part === "content" || part === "all";
+  const showFaq = part === "faq" || part === "content" || part === "all";
 
   return (
     <>
@@ -99,9 +105,7 @@ export function CountryGoldPriceHeader({
         </section>
       ) : null}
 
-      {showContent ? (
-        <>
-      {note ? (
+      {showNote && note ? (
         <section
           aria-label={market.aria}
           className="max-w-3xl"
@@ -115,6 +119,8 @@ export function CountryGoldPriceHeader({
         </section>
       ) : null}
 
+      {showFaq ? (
+      <>
       {/* Static SEO content — ensures non-JS crawlers (Seobility, Bing
           fallback, AI bots) see rich text on every one of the 188 country
           pages, not just an empty <main> + the prices that stream via RSC. */}
@@ -137,7 +143,7 @@ export function CountryGoldPriceHeader({
           ))}
         </dl>
       </section>
-        </>
+      </>
       ) : null}
     </>
   );

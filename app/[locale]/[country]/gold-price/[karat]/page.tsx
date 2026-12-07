@@ -26,12 +26,13 @@ import {
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
-import { countryKaratHref, countryKarats, hasCountryKaratPage, hasCountryPage } from "@/lib/karat-pages";
+import { COUNTRY_HUB_KARAT, countryKaratHref, countryKarats, hasCountryKaratPage, hasCountryPage } from "@/lib/karat-pages";
 import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
 import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
 import {
+  KaratWeightsSection,
   PriceTableSection,
   RecentPricesSection,
   CalculatorSection,
@@ -176,7 +177,16 @@ export default async function CountryKaratPage({
   const spotPromise = getCachedSpot("XAU");
   const fxPromise = getCachedFxRates();
   const historyPromise = getCachedAllHistory("1y");
-  const spot = await spotPromise;
+  const [spot, fx] = await Promise.all([spotPromise, fxPromise]);
+  // A karat other than the country's 21K page: it gets its own table and question.
+  const ownKarat = karat !== COUNTRY_HUB_KARAT;
+  const fxRate = country.currency === "USD" ? 1 : fx[country.currency];
+  const localRate = typeof fxRate === "number" && Number.isFinite(fxRate) && fxRate > 0 ? fxRate : null;
+  // Today's gram price of this karat for the FAQ, with the decimals the tables use.
+  const faqPrice =
+    spot && localRate
+      ? { gram: gramUsd(spot, karat) * localRate, frac: spot.price_gram_24k * localRate > 500 ? 0 : 2 }
+      : null;
 
 
   const pageUrl = canonicalPath(locale, `/${slug}/gold-price/${karat}`);
@@ -189,7 +199,7 @@ export default async function CountryKaratPage({
     { name: leaf, url: pageUrl },
   ];
   const schemaPageName = countryPageText(locale, ctx).h1;
-  const ckFaqs = countryKaratFaqs(locale, ctx);
+  const ckFaqs = countryKaratFaqs(locale, ctx, faqPrice);
   const ckFaqSchema = faqPageSchema(pageUrl, ckFaqs, locale);
 
   return (
@@ -246,6 +256,16 @@ export default async function CountryKaratPage({
                     slug={slug}
                     karat={karat}
                   />
+                  {ownKarat ? (
+                    <KaratWeightsSection
+                      promise={spotPromise}
+                      fxPromise={fxPromise}
+                      currency={country.currency}
+                      locale={locale}
+                      karat={karat}
+                      countryName={name}
+                    />
+                  ) : null}
                   <NextSteps locale={locale} part="links" year={spot ? new Date(spot.timestamp * 1000).getUTCFullYear() : undefined} />
                 </>
               }
@@ -257,8 +277,6 @@ export default async function CountryKaratPage({
               sideMore={{ href: "/gold-price", label: nearby.allLabel }}
             />
 
-            <NextSteps locale={locale} part="articles" />
-
             <RecentPricesSection
               hPromise={historyPromise}
               fxPromise={fxPromise}
@@ -267,8 +285,14 @@ export default async function CountryKaratPage({
               karat={karat}
               countryName={name}
             />
+
+            {/* What is written for this country and this karat comes before the
+                charts and tables every country page shares (it sat at screen 7 of 10). */}
+            <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="note" />
+            {/* Summary only: the full karat guide lives once, on /gold-price/[karat]. */}
+            <KaratGuide locale={locale} slug={slug} karat={karat} countryName={name} variant="summary" />
+
             <AdSensePlacement name="inContent" />
-            <AnnualChangeTable locale={locale} spot={spot?.price} />
             <GoldChart
               currency={country.currency}
               locale={locale}
@@ -277,8 +301,10 @@ export default async function CountryKaratPage({
               karat={karat}
             />
             <TradingViewChart currency={country.currency} />
-            {/* Summary only: the full karat guide lives once, on /gold-price/[karat]. */}
-            <KaratGuide locale={locale} slug={slug} karat={karat} countryName={name} variant="summary" />
+
+            <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="faq" faqItems={ckFaqs} />
+
+            <AnnualChangeTable locale={locale} spot={spot?.price} />
 
             <KaratSwitcher
               current={karat}
@@ -297,7 +323,8 @@ export default async function CountryKaratPage({
               }
             />
 
-            <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="content" faqItems={ckFaqs} />
+            {/* The same three articles on every page: below everything about this country. */}
+            <NextSteps locale={locale} part="articles" />
 
             <RelatedLinks heading={related.heading} items={related.items} />
 

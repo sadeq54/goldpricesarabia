@@ -30,7 +30,7 @@
     "title": "{karat} Altın Fiyatı Bugün | Gram ve Ons USD, SAR, JOD, AED",
     "description": "Bugün {karat} altın fiyatı gram, ons ve kilo bazında USD, Suudi Riyali, Ürdün Dinarı, BAE Dirhemi ve Mısır Lirası cinsinden, alış/satış ile. Üç borsadan canlı yayın.",
     "h1": "{karat} Altın Fiyatı Bugün",
-    "intro": "Bugünkü {karat} altın fiyatı, uluslararası spot altından (Swissquote XAU/USD; sayfa açıkken canlı PAXG/USD kotasyonları) türetilir ve günün orta piyasa kuruyla 52 para birimine çevrilir."
+    "intro": "Bugünkü {karat} altın fiyatı, uluslararası spot altından (Swissquote XAU/USD; sayfa açıkken dakikada bir yenilenir) türetilir ve günün orta piyasa kuruyla 52 para birimine çevrilir."
   },
   "GoldPriceHub": {
     "h1": "Ülkelere Göre Altın Fiyatı — Canlı Fiyatlar",
@@ -220,7 +220,7 @@
     "items": [
       {
         "q": "Gold Prices Arabia altın fiyatlarını ne sıklıkla günceller?",
-        "a": "Swissquote'tan en az beş dakikada bir; sayfa açıkken de Binance, Coinbase ve Kraken'deki PAXG/USD medyanıyla canlı olarak."
+        "a": "Sunucu Swissquote spot fiyatını en az beş dakikada bir okur; açık bir fiyat sayfası rakamlarını dakikada bir yeniler. Spot altın sayfası ayrıca Binance, Coinbase ve Kraken'deki canlı PAXG/USD kotasyonlarını izler."
       },
       {
         "q": "Hangi ayarları takip edebilirim?",
@@ -232,7 +232,7 @@
       },
       {
         "q": "Fiyatlar nereden geliyor?",
-        "a": "Swissquote'taki spot altından (XAU/USD), ardından tahsisli London Good Delivery altınıyla 1:1 desteklenen bir token olan PAXG'nin canlı medyanından. Ons fiyatını 31,1035'e bölüp saflık ve kurla çarpıyoruz. Kuyumcu fiyatı daha yüksektir: işçilik, marj ve vergi ekler."
+        "a": "Swissquote'taki spot altın fiyatından (XAU/USD). Ons fiyatını 31,1035'e bölüp saflık ve kurla çarpıyoruz. Kuyumcu fiyatı daha yüksektir: işçilik, marj ve vergi ekler."
       },
       {
         "q": "Gold Prices Arabia ücretsiz mi?",

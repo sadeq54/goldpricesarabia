@@ -206,6 +206,7 @@ export default async function KaratPage({
               currency="USD"
               unit="g"
               karat={karat}
+              geoMode="currency"
               afterQuotes={
                 <>
                   <PriceTableSection

@@ -73,14 +73,17 @@ async function CalculatorSection({
 async function MetaSection({
   mPromise,
   fxPromise,
+  locale,
 }: {
   mPromise: Promise<MetalsBundle>;
   fxPromise: Promise<FxRates>;
+  locale: string;
 }) {
   const [m, fx] = await Promise.all([mPromise, fxPromise]);
   return (
     <>
-      <JsonLd spot={m.XAU} siteUrl={SITE_URL} pageOnly />
+      {/* `locale`: without it the English, Turkish and Hindi homepages carried Arabic schema text. */}
+      <JsonLd spot={m.XAU} siteUrl={SITE_URL} pageOnly locale={locale} />
       <DebugConsole spot={m.XAU} metals={m} fx={fx} />
     </>
   );
@@ -120,7 +123,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <MetaSection mPromise={metalsPromise} fxPromise={fxPromise} />
+      <MetaSection mPromise={metalsPromise} fxPromise={fxPromise} locale={locale} />
       <Header />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
@@ -134,6 +137,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               currency="USD"
               unit="oz"
               karat="24k"
+              geoMode="full"
               sideTitle={t("countriesH2")}
               sideLinks={sideLinks}
               sideMore={{ href: "/gold-price", label: allCountries }}

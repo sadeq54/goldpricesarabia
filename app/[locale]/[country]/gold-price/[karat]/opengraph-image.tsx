@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { isRtl } from "@/i18n/routing";
 import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
 import { loadFontsFor, OG_FONT_FAMILY, rtlWords } from "@/lib/og-font";
 import { currencyName, dateLabel, fmtNum, gramUsd, karatDef, spotDate } from "@/lib/seo";
 
@@ -45,7 +45,7 @@ export default async function Image({
 
   const brand = pick(locale, { en: "Gold Prices Arabia", ar: "أسعار الذهب العربية" });
   const title = pick(locale, {
-    en: `Gold Price Today in ${name} (${def.label})`,
+    en: `Gold Price Today in ${withThe(name)} (${def.label})`,
     ar: `سعر الذهب اليوم في ${name} عيار ${k}`,
     fr: `Prix de l'or aujourd'hui en ${name} (${k} carats)`,
     tr: `Bugün ${name} altın fiyatı (${k} ayar)`,
@@ -62,12 +62,12 @@ export default async function Image({
     hi: `${cur} प्रति ग्राम · शुद्धता ${def.pct}`,
   });
   const liveLine = pick(locale, {
-    en: "Live · Binance · Coinbase · Kraken",
-    ar: "تحديث لحظي · Binance · Coinbase · Kraken",
+    en: "Live · Swissquote spot price",
+    ar: "مباشر · سعر Swissquote الفوري",
     fr: "En direct · Binance · Coinbase · Kraken",
-    tr: "Canlı · Binance · Coinbase · Kraken",
+    tr: "Canlı · Swissquote spot fiyatı",
     ur: "براہ راست · Binance · Coinbase · Kraken",
-    hi: "लाइव · Binance · Coinbase · Kraken",
+    hi: "लाइव · Swissquote स्पॉट भाव",
   });
   const dateLine = when ? dateLabel(locale, when, true) : "";
 

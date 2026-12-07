@@ -5,6 +5,7 @@
  */
 import { localeMeta } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";
+import { withThe } from "@/lib/i18n-text";
 import { localizedPriceDescription, localizedPriceTitle } from "@/lib/seo-titles";
 
 export const OZ_G = 31.1034768;
@@ -244,16 +245,17 @@ export function priceDescription(i: TitleInput): string {
     const day = i.date ? ` (${dateLabel(i.locale, i.date)})` : "";
     return (
       `سعر الذهب اليوم${where} عيار ${k}${day}: ${price}` +
-      `أسعار عيار 24 و22 و21 و18 و14 للجرام والأونصة والكيلو، شراء وبيع، بتحديث لحظي.`
+      `أسعار عيار 24 و22 و21 و18 و14 للجرام والأونصة والكيلو، بتحديث كل دقيقة.`
     );
   }
-  const where = i.country ? ` in ${i.country}` : "";
+  // A sentence, so "in the Philippines"; the title above keeps the bare name.
+  const where = i.country ? ` in ${withThe(i.country)}` : "";
   const alias = i.slug ? MARKET_ALIAS[i.slug] : undefined;
   const altEn = i.alt ? ` (${i.alt.currency} ${fmtNum(i.alt.gram)})` : "";
   const price = i.gram ? `: ${i.currency} ${fmtNum(i.gram)}${altEn}` : "";
   const day = i.date ? `, ${titleDateLabel(i.locale, i.date)}` : "";
   return (
     `${i.karat}${alias ? ` ${alias}` : " gold"} price per gram${where} today${day}${price}. ` +
-    `Live 24K, 22K, 21K, 18K and 14K prices per gram, ounce and kilo, with buy and sell rates.`
+    `Live 24K, 22K, 21K, 18K and 14K prices per gram, ounce and kilo, updated every minute.`
   );
 }

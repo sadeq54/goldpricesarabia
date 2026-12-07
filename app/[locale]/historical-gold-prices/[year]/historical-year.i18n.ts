@@ -1,6 +1,6 @@
 import { localeMeta } from "@/i18n/routing";
 import { pick } from "@/lib/i18n-text";
-import { fmtNum } from "@/lib/seo";
+import { dateLabel, fmtNum } from "@/lib/seo";
 import type { YearStats } from "@/lib/year-stats";
 
 /**
@@ -131,7 +131,23 @@ export function yearFaqs(locale: string, s: YearStats): Array<{ q: string; a: st
     q: { en: `What was the highest price of one gram of 21K gold in ${y}?`, ar: `ما أعلى سعر وصل له جرام الذهب عيار 21 في ${y}؟`, tr: `${y} yılında 21 ayar altının gramı en yüksek kaç oldu?`, hi: `${y} में 21 कैरेट सोने के एक ग्राम का उच्चतम भाव क्या था?` },
     a: { en: `At ${y}'s highest ounce price ($${hi}), one gram of 21K gold was worth about $${g21h}: roughly ${sar} Saudi riyals, ${aed} UAE dirhams or ${jod} Jordanian dinars, since all three currencies are pegged to the dollar. Shop prices add the making charge and any VAT.`, ar: `عند أعلى سعر للأونصة في ${y} (${hi}$) كان جرام الذهب عيار 21 يساوي نحو ${g21h}$، أي قرابة ${sar} ريال سعودي أو ${aed} درهم إماراتي أو ${jod} دينار أردني، لأن العملات الثلاث مربوطة بالدولار. ويضيف الصائغ المصنعية والضريبة إن وُجدت.`, tr: `${y} yılının en yüksek ons fiyatında (${hi} $) 21 ayar altının gramı yaklaşık ${g21h} $ ediyordu; bu da dolara sabitlenmiş para birimleriyle yaklaşık ${sar} Suudi riyali, ${aed} BAE dirhemi veya ${jod} Ürdün dinarıdır. Kuyumcu fiyatına işçilik ve varsa KDV eklenir.`, hi: `${y} के सबसे ऊंचे औंस भाव ($${hi}) पर 21 कैरेट सोने का एक ग्राम करीब $${g21h} का था, यानी लगभग ${sar} सऊदी रियाल, ${aed} यूएई दिरहम या ${jod} जॉर्डन दीनार, क्योंकि तीनों मुद्राएं डॉलर से बंधी हैं। दुकान के भाव में मेकिंग चार्ज और लागू टैक्स जुड़ते हैं।` },
   });
-  return rows.map((r) => ({ q: pick(locale, r.q as never), a: pick(locale, r.a as never) }));
+  // Rows 1 and 2 are "highest" and "lowest": say when it happened.
+  const on = (iso: string) =>
+    pick(locale, {
+      en: ` It was reached on ${isoDateLabel(locale, iso)}.`,
+      ar: ` وسُجّل في ${isoDateLabel(locale, iso)}.`,
+      tr: ` Bu seviye ${isoDateLabel(locale, iso)} tarihinde görüldü.`,
+      hi: ` यह स्तर ${isoDateLabel(locale, iso)} को दर्ज हुआ।`,
+    });
+  return rows.map((r, i) => ({
+    q: pick(locale, r.q as never),
+    a: pick(locale, r.a as never) + (i === 1 ? on(s.highDate) : i === 2 ? on(s.lowDate) : ""),
+  }));
+}
+
+/** "7 August 2020" from an ISO day, in the page's language. */
+export function isoDateLabel(locale: string, iso: string): string {
+  return dateLabel(locale, new Date(`${iso}T12:00:00Z`));
 }
 
 /** Year-summary stat labels. */

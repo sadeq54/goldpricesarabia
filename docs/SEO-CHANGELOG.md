@@ -781,6 +781,25 @@ First session with Search Console, GA4 and Tag Manager access. What the data sai
 - Outbound-click tracking (GA4 event on XM/ad clicks) — needs a GTM tag or a small client handler.
 - The 114 `/ar/*` redirect URLs will age out on their own; making next-intl's redirect permanent (308) would speed it up.
 
+## 2026-12-07 — Traffic-drop fixes (history data, price box, karat pages, sitemap dates, robots, schema)
+
+**What the data said.** Search Console impressions fell from about 28.9K a day to about 15.6K a day. Most of it is Google's November 2026 core update (10 to 24 November) on the English and Hindi country pages. About a fifth came from our own 23 November edit, which cut the karat guide to a summary and left a country's karat pages reading alike. Checking the code against the live pages turned up defects of our own, fixed here. No page was removed: the owner keeps every karat page.
+
+**Fixes shipped**
+- **History data.** Yahoo's `range=max` returns monthly bars with gaps, so the year pages for 2000 to 2021 printed wrong highs and lows and "10 trading days". `fetchGoldDaily()` (`lib/history.ts`) now asks for every daily bar since 2000 and `getCachedGoldHistory()` feeds the year pages, the history hub, the annual table, the 20-year chart and the chart PNGs. Year pages gained a daily chart and the dates of the high and low (also in the FAQ answers). The hub's story text was corrected to the real figures (19 years up, 6 down; peak $1,912 in 2011; 2013 at -28.2%).
+- **Day's change.** On weekends and just after the Sunday reopening the price box showed "0.00 (0.00%)". `readFuturesSession()` (`lib/goldapi.ts`) now compares the price with the close of the session before it, read from the last five daily bars, and keeps the last good session when Yahoo does not answer.
+- **Price box by visitor.** The homepage swapped the currency by time zone but kept 24K per ounce for everyone, and shipped 53 hidden copies of the box in the HTML. One inline script now fills a single placeholder; a Saudi visitor sees 21K per gram in riyals, an Indian visitor 22K, an American the ounce in dollars. Karat pages keep their karat and swap the currency only.
+- **Karat pages.** Each karat that kept its own page now has a table of that karat by weight (1 to 100 g) in the local currency with the pure gold inside, and a question priced at 5 and 10 grams. The first FAQ answer states today's price instead of pointing at the table. The country's market note moved above the charts; the site-wide article links moved below.
+- **Sitemap dates.** `data/lastmod.json` never reached the production image, so 378 URLs reported the moment of the request as their last change. It is now imported at build time; price pages report today, articles their own revision date, everything else the date its file last changed in git.
+- **robots.txt.** The named groups (Googlebot, Bingbot, the AI crawlers) said only `Allow: /`, so the `Disallow` lines of the `*` group never applied to them. Every named group now repeats `/api/`, `/admin/` and `/widgets/embed/`.
+- **Structured data.** Product names follow the page language, ids are per page, the `Quotation` node and the `SearchAction` (the site has no search) are gone, and descriptions say what is true: the Swissquote spot price, refreshed every minute while a page is open.
+- **Wording.** Meta descriptions no longer promise buy and sell prices. The three-exchange (PAXG) wording stays only on the spot and per-unit pages that use that feed. English text reads "in the Philippines" and "in the USA" (titles keep the bare name); "Philippines's" is gone.
+- The 14K column of the previous-days table shows only on 14K pages (it pushed the table past the phone screen).
+
+**Not done / next**
+- The year 2026 is hard-coded in five places: `CURRENT_YEAR` in the year page and in the history hub, `YEARS` in `app/sitemap.ts`, `LAST_YEAR` in `lib/valid-routes.ts`, and the history links in `app/llms.txt/route.ts`. Bump all five before 1 January 2027, or `/historical-gold-prices/2027` returns 404.
+- A per-10-gram 22K and 24K page for India, and links from other sites, are the next levers.
+
 ## Outstanding (from `sadeqblocker.md`)
 
 1. **Rotate exposed API keys** — `GOLDAPI_KEY` and `NEWSDATA_KEY` (deferred by user)

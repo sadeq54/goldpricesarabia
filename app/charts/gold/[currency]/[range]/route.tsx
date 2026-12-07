@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 
 import { isRtl, routing } from "@/i18n/routing";
-import { getCachedAllHistory, getCachedFxRates } from "@/lib/cached-fetchers";
+import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory } from "@/lib/cached-fetchers";
 import type { HistoryRange } from "@/lib/history";
 import { pick, type LocaleText } from "@/lib/i18n-text";
 import { loadFontsFor, OG_FONT_FAMILY, rtlWords } from "@/lib/og-font";
@@ -55,7 +55,11 @@ export async function GET(
   const nd = (v: string) => (lang === "ar" ? v.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]) : v);
   const unit = req.nextUrl.searchParams.get("unit") === "g" ? "g" : "oz";
 
-  const [hist, fx] = await Promise.all([getCachedAllHistory(range.yahoo), getCachedFxRates()]);
+  // "since 2000" needs the dated daily series: Yahoo's own `max` range is monthly with gaps.
+  const [hist, fx] = await Promise.all([
+    range.yahoo === "max" ? getCachedGoldHistory().then((XAU) => ({ XAU })) : getCachedAllHistory(range.yahoo),
+    getCachedFxRates(),
+  ]);
   const rawRate = cur === "USD" ? 1 : (fx[cur] as number | undefined);
   const rate = typeof rawRate === "number" && Number.isFinite(rawRate) && rawRate > 0 ? rawRate : null;
   if (!rate) return new Response("Unknown currency", { status: 404 });

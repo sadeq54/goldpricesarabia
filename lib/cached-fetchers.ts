@@ -16,7 +16,10 @@ import {
 } from "./goldapi";
 import {
   fetchAllHistory,
+  fetchGoldDaily,
+  fetchHistory,
   fetchIntraday,
+  type HistoricalPoint,
   type HistoryRange,
   type IntradayPoint,
   type MetalHistory,
@@ -54,6 +57,18 @@ export async function getCachedAllHistory(
   "use cache";
   cacheLife({ stale: 600, revalidate: 3600, expire: 21600 });
   return fetchAllHistory(range);
+}
+
+/**
+ * Gold, every trading day since 2000: the year pages, the yearly tables, the
+ * "since 2000" chart and the 20-year comparison. If the dated request fails,
+ * the old monthly series stands in, which is thinner but never an empty page.
+ */
+export async function getCachedGoldHistory(): Promise<HistoricalPoint[]> {
+  "use cache";
+  cacheLife({ stale: 600, revalidate: 3600, expire: 21600 });
+  const daily = await fetchGoldDaily();
+  return daily.length > 1000 ? daily : fetchHistory("XAU", "max");
 }
 
 

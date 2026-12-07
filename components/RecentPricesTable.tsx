@@ -45,7 +45,9 @@ export function RecentPricesTable({
   if (!rate) return null;
 
   const kDef = KARAT_DEFS.find((k) => k.key === karat.toLowerCase()) ?? KARAT_DEFS[0];
-  const cols = KARAT_DEFS.filter((k) => k.key !== "14k"); // 24/22/21/18 keep the table readable
+  // 24/22/21/18 keep the table readable. A 14K page adds its own karat: without
+  // it the only price column a phone shows was missing, leaving dates and changes.
+  const cols = KARAT_DEFS.filter((k) => k.key !== "14k" || k.key === kDef.key);
   const cur = currencyName(currency, locale);
 
   const valid = history.filter((p) => Number.isFinite(p.close) && p.close > 0);

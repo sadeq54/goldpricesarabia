@@ -145,17 +145,9 @@ export function JsonLd({
     name: "Gold Prices Arabia",
     alternateName: "أسعار الذهب العربية",
     description:
-      "Live gold prices across 54 countries and 52 currencies, from Swissquote spot with live PAXG/USD updates from Binance, Coinbase and Kraken.",
+      "Live gold prices across 54 countries and 52 currencies, from the Swissquote spot price, refreshed every minute while a page is open.",
     inLanguage: SITE_LANGS,
     publisher: { "@id": `${siteUrl}/#org` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
     copyrightYear: 2026,
     copyrightHolder: { "@id": `${siteUrl}/#org` },
   };
@@ -172,13 +164,18 @@ export function JsonLd({
       { "@type": "Place", name: "Worldwide" },
     ],
     description:
-      "Gold price tracking: Swissquote XAU/USD spot, followed live by the median of PAXG/USD on Binance, Coinbase and Kraken, converted at daily mid-market FX rates.",
+      "Gold price tracking: the Swissquote XAU/USD spot price, refreshed every minute while a page is open and converted at daily mid-market FX rates.",
     audience: { "@type": "Audience", audienceType: "Investors, Jewellers, Traders" },
   };
 
   // FX multiplier for localized Product offers. Invalid/zero rate falls back to
   // USD parity so a schema price is never silently zeroed or NaN.
   const fxMul = Number.isFinite(fxRate) && fxRate > 0 ? fxRate : 1;
+
+  // The per-karat quotes differ from page to page (currency, language), so their
+  // ids are the page's own. One site-wide id used to carry riyals on one page
+  // and dollars on the next.
+  const quoteBase = `${siteUrl}${pageUrl ?? (L === routing.defaultLocale ? "/" : `/${L}`)}`;
 
   const products = spot
     ? (
@@ -195,7 +192,7 @@ export function JsonLd({
         // misleading price markup (manual-action territory).
         "@context": "https://schema.org",
         "@type": "FinancialProduct",
-        "@id": `${siteUrl}/#product-${karat}`,
+        "@id": `${quoteBase}#product-${karat}`,
         name: pick(L, {
           en: `${KARAT_TO_NAME[karat] ?? `${karat} Gold`} — Live Spot Price`,
           ar: `سعر الذهب عيار ${karat.replace(/k/i, "")} المباشر`,
@@ -324,26 +321,6 @@ export function JsonLd({
         }
       : null;
 
-  // Quotation = real-time entity signal. Tells Google "this is a live price
-  // snapshot at a specific time" — strengthens commodity-data entity graph.
-  const quotation = spot
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Quotation",
-        "@id": `${siteUrl}/#quote-xau`,
-        spokenByCharacter: { "@id": `${siteUrl}/#org` },
-        about: { "@id": `${siteUrl}/#xau` },
-        text: pick(L, {
-          en: `Spot gold (XAU/USD): ${spot.price.toFixed(2)} per troy ounce, updated ${new Date(spot.timestamp * 1000).toISOString()}.`,
-          ar: `الذهب الفوري (XAU/USD): ${spot.price.toFixed(2)} دولار للأونصة، آخر تحديث ${new Date(spot.timestamp * 1000).toISOString()}.`,
-          tr: `Spot altın (XAU/USD): ons başına ${spot.price.toFixed(2)} USD, güncelleme ${new Date(spot.timestamp * 1000).toISOString()}.`,
-          hi: `स्पॉट सोना (XAU/USD): ${spot.price.toFixed(2)} USD प्रति औंस, अपडेट ${new Date(spot.timestamp * 1000).toISOString()}.`,
-        }),
-        dateCreated: new Date(spot.timestamp * 1000).toISOString(),
-        inLanguage: L,
-      }
-    : null;
-
   const payload: object[] = [];
   if (!pageOnly) {
     payload.push(organization, website, service);
@@ -355,7 +332,6 @@ export function JsonLd({
   payload.push(...products);
   if (financialProduct) payload.push(financialProduct);
   if (exchangeRate) payload.push(exchangeRate);
-  if (quotation) payload.push(quotation);
   // Escape `<` so a stray "</script>" inside any string (descriptions, notes,
   // dynamic text) cannot close the tag early. If it did, the HTML parser pours
   // following <head> content into <body> — root cause of "head outside" bugs.

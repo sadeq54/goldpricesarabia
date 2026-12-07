@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { GoldChart } from "@/components/charts/GoldChart";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
-import { getCachedAllHistory } from "@/lib/cached-fetchers";
+import { getCachedGoldHistory } from "@/lib/cached-fetchers";
 import type { HistoricalPoint } from "@/lib/history";
 import { pick } from "@/lib/i18n-text";
 import { buildPageMetadata, canonicalPath, SITE_URL } from "@/lib/metadata";
@@ -168,8 +168,8 @@ const HUB_STORY: Record<"en" | "ar" | "tr" | "hi", { heading: string; paragraphs
   en: {
     heading: "What the yearly figures show",
     paragraphs: [
-      "From an opening price of $268 an ounce in 2001 to a close of $4,341 at the end of 2025, gold rose about sixteen-fold in this series. The rise was not steady: gold closed higher in 18 of those 25 years and lower in 7, and the losing years came in clusters.",
-      "The first run lasted eleven years, with every year from 2001 to 2011 closing higher. Gold crossed $1,000 for the first time in 2008, the year of the financial crisis, and still ended that year up 4.1%. The run topped out in 2011 at $1,912. Four losing years followed, including 2013, the worst year in the table at −25.2%, and in 2015 the price fell as low as $1,046, about 45% below the 2011 high.",
+      "From an opening price of $268 an ounce in 2001 to a close of $4,341 at the end of 2025, gold rose about sixteen-fold in this series. The rise was not steady: gold closed higher in 19 of those 25 years and lower in 6, and the losing years came in clusters.",
+      "The first run lasted twelve years, with every year from 2001 to 2012 closing higher. Gold crossed $1,000 for the first time in 2008, the year of the financial crisis, and still ended that year up 4.1%. The price itself peaked in 2011 at $1,912. Three losing years followed from 2013, the worst year in the table at −28.2%, and in 2015 the price fell as low as $1,046, about 45% below the 2011 high.",
       "Gold did not trade above its 2011 high again until 2020, when it reached $2,089. The biggest one-year gain came in the last complete year: 2025 closed up 64.4%, more than double any other year in the table. Each year's page breaks that year down by month and explains what moved the price.",
       "How to read the table: open is the price at the start of the first trading day, close the last day's closing price, and high and low the highest and lowest prices traded during the year. The figures are COMEX gold futures in US dollars per troy ounce, which usually trade a little above spot, so they differ slightly from a jeweller's spot-based quote. For today's price in your currency, use the country pages.",
     ],
@@ -177,8 +177,8 @@ const HUB_STORY: Record<"en" | "ar" | "tr" | "hi", { heading: string; paragraphs
   ar: {
     heading: "ماذا تقول الأرقام السنوية",
     paragraphs: [
-      "بدأ الذهب عام 2001 عند 268 دولارًا للأونصة وأنهى عام 2025 عند 4,341 دولارًا، أي أنه تضاعف نحو 16 مرة في هذه السلسلة. لكن الصعود لم يكن متصلًا: أغلق الذهب على ارتفاع في 18 سنة من هذه السنوات الخمس والعشرين وعلى انخفاض في 7، وجاءت سنوات الهبوط متتالية.",
-      "استمرت الموجة الأولى إحدى عشرة سنة، إذ أغلقت كل سنة من 2001 إلى 2011 على ارتفاع. وتجاوز الذهب 1,000 دولار لأول مرة عام 2008، سنة الأزمة المالية، وأنهى تلك السنة مرتفعًا 4.1%. وبلغت الموجة قمتها عام 2011 عند 1,912 دولارًا، ثم تلتها أربع سنوات خاسرة، منها 2013، أسوأ سنة في الجدول بانخفاض 25.2%، وفي 2015 هبط السعر إلى 1,046 دولارًا، أي نحو 45% دون قمة 2011.",
+      "بدأ الذهب عام 2001 عند 268 دولارًا للأونصة وأنهى عام 2025 عند 4,341 دولارًا، أي أنه تضاعف نحو 16 مرة في هذه السلسلة. لكن الصعود لم يكن متصلًا: أغلق الذهب على ارتفاع في 19 سنة من هذه السنوات الخمس والعشرين وعلى انخفاض في 6، وجاءت سنوات الهبوط متتالية.",
+      "استمرت الموجة الأولى اثنتي عشرة سنة، إذ أغلقت كل سنة من 2001 إلى 2012 على ارتفاع. وتجاوز الذهب 1,000 دولار لأول مرة عام 2008، سنة الأزمة المالية، وأنهى تلك السنة مرتفعًا 4.1%. وبلغ السعر نفسه قمته عام 2011 عند 1,912 دولارًا، ثم جاءت ثلاث سنوات خاسرة بدأت بعام 2013، أسوأ سنة في الجدول بانخفاض 28.2%، وفي 2015 هبط السعر إلى 1,046 دولارًا، أي نحو 45% دون قمة 2011.",
       "ولم يتداول الذهب فوق قمة 2011 مرة أخرى إلا عام 2020، حين بلغ 2,089 دولارًا. أما أكبر مكسب في سنة واحدة فجاء في آخر سنة مكتملة: أغلق 2025 مرتفعًا 64.4%، أي أكثر من ضعف أي سنة أخرى في الجدول. وفي صفحة كل سنة تفصيل بالشهور وشرح لما حرّك السعر فيها.",
       "كيف تقرأ الجدول: الافتتاح هو السعر عند بداية أول يوم تداول في السنة، والإغلاق سعر إغلاق آخر يوم، والأعلى والأدنى هما أعلى وأدنى سعر تداول خلال السنة. والأرقام لعقود الذهب الآجلة في COMEX بالدولار الأمريكي للأونصة، وهي تتداول عادة أعلى قليلًا من السعر الفوري، لذا تختلف قليلًا عن سعر الصائغ المبني على السعر الفوري. ولسعر اليوم بعملتك افتح صفحة دولتك.",
     ],
@@ -186,8 +186,8 @@ const HUB_STORY: Record<"en" | "ar" | "tr" | "hi", { heading: string; paragraphs
   tr: {
     heading: "Yıllık rakamlar ne gösteriyor",
     paragraphs: [
-      "2001'de ons başına 268 dolardan açılan altın, 2025'i 4.341 dolardan kapattı; bu seride yaklaşık 16 kat yükseldi. Yükseliş kesintisiz değildi: altın bu 25 yılın 18'ini yükselişle, 7'sini düşüşle kapattı ve kayıp yıllar art arda geldi.",
-      "İlk yükseliş dalgası on bir yıl sürdü; 2001'den 2011'e kadar her yıl yükselişle kapandı. Altın 1.000 doları ilk kez finansal krizin yaşandığı 2008'de aştı ve o yılı yine de %4,1 artıyla kapattı. Dalga 2011'de 1.912 dolarda zirve yaptı. Ardından dört kayıp yıl geldi; bunlardan 2013, %25,2 düşüşle tablodaki en kötü yıl oldu. 2015'te fiyat 1.046 dolara, yani 2011 zirvesinin yaklaşık %45 altına indi.",
+      "2001'de ons başına 268 dolardan açılan altın, 2025'i 4.341 dolardan kapattı; bu seride yaklaşık 16 kat yükseldi. Yükseliş kesintisiz değildi: altın bu 25 yılın 19'unu yükselişle, 6'sını düşüşle kapattı ve kayıp yıllar art arda geldi.",
+      "İlk yükseliş dalgası on iki yıl sürdü; 2001'den 2012'ye kadar her yıl yükselişle kapandı. Altın 1.000 doları ilk kez finansal krizin yaşandığı 2008'de aştı ve o yılı yine de %4,1 artıyla kapattı. Fiyatın kendisi 2011'de 1.912 dolarda zirve yaptı. Ardından 2013'ten başlayarak üç kayıp yıl geldi; 2013, %28,2 düşüşle tablodaki en kötü yıl oldu. 2015'te fiyat 1.046 dolara, yani 2011 zirvesinin yaklaşık %45 altına indi.",
       "Altın 2011 zirvesinin üzerine ancak 2020'de yeniden çıktı ve o yıl 2.089 dolara ulaştı. Tek yıldaki en büyük kazanç son tamamlanan yılda geldi: 2025 %64,4 artışla kapandı; bu, tablodaki diğer her yılın iki katından fazla. Her yılın sayfası o yılı aylara böler ve fiyatı neyin hareket ettirdiğini açıklar.",
       "Tablo nasıl okunur: açılış yılın ilk işlem gününün başlangıç fiyatı, kapanış son günün kapanış fiyatı, en yüksek ve en düşük ise yıl içinde işlem gören en yüksek ve en düşük fiyatlardır. Rakamlar troy ons başına ABD doları cinsinden COMEX altın vadeli işlemleridir ve genellikle spot fiyatın biraz üzerinde işlem görür; bu yüzden kuyumcunun spot fiyata dayalı fiyatından biraz farklıdır. Kendi para biriminizdeki bugünkü fiyat için ülke sayfalarına bakın.",
     ],
@@ -195,8 +195,8 @@ const HUB_STORY: Record<"en" | "ar" | "tr" | "hi", { heading: string; paragraphs
   hi: {
     heading: "सालाना आंकड़े क्या बताते हैं",
     paragraphs: [
-      "2001 में 268 डॉलर प्रति औंस पर खुला सोना 2025 के अंत में 4,341 डॉलर पर बंद हुआ, यानी इस सीरीज़ में करीब 16 गुना बढ़ा। यह बढ़त लगातार नहीं थी: इन 25 सालों में से 18 साल सोना बढ़त के साथ और 7 साल गिरावट के साथ बंद हुआ, और गिरावट वाले साल एक के बाद एक आए।",
-      "पहली तेज़ी ग्यारह साल चली: 2001 से 2011 तक हर साल सोना बढ़त के साथ बंद हुआ। वित्तीय संकट वाले साल 2008 में सोना पहली बार 1,000 डॉलर के पार गया और उस साल भी 4.1% की बढ़त के साथ बंद हुआ। यह तेज़ी 2011 में 1,912 डॉलर पर थमी। इसके बाद लगातार चार साल गिरावट रही, जिनमें 2013 तालिका का सबसे खराब साल रहा, −25.2%। 2015 में भाव 1,046 डॉलर तक गिरा, जो 2011 के शिखर से करीब 45% नीचे था।",
+      "2001 में 268 डॉलर प्रति औंस पर खुला सोना 2025 के अंत में 4,341 डॉलर पर बंद हुआ, यानी इस सीरीज़ में करीब 16 गुना बढ़ा। यह बढ़त लगातार नहीं थी: इन 25 सालों में से 19 साल सोना बढ़त के साथ और 6 साल गिरावट के साथ बंद हुआ, और गिरावट वाले साल एक के बाद एक आए।",
+      "पहली तेज़ी बारह साल चली: 2001 से 2012 तक हर साल सोना बढ़त के साथ बंद हुआ। वित्तीय संकट वाले साल 2008 में सोना पहली बार 1,000 डॉलर के पार गया और उस साल भी 4.1% की बढ़त के साथ बंद हुआ। भाव का शिखर 2011 में 1,912 डॉलर पर बना। इसके बाद 2013 से लगातार तीन साल गिरावट रही, जिनमें 2013 तालिका का सबसे खराब साल रहा, −28.2%। 2015 में भाव 1,046 डॉलर तक गिरा, जो 2011 के शिखर से करीब 45% नीचे था।",
       "2011 के शिखर से ऊपर सोना दोबारा 2020 में ही पहुंचा, जब वह 2,089 डॉलर तक गया। एक साल की सबसे बड़ी बढ़त आखिरी पूरे साल में आई: 2025 64.4% की बढ़त के साथ बंद हुआ, जो तालिका के किसी भी दूसरे साल के दोगुने से ज़्यादा है। हर साल के पेज पर उस साल का महीनेवार ब्योरा और भाव को प्रभावित करने वाली बातें दी गई हैं।",
       "तालिका कैसे पढ़ें: ओपन साल के पहले कारोबारी दिन की शुरुआत का भाव है, क्लोज़ आखिरी दिन का बंद भाव, और उच्च व निम्न साल भर में कारोबार हुए सबसे ऊंचे और सबसे निचले भाव हैं। आंकड़े COMEX गोल्ड फ्यूचर्स के हैं, अमेरिकी डॉलर प्रति ट्रॉय औंस में, जो आमतौर पर स्पॉट से थोड़ा ऊपर चलते हैं, इसलिए ये ज्वैलर के स्पॉट-आधारित भाव से थोड़े अलग होते हैं। अपनी मुद्रा में आज का भाव देखने के लिए देश वाले पेज खोलें।",
     ],
@@ -222,8 +222,7 @@ function HubStory({ locale }: { locale: string }) {
 
 async function YearTable({ locale }: { locale: string }) {
   const t = hubText(locale);
-  const hist = await getCachedAllHistory("max");
-  const rows = yearlyRows(hist.XAU);
+  const rows = yearlyRows(await getCachedGoldHistory());
   if (rows.length === 0) {
     return (
       <p className="mt-8 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 text-sm text-[var(--color-text-muted)]">

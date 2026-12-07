@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { HistoryChart, type ChartRangeView, type ChartSeries } from "@/components/charts/HistoryChart";
 import { isRtl, localeMeta } from "@/i18n/routing";
-import { getCachedAllHistory, getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
+import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory, getCachedSpot } from "@/lib/cached-fetchers";
 import { KARAT_PURITY, OZ_G } from "@/lib/dashboard";
 import { closesWithSpot } from "@/lib/history";
 import { pick, type LocaleText } from "@/lib/i18n-text";
@@ -84,7 +84,7 @@ export async function GoldChart({
     getCachedSpot("XAU"),
     getCachedAllHistory("1y"),
     getCachedAllHistory("10y"),
-    getCachedAllHistory("max"),
+    getCachedGoldHistory(),
   ]);
   const raw = currency === "USD" ? 1 : fx[currency];
   const rate = typeof raw === "number" && Number.isFinite(raw) && raw > 0 ? raw : null;
@@ -98,8 +98,13 @@ export async function GoldChart({
   const today = daily[daily.length - 1];
   // Every fifth trading day, counted back from the newest.
   const weekly = closesWithSpot(tenYears.XAU, spot).filter((_, i, a) => (a.length - 1 - i) % 5 === 0);
-  // A monthly bar holds its month's last close, so the running month is left out.
-  const monthly = [...all.XAU.filter((p) => p.close > 0 && p.date.slice(0, 7) < today.date.slice(0, 7)), today];
+  // Month-end closes from the daily series since 2000; the running month is today's point.
+  const monthEnds = new Map<string, Close>();
+  for (const p of all) {
+    const month = p.date.slice(0, 7);
+    if (p.close > 0 && month < today.date.slice(0, 7)) monthEnds.set(month, { date: p.date, close: p.close });
+  }
+  const monthly = [...monthEnds.values(), today];
 
   const decimals = today.close * mul >= 100_000 ? 0 : 2;
   const toSeries = (pts: Close[], step: ChartSeries["step"]): ChartSeries => ({

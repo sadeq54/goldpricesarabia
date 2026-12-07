@@ -71,7 +71,7 @@ const SWISSQUOTE = (m: Metal) =>
   `https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/${m}/USD`;
 const COMEX_FUTURE: Record<Metal, string> = { XAU: "GC=F", XAG: "SI=F", XPT: "PL=F", XPD: "PA=F" };
 const YAHOO_SESSION = (m: Metal) =>
-  `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(COMEX_FUTURE[m])}?range=1d&interval=1d`;
+  `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(COMEX_FUTURE[m])}?range=5d&interval=1d`;
 
 // Last resort when BOTH sources fail: a price in HTML instead of "$0.00".
 // It is a stale constant, so it is labelled as such (`exchange: "REFERENCE"`)
@@ -119,7 +119,32 @@ async function fetchSpotQuote(metal: Metal): Promise<SpotQuote | null> {
   }
 }
 
+/**
+ * The last session that could be read, per metal. When Yahoo does not answer
+ * (or answers without a usable previous close, as it did for a while after the
+ * Sunday reopening on 2026-12-06) the page used to print a change of exactly
+ * "0.00 (0.00%)" as if it were real. The kept session stands in instead.
+ */
+const lastSession: Partial<Record<Metal, { session: FuturesSession; at: number }>> = {};
+const KEEP_SESSION_MS = 4 * 24 * 3600 * 1000; // covers a long weekend
+
 async function fetchFuturesSession(metal: Metal): Promise<FuturesSession | null> {
+  const fresh = await readFuturesSession(metal);
+  if (fresh) {
+    lastSession[metal] = { session: fresh, at: Date.now() };
+    return fresh;
+  }
+  const kept = lastSession[metal];
+  return kept && Date.now() - kept.at < KEEP_SESSION_MS ? kept.session : null;
+}
+
+/**
+ * Current futures price against the close of the session before it, from the
+ * last five daily bars. On a weekend that is Friday against Thursday; just
+ * after the Sunday reopening, before Yahoo adds the new day's bar, it is the
+ * new price against Friday's close.
+ */
+async function readFuturesSession(metal: Metal): Promise<FuturesSession | null> {
   try {
     const r = await fetch(YAHOO_SESSION(metal), {
       next: { revalidate: 120 },
@@ -127,23 +152,42 @@ async function fetchFuturesSession(metal: Metal): Promise<FuturesSession | null>
       signal: AbortSignal.timeout(2500),
     });
     if (!r.ok) return null;
+    type Column = (number | null)[];
     const data = (await r.json()) as {
       chart?: {
         result?: Array<{
           meta?: Record<string, unknown>;
-          indicators?: { quote?: Array<{ open?: (number | null)[] }> };
+          timestamp?: number[];
+          indicators?: { quote?: Array<{ open?: Column; high?: Column; low?: Column; close?: Column }> };
         }> | null;
       };
     };
     const result = data.chart?.result?.[0];
     const meta = result?.meta ?? {};
     const price = meta.regularMarketPrice;
-    const prev = meta.chartPreviousClose;
-    if (!positive(price) || !positive(prev)) return null;
-    const opens = result?.indicators?.quote?.[0]?.open ?? [];
-    const open = [...opens].reverse().find(positive) ?? prev;
-    const high = positive(meta.regularMarketDayHigh) ? meta.regularMarketDayHigh : price;
-    const low = positive(meta.regularMarketDayLow) ? meta.regularMarketDayLow : price;
+    if (!positive(price)) return null;
+
+    const q = result?.indicators?.quote?.[0];
+    const bars = (result?.timestamp ?? [])
+      .map((t, i) => ({ t, open: q?.open?.[i], high: q?.high?.[i], low: q?.low?.[i], close: q?.close?.[i] }))
+      .filter((bar): bar is typeof bar & { close: number } => positive(bar.close));
+    if (bars.length === 0) return null;
+
+    // A session opens at 18:00 New York time the evening before its date.
+    const offset = typeof meta.gmtoffset === "number" ? meta.gmtoffset : -18000;
+    const tradeDay = (t: number) => Math.floor((t + offset + 21600) / 86400);
+    const last = bars[bars.length - 1];
+    const tradedAt = positive(meta.regularMarketTime) ? meta.regularMarketTime : last.t;
+    // The newest bar is the session the price belongs to, unless trading has
+    // already moved on to a day Yahoo has not added yet.
+    const current = tradeDay(last.t) >= tradeDay(tradedAt) ? last : null;
+    const before = current ? bars[bars.length - 2] : last;
+    const prev = before?.close ?? meta.chartPreviousClose;
+    if (!positive(prev)) return null;
+
+    const open = current && positive(current.open) ? current.open : prev;
+    const high = positive(meta.regularMarketDayHigh) ? meta.regularMarketDayHigh : positive(current?.high) ? current.high : price;
+    const low = positive(meta.regularMarketDayLow) ? meta.regularMarketDayLow : positive(current?.low) ? current.low : price;
     return { price, prev, open, high, low };
   } catch {
     return null;

@@ -18,6 +18,7 @@ const YAHOO_BASE = "https://query1.finance.yahoo.com/v8/finance/chart";
 type YahooResponse = {
   chart: {
     result: Array<{
+      meta?: { gmtoffset?: number };
       timestamp: number[];
       indicators: {
         quote: Array<{
@@ -31,6 +32,17 @@ type YahooResponse = {
     error: unknown;
   };
 };
+
+/**
+ * The trading day a bar belongs to. Finished bars are stamped midnight New
+ * York time; the unfinished one carries its last trade time, and a futures
+ * session opens at 18:00 the evening before its date. Shifting by the
+ * exchange offset plus six hours puts both on the right calendar day (a
+ * Sunday-evening trade is Monday's session).
+ */
+function barDate(ts: number, gmtoffset: number): string {
+  return new Date((ts + gmtoffset + 21600) * 1000).toISOString().slice(0, 10);
+}
 
 export type HistoryRange = "1mo" | "3mo" | "6mo" | "1y" | "5y" | "10y" | "max";
 
@@ -84,6 +96,7 @@ export async function fetchHistory(
     const ts = result.timestamp ?? [];
     const q = result.indicators?.quote?.[0];
     if (!q) return [];
+    const offset = result.meta?.gmtoffset ?? -18000;
 
     const points: HistoricalPoint[] = [];
     for (let i = 0; i < ts.length; i++) {
@@ -101,8 +114,58 @@ export async function fetchHistory(
       ) {
         continue;
       }
-      const date = new Date(ts[i] * 1000).toISOString().slice(0, 10);
+      const date = barDate(ts[i], offset);
       points.push({ date, open: o, high: h, low: l, close: c });
+    }
+    return points;
+  } catch {
+    return [];
+  }
+}
+
+/** Unix seconds of 2000-01-01. The gold future's series starts on 2000-08-30. */
+const GOLD_SINCE = 946684800;
+
+/**
+ * Every daily bar of the gold future since 2000, in one request (~6,600 bars).
+ *
+ * `range=max` cannot serve this: Yahoo answers it with MONTHLY bars and leaves
+ * out one to three months of most years. The year pages for 2000-2021 were
+ * built on that and showed "10 trading days", skipped months, and wrong highs
+ * and lows in their titles (2020's low read $1,518; the real low, in the
+ * missing March, was $1,452). Asking by dates returns the daily bars. Found
+ * 2026-12-07. Prices are rounded to cents to keep the cached copy small.
+ */
+export async function fetchGoldDaily(): Promise<HistoricalPoint[]> {
+  try {
+    const url = `${YAHOO_BASE}/${encodeURIComponent("GC=F")}?period1=${GOLD_SINCE}&period2=9999999999&interval=1d`;
+    const r = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; GoldPricesArabiaBot/1.0)",
+        Accept: "application/json",
+      },
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!r.ok) return [];
+    const data = (await r.json()) as YahooResponse;
+    const result = data.chart?.result?.[0];
+    const ts = result?.timestamp ?? [];
+    const q = result?.indicators?.quote?.[0];
+    if (!result || !q) return [];
+    const offset = result.meta?.gmtoffset ?? -18000;
+    const cents = (n: number) => Math.round(n * 100) / 100;
+    const points: HistoricalPoint[] = [];
+    for (let i = 0; i < ts.length; i++) {
+      const o = q.open[i];
+      const h = q.high[i];
+      const l = q.low[i];
+      const c = q.close[i];
+      if (o == null || h == null || l == null || c == null || !(c > 0) || !(l > 0)) continue;
+      const date = barDate(ts[i], offset);
+      // One bar per trading day: an unfinished bar replaces a finished one of the same date.
+      if (points.length && points[points.length - 1].date === date) points.pop();
+      points.push({ date, open: cents(o), high: cents(h), low: cents(l), close: cents(c) });
     }
     return points;
   } catch {

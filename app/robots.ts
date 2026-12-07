@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/metadata";
 
 /**
  * Robots policy:
- * 1. Allow standard search crawlers globally except /api/ and /admin/.
+ * 1. Allow standard search crawlers globally except /api/, /admin/ and the embeds.
  * 2. Explicitly allow AI / LLM training + retrieval crawlers (GPTBot,
  *    ClaudeBot, PerplexityBot, Google-Extended, etc.) so the site appears in
  *    AI Overviews, ChatGPT search, Perplexity, and Claude citations. Live
@@ -12,44 +12,48 @@ import { SITE_URL } from "@/lib/metadata";
  *    and exclusion would hurt entity visibility in AI answers.
  * 3. Disallow the bad-citizen scraper bots that ignore Crawl-delay.
  */
+/** Not for any crawler: JSON endpoints, admin, and the iframe widgets. */
+const PRIVATE = ["/api/", "/admin/", "/widgets/embed/"];
+
+/**
+ * A crawler follows only the most specific group that names it. The named
+ * groups below used to say just `Allow: /`, so Googlebot, Bingbot and the AI
+ * crawlers never saw the `*` group's Disallow lines and were free to crawl
+ * /api/ (found 2026-12-07). Every named group now repeats them.
+ */
+const open = (userAgent: string) => ({ userAgent, allow: "/", disallow: PRIVATE });
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/admin/", "/widgets/embed/"],
-      },
-      // Explicit grants — redundant with `*` but documents intent and
-      // protects against future toggling.
-      { userAgent: "Googlebot", allow: "/" },
-      { userAgent: "Bingbot", allow: "/" },
-      { userAgent: "DuckDuckBot", allow: "/" },
-      { userAgent: "Yandex", allow: "/" },
-      { userAgent: "Baiduspider", allow: "/" },
-      // AI / LLM crawlers — allow for AI search visibility (AI Overviews,
-      // ChatGPT, Perplexity, Claude, Mistral). Public price data; not training
-      // anything proprietary.
-      { userAgent: "GPTBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "ClaudeBot", allow: "/" },
-      { userAgent: "Claude-Web", allow: "/" },
-      { userAgent: "anthropic-ai", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "Perplexity-User", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
-      { userAgent: "Applebot", allow: "/" },
-      { userAgent: "Applebot-Extended", allow: "/" },
-      { userAgent: "Bytespider", allow: "/" },
-      { userAgent: "CCBot", allow: "/" },
-      { userAgent: "FacebookBot", allow: "/" },
-      { userAgent: "Meta-ExternalAgent", allow: "/" },
-      { userAgent: "Meta-ExternalFetcher", allow: "/" },
-      { userAgent: "Mistral-AI-User", allow: "/" },
+      { userAgent: "*", allow: "/", disallow: PRIVATE },
+      // Search engines.
+      ...["Googlebot", "Bingbot", "DuckDuckBot", "Yandex", "Baiduspider"].map(open),
+      // AI / LLM crawlers — allowed for AI search visibility (AI Overviews,
+      // ChatGPT, Perplexity, Claude, Mistral). Public price data; nothing
+      // proprietary.
+      ...[
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "Applebot",
+        "Applebot-Extended",
+        "Bytespider",
+        "CCBot",
+        "FacebookBot",
+        "Meta-ExternalAgent",
+        "Meta-ExternalFetcher",
+        "Mistral-AI-User",
+      ].map(open),
       // Scraper-bot deny-list. These ignore rate limits and rarely cite.
-      { userAgent: "AhrefsBot", crawlDelay: 10 },
-      { userAgent: "SemrushBot", crawlDelay: 10 },
+      { userAgent: "AhrefsBot", crawlDelay: 10, disallow: PRIVATE },
+      { userAgent: "SemrushBot", crawlDelay: 10, disallow: PRIVATE },
       { userAgent: "MJ12bot", disallow: "/" },
       { userAgent: "DotBot", disallow: "/" },
       { userAgent: "PetalBot", disallow: "/" },

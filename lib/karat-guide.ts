@@ -1,6 +1,6 @@
 import { KARAT_GUIDE } from "@/content/karat-guide";
 import { COUNTRY_FACTS } from "@/lib/countries";
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
 
 /**
  * Composes the karat-guide section for `/[country]/gold-price/[karat]`.
@@ -40,7 +40,7 @@ export function karatGuideText(locale: string, karat: string, countryName: strin
   let local: string | null = null;
   if (dominantK && dominantK === k) {
     local = pick(locale, {
-      en: `In ${countryName}, ${k}K is the karat the retail trade is built around, so it is the one you will be quoted first and the one with the deepest buy-back market.`,
+      en: `In ${withThe(countryName)}, ${k}K is the karat the retail trade is built around, so it is the one you will be quoted first and the one with the deepest buy-back market.`,
       ar: `في ${countryName} يمثّل عيار ${k} العيار الذي تقوم عليه تجارة التجزئة، لذا هو الأول الذي يُذكر لك وصاحب أوسع سوق لإعادة الشراء.`,
       fr: `${countryName} : le ${k} carats est le carat autour duquel le commerce de détail est organisé, c'est donc celui qu'on vous citera en premier et celui dont le marché de rachat est le plus profond.`,
       tr: `${countryName} ülkesinde perakende ticaret ${k} ayar üzerine kuruludur; size ilk söylenecek ve geri alım pazarı en derin olan ayar budur.`,
@@ -49,7 +49,7 @@ export function karatGuideText(locale: string, karat: string, countryName: strin
     });
   } else if (dominantK) {
     local = pick(locale, {
-      en: `The dominant retail karat in ${countryName} is ${dominantK}K, so ${k}K is usually a deliberate choice here — bought for what it does better, not because it is what the shop happened to have.`,
+      en: `The dominant retail karat in ${withThe(countryName)} is ${dominantK}K, so ${k}K is usually a deliberate choice here — bought for what it does better, not because it is what the shop happened to have.`,
       ar: `العيار السائد في تجارة التجزئة بـ${countryName} هو عيار ${dominantK}، لذا يكون عيار ${k} هنا اختيارًا مقصودًا عادة — يُشترى لما يجيده أكثر، لا لأنه ما توفّر في المحل.`,
       fr: `Le carat dominant au détail en ${countryName} est le ${dominantK} carats ; le ${k} carats y est donc généralement un choix délibéré — acheté pour ce qu'il fait mieux, non parce que c'est ce que la boutique avait.`,
       tr: `${countryName} ülkesinde perakendede egemen ayar ${dominantK} ayardır; dolayısıyla ${k} ayar burada genellikle bilinçli bir tercihtir — dükkânda o varmış diye değil, daha iyi yaptığı şey için alınır.`,

@@ -1,4 +1,4 @@
-import { getCachedAllHistory } from "@/lib/cached-fetchers";
+import { getCachedGoldHistory } from "@/lib/cached-fetchers";
 import { annualChanges, fmtNum, signed, trendClass } from "@/lib/dashboard";
 import { pick } from "@/lib/i18n-text";
 import { Link } from "@/i18n/navigation";
@@ -9,8 +9,7 @@ import { Link } from "@/i18n/navigation";
  * historical FX data to convert old prices fairly.
  */
 export async function AnnualChangeTable({ locale, spot, fromYear = 2006 }: { locale: string; spot?: number; fromYear?: number }) {
-  const history = await getCachedAllHistory("max");
-  const rows = annualChanges(history.XAU, fromYear, spot);
+  const rows = annualChanges(await getCachedGoldHistory(), fromYear, spot);
   if (rows.length < 3) return null;
   return (
     <section aria-labelledby="annual-change-heading">

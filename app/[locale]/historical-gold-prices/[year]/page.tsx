@@ -2,13 +2,14 @@ import { withLocales } from "@/lib/static-params";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
+import { Sparkline } from "@/components/dashboard/Sparkline";
 import { Header } from "@/components/Header";
 import { TradingViewChart } from "@/components/TradingViewChart";
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Link } from "@/i18n/navigation";
-import { isRtl } from "@/i18n/routing";
+import { isRtl, localeMeta } from "@/i18n/routing";
 import { YEAR_CONTEXT, YEAR_CONTEXT_HEADING } from "@/content/year-context";
-import { getCachedAllHistory } from "@/lib/cached-fetchers";
+import { getCachedGoldHistory } from "@/lib/cached-fetchers";
 import { pick } from "@/lib/i18n-text";
 import type { HistoricalPoint, MetalHistory } from "@/lib/history";
 import { pointsForYear, yearStats, type YearStats } from "@/lib/year-stats";
@@ -16,6 +17,7 @@ import { faqPageSchema } from "@/lib/schemas";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 
 import {
+  isoDateLabel,
   monthName,
   monthTableHeaders,
   yearAnswer,
@@ -23,6 +25,10 @@ import {
   yearPageText,
   yearStatLabels,
 } from "./historical-year.i18n";
+
+/** The daily gold series in the shape the year helpers take. */
+const goldHistory = (): Promise<MetalHistory> =>
+  getCachedGoldHistory().then((XAU) => ({ XAU, XAG: [], XPT: [], XPD: [] }));
 
 const FIRST_YEAR = 2000;
 const CURRENT_YEAR = 2026;
@@ -43,7 +49,7 @@ export async function generateMetadata({
   // carries the year's real high/low, which is what these queries ask for.
   let stats: YearStats | null = null;
   try {
-    const hist = await getCachedAllHistory(yearNum >= CURRENT_YEAR - 4 ? "5y" : "max");
+    const hist = await goldHistory();
     stats = yearStats(hist, yearNum);
   } catch {
     stats = null; // upstream down → neutral archive title
@@ -75,8 +81,8 @@ export default async function HistoricalPage({
       ? yearContext[locale]
       : null;
 
-  // Recent years come from the 5y feed; older years from the full series (GC=F since 2000).
-  const histPromise = getCachedAllHistory(yearNum >= CURRENT_YEAR - 4 ? "5y" : "max");
+  // Every year from the same daily series (GC=F since 30 Aug 2000).
+  const histPromise = goldHistory();
 
   // In the page's language, and only what the page really offers: monthly
   // open/high/low/close in USD per ounce, built from COMEX daily closes.
@@ -143,6 +149,8 @@ export default async function HistoricalPage({
             <YearAnswer yearNum={yearNum} promise={histPromise} locale={locale} />
 
             <YearStats yearNum={yearNum} promise={histPromise} locale={locale} />
+
+            <YearChart yearNum={yearNum} promise={histPromise} locale={locale} />
 
             {context ? (
               <section aria-labelledby="year-context-heading" className="space-y-2">
@@ -266,6 +274,10 @@ async function YearStats({
   const up = yoyPct >= 0;
 
   const labels = yearStatLabels(locale);
+  const hiPoint = points.reduce((m, p) => (p.high > m.high ? p : m), points[0]);
+  const loPoint = points.reduce((m, p) => (p.low < m.low ? p : m), points[0]);
+  // The series begins on 30 Aug 2000, so that year is not a full one.
+  const startsLate = points[0].date.slice(5, 7) !== "01";
 
   return (
     <section
@@ -281,8 +293,8 @@ async function YearStats({
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Stat label={labels.open} value={`$${open.toFixed(2)}`} />
         <Stat label={labels.close} value={`$${close.toFixed(2)}`} />
-        <Stat label={labels.high} value={`$${high.toFixed(2)}`} accent="var(--color-up)" />
-        <Stat label={labels.low} value={`$${low.toFixed(2)}`} accent="var(--color-down)" />
+        <Stat label={labels.high} value={`$${high.toFixed(2)}`} accent="var(--color-up)" sub={isoDateLabel(locale, hiPoint.date)} />
+        <Stat label={labels.low} value={`$${low.toFixed(2)}`} accent="var(--color-down)" sub={isoDateLabel(locale, loPoint.date)} />
         <Stat label={labels.avg} value={`$${avg.toFixed(2)}`} />
         <Stat
           label={labels.yoy}
@@ -290,6 +302,73 @@ async function YearStats({
           accent={up ? "var(--color-up)" : "var(--color-down)"}
         />
       </dl>
+      {startsLate ? (
+        <p className="mt-3 text-[13px] text-[var(--color-text-dim)]">
+          {pick(locale, {
+            en: `Our data for ${yearNum} starts on ${isoDateLabel(locale, points[0].date)}.`,
+            ar: `تبدأ بياناتنا لعام ${yearNum} من ${isoDateLabel(locale, points[0].date)}.`,
+            tr: `${yearNum} verilerimiz ${isoDateLabel(locale, points[0].date)} tarihinde başlar.`,
+            hi: `${yearNum} का हमारा डेटा ${isoDateLabel(locale, points[0].date)} से शुरू होता है।`,
+          })}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+/**
+ * The year as a line: daily closes, readable by touch. People search for
+ * "رسم بياني لسعر الذهب 2026" and the page had no chart of its own year.
+ */
+async function YearChart({
+  yearNum,
+  promise,
+  locale,
+}: {
+  yearNum: number;
+  promise: Promise<MetalHistory>;
+  locale: string;
+}) {
+  const points = pointsForYear(await promise, yearNum);
+  if (points.length < 20) return null;
+  const { intl } = localeMeta(locale);
+  const day = (iso: string) => Math.round(Date.parse(iso) / 86_400_000);
+  const short = new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" });
+  const at = (f: number) => points[Math.round(f * (points.length - 1))];
+  const hi = points.reduce((m, p) => (p.high > m.high ? p : m), points[0]);
+  const lo = points.reduce((m, p) => (p.low < m.low ? p : m), points[0]);
+  const money = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const heading = pick(locale, {
+    en: `Gold price chart ${yearNum}`,
+    ar: `الرسم البياني لسعر الذهب في ${yearNum}`,
+    tr: `${yearNum} altın fiyat grafiği`,
+    hi: `${yearNum} में सोने के भाव का चार्ट`,
+  });
+  return (
+    <section aria-labelledby="year-chart-heading" className="border-t border-[var(--color-border)] pt-5">
+      <h2 id="year-chart-heading" className="mb-4 text-lg font-semibold text-[var(--color-text)]">
+        {heading}
+      </h2>
+      <figure className="border border-[var(--color-border)] bg-[var(--color-bg-card)] px-3 pb-3 pt-4 sm:px-4">
+        <Sparkline
+          values={points.map((p) => p.close)}
+          times={points.map((p) => day(p.date))}
+          step="day"
+          clock={{ intl, tz: "UTC" }}
+          rtl={isRtl(locale)}
+          xLabels={[0, 0.5, 1].map((f) => short.format(new Date(`${at(f).date}T12:00:00Z`)))}
+          height={230}
+          label={heading}
+        />
+        <figcaption className="mt-3 text-[13px] leading-6 text-[var(--color-text-dim)]">
+          {pick(locale, {
+            en: `Daily closing price of the COMEX gold future, in US dollars per ounce. Highest price traded: $${money(hi.high)} on ${isoDateLabel(locale, hi.date)}. Lowest: $${money(lo.low)} on ${isoDateLabel(locale, lo.date)}.`,
+            ar: `سعر الإغلاق اليومي لعقد الذهب الآجل في COMEX بالدولار للأونصة. أعلى سعر تداول: ${money(hi.high)}$ في ${isoDateLabel(locale, hi.date)}. وأدنى سعر: ${money(lo.low)}$ في ${isoDateLabel(locale, lo.date)}.`,
+            tr: `COMEX altın vadeli kontratının günlük kapanış fiyatı, ons başına ABD doları. İşlem gören en yüksek fiyat: ${isoDateLabel(locale, hi.date)} tarihinde ${money(hi.high)} $. En düşük: ${isoDateLabel(locale, lo.date)} tarihinde ${money(lo.low)} $.`,
+            hi: `COMEX गोल्ड फ्यूचर का दैनिक बंद भाव, अमेरिकी डॉलर प्रति औंस में। सबसे ऊँचा कारोबारी भाव: $${money(hi.high)}, ${isoDateLabel(locale, hi.date)} को। सबसे निचला: $${money(lo.low)}, ${isoDateLabel(locale, lo.date)} को।`,
+          })}
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -406,10 +485,13 @@ function Stat({
   label,
   value,
   accent,
+  sub,
 }: {
   label: string;
   value: string;
   accent?: string;
+  /** A second line under the value (the date of a high or low). */
+  sub?: string;
 }) {
   return (
     <div className="border-s border-[var(--color-border)] ps-3">
@@ -422,6 +504,7 @@ function Stat({
       >
         {value}
       </dd>
+      {sub ? <dd className="mt-0.5 text-[12px] text-[var(--color-text-dim)]">{sub}</dd> : null}
     </div>
   );
 }

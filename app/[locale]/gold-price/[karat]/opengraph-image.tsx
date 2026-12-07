@@ -60,12 +60,12 @@ export default async function Image({
     hi: `${oz} $ प्रति ट्रॉय औंस`,
   });
   const liveLine = pick(locale, {
-    en: "Live · Binance · Coinbase · Kraken",
-    ar: "تحديث لحظي · Binance · Coinbase · Kraken",
+    en: "Live · Swissquote spot price",
+    ar: "مباشر · سعر Swissquote الفوري",
     fr: "En direct · Binance · Coinbase · Kraken",
-    tr: "Canlı · Binance · Coinbase · Kraken",
+    tr: "Canlı · Swissquote spot fiyatı",
     ur: "براہ راست · Binance · Coinbase · Kraken",
-    hi: "लाइव · Binance · Coinbase · Kraken",
+    hi: "लाइव · Swissquote स्पॉट भाव",
   });
   const dateLine = when ? dateLabel(locale, when, true) : "";
 

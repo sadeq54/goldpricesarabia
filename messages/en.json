@@ -30,7 +30,7 @@
     "title": "{karat} Gold Price Today | Per Gram & Ounce in USD, SAR, JOD, AED",
     "description": "{karat} gold price today per gram, ounce and kilo in USD, Saudi Riyal, Jordanian Dinar, UAE Dirham and Egyptian Pound, with bid/ask. Streamed live from three exchanges.",
     "h1": "{karat} Gold Price Today",
-    "intro": "Today's {karat} gold price, derived from international spot gold (Swissquote XAU/USD, then live PAXG/USD quotes while the page is open) and converted to 52 currencies at the day's mid-market rate."
+    "intro": "Today's {karat} gold price, derived from international spot gold (Swissquote XAU/USD, refreshed every minute while the page is open) and converted to 52 currencies at the day's mid-market rate."
   },
   "GoldPriceHub": {
     "h1": "Gold Price by Country — Live Rates",
@@ -220,7 +220,7 @@
     "items": [
       {
         "q": "How often does Gold Prices Arabia update gold prices?",
-        "a": "At least every five minutes from Swissquote, and live while the page is open, from the median PAXG/USD quote on Binance, Coinbase and Kraken."
+        "a": "The server reads the Swissquote spot price at least every five minutes, and an open price page refreshes its numbers every minute. The spot gold page also follows live PAXG/USD quotes from Binance, Coinbase and Kraken."
       },
       {
         "q": "Which karats can I track?",
@@ -232,7 +232,7 @@
       },
       {
         "q": "Where do the prices come from?",
-        "a": "From spot gold (XAU/USD) at Swissquote, then the live median of PAXG, a token backed 1:1 by allocated London Good Delivery gold. We divide the ounce price by 31.1035 and multiply by purity and the exchange rate. A jeweller's price is higher: it adds making charges, margin and tax."
+        "a": "From the spot gold price (XAU/USD) at Swissquote. We divide the ounce price by 31.1035 and multiply by purity and the exchange rate. A jeweller's price is higher: it adds making charges, margin and tax."
       },
       {
         "q": "Is Gold Prices Arabia free?",

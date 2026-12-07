@@ -57,7 +57,7 @@ const TEMPLATES: Record<string, Template> = {
       const p = price ? `şu an gram başına ${price} ${cur}. ` : "";
       return (
         `Bugün${where} ${k} ayar altın fiyatı (${cur}): ${p}` +
-        `24, 22, 21, 18 ve 14 ayar gram, ons ve kilo fiyatları, alış/satış ile birlikte, canlı` +
+        `24, 22, 21, 18 ve 14 ayar gram, ons ve kilo fiyatları, dakikada bir güncellenir` +
         (date ? ` (${date}).` : ".")
       );
     },
@@ -93,7 +93,7 @@ const TEMPLATES: Record<string, Template> = {
       const p = price ? `${price} ${cur} प्रति ग्राम। ` : "";
       return (
         `आज${where} ${k} कैरेट सोने का भाव${date ? ` (${date})` : ""}: ${p}` +
-        `24, 22, 21, 18 और 14 कैरेट प्रति ग्राम, औंस और किलो, खरीद/बिक्री भाव सहित, लाइव।`
+        `24, 22, 21, 18 और 14 कैरेट प्रति ग्राम, औंस और किलो, हर मिनट अपडेट।`
       );
     },
   },

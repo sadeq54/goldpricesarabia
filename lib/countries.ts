@@ -1,6 +1,6 @@
 import { localeMeta } from "@/i18n/routing";
 import { localizedRegionName } from "@/lib/country-names";
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
 
 export type Country = {
   slug: string;
@@ -562,7 +562,10 @@ export function composeCountryNote(slug: string, locale: string): string | null 
     const k = facts.karat.replace("K", "");
     karatSentence = ar
       ? `يتركز سوق الذهب بالتجزئة في ${name} على عيار ${k} (نقاء ${purity})، ويُسعَّر محليًا لكل جرام بعملة ${cur}.`
-      : `${name}'s retail gold market centres on ${facts.karat} gold (${purity} pure), quoted locally per gram in ${cur}.`;
+      : withThe(name) !== name
+        ? // "Philippines's retail gold market" was on the live page.
+          `The retail gold market in the ${name} centres on ${facts.karat} gold (${purity} pure), quoted locally per gram in ${cur}.`
+        : `${name}'s retail gold market centres on ${facts.karat} gold (${purity} pure), quoted locally per gram in ${cur}.`;
   }
 
   let pegSentence: string;

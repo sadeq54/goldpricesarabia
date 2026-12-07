@@ -60,11 +60,8 @@ export function performanceRows(
   history: HistoricalPoint[],
   /** Daily series (10y): used for 5 years. */
   tenYears: HistoricalPoint[],
-  /**
-   * "max" series, used for 20 years. Yahoo returns it monthly: a bar is dated the
-   * first of the month but holds that month's last close.
-   */
-  monthly: HistoricalPoint[],
+  /** Daily series since 2000: used for 20 years. */
+  full: HistoricalPoint[],
   spot: { price: number; ch: number; chp: number },
   /** The quote's own time (never `new Date()`: PPR prerender forbids reading the clock). */
   now: Date,
@@ -85,13 +82,11 @@ export function performanceRows(
     if (p.months) d.setUTCMonth(d.getUTCMonth() - p.months);
     if (p.years) d.setUTCFullYear(d.getUTCFullYear() - p.years);
     const iso = d.toISOString().slice(0, 10);
-    const isMonthly = p.id === "20y";
-    const series = isMonthly ? monthly : p.id === "5y" ? tenYears : history;
+    const series = p.id === "20y" ? full : p.id === "5y" ? tenYears : history;
     // Last close on or before the look-back date; skip the row if history doesn't reach it.
     let base: number | null = null;
     for (let i = series.length - 1; i >= 0; i--) {
-      // A monthly bar counts once its month is over.
-      if (isMonthly ? series[i].date.slice(0, 7) < iso.slice(0, 7) : series[i].date <= iso) {
+      if (series[i].date <= iso) {
         base = series[i].close;
         break;
       }
