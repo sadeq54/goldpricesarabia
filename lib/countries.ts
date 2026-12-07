@@ -203,6 +203,19 @@ export const COUNTRY_NOTES: Record<string, CountryNote> = {
     en: "UK gold prices are quoted per troy ounce in pounds, anchored to the LBMA Gold Price, which has been set in London by electronic auction since 2015 and is also published in sterling. Investment gold is VAT-exempt: bars and wafers of 99.5% purity or more, and most gold coins of 90% purity or more minted after 1800. Britannia and Sovereign coins are also free of Capital Gains Tax because they are sterling legal tender. Jewellery carries 20% VAT.",
     ar: "تُسعَّر أسعار الذهب في المملكة المتحدة لكل أونصة تروي بالجنيه الإسترليني، استنادًا إلى سعر LBMA للذهب الذي يُحدَّد في لندن بمزاد إلكتروني منذ 2015 ويُنشر بالجنيه أيضًا. والذهب الاستثماري معفى من ضريبة القيمة المضافة: السبائك والرقائق بنقاء 99.5% فأكثر، ومعظم العملات الذهبية بنقاء 90% فأكثر المسكوكة بعد 1800. كما أن عملتَي Britannia وSovereign معفاتان من ضريبة الأرباح الرأسمالية لأنهما عملة قانونية بالجنيه. وتخضع المجوهرات لضريبة قيمة مضافة 20%.",
   },
+  // Philippines. The searches this page lost are "18k gold price per gram
+  // philippines" and "saudi gold 18k price per gram in philippines", and the
+  // pages that win them explain the shop labels. Every sentence was checked on
+  // 2026-12-07 against a saved copy of its source: three Philippine jewellers on
+  // the country labels (Meycauayan Jewelries, Cebu Wedding Rings, Marico
+  // Jewelry); Jewellery News Asia, 28 Oct 2024, on 14K/18K and Meycauayan;
+  // Cebuana Lhuillier and PawnHero on appraisal; Presidential Decree 114 and
+  // BSP Circular 938 on who regulates pawnshops; the BSP "Gold and Silver
+  // Buying" page. The karat of each label is trade usage, hence "most often".
+  philippines: {
+    en: "Sellers in the Philippines label gold by country: Saudi gold, Japan gold, Italian gold. Philippine jewellers say the name tells you where a piece came from, not how pure it is. In the trade, Saudi gold is most often 21K (stamped 875), Japan gold 18K (K18 or 750) and Italian gold 18K, sometimes 14K, but none of these labels guarantees a karat, so go by the stamp. Local jewellery making focuses on 14K and 18K gold, and much of it is centred in Meycauayan, Bulacan. Pawnshops are regulated by the Bangko Sentral ng Pilipinas and appraise gold by karat and weight; the central bank itself buys gold only as bars or discs, not jewellery.",
+    ar: "يسمّي الباعة في الفلبين الذهب باسم بلده: ذهب سعودي وذهب ياباني وذهب إيطالي. ويقول صاغة فلبينيون إن الاسم يدل على مصدر القطعة لا على نقائها. والمتعارف عليه في السوق أن الذهب السعودي عيار 21 في الغالب (دمغة 875)، والياباني عيار 18 (K18 أو 750)، والإيطالي عيار 18 وأحيانًا 14، لكن أيًّا من هذه الأسماء لا يضمن العيار، فالعبرة بالدمغة. وتركّز صناعة الحلي المحلية على عيارَي 14 و18، ويتمركز جزء كبير منها في مدينة ميكاوايان بمقاطعة بولاكان. وتخضع محلات الرهن لرقابة البنك المركزي الفلبيني وتقيّم الذهب بالعيار والوزن، أما البنك المركزي نفسه فلا يشتري الذهب إلا سبائك أو أقراصًا، ولا يشتري الحلي.",
+  },
 };
 
 /**

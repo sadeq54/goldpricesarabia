@@ -1,4 +1,5 @@
 import { KARAT_GUIDE } from "@/content/karat-guide";
+import { COUNTRY_FACTS } from "@/lib/countries";
 import { pick, withThe, type LocaleText } from "@/lib/i18n-text";
 import { COUNTRY_HUB_KARAT, hasCountryKaratPage } from "@/lib/karat-pages";
 import { karatLabel } from "@/lib/karat-label";
@@ -7,7 +8,10 @@ import { KARAT_DEFS, currencyName, fmtNum } from "@/lib/seo";
 /**
  * Per-country tax notes spliced into the FAQ. Checked against tax-authority
  * guidance and press on 2026-10-19; Jordan removed (no source for a current
- * rate). Every locale carries its own sentence so the FAQ never mixes languages.
+ * rate). The Philippines was added on 2026-12-07 from the Tax Code as the BIR
+ * publishes it (Sec. 106: 12% on the sale of goods; Sec. 109: no exemption for
+ * jewellery, small sellers below the threshold are exempt). Every locale
+ * carries its own sentence so the FAQ never mixes languages.
  */
 export const COUNTRY_VAT: Record<string, { rate: string } & LocaleText> = {
   "saudi-arabia": {
@@ -59,6 +63,13 @@ export const COUNTRY_VAT: Record<string, { rate: string } & LocaleText> = {
     tr: "Birleşik Krallık mücevhere %20 KDV uygular (saflığı %99,5 ve üzeri yatırım külçeleri ile HMRC'nin yatırım sikkesi şartlarını karşılayan %90 ve üzeri altın sikkeler KDV'den muaftır)",
     hi: "ब्रिटेन गहनों पर 20% VAT लगाता है (99.5% या अधिक शुद्धता की निवेश सिल्लियाँ और HMRC की निवेश-सिक्का शर्तें पूरी करने वाले 90% या अधिक के सोने के सिक्के VAT से मुक्त हैं)",
   },
+  philippines: {
+    rate: "12%",
+    en: "The Philippines charges 12% VAT on the sale of goods, jewellery included (small sellers below the VAT threshold do not charge it)",
+    ar: "تفرض الفلبين ضريبة قيمة مضافة 12% على بيع السلع ومنها المجوهرات (ولا يحصّلها صغار الباعة الذين تقل مبيعاتهم عن حد التسجيل في الضريبة)",
+    tr: "Filipinler mal satışlarına %12 KDV uygular, mücevher de buna dahildir (KDV eşiğinin altındaki küçük satıcılar bu vergiyi tahsil etmez)",
+    hi: "फ़िलिपींस वस्तुओं की बिक्री पर 12% VAT लगाता है, जिसमें गहने भी शामिल हैं (VAT सीमा से नीचे के छोटे विक्रेता यह कर नहीं लेते)",
+  },
 };
 
 export const homeLabel = (locale: string) =>
@@ -84,6 +95,115 @@ export type FaqPrice = { gram: number; frac: number };
 
 /** "7.5" / "9.167": grams of pure gold, at most three decimals. */
 export const fineGrams = (grams: number) => grams.toLocaleString("en-US", { maximumFractionDigits: 3 });
+
+/**
+ * Questions that belong to one country only. English and Arabic, like the
+ * country note: other locales skip them rather than print English.
+ *
+ * `labels` are about a karat and return null on a page of another karat, so a
+ * country's karat pages do not all ask the same thing. `market` is about the
+ * country as a whole and goes on the 21K hub and on the page of the country's
+ * own main karat (COUNTRY_FACTS) only.
+ *
+ * Philippines, checked 2026-12-07 against saved copies of the sources. The shop
+ * labels: three Philippine jewellers' own pages (Meycauayan Jewelries, Cebu
+ * Wedding Rings, Marico Jewelry). The karat of each label is trade usage, so
+ * the answers say "most often" and "usually"; that a label does not change the
+ * value is Marico's "value comes from karat and weight, not the country".
+ * Pawnshops: Cebuana Lhuillier's help centre on appraisal, Presidential Decree
+ * 114 (Sec. 9 and 13 to 15) on the 30% floor, the 90 days and the auction.
+ * Central bank: the BSP "Gold and Silver Buying" page. Not sourced, so not
+ * said: what share of the appraised value chains actually lend, and any customs
+ * allowance for returning workers.
+ */
+type CountryFaqCtx = {
+  /** "18K" / "عيار 18". */
+  k: string;
+  /** "18k". */
+  karat: string;
+  /** Stamp of this karat: "750". */
+  mark: string;
+  /** Today's gram price with its currency; "" when there is no price. */
+  amount: string;
+};
+type CountryFaq = (locale: string, c: CountryFaqCtx) => { q: string; a: string } | null;
+
+export const COUNTRY_FAQS: Record<string, { labels: CountryFaq[]; market: CountryFaq[] }> = {
+  philippines: {
+    labels: [
+      // "Saudi gold": the three karats the jewellers name for it.
+      (locale, { k, karat, mark, amount }) =>
+        ["21k", "22k", "18k"].includes(karat)
+          ? {
+              q: pick(locale, {
+                en: `How much is ${k} Saudi gold per gram in the Philippines?`,
+                ar: `كم سعر جرام الذهب السعودي ${k} في الفلبين؟`,
+              }),
+              a:
+                (amount
+                  ? pick(locale, {
+                      en: `About ${amount} per gram today for the gold itself, the same as any other ${k} gold. A shop adds its making charge and margin on top. `,
+                      ar: `نحو ${amount} للجرام اليوم للذهب الخام، مثل أي ذهب آخر من ${k}، ويضيف المحل مصنعيته وهامش ربحه فوق ذلك. `,
+                    })
+                  : pick(locale, {
+                      en: `The same as any other ${k} gold: the ${k} price on this page, before the making charge. `,
+                      ar: `سعره مثل أي ذهب آخر من ${k}: سعر ${k} في هذه الصفحة قبل المصنعية. `,
+                    })) +
+                pick(locale, {
+                  en: `"Saudi gold" is what sellers in the Philippines call jewellery made in or bought from Saudi Arabia. It is most often 21K, stamped 875, though some pieces are 22K or 18K. The name is not a purity grade, so read the stamp`,
+                  ar: `و«الذهب السعودي» اسم يطلقه الباعة في الفلبين على الحلي المصنوعة في السعودية أو المشتراة منها. وهو في الغالب عيار 21 بدمغة 875، وإن كانت بعض القطع عيار 22 أو 18. والاسم ليس درجة نقاء، فاقرأ الدمغة`,
+                }) +
+                (mark && karat !== "21k"
+                  ? pick(locale, { en: `: ${k} is stamped ${mark}.`, ar: `: دمغة ${k} هي ${mark}.` })
+                  : "."),
+            }
+          : null,
+      // "Japan gold" and "Italian gold": the two karats named for them.
+      (locale, { k, karat, mark, amount }) =>
+        ["18k", "14k"].includes(karat)
+          ? {
+              q: pick(locale, {
+                en: `What karat are Japan gold and Italian gold in the Philippines?`,
+                ar: `ما عيار الذهب الياباني والذهب الإيطالي في الفلبين؟`,
+              }),
+              a:
+                pick(locale, {
+                  en: `Japan gold is usually 18K, stamped K18 or 750. Italian gold is usually 18K (750) and sometimes 14K (585). The names say where a piece came from, not how pure it is, so the stamp decides: a piece stamped ${mark} is ${k}`,
+                  ar: `الذهب الياباني عيار 18 في الغالب، بدمغة K18 أو 750. والذهب الإيطالي عيار 18 غالبًا (750) وأحيانًا عيار 14 (585). والاسم يدل على مصدر القطعة لا على نقائها، فالدمغة هي الفيصل: القطعة المدموغة ${mark} هي من ${k}`,
+                }) +
+                (amount
+                  ? pick(locale, {
+                      en: `, worth about ${amount} per gram today for the gold itself.`,
+                      ar: `، وقيمة ذهبها الخام اليوم نحو ${amount} للجرام.`,
+                    })
+                  : "."),
+            }
+          : null,
+    ],
+    market: [
+      (locale) => ({
+        q: pick(locale, {
+          en: `How do pawnshops in the Philippines value gold?`,
+          ar: `كيف تقيّم محلات الرهن في الفلبين الذهب؟`,
+        }),
+        a: pick(locale, {
+          en: `By karat and weight: the pawnshop appraises the piece, then tells you its appraised value and the most it will lend. Under Presidential Decree 114 the loan cannot be less than 30% of the appraised value unless you ask in writing for less. After the due date you still have 90 days to redeem the piece, and unredeemed pieces can only be sold at public auction.`,
+          ar: `بالعيار والوزن: يقيّم محل الرهن القطعة ثم يخبرك بقيمتها التقديرية وبأقصى مبلغ يقرضه. وبموجب المرسوم الرئاسي رقم 114 لا يجوز أن يقل القرض عن 30% من القيمة التقديرية إلا إذا طلبت مبلغًا أقل كتابةً. وبعد موعد الاستحقاق تبقى أمامك 90 يومًا لاسترداد القطعة، ولا تُباع القطع غير المستردة إلا في مزاد علني.`,
+        }),
+      }),
+      (locale) => ({
+        q: pick(locale, {
+          en: `Can I sell gold jewellery to the Bangko Sentral ng Pilipinas?`,
+          ar: `هل يمكن بيع الحلي الذهبية للبنك المركزي الفلبيني؟`,
+        }),
+        a: pick(locale, {
+          en: `No. The BSP buys gold only as bars or discs at its gold buying stations, not as jewellery or powder. It pays in pesos at the London (LBMA) gold price and its own peso-dollar rate.`,
+          ar: `لا. يشتري البنك المركزي الفلبيني (Bangko Sentral ng Pilipinas) الذهب سبائك أو أقراصًا فقط في محطات شراء الذهب التابعة له، ولا يقبل الحلي ولا المسحوق، ويدفع بالبيزو وفق سعر الذهب في لندن (LBMA) وسعر صرفه للبيزو مقابل الدولار.`,
+        }),
+      }),
+    ],
+  },
+};
 
 /**
  * FAQPage block (also emitted as JSON-LD). Two questions since 2026-11-23: three
@@ -168,6 +288,22 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         hi: `आज के भाव पर 5 ग्राम ${k} सोना लगभग ${p5} ${currency} का और 10 ग्राम लगभग ${p10} ${currency} का है। ${k} सोना ${def.pct} शुद्ध होता है, यानी 10 ग्राम में ${fine10} ग्राम शुद्ध सोना। जौहरी इसके ऊपर मेकिंग चार्ज जोड़ता है।`,
       }),
     });
+  }
+  // Questions of this country alone (see COUNTRY_FAQS): English and Arabic only.
+  const own = locale === "en" || locale === "ar" ? COUNTRY_FAQS[slug] : undefined;
+  if (own) {
+    const key = karat.toLowerCase();
+    const main = key === COUNTRY_HUB_KARAT || key === COUNTRY_FACTS[slug]?.karat?.toLowerCase();
+    const c = {
+      k,
+      karat: key,
+      mark: KARAT_GUIDE[key]?.hallmark ?? "",
+      amount: price ? pick(locale, { en: `${currency} ${p1}`, ar: `${p1} ${curAr}` }) : "",
+    };
+    for (const f of main ? [...own.labels, ...own.market] : own.labels) {
+      const item = f(locale, c);
+      if (item) faqs.push(item);
+    }
   }
   return faqs;
 }

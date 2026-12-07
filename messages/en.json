@@ -228,7 +228,7 @@
       },
       {
         "q": "Which currencies are supported?",
-        "a": "51 local currencies for our 53 markets, from the Saudi riyal and Egyptian pound to the Philippine peso, plus the US dollar. Rates are daily mid-market; your bank's will differ, so check it before a transaction."
+        "a": "51 local currencies for our 54 markets, from the Saudi riyal and Egyptian pound to the Philippine peso, plus the US dollar. Rates are daily mid-market; your bank's will differ, so check it before a transaction."
       },
       {
         "q": "Where do the prices come from?",
@@ -242,7 +242,7 @@
   },
   "InfoPage": {
     "aboutH1": "About Gold Prices Arabia",
-    "aboutIntro": "Gold Prices Arabia is an independent live-price reference for the gold market in the Arab world and beyond. We take international spot gold (Swissquote XAU/USD, then live PAXG/USD quotes) and convert it into five karats and the local currencies of 53 markets, so a reader can check a jeweller's price against spot.",
+    "aboutIntro": "Gold Prices Arabia is an independent live-price reference for the gold market in the Arab world and beyond. We take international spot gold (Swissquote XAU/USD) and convert it into five karats and the local currencies of 54 markets, so a reader can check a jeweller's price against spot.",
     "aboutMissionH2": "Our mission",
     "aboutMission": "Make the live spot gold price — and its equivalents in the Saudi riyal, Jordanian dinar, UAE dirham, Egyptian pound and the other currencies we cover — free and accurate for every consumer, jeweller and trader in the Arab world and beyond.",
     "aboutTeamH2": "Editorial team",
@@ -277,7 +277,7 @@
     "editorialPrivacy": "We use Google Analytics, Microsoft Clarity and Google AdSense, as described in our privacy policy. For visitors in the EEA, the UK and Switzerland, analytics and advertising cookies stay off until they consent. Email support@goldpricesarabia.com to request data deletion.",
     "lastUpdated": "Last updated",
     "aboutCoverH2": "What you will find here",
-    "aboutCover": "Live gold prices per gram and per ounce for 53 markets in five karats (24K, 22K, 21K, 18K and 14K), with silver, platinum and palladium; a gold price history for every year since 2000, built from COMEX daily closes; a gram, ounce and karat calculator; and guides on buying, selling, hallmarks and taxes, which we check against published sources. The site is free to use, needs no sign-up and is supported by advertising.",
+    "aboutCover": "Live gold prices per gram and per ounce for 54 markets in five karats (24K, 22K, 21K, 18K and 14K), with silver, platinum and palladium; a gold price history for every year since 2000, built from COMEX daily closes; a gram, ounce and karat calculator; and guides on buying, selling, hallmarks and taxes, which we check against published sources. The site is free to use, needs no sign-up and is supported by advertising.",
     "methodologySourcesH2": "Data sources"
   },
   "AuthorPage": {
@@ -286,7 +286,7 @@
     "h1": "Sadeq Sayed Ahmad",
     "role": "Founder & Lead Developer",
     "bio1": "Sadeq Sayed Ahmad is a software developer and the founder of Gold Prices Arabia. He built the platform to make international gold pricing transparent and accessible to Arabic-speaking users across the MENA region.",
-    "bio2": "The site takes international spot gold (XAU/USD) from Swissquote, follows it live with PAXG/USD quotes from Binance, Coinbase and Kraken while a page is open, and converts it into 51 local currencies, including the Saudi riyal, Jordanian dinar, UAE dirham and Egyptian pound, using daily mid-market rates from open data.",
+    "bio2": "The site takes international spot gold (XAU/USD) from Swissquote, refreshes it every minute while a price page is open, and converts it into 51 local currencies, including the Saudi riyal, Jordanian dinar, UAE dirham and Egyptian pound, using daily mid-market rates from open data.",
     "bio3": "Sadeq does not provide trading or investment advice. The platform publishes observable market data, not financial guidance. Users seeking trading or investment recommendations should consult a licensed financial advisor in their jurisdiction.",
     "expertiseH2": "Background",
     "expertise1": "Builds and maintains the platform — real-time gold price tracking, 40+ currency conversions, and Arabic-first web experience.",
@@ -305,11 +305,11 @@
     "introH2": "Plain-language summary",
     "intro": "Gold Prices Arabia displays publicly observable market data. It is not financial advice. Confirm prices with a licensed jeweller or bullion dealer before buying or selling. We make no guarantee of accuracy and accept no liability for trading decisions.",
     "natureH2": "Nature of the service",
-    "nature": "Gold Prices Arabia is a price-reference and educational website. We take spot gold (XAU/USD) from Swissquote, follow it live with PAXG/USD quotes from public exchange feeds while a page is open, and convert it into 52 currencies. We do not sell gold, broker trades, or operate as a financial institution. We hold no banking, brokerage, or investment-advisory licence in any jurisdiction.",
+    "nature": "Gold Prices Arabia is a price-reference and educational website. We take spot gold (XAU/USD) from Swissquote, refresh it every minute while a price page is open, and convert it into 52 currencies. We do not sell gold, broker trades, or operate as a financial institution. We hold no banking, brokerage, or investment-advisory licence in any jurisdiction.",
     "notAdviceH2": "Not financial advice",
     "notAdvice": "Nothing on this site constitutes investment advice, financial advice, trading advice, or any other sort of professional advice. No content here is a recommendation to buy, sell, or hold any asset. Always consult a licensed financial advisor in your country before making investment decisions.",
     "accuracyH2": "Accuracy and timeliness",
-    "accuracy": "Live prices come from third-party sources (Swissquote spot quotes for all four metals; PAXG/USD on Binance, Coinbase and Kraken for live gold updates; daily mid-market FX from the open-source currency-api feed). Upstream outages, latency, or errors are outside our control. Retail jewellery prices, dealer spreads, refining loss, and local taxes are NOT included. The actual price you pay at a jeweller or dealer will differ from the spot price shown here.",
+    "accuracy": "Live prices come from third-party sources (Swissquote spot quotes for all four metals; PAXG/USD on Binance, Coinbase and Kraken for the live updates on the spot gold page; daily mid-market FX from the open-source currency-api feed). Upstream outages, latency, or errors are outside our control. Retail jewellery prices, dealer spreads, refining loss, and local taxes are NOT included. The actual price you pay at a jeweller or dealer will differ from the spot price shown here.",
     "noLiabilityH2": "No liability",
     "noLiability": "To the maximum extent permitted by law, Gold Prices Arabia, its founder, contributors, and parent organisations accept no liability for any loss or damage — direct, indirect, incidental, consequential, or otherwise — arising from use of this site, its data, or any decision made based on its content. Use of the site is at your own risk.",
     "affiliateH2": "Funding disclosure",
