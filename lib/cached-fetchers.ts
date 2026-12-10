@@ -19,6 +19,8 @@ import {
   fetchGoldDaily,
   fetchHistory,
   fetchIntraday,
+  fetchUsdEgpDaily,
+  type FxPoint,
   type HistoricalPoint,
   type HistoryRange,
   type IntradayPoint,
@@ -70,6 +72,13 @@ export async function getCachedGoldHistory(): Promise<HistoricalPoint[]> {
   cacheLife({ stale: 600, revalidate: 3600, expire: 21600 });
   const daily = await fetchGoldDaily();
   return daily.length > 1000 ? daily : fetchHistory("XAU", "max");
+}
+
+/** Daily USD/EGP since 2001, for the Egyptian-pound table on the year pages. */
+export async function getCachedUsdEgp(): Promise<FxPoint[]> {
+  "use cache";
+  cacheLife({ stale: 600, revalidate: 3600, expire: 21600 });
+  return fetchUsdEgpDaily();
 }
 
 /**

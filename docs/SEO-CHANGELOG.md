@@ -802,6 +802,14 @@ First session with Search Console, GA4 and Tag Manager access. What the data sai
 **Not done / next**
 - A per-10-gram 22K and 24K page for India, and links from other sites, are the next levers.
 
+## 2026-12-10 — Year pages in Egyptian pounds (from the Search Console API)
+
+**Why.** First run of the Search Console API (mcp-gsc). Egypt is 60% of the Arabic year pages' impressions (47,445 from 12 Nov to 9 Dec) at position 8.4 but 43 clicks (0.09%; Saudi Arabia 0.66%). Egyptians search "سعر الذهب 2020 في مصر" and "سعر جرام الذهب سنة 2010 في مصر" (237 such queries); the pages showed dollars, riyals, dirhams and dinars only.
+
+**What.** Arabic and English year pages (not tr/hi) now carry: one sentence under the opening answer (average 21K and 24K per gram in pounds, average rate, latest month-end value), a four-column month table (21K, 24K, USD/EGP) and one FAQ question, also in FAQPage JSON-LD. The meta description mentions the pound table; titles unchanged. `lib/egypt-gold.ts` computes month-end values (gold future's last close × median of the month's last five USD/EGP closes) and the trading-day average; the rate is Yahoo's EGP=X (`fetchUsdEgpDaily`, `getCachedUsdEgp`). Years with exchange-rate gaps (2000, 2001, 2003) show no section. A note gives the basis (before making charges and hallmark fees) and, for 2016, 2022, 2023 and 2024, that shop prices ran above the official-rate figure while a parallel dollar rate existed (until the 3 November 2016 float; 2022 to the 6 March 2024 unification). Checked against an independent recomputation for nine years.
+
+**Diagnosis recorded the same day.** No technical fault: every losing page inspected is indexed and was crawled 9–10 December. The November core update (12 Nov) moved the Arabic year pages from rank 4–5 to about 8; the English Philippines pages took a second step 25–28 Nov after the 23 Nov content cut; a gold-news search spike (18–22 Nov) hid the first step. The December spam update (8–9 Dec) shows no effect.
+
 ## Outstanding (from `sadeqblocker.md`)
 
 1. **Rotate exposed API keys** — `GOLDAPI_KEY` and `NEWSDATA_KEY` (deferred by user)

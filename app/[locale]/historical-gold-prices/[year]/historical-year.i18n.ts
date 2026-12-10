@@ -1,6 +1,7 @@
 import { localeMeta } from "@/i18n/routing";
 import { pick } from "@/lib/i18n-text";
 import { dateLabel, fmtNum } from "@/lib/seo";
+import type { EgyptYear } from "@/lib/egypt-gold";
 import type { YearStats } from "@/lib/year-stats";
 
 /**
@@ -11,7 +12,12 @@ import type { YearStats } from "@/lib/year-stats";
  * Search Console data says these pages rank for. Without stats (data feed
  * down) it falls back to the neutral archive title.
  */
-export function yearPageText(locale: string, year: string | number, stats?: YearStats | null) {
+export function yearPageText(
+  locale: string,
+  year: string | number,
+  stats?: YearStats | null,
+  egypt?: EgyptYear | null,
+) {
   const hi = stats ? fmtNum(stats.high, 0) : "";
   const lo = stats ? fmtNum(stats.low, 0) : "";
   const avg = stats ? fmtNum(stats.avg, 0) : "";
@@ -47,8 +53,8 @@ export function yearPageText(locale: string, year: string | number, stats?: Year
     h1,
     description: stats
       ? pick(locale, {
-          en: `Gold price in ${year}: yearly high $${hi}, low $${lo}, average $${avg} per troy ounce (about $${g21}/gram for 21K). Month-by-month open, high, low and close.`,
-          ar: `سعر الذهب في ${year}: أعلى سعر ${hi}$ وأدنى سعر ${lo}$ ومتوسط ${avg}$ للأونصة (نحو ${g21}$ للجرام عيار 21). جدول شهري بالافتتاح والأعلى والأدنى والإغلاق.`,
+          en: `Gold price in ${year}: yearly high $${hi}, low $${lo}, average $${avg} per troy ounce (about $${g21}/gram for 21K). Month-by-month open, high, low and close${egypt ? ", and 21K per gram in Egyptian pounds" : ""}.`,
+          ar: `سعر الذهب في ${year}: أعلى سعر ${hi}$ وأدنى سعر ${lo}$ ومتوسط ${avg}$ للأونصة (نحو ${g21}$ للجرام عيار 21). ${egypt ? "جدول شهري بالدولار، وسعر جرام عيار 21 في مصر بالجنيه." : "جدول شهري بالافتتاح والأعلى والأدنى والإغلاق."}`,
           fr: `Prix de l'or en ${year} : plus haut ${hi} $, plus bas ${lo} $, moyenne ${avg} $ l'once troy (environ ${g21} $/gramme en 21 carats). Tableau mensuel complet.`,
           tr: `${year} altın fiyatı: yıl en yüksek ${hi} $, en düşük ${lo} $, ortalama ${avg} $ (troy ons); 21 ayar gramı yaklaşık ${g21} $. Aylık açılış, yüksek, düşük ve kapanış.`,
           ur: `${year} میں سونے کی قیمت: بلند ترین ${hi}$، کم ترین ${lo}$، اوسط ${avg}$ فی ٹرائے اونس (21 قیراط تقریباً ${g21}$ فی گرام)۔ ماہانہ اوپن، ہائی، لو اور کلوز۔`,
@@ -100,7 +106,7 @@ export function yearAnswer(locale: string, s: YearStats): string {
 }
 
 /** FAQ mirroring the exact questions these pages rank for. */
-export function yearFaqs(locale: string, s: YearStats): Array<{ q: string; a: string }> {
+export function yearFaqs(locale: string, s: YearStats, egypt?: EgyptYear | null): Array<{ q: string; a: string }> {
   const hi = fmtNum(s.high, 0), lo = fmtNum(s.low, 0), avg = fmtNum(s.avg, 0);
   const g21 = fmtNum(s.gram["21k"] ?? 0, 1), g24 = fmtNum(s.gram["24k"] ?? 0, 1), g18 = fmtNum(s.gram["18k"] ?? 0, 1);
   const y = s.year;
@@ -139,10 +145,12 @@ export function yearFaqs(locale: string, s: YearStats): Array<{ q: string; a: st
       tr: ` Bu seviye ${isoDateLabel(locale, iso)} tarihinde görüldü.`,
       hi: ` यह स्तर ${isoDateLabel(locale, iso)} को दर्ज हुआ।`,
     });
-  return rows.map((r, i) => ({
+  const out = rows.map((r, i) => ({
     q: pick(locale, r.q as never),
     a: pick(locale, r.a as never) + (i === 1 ? on(s.highDate) : i === 2 ? on(s.lowDate) : ""),
   }));
+  if (egypt && (locale === "ar" || locale === "en")) out.push(egyptFaq(locale, egypt));
+  return out;
 }
 
 /** "7 August 2020" from an ISO day, in the page's language. */
@@ -195,4 +203,78 @@ export function monthName(locale: string, monthIdx: number): string {
   const tag = localeMeta(locale).intl;
   MONTH_FMT[tag] ??= new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" });
   return MONTH_FMT[tag].format(new Date(Date.UTC(2000, monthIdx, 1)));
+}
+
+// ---------------------------------------------------------------- Egypt (ar + en)
+// Gated to Arabic and English by the page: the {en, ar} text below must never
+// reach a tr/hi page through pick()'s English fallback.
+
+const egp = (n: number) => fmtNum(n, n < 100 ? 1 : 0);
+
+/**
+ * Years when Egypt had a parallel dollar rate above the official one, so shop
+ * prices ran above an official-rate figure: until the float of 3 November
+ * 2016, and from 2022 until the rates were unified on 6 March 2024.
+ */
+const PARALLEL_NOTE: Record<number, { en: string; ar: string }> = {
+  2016: {
+    en: " Until the pound was floated on 3 November 2016, Egypt had a parallel dollar rate above the official one, so shop prices before that date ran above these figures.",
+    ar: " وحتى تعويم الجنيه في 3 نوفمبر 2016 كان للدولار في مصر سعر موازٍ أعلى من الرسمي، فكانت أسعار الصاغة قبل ذلك التاريخ أعلى من هذه الأرقام.",
+  },
+  2022: {
+    en: " A parallel dollar rate above the official one appeared in Egypt during this year, so shop prices in that period ran above these figures.",
+    ar: " وظهر للدولار في مصر خلال هذا العام سعر موازٍ أعلى من الرسمي، فكانت أسعار الصاغة في تلك الفترة أعلى من هذه الأرقام.",
+  },
+  2023: {
+    en: " Egypt had a parallel dollar rate above the official one throughout this year, so shop prices ran above these figures.",
+    ar: " وكان للدولار في مصر طوال هذا العام سعر موازٍ أعلى من الرسمي، فكانت أسعار الصاغة أعلى من هذه الأرقام.",
+  },
+  2024: {
+    en: " Until the rates were unified on 6 March 2024, Egypt had a parallel dollar rate above the official one, so shop prices before that date ran above these figures.",
+    ar: " وحتى توحيد سعر الصرف في 6 مارس 2024 كان للدولار في مصر سعر موازٍ أعلى من الرسمي، فكانت أسعار الصاغة قبل ذلك التاريخ أعلى من هذه الأرقام.",
+  },
+};
+
+export function egyptAnswer(locale: string, e: EgyptYear): string {
+  const m = monthName(locale, e.last.monthIdx);
+  return pick(locale, {
+    en: `In Egypt, a gram of 21K gold averaged about EGP ${egp(e.avg21)} in ${e.year} (24K about EGP ${egp(e.avg24)}), at an average rate of EGP ${fmtNum(e.avgRate, 2)} per dollar. The latest month-end value (${m}) was about EGP ${egp(e.last.g21)} per gram of 21K.`,
+    ar: `في مصر، بلغ متوسط سعر جرام الذهب عيار 21 في ${e.year} نحو ${egp(e.avg21)} جنيه، وعيار 24 نحو ${egp(e.avg24)} جنيه، عند متوسط سعر صرف ${fmtNum(e.avgRate, 2)} جنيه للدولار. وآخر قيمة شهرية (${m}) نحو ${egp(e.last.g21)} جنيه لجرام عيار 21.`,
+  });
+}
+
+export function egyptTableText(locale: string, year: number) {
+  const parallel = PARALLEL_NOTE[year];
+  return {
+    heading: pick(locale, { en: `Gold per gram in Egyptian pounds · ${year}`, ar: `سعر جرام الذهب في مصر بالجنيه · ${year}` }),
+    month: pick(locale, { en: "Month", ar: "الشهر" }),
+    k21: pick(locale, { en: "21K", ar: "عيار 21" }),
+    k24: pick(locale, { en: "24K", ar: "عيار 24" }),
+    rate: pick(locale, { en: "USD/EGP", ar: "سعر الدولار" }),
+    note:
+      pick(locale, {
+        en: "Worked out from the month-end gold close (COMEX futures) and the month-end official dollar rate (Yahoo Finance), before making charges and hallmark fees.",
+        ar: "محسوب من إغلاق أونصة الذهب عالميًا (عقود COMEX) وسعر صرف الدولار الرسمي في نهاية كل شهر (Yahoo Finance)، قبل المصنعية والدمغة.",
+      }) +
+      (parallel ? pick(locale, parallel) : ""),
+  };
+}
+
+function egyptFaq(locale: string, e: EgyptYear): { q: string; a: string } {
+  const hi = monthName(locale, e.high.monthIdx), lo = monthName(locale, e.low.monthIdx);
+  const parallel = e.year in PARALLEL_NOTE;
+  return {
+    q: pick(locale, { en: `How much was a gram of 21K gold in Egypt in ${e.year}?`, ar: `كم كان سعر جرام الذهب عيار 21 في مصر في ${e.year}؟` }),
+    a:
+      pick(locale, {
+        en: `At the ${e.year} average, a gram of 21K gold was worth about EGP ${egp(e.avg21)} before making charges, at an average rate of EGP ${fmtNum(e.avgRate, 2)} per dollar. The highest month-end value was in ${hi} (about EGP ${egp(e.high.g21)}) and the lowest in ${lo} (about EGP ${egp(e.low.g21)}).`,
+        ar: `بمتوسط ${e.year} كان جرام الذهب عيار 21 يساوي نحو ${egp(e.avg21)} جنيه مصري قبل المصنعية، عند متوسط سعر صرف ${fmtNum(e.avgRate, 2)} جنيه للدولار. أعلى قيمة في نهاية شهر كانت في ${hi} (نحو ${egp(e.high.g21)} جنيه) وأدناها في ${lo} (نحو ${egp(e.low.g21)} جنيه).`,
+      }) +
+      (parallel
+        ? pick(locale, {
+            en: " Shop prices were higher that year because of the parallel dollar rate.",
+            ar: " وكانت أسعار الصاغة أعلى من ذلك في هذا العام بسبب السعر الموازي للدولار.",
+          })
+        : ""),
+  };
 }

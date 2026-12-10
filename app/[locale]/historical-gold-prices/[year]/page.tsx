@@ -9,10 +9,11 @@ import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Link } from "@/i18n/navigation";
 import { isRtl, localeMeta } from "@/i18n/routing";
 import { YEAR_CONTEXT, YEAR_CONTEXT_HEADING } from "@/content/year-context";
-import { getCachedGoldHistory, getCachedRouteHistoryYear } from "@/lib/cached-fetchers";
+import { getCachedGoldHistory, getCachedRouteHistoryYear, getCachedUsdEgp } from "@/lib/cached-fetchers";
+import { egyptYear, type EgyptYear } from "@/lib/egypt-gold";
 import { FIRST_HISTORY_YEAR, historyYears, latestHistoryYear } from "@/lib/history-years";
 import { pick } from "@/lib/i18n-text";
-import type { HistoricalPoint, MetalHistory } from "@/lib/history";
+import type { FxPoint, HistoricalPoint, MetalHistory } from "@/lib/history";
 import { pointsForYear, yearStats, type YearStats } from "@/lib/year-stats";
 import { faqPageSchema } from "@/lib/schemas";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
@@ -26,6 +27,11 @@ import {
   yearPageText,
   yearStatLabels,
 } from "./historical-year.i18n";
+import { EgyptAnswer, EgyptTable, loadEgyptYear } from "./egypt";
+
+/** Pages that show the Egyptian-pound section (its text exists in Arabic and English only). */
+const showsEgypt = (locale: string) => locale === "ar" || locale === "en";
+const noRates = (): Promise<FxPoint[]> => Promise.resolve([]);
 
 /** The daily gold series in the shape the year helpers take. */
 const goldHistory = (): Promise<MetalHistory> =>
@@ -52,13 +58,15 @@ export async function generateMetadata({
   // Same cached feed the page uses, so this costs nothing extra: the title
   // carries the year's real high/low, which is what these queries ask for.
   let stats: YearStats | null = null;
+  let egypt: EgyptYear | null = null;
   try {
-    const hist = await goldHistory();
+    const [hist, rates] = await Promise.all([goldHistory(), showsEgypt(locale) ? getCachedUsdEgp() : noRates()]);
     stats = yearStats(hist, yearNum);
+    egypt = rates.length ? egyptYear(hist.XAU, rates, yearNum) : null;
   } catch {
     stats = null; // upstream down → neutral archive title
   }
-  const t = yearPageText(locale, year, stats);
+  const t = yearPageText(locale, year, stats, egypt);
   return withSocial({
     title: t.title,
     description: t.description,
@@ -96,6 +104,7 @@ export default async function HistoricalPage({
 
   // Every year from the same daily series (GC=F since 30 Aug 2000).
   const histPromise = goldHistory();
+  const fxPromise = showsEgypt(locale) ? getCachedUsdEgp() : noRates();
   // The newest year the other pages link to (lib/history-years.ts).
   const lastYear = latestHistoryYear((await histPromise).XAU);
 
@@ -163,6 +172,8 @@ export default async function HistoricalPage({
                 footer, outside <main>. The data is "use cache". */}
             <YearAnswer yearNum={yearNum} promise={histPromise} locale={locale} />
 
+            <EgyptAnswer yearNum={yearNum} promise={histPromise} fx={fxPromise} locale={locale} />
+
             <YearStats yearNum={yearNum} promise={histPromise} locale={locale} />
 
             <YearChart yearNum={yearNum} promise={histPromise} locale={locale} />
@@ -182,6 +193,8 @@ export default async function HistoricalPage({
 
             <MonthlyTable yearNum={yearNum} promise={histPromise} locale={locale} />
 
+            <EgyptTable yearNum={yearNum} promise={histPromise} fx={fxPromise} locale={locale} />
+
             <div className="flex flex-wrap gap-x-4 gap-y-1 max-md:gap-y-4 text-[14px]" dir="ltr">
               {historyYears(lastYear).filter((y) => y !== yearNum).map((y) => (
                 <Link
@@ -194,7 +207,7 @@ export default async function HistoricalPage({
               ))}
             </div>
 
-            <YearFaq yearNum={yearNum} promise={histPromise} locale={locale} year={year} />
+            <YearFaq yearNum={yearNum} promise={histPromise} fx={fxPromise} locale={locale} year={year} />
           </section>
         </div>
       </main>
@@ -229,17 +242,19 @@ async function YearAnswer({
 async function YearFaq({
   yearNum,
   promise,
+  fx,
   locale,
   year,
 }: {
   yearNum: number;
   promise: Promise<MetalHistory>;
+  fx: Promise<FxPoint[]>;
   locale: string;
   year: string;
 }) {
   const stats = yearStats(await promise, yearNum);
   if (!stats) return null;
-  const faqs = yearFaqs(locale, stats);
+  const faqs = yearFaqs(locale, stats, await loadEgyptYear(promise, fx, yearNum));
   const schema = {
     ...faqPageSchema(`/historical-gold-prices/${year}`, faqs, locale),
     "@id": `${SITE_URL}/historical-gold-prices/${year}#year-faq`,

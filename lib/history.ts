@@ -50,6 +50,9 @@ export type MetalHistory = Record<"XAU" | "XAG" | "XPT" | "XPD", HistoricalPoint
 
 /** What the interactive price chart draws: the daily close, to the cent. */
 export type ChartPoint = { date: string; close: number };
+
+/** One daily close of an exchange rate (units of the currency per US dollar). */
+export type FxPoint = { date: string; close: number };
 export type ChartHistory = Record<keyof MetalHistory, ChartPoint[]>;
 
 /**
@@ -221,4 +224,41 @@ export function closesWithSpot(
   if (!spot || !(spot.price > 0)) return good;
   const today = new Date(spot.timestamp * 1000).toISOString().slice(0, 10);
   return [...good.filter((p) => p.date < today), { date: today, close: spot.price }];
+}
+
+/**
+ * Daily USD/EGP closes (Egyptian pounds per dollar) since 2000, from Yahoo's
+ * EGP=X, asked by dates like the gold series. The series starts in mid-2001
+ * and skips most of 2003; lib/egypt-gold.ts leaves those years out.
+ */
+export async function fetchUsdEgpDaily(): Promise<FxPoint[]> {
+  try {
+    const url = `${YAHOO_BASE}/${encodeURIComponent("EGP=X")}?period1=${GOLD_SINCE}&period2=9999999999&interval=1d`;
+    const r = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; GoldPricesArabiaBot/1.0)",
+        Accept: "application/json",
+      },
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!r.ok) return [];
+    const data = (await r.json()) as YahooResponse;
+    const result = data.chart?.result?.[0];
+    const ts = result?.timestamp ?? [];
+    const q = result?.indicators?.quote?.[0];
+    if (!result || !q) return [];
+    const offset = result.meta?.gmtoffset ?? 0;
+    const out: FxPoint[] = [];
+    for (let i = 0; i < ts.length; i++) {
+      const c = q.close[i];
+      if (c == null || !(c > 0)) continue;
+      const date = barDate(ts[i], offset);
+      if (out.length && out[out.length - 1].date === date) out.pop();
+      out.push({ date, close: Math.round(c * 10000) / 10000 });
+    }
+    return out;
+  } catch {
+    return [];
+  }
 }
