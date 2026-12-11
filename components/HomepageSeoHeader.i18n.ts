@@ -6,17 +6,19 @@ import { pick, pickList, type LocaleText } from "@/lib/i18n-text";
  * Kept beside HomepageSeoHeader.tsx to hold it under 500 lines.
  */
 
+// Labels differ from the top menu and the footer on purpose: Seobility marks
+// the same link text used twice ("Text duplicate"), 2026-12-11.
 export const QUICK_LINKS: Array<{ href: string; label: LocaleText }> = [
   { href: "/gold-price/24k", label: { en: "24K" } },
   { href: "/gold-price/22k", label: { en: "22K" } },
   { href: "/gold-price/21k", label: { en: "21K" } },
   { href: "/gold-price/18k", label: { en: "18K" } },
   { href: "/gold-price/14k", label: { en: "14K" } },
-  { href: "/spot-gold", label: { en: "Spot Gold", ar: "السعر الفوري", fr: "Or spot", tr: "Spot altın", ur: "اسپاٹ قیمت", hi: "स्पॉट भाव" } },
-  { href: "/gold-price-chart", label: { en: "Chart", ar: "الرسم البياني", fr: "Graphique", tr: "Grafik", ur: "چارٹ", hi: "चार्ट" } },
-  { href: "/gold-calculator", label: { en: "Calculator", ar: "الحاسبة", fr: "Calculateur", tr: "Hesaplayıcı", ur: "کیلکولیٹر", hi: "कैलकुलेटर" } },
+  { href: "/spot-gold", label: { en: "Spot price", ar: "سعر الذهب الفوري", fr: "Cours spot", tr: "Spot fiyat", ur: "اسپاٹ قیمت", hi: "स्पॉट भाव" } },
+  { href: "/gold-price-chart", label: { en: "Gold chart", ar: "رسم بياني لسعر الذهب", fr: "Graphique de l'or", tr: "Altın grafiği", ur: "سونے کا چارٹ", hi: "सोने का चार्ट" } },
+  { href: "/gold-calculator", label: { en: "Gold calculator", ar: "حاسبة الذهب", fr: "Calculateur d'or", tr: "Altın hesaplayıcı", ur: "سونے کا کیلکولیٹر", hi: "सोना कैलकुलेटर" } },
   { href: "/gold-price", label: { en: "By country", ar: "أسعار حسب الدولة", fr: "Par pays", tr: "Ülkeye göre", ur: "ملک کے لحاظ سے", hi: "देश के अनुसार" } },
-  { href: "/news", label: { en: "News", ar: "الأخبار", fr: "Actualités", tr: "Haberler", ur: "خبریں", hi: "समाचार" } },
+  { href: "/news", label: { en: "Gold news", ar: "أخبار الذهب", fr: "Actualités de l'or", tr: "Altın haberleri", ur: "سونے کی خبریں", hi: "सोने की खबरें" } },
 ];
 
 export const MENA_COUNTRIES: Array<{ slug: string; cc: string; name: LocaleText }> = [

@@ -13,6 +13,13 @@ const FLAG_OF = {
   hi: (n: string) => `${n} का झंडा`,
 } as const;
 
+/** "Flag of {name}" in the page's language: says more than the name beside it
+ * (Lighthouse flags an alt that repeats the adjacent text) and is never empty
+ * (Seobility counts empty alts as missing). */
+export function flagAlt(locale: string | undefined, name: string): string {
+  return (FLAG_OF[(locale ?? "en") as keyof typeof FLAG_OF] ?? FLAG_OF.en)(name);
+}
+
 export function Flag({
   cc,
   className,
