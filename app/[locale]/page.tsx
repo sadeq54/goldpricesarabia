@@ -126,8 +126,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <MetaSection mPromise={metalsPromise} fxPromise={fxPromise} locale={locale} />
       <Header />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:pt-4">
         <div className="space-y-8">
+            {/* First screen (owner, 2026-12-11): title, prices, and on laptops the top
+                edge of the traders' chart showing at the bottom, so people scroll.
+                The tighter gaps below apply from lg up only. */}
+            <div className="space-y-8 lg:space-y-5">
             {/* The price first, like goldprice.org: only the title above it. */}
             <HomepageSeoHeader locale={locale} part="title" />
 
@@ -148,6 +152,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             {/* Order set by the owner 2026-12-11: traders' chart right under the
                 prices; newest articles and the intro line just above the FAQ. */}
             <TradingViewChart />
+            </div>
 
             <CurrencyTableSection mPromise={metalsPromise} fxPromise={fxPromise} locale={locale} />
 

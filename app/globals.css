@@ -601,6 +601,23 @@ html.light .glass-header {
   text-align: start;
   white-space: nowrap;
 }
+/* Shorter rows from lg up (dashboard side table), so the first screen holds more. */
+@media (min-width: 1024px) {
+  .dtable-tight th,
+  .dtable-tight td {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+/* Sparkline height: --spark-h on phones, --spark-h-lg from lg up. */
+.spark-h {
+  height: var(--spark-h);
+}
+@media (min-width: 1024px) {
+  .spark-h {
+    height: var(--spark-h-lg);
+  }
+}
 .dtable thead th {
   background: var(--color-bg-card-hover);
   font-weight: 600;

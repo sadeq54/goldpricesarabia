@@ -1,3 +1,4 @@
+import type React from "react";
 import { ChartTouch, type ChartClock, type ChartStep } from "@/components/charts/ChartTouch";
 import { chartScale } from "@/lib/chart-scale";
 import { fmtNum } from "@/lib/dashboard";
@@ -15,6 +16,7 @@ export function Sparkline({
   rtl,
   xLabels,
   height = 150,
+  lgHeight,
   label,
 }: {
   values: number[];
@@ -25,6 +27,8 @@ export function Sparkline({
   rtl: boolean;
   xLabels: string[];
   height?: number;
+  /** Height from the lg breakpoint up (defaults to `height`). */
+  lgHeight?: number;
   label: string;
 }) {
   if (values.length < 2) return null;
@@ -33,7 +37,11 @@ export function Sparkline({
   const pct = (v: number) => `${((y(v) / 300) * 100).toFixed(2)}%`;
 
   return (
-    <div className="relative" style={{ height }} dir="ltr">
+    <div
+      className="spark-h relative"
+      style={{ "--spark-h": `${height}px`, "--spark-h-lg": `${lgHeight ?? height}px` } as React.CSSProperties}
+      dir="ltr"
+    >
       <div className="absolute inset-y-0 left-0 right-12 bottom-5">
         {ticks.map((t) => (
           <div key={t} aria-hidden>

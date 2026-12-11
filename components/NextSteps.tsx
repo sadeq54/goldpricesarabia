@@ -60,7 +60,7 @@ export function NextSteps({
           <Link
             key={t.href}
             href={t.href as never}
-            className="flex min-h-12 items-center justify-between gap-2 border border-[var(--color-border)] bg-[var(--color-bg-card)] px-3 py-2 text-[15px] font-medium text-[var(--color-text)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+            className="flex min-h-12 items-center justify-between gap-2 border lg:min-h-10 border-[var(--color-border)] bg-[var(--color-bg-card)] px-3 py-2 text-[15px] font-medium text-[var(--color-text)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
           >
             <span>{pick(locale, t.label)}</span>
             <Arrow locale={locale} className="text-[var(--color-gold)]" />

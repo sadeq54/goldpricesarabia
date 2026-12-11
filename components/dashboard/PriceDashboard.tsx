@@ -313,7 +313,7 @@ export async function PriceDashboard({
   const sideHead = "mb-2 text-[14px] font-semibold text-[var(--color-text)]";
 
   const body = (
-    <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr]" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
+    <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr] lg:gap-y-4" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
       <div className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
         {previews.size ? (
           <>
@@ -370,6 +370,7 @@ export async function PriceDashboard({
                 clock={{ intl, tz: clockTz }}
                 rtl={isRtl(locale)}
                 xLabels={c.x}
+                lgHeight={110}
                 label={`${c.title}, ${perUsdOz}`}
               />
             </figure>
@@ -378,7 +379,7 @@ export async function PriceDashboard({
 
       <aside className={`space-y-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 ${sideFirstOnPhones ? "order-2 lg:order-none" : ""}`}>
         {perf.length ? (
-          <table className="dtable">
+          <table className="dtable dtable-tight">
             <caption>{pick(locale, { en: "Gold price performance (USD)", ar: "أداء سعر الذهب (بالدولار)", tr: "Altın fiyatı performansı (USD)", hi: "सोने के भाव का प्रदर्शन (USD)" })}</caption>
             <thead>
               <tr>
@@ -412,10 +413,10 @@ export async function PriceDashboard({
         {sideLinks.length ? (
           <nav aria-label={sideTitle}>
             {sideTitle ? <h2 className={sideHead}>{sideTitle}</h2> : null}
-            <ul className="columns-2 gap-4 text-[14px]">
+            <ul className="columns-2 gap-4 text-[14px] lg:columns-3">
               {sideLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href as never} className="inline-flex min-h-9 items-center text-[var(--color-gold)] hover:underline">
+                  <Link href={l.href as never} className="inline-flex min-h-9 items-center lg:min-h-7 text-[var(--color-gold)] hover:underline">
                     {l.label}
                   </Link>
                 </li>

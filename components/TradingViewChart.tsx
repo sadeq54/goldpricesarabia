@@ -258,7 +258,7 @@ export function TradingViewChart({
         <button
           type="button"
           onClick={() => setActive(true)}
-          className="flex h-full w-full flex-col items-center justify-center gap-1 px-6 py-8 text-center transition-colors hover:bg-[var(--color-gold)]/5"
+          className="flex h-full w-full flex-col items-center justify-start gap-1 px-6 pb-8 pt-6 text-center transition-colors hover:bg-[var(--color-gold)]/5"
         >
           <span className="text-sm font-semibold text-[var(--color-gold)]">
             {pick(locale, {
