@@ -258,6 +258,12 @@ export function DashboardQuotes({
         {gold ? (
           <p className="mt-2 text-[12px] text-[var(--color-text-dim)]">
             {updatedLabel(locale, gold.ts, clock, live?.closed ?? false)}
+            {" · "}
+            {/* Next to the source it explains (owner, 2026-12-11): the homepage
+                line further down was easy to miss. */}
+            <Link href="/methodology" className="text-[var(--color-gold)] hover:underline">
+              {pick(locale, { en: "How we calculate prices", ar: "كيف نحسب الأسعار", tr: "Fiyatları nasıl hesaplıyoruz", hi: "हम भाव कैसे निकालते हैं" })}
+            </Link>
           </p>
         ) : null}
       </div>

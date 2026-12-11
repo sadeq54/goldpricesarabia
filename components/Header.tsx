@@ -52,6 +52,11 @@ export async function Header({ country }: { country?: string } = {}) {
       label: pick(locale, { en: "News", ar: "الأخبار", fr: "Actualités", tr: "Haberler", ur: "خبریں", hi: "समाचार" }),
     },
   ];
+  // Who runs the site, one tap from every page (owner, 2026-12-11).
+  const aboutLink = {
+    href: "/about",
+    label: pick(locale, { en: "About us", ar: "من نحن", fr: "À propos", tr: "Hakkımızda", ur: "ہمارے بارے میں", hi: "हमारे बारे में" }),
+  };
 
 
   return (
@@ -63,7 +68,7 @@ export async function Header({ country }: { country?: string } = {}) {
 
         <HeaderNav
           label={pick(locale, { en: "Main menu", ar: "القائمة الرئيسية", tr: "Ana menü", hi: "मुख्य मेनू" })}
-          links={[...siteLinks, { href: "/historical-gold-prices", label: t("historical") }]}
+          links={[...siteLinks, { href: "/historical-gold-prices", label: t("historical") }, aboutLink]}
           karats={navItems}
           karatWord={pick(locale, { en: "", ar: "عيار", tr: "", hi: "" })}
         />
@@ -75,7 +80,7 @@ export async function Header({ country }: { country?: string } = {}) {
           <span className="lg:hidden">
             <MobileMenu
               navItems={navItems}
-              siteLinks={siteLinks}
+              siteLinks={[...siteLinks, aboutLink]}
               homeLabel={t("home")}
               historicalLabel={t("historical")}
               locale={locale}

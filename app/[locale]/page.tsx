@@ -169,22 +169,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 a price page and English text on the Arabic homepage. /research keeps it. */}
 
 
-            {/* "About" and "why trust us" moved off the homepage (2026-11-30, owner):
-                /about, /methodology and /editorial-standards carry them in full. */}
-            <p className="text-[14px] text-[var(--color-text-muted)]">
-              <Link href="/about" className="text-[var(--color-gold)] hover:underline">
-                {pick(locale, { en: "About us", ar: "من نحن", tr: "Hakkımızda", hi: "हमारे बारे में" })}
-              </Link>
-              {" · "}
-              <Link href="/methodology" className="text-[var(--color-gold)] hover:underline">
-                {pick(locale, { en: "How we calculate prices", ar: "كيف نحسب الأسعار", tr: "Fiyatları nasıl hesaplıyoruz", hi: "हम भाव कैसे निकालते हैं" })}
-              </Link>
-              {" · "}
-              <Link href="/editorial-standards" className="text-[var(--color-gold)] hover:underline">
-                {pick(locale, { en: "Editorial standards", ar: "معايير التحرير", tr: "Yayın ilkeleri", hi: "संपादकीय मानक" })}
-              </Link>
-            </p>
-
+            {/* About / methodology / editorial links: the footer has all of them; the
+                methodology link sits under the price and "About" is in the top menu
+                (owner, 2026-12-11: the line here was easy to miss). */}
             <FollowCta locale={locale} />
 
             <NextSteps locale={locale} part="articles" />
