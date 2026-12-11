@@ -168,16 +168,26 @@ export function TradingViewChart({
     // is idle, or 1.5 s after this component wakes up, whichever comes first
     // (was a flat 3 s). The connections are warmed first so tv.js and the
     // widget frame start without handshakes.
+    // Nothing starts before the page's own fonts are in: a font arriving after
+    // the chart began loading made phones repaint the page title late, which
+    // Lighthouse counted as a late Largest Contentful Paint.
     let idle: number | undefined;
+    let cap: number | undefined;
+    let stopped = false;
     const go = () => setActive(true);
-    warmTradingView();
-    const cap = window.setTimeout(go, 1500);
     const onLoad = () => {
       idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(go, { timeout: 800 }) : window.setTimeout(go, 200);
     };
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
+    const fontsReady = document.fonts?.ready ?? Promise.resolve();
+    fontsReady.then(() => {
+      if (stopped) return;
+      warmTradingView();
+      cap = window.setTimeout(go, 1500);
+      if (document.readyState === "complete") onLoad();
+      else window.addEventListener("load", onLoad, { once: true });
+    });
     return () => {
+      stopped = true;
       window.clearTimeout(cap);
       window.removeEventListener("load", onLoad);
       if (idle !== undefined) {

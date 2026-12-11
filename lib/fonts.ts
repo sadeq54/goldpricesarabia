@@ -13,6 +13,12 @@ import { Geist, IBM_Plex_Sans_Arabic, Noto_Sans_Devanagari } from "next/font/goo
  *   so the two never clash.
  * - Noto Sans Devanagari → Hindi. Sits after Plex Arabic in `--font-sans`;
  *   only Devanagari code points ever reach it.
+ *
+ * Preloads (Lighthouse 2026-12-11): every page used to preload 14 files
+ * (~430 KB): Plex Arabic in five weights twice (its Latin copy is never
+ * shown, Geist comes first) and Noto Devanagari on non-Hindi pages. Now
+ * Plex Arabic is the Arabic subset in the four weights the CSS uses (no 300),
+ * and Devanagari is not preloaded (Hindi pages fetch it from the CSS).
  */
 export const fontSans = Geist({
   subsets: ["latin", "latin-ext"],
@@ -21,17 +27,18 @@ export const fontSans = Geist({
 });
 
 export const fontArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-arabic",
   display: "swap",
 });
 
 export const fontDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari", "latin"],
+  subsets: ["devanagari"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-devanagari",
   display: "swap",
+  preload: false,
 });
 
 /** Class string carrying all font CSS variables — apply once on <html>. */
