@@ -99,6 +99,8 @@ function geoScript(zones: Record<string, string>, quotes: Record<string, unknown
  * (today, 60 days), and a side column with the performance table, one ad and
  * country links. `afterQuotes` lets a page put its key table right under the
  * price (country pages: the karat table), so phones still see the answer first.
+ * `sideFirstOnPhones` (homepage) puts the side column above the two small
+ * charts on phones; wide screens keep it on the right.
  */
 export async function PriceDashboard({
   locale,
@@ -113,8 +115,10 @@ export async function PriceDashboard({
   countryMode = false,
   pageCountry,
   geoMode,
+  sideFirstOnPhones = false,
 }: {
   locale: string;
+  sideFirstOnPhones?: boolean;
   /**
    * What the visitor's time zone may change. "full" (homepage): currency, and
    * the gram price of their usual karat. "currency" (karat pages): the currency
@@ -309,8 +313,8 @@ export async function PriceDashboard({
   const sideHead = "mb-2 text-[14px] font-semibold text-[var(--color-text)]";
 
   const body = (
-    <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
-      <div className="min-w-0 space-y-5">
+    <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr]" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
+      <div className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
         {previews.size ? (
           <>
             <style
@@ -347,7 +351,9 @@ export async function PriceDashboard({
           countryContext={countryContext}
         />
         {afterQuotes}
-        <div className="grid gap-4 sm:grid-cols-2">
+      </div>
+
+      <div className={`grid gap-4 self-start sm:grid-cols-2 lg:col-start-1 lg:row-start-2 ${sideFirstOnPhones ? "order-3 lg:order-none" : ""}`}>
           {[
             { title: todayTitle, vals: todayVals, x: todayX, t: todayT, step: todayStep },
             { title: pick(locale, { en: "Gold, 60 days", ar: "الذهب خلال 60 يومًا", tr: "Altın, 60 gün", hi: "सोना, 60 दिन" }), vals: d60Vals, x: d60X, t: d60.map((p) => dayOf(p.date)), step: "day" as const },
@@ -368,10 +374,9 @@ export async function PriceDashboard({
               />
             </figure>
           ))}
-        </div>
       </div>
 
-      <aside className="space-y-5">
+      <aside className={`space-y-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 ${sideFirstOnPhones ? "order-2 lg:order-none" : ""}`}>
         {perf.length ? (
           <table className="dtable">
             <caption>{pick(locale, { en: "Gold price performance (USD)", ar: "أداء سعر الذهب (بالدولار)", tr: "Altın fiyatı performansı (USD)", hi: "सोने के भाव का प्रदर्शन (USD)" })}</caption>

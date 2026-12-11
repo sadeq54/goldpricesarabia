@@ -142,12 +142,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               sideLinks={sideLinks}
               sideMore={{ href: "/gold-price", label: allCountries }}
               afterQuotes={<NextSteps locale={locale} part="links" home year={metals.XAU ? new Date(metals.XAU.timestamp * 1000).getUTCFullYear() : undefined} />}
+              sideFirstOnPhones
             />
 
-            <NextSteps locale={locale} part="articles" />
-
-            <HomepageSeoHeader locale={locale} part="lead" />
-
+            {/* Order set by the owner 2026-12-11: traders' chart right under the
+                prices; newest articles and the intro line just above the FAQ. */}
             <TradingViewChart />
 
             <CurrencyTableSection mPromise={metalsPromise} fxPromise={fxPromise} locale={locale} />
@@ -182,6 +181,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </p>
 
             <FollowCta locale={locale} />
+
+            <NextSteps locale={locale} part="articles" />
+
+            <HomepageSeoHeader locale={locale} part="lead" />
 
             <Faq />
 
