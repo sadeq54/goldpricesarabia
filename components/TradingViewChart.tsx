@@ -146,7 +146,8 @@ function clearChildren(node: HTMLElement) {
 /**
  * TradingView's advanced chart.
  *
- * It opens by itself once the page has loaded (owner's request, 2026-12-11);
+ * It opens by itself once the page has loaded and the box is on screen or
+ * close to it (owner's request, 2026-12-11);
  * the button opens it at once. Mounting it with the page cost ~1.8 MB and
  * ~0.8 s of phone CPU (PageSpeed, 2026-10-15), so it still waits until the
  * page has painted and the first price is on screen. The box keeps the
@@ -162,32 +163,52 @@ export function TradingViewChart({
 }: Props) {
   const [active, setActive] = useState(false);
   const [autoCurrency, setAutoCurrency] = useState<string | null>(null);
+  /** The waiting box (before the chart loads); watched for coming on screen. */
+  const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Opens by itself: as soon as the page has finished loading and the browser
-    // is idle, or 1.5 s after this component wakes up, whichever comes first
-    // (was a flat 3 s). The connections are warmed first so tv.js and the
-    // widget frame start without handshakes.
-    // Nothing starts before the page's own fonts are in: a font arriving after
-    // the chart began loading made phones repaint the page title late, which
-    // Lighthouse counted as a late Largest Contentful Paint.
+    // Opens by itself once three things hold: the page's own fonts are in (a
+    // font arriving after the chart began loading repainted the title late,
+    // a late Largest Contentful Paint); the box is on screen or within 400 px
+    // of it (on phones it sits far below the first screen: loading its 2.9 MB
+    // for readers who never scroll there cost phone Lighthouse 10-14 points,
+    // 2026-12-11); and the page has loaded and the browser is idle, or 1.5 s
+    // have passed since then. Connections are warmed first.
     let idle: number | undefined;
     let cap: number | undefined;
     let stopped = false;
+    let near: IntersectionObserver | undefined;
     const go = () => setActive(true);
+    const whenNear = (run: () => void) => {
+      const el = boxRef.current;
+      if (!el || typeof IntersectionObserver !== "function") return run();
+      near = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          near?.disconnect();
+          run();
+        },
+        { rootMargin: "0px 0px 400px 0px" },
+      );
+      near.observe(el);
+    };
     const onLoad = () => {
       idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(go, { timeout: 800 }) : window.setTimeout(go, 200);
     };
     const fontsReady = document.fonts?.ready ?? Promise.resolve();
     fontsReady.then(() => {
       if (stopped) return;
-      warmTradingView();
-      cap = window.setTimeout(go, 1500);
-      if (document.readyState === "complete") onLoad();
-      else window.addEventListener("load", onLoad, { once: true });
+      whenNear(() => {
+        if (stopped) return;
+        warmTradingView();
+        cap = window.setTimeout(go, 1500);
+        if (document.readyState === "complete") onLoad();
+        else window.addEventListener("load", onLoad, { once: true });
+      });
     });
     return () => {
       stopped = true;
+      near?.disconnect();
       window.clearTimeout(cap);
       window.removeEventListener("load", onLoad);
       if (idle !== undefined) {
@@ -294,7 +315,7 @@ export function TradingViewChart({
 
   if (!active) {
     return (
-      <div className={frame} style={{ height }}>
+      <div ref={boxRef} className={frame} style={{ height }}>
         <button
           type="button"
           onClick={() => setActive(true)}
