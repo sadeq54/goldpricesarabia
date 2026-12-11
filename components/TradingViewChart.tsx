@@ -133,12 +133,13 @@ function clearChildren(node: HTMLElement) {
 }
 
 /**
- * TradingView's advanced chart, loaded only when the reader asks for it.
+ * TradingView's advanced chart.
  *
- * Mounting it with the page cost every visitor ~1.8 MB and ~0.8 s of phone
- * CPU (PageSpeed, 2026-10-15) for a chart most never open — every page that
- * shows it already has our own price chart. Until the button is pressed,
- * nothing from TradingView or the geo lookup is requested.
+ * It opens by itself 3 s after the page loads (owner's request, 2026-12-11);
+ * the button opens it at once. Mounting it with the page cost ~1.8 MB and
+ * ~0.8 s of phone CPU (PageSpeed, 2026-10-15), so it still waits until the
+ * page has painted and the first price is on screen. The box keeps the
+ * chart's height while it waits, so nothing below it jumps when it opens.
  */
 export function TradingViewChart({
   symbol,
@@ -150,6 +151,11 @@ export function TradingViewChart({
 }: Props) {
   const [active, setActive] = useState(false);
   const [autoCurrency, setAutoCurrency] = useState<string | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setActive(true), 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!active || currency || symbol) return;
@@ -248,11 +254,11 @@ export function TradingViewChart({
 
   if (!active) {
     return (
-      <div className={frame}>
+      <div className={frame} style={{ height }}>
         <button
           type="button"
           onClick={() => setActive(true)}
-          className="flex w-full flex-col items-center justify-center gap-1 px-6 py-8 text-center transition-colors hover:bg-[var(--color-gold)]/5"
+          className="flex h-full w-full flex-col items-center justify-center gap-1 px-6 py-8 text-center transition-colors hover:bg-[var(--color-gold)]/5"
         >
           <span className="text-sm font-semibold text-[var(--color-gold)]">
             {pick(locale, {
