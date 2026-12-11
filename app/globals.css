@@ -609,6 +609,11 @@ html.light .glass-header {
     padding-bottom: 4px;
   }
 }
+/* Placeholder for the visitor's "gold price in <country> today" line; shown only
+   while the pre-paint geo preview is up (html[data-geo]), see PriceDashboard. */
+.geo-here-slot {
+  display: none;
+}
 /* Sparkline height: --spark-h on phones, --spark-h-lg from lg up. */
 .spark-h {
   height: var(--spark-h);

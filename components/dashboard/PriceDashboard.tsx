@@ -82,7 +82,7 @@ function geoScript(zones: Record<string, string>, quotes: Record<string, unknown
     `var k=${json(zones)}[Intl.DateTimeFormat().resolvedOptions().timeZone],p=k&&${json(quotes)}[k],b=document.getElementById("geo-preview");` +
     `if(!p||!b)return;` +
     `function m(t,c,x){var n=document.createElement(t);n.className=c;if(x)n.textContent=x;return n}` +
-    `var a=m("p","flex items-center gap-2 text-[13px] text-[var(--color-text-dim)]");` +
+    `var a=m("p","flex min-h-9 items-center gap-2 text-[13px] text-[var(--color-text-dim)]");` +
     `if(p[4]){var i=m("img","inline-block align-text-bottom");i.src="/flags/"+p[4]+".svg";i.alt="";i.width=24;i.height=16;a.appendChild(i)}` +
     `a.appendChild(m("span","",p[0]));` +
     `var v=m("p","mt-0.5 flex flex-wrap items-baseline gap-x-3"),n=m("span","num text-[36px] font-semibold leading-tight text-[var(--color-text)]",p[1]),` +
@@ -314,13 +314,16 @@ export async function PriceDashboard({
 
   const body = (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr] lg:gap-y-4" aria-label={pick(locale, { en: "Gold price now", ar: "سعر الذهب الآن", tr: "Şu an altın fiyatı", hi: "अभी सोने का भाव" })}>
-      <div className="min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
+      {/* relative: the geo preview sits over the real quote box, which stays in
+          the layout (hidden) until it shows, so nothing below moves. */}
+      <div className="relative min-w-0 space-y-5 lg:col-start-1 lg:row-start-1">
         {previews.size ? (
           <>
             <style
               dangerouslySetInnerHTML={{
                 __html:
-                  ".geo-preview{display:none}html[data-geo] .geo-default{display:none}html[data-geo] .geo-preview{display:block}",
+                  ".geo-preview{display:none}html[data-geo] .geo-here-slot{display:block}html[data-geo] .geo-default{visibility:hidden}" +
+                  "html[data-geo] .geo-preview{display:block;position:absolute;top:0;inset-inline:0;z-index:1}",
               }}
             />
             {/* One empty box. The script below fills it with the visitor's own

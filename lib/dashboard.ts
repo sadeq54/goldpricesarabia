@@ -137,6 +137,21 @@ export function updatedLabel(
   clock: { intl: string; tz: string; name: string },
   closed: boolean,
 ): string {
+  const p = updatedBits(locale, ts, clock, closed);
+  return `${p.time} · ${p.rest}`;
+}
+
+/**
+ * The same line in two pieces: the time, which changes every minute, and the
+ * part that never changes. Rendered as separate boxes so the minute updates
+ * touch only a small box (each update is a new Largest Contentful Paint candidate).
+ */
+export function updatedBits(
+  locale: string,
+  ts: number,
+  clock: { intl: string; tz: string; name: string },
+  closed: boolean,
+): { time: string; rest: string } {
   const time = new Intl.DateTimeFormat(clock.intl, {
     hour: "2-digit",
     minute: "2-digit",
@@ -146,10 +161,8 @@ export function updatedLabel(
   const state = closed
     ? pick(locale, { en: "market closed now", ar: "السوق مغلق الآن", tr: "piyasa şu an kapalı", hi: "बाज़ार अभी बंद है" })
     : pick(locale, { en: "refreshes every minute", ar: "يتحدّث كل دقيقة", tr: "her dakika yenilenir", hi: "हर मिनट अपडेट होता है" });
-  return pick(locale, {
-    en: `Updated ${time} ${clock.name} · ${state} · Swissquote spot`,
-    ar: `آخر تحديث ${time} ${clock.name} · ${state} · سعر Swissquote الفوري`,
-    tr: `Güncelleme ${time} ${clock.name} · ${state} · Swissquote spot`,
-    hi: `अपडेट ${time} ${clock.name} · ${state} · Swissquote स्पॉट`,
-  });
+  return {
+    time: pick(locale, { en: `Updated ${time} ${clock.name}`, ar: `آخر تحديث ${time} ${clock.name}`, tr: `Güncelleme ${time} ${clock.name}`, hi: `अपडेट ${time} ${clock.name}` }),
+    rest: pick(locale, { en: `${state} · Swissquote spot`, ar: `${state} · سعر Swissquote الفوري`, tr: `${state} · Swissquote spot`, hi: `${state} · Swissquote स्पॉट` }),
+  };
 }

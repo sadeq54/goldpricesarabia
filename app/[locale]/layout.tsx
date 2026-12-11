@@ -711,10 +711,10 @@ export default async function LocaleLayout({
             pauseAdRequests on the embed page itself rather than by gating
             this tag. */}
         <AdSenseScript />
-        <link rel="preconnect" href="https://stream.binance.com" />
-        <link rel="preconnect" href="https://ws-feed.exchange.coinbase.com" />
-        <link rel="preconnect" href="https://ws.kraken.com" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+        {/* No preconnects: the exchange WebSockets open only on the few pages
+            that ask for them, and the FX file on jsdelivr is fetched by the
+            server. Four early handshakes on every page competed with the
+            page itself on phones (Lighthouse 2026-12-11). */}
         <link rel="dns-prefetch" href="https://query1.finance.yahoo.com" />
         <link rel="dns-prefetch" href="https://api.coingecko.com" />
       </head>

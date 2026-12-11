@@ -82,6 +82,17 @@ function loadTV(): Promise<void> {
   return scriptPromise;
 }
 
+/** Preconnect to the hosts the widget needs (script, frame, frame assets), once. */
+function warmTradingView() {
+  for (const href of ["https://s3.tradingview.com", "https://s.tradingview.com", "https://www.tradingview-widget.com"]) {
+    if (document.head.querySelector(`link[rel="preconnect"][href="${href}"]`)) continue;
+    const l = document.createElement("link");
+    l.rel = "preconnect";
+    l.href = href;
+    document.head.appendChild(l);
+  }
+}
+
 function readCountryCookie(): string | null {
   if (typeof document === "undefined") return null;
   const m = document.cookie.split("; ").find((r) => r.startsWith("gpa-country="));
@@ -135,7 +146,7 @@ function clearChildren(node: HTMLElement) {
 /**
  * TradingView's advanced chart.
  *
- * It opens by itself 3 s after the page loads (owner's request, 2026-12-11);
+ * It opens by itself once the page has loaded (owner's request, 2026-12-11);
  * the button opens it at once. Mounting it with the page cost ~1.8 MB and
  * ~0.8 s of phone CPU (PageSpeed, 2026-10-15), so it still waits until the
  * page has painted and the first price is on screen. The box keeps the
@@ -153,8 +164,27 @@ export function TradingViewChart({
   const [autoCurrency, setAutoCurrency] = useState<string | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setActive(true), 3000);
-    return () => window.clearTimeout(timer);
+    // Opens by itself: as soon as the page has finished loading and the browser
+    // is idle, or 1.5 s after this component wakes up, whichever comes first
+    // (was a flat 3 s). The connections are warmed first so tv.js and the
+    // widget frame start without handshakes.
+    let idle: number | undefined;
+    const go = () => setActive(true);
+    warmTradingView();
+    const cap = window.setTimeout(go, 1500);
+    const onLoad = () => {
+      idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(go, { timeout: 800 }) : window.setTimeout(go, 200);
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.clearTimeout(cap);
+      window.removeEventListener("load", onLoad);
+      if (idle !== undefined) {
+        if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+        window.clearTimeout(idle);
+      }
+    };
   }, []);
 
   useEffect(() => {

@@ -20,7 +20,7 @@ export function HeaderNav({ links, karats, label, karatWord }: { links: NavLink[
   const off = "border-transparent hover:text-[var(--color-text)]";
 
   return (
-    <nav className="hidden items-center gap-5 text-sm text-[var(--color-text-muted)] lg:flex" aria-label={label}>
+    <nav className="hidden items-center gap-5 whitespace-nowrap text-sm text-[var(--color-text-muted)] lg:flex" aria-label={label}>
       {links.map((l) => {
         const active = !karatActive && isActive(l.href);
         return (

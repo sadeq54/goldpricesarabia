@@ -17,7 +17,7 @@ import {
   signed,
   trendClass,
   unitLabel,
-  updatedLabel,
+  updatedBits,
   type MetalId,
   type UnitId,
 } from "@/lib/dashboard";
@@ -143,6 +143,7 @@ export function DashboardQuotes({
   const name = currencyNames[currency] ?? currency;
   const per = `${name} / ${unitLabel(locale, unit)}`;
   const units = Object.keys(UNIT_GRAMS) as UnitId[];
+  const upd = gold ? updatedBits(locale, gold.ts, clock, live?.closed ?? false) : null;
 
   return (
     <div className="geo-default grid gap-6 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -254,16 +255,25 @@ export function DashboardQuotes({
               {here.label} <Arrow locale={locale} />
             </Link>
           </p>
-        ) : null}
+        ) : (
+          // Holds this line's place while the pre-paint preview is up (html[data-geo]),
+          // so the box does not grow when the visitor's own line arrives.
+          <p className="geo-here-slot mt-3 text-[14px]" aria-hidden="true">{"\u00a0"}</p>
+        )}
         {gold ? (
           <p className="mt-2 text-[12px] text-[var(--color-text-dim)]">
-            {updatedLabel(locale, gold.ts, clock, live?.closed ?? false)}
-            {" · "}
-            {/* Next to the source it explains (owner, 2026-12-11): the homepage
-                line further down was easy to miss. */}
-            <Link href="/methodology" className="text-[var(--color-gold)] hover:underline">
-              {pick(locale, { en: "How we calculate prices", ar: "كيف نحسب الأسعار", tr: "Fiyatları nasıl hesaplıyoruz", hi: "हम भाव कैसे निकालते हैं" })}
-            </Link>
+            {/* Three small boxes, not one long line: the time changes every minute,
+                and Chrome counts each change of the largest text on screen as a
+                late "Largest Contentful Paint" (Lighthouse 2026-12-11: LCP 4-6 s on
+                phones came from this line). Kept small, the static title stays largest. */}
+            <span className="inline-block">{upd?.time}</span>{" "}
+            <span className="inline-block">· {upd?.rest}</span>{" "}
+            <span className="inline-block">
+              ·{" "}
+              <Link href="/methodology" className="text-[var(--color-gold)] underline underline-offset-2">
+                {pick(locale, { en: "How we calculate prices", ar: "كيف نحسب الأسعار", tr: "Fiyatları nasıl hesaplıyoruz", hi: "हम भाव कैसे निकालते हैं" })}
+              </Link>
+            </span>
           </p>
         ) : null}
       </div>
