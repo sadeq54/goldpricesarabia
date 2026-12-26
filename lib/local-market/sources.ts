@@ -14,6 +14,10 @@ export type LocalKarat = "24k" | "22k" | "21k" | "18k" | "14k";
 export type LocalPrice = { sell: number; buy?: number };
 
 export type LocalMarket = {
+  /** Extra sentence under the table (how an estimate is made). */
+  note?: LocaleText;
+  /** What the market calls a karat ("Gram altın" for Turkey's 24K). */
+  karatNames?: Partial<Record<LocalKarat, LocaleText>>;
   /** Shown when a country has more than one market (Yemen: Sanaa, Aden). */
   label?: LocaleText;
   /** ISO code the prices are in. */
@@ -29,7 +33,7 @@ export type LocalMarket = {
 
 export type LocalQuote = {
   slug: string;
-  kind: "official" | "market" | "parallel-fx";
+  kind: "official" | "market" | "parallel-fx" | "estimate";
   markets: LocalMarket[];
   /** When the source last set the price (ISO), or null when it does not say. */
   asOf: string | null;
@@ -290,11 +294,164 @@ async function libya(spotGramUsd: Record<LocalKarat, number>): Promise<LocalQuot
   };
 }
 
-export const LOCAL_SOURCES: Record<string, (spotGramUsd: Record<LocalKarat, number>) => Promise<LocalQuote>> = {
+/**
+ * Algeria: shops price gold at the free-market ("square") dollar, about 1.8x
+ * the official rate (sarfdz.com, Algiers, 2026-12-25). World gram x that rate.
+ */
+async function algeria(spotGramUsd: Record<LocalKarat, number>): Promise<LocalQuote> {
+  const html = await getText("https://sarfdz.com/");
+  // Next.js page data, escaped inside a script string: currency USD, buy, sell, ..., source "market", updatedAt.
+  const m = html.match(/currency\\?":\\?"USD\\?",\\?"buy\\?":([\d.]+),\\?"sell\\?":([\d.]+)[^}]*?\\?"source\\?":\\?"market\\?"[^}]*?\\?"updatedAt\\?":\\?"([^"\\]+)/);
+  const rate = num(m?.[2]);
+  if (!m || !(rate > 150 && rate < 500)) throw new Error(`algeria: bad rate ${rate}`);
+  const prices: LocalMarket["prices"] = {};
+  for (const k of ["24k", "21k", "18k"] as const) prices[k] = { sell: spotGramUsd[k] * rate };
+  return {
+    slug: "algeria",
+    kind: "parallel-fx",
+    markets: [{ currency: "DZD", prices, usdRate: rate }],
+    asOf: m[3] ?? null,
+    source: {
+      name: {
+        en: "the Algiers free-market dollar rate (sarfdz.com)",
+        ar: "سعر الدولار في السوق الموازية بالجزائر العاصمة (موقع صرف دي زد)",
+        tr: "Cezayir serbest piyasa dolar kuru (sarfdz.com)",
+        hi: "अल्जीयर्स मुक्त बाज़ार डॉलर दर (sarfdz.com)",
+      },
+      url: "https://sarfdz.com/",
+    },
+  };
+}
+
+type TgItem = { Buying?: number; Selling?: number };
+
+/** Turkey: Grand Bazaar prices (gram altın, 22-karat bracelet gold, coins) from truncgil's public feed. */
+async function turkey(): Promise<LocalQuote> {
+  const d = JSON.parse(await getText("https://finans.truncgil.com/v4/today.json")) as Record<string, TgItem | string>;
+  const item = (k: string): TgItem | null => {
+    const v = d[k];
+    return v && typeof v === "object" && Number(v.Selling) > 0 ? v : null;
+  };
+  const price = (v: TgItem | null): LocalPrice | null =>
+    v ? { sell: Number(v.Selling), buy: Number(v.Buying) > 0 ? Number(v.Buying) : undefined } : null;
+  const prices: LocalMarket["prices"] = {};
+  const g24 = price(item("GRA"));
+  const g22 = price(item("YIA"));
+  const g18 = price(item("18AYARALTIN"));
+  if (g24) prices["24k"] = g24;
+  if (g22) prices["22k"] = g22;
+  if (g18) prices["18k"] = g18;
+  if (!prices["24k"]) throw new Error("turkey: no gram altın");
+  const coin = (k: string, name: LocaleText) => {
+    const p = price(item(k));
+    return p ? [{ name, ...p }] : [];
+  };
+  const coins = [
+    ...coin("CEYREKALTIN", { en: "Quarter gold coin (çeyrek)", ar: "ربع ليرة (çeyrek)", tr: "Çeyrek altın", hi: "चौथाई सोने का सिक्का (çeyrek)" }),
+    ...coin("YARIMALTIN", { en: "Half gold coin (yarım)", ar: "نصف ليرة (yarım)", tr: "Yarım altın", hi: "आधा सोने का सिक्का (yarım)" }),
+    ...coin("TAMALTIN", { en: "Full gold coin (tam)", ar: "ليرة كاملة (tam)", tr: "Tam altın", hi: "पूरा सोने का सिक्का (tam)" }),
+    ...coin("CUMHURIYETALTINI", { en: "Republic gold coin", ar: "ليرة الجمهورية", tr: "Cumhuriyet altını", hi: "रिपब्लिक सोने का सिक्का" }),
+  ];
+  const upd = typeof d.Update_Date === "string" ? d.Update_Date : null;
+  return {
+    slug: "turkey",
+    kind: "market",
+    markets: [
+      {
+        currency: "TRY",
+        prices,
+        coins,
+        karatNames: {
+          "24k": { en: "Gram gold (24K)", ar: "غرام الذهب (عيار 24)", tr: "Gram altın (24 ayar)", hi: "ग्राम गोल्ड (24 कैरेट)" },
+          "22k": { en: "22K bracelet gold", ar: "عيار 22 (أساور)", tr: "22 ayar bilezik", hi: "22 कैरेट कंगन सोना" },
+        },
+      },
+    ],
+    // "2026-12-26 08:03:02" is Istanbul time (UTC+3).
+    asOf: upd ? `${upd.replace(" ", "T")}+03:00` : null,
+    source: {
+      name: { en: "Grand Bazaar prices (truncgil)", ar: "أسعار البازار الكبير في إسطنبول (truncgil)", tr: "Kapalıçarşı fiyatları (truncgil)", hi: "ग्रैंड बाज़ार भाव (truncgil)" },
+      url: "https://finans.truncgil.com/",
+    },
+  };
+}
+
+const TOLA_G = 11.6638038;
+
+/** Pakistan: the Karachi sarafa rate per tola and per gram (24K), from gold.pk. */
+async function pakistan(): Promise<LocalQuote> {
+  const text = cellText(await getText("https://gold.pk/"));
+  const tola = num(text.match(/Rs\.?\s*([\d,.]+)\s*24 Karat Gold Rate \(1 Tola\)/)?.[1]);
+  const gram = num(text.match(/Rs\.?\s*([\d,.]+)\s*24 Karat Gold Rate \(1 Gram\)/)?.[1]) || tola / TOLA_G;
+  if (!(gram > 0)) throw new Error("pakistan: no 24K rate");
+  const prices: LocalMarket["prices"] = {
+    "24k": { sell: gram },
+    "22k": { sell: (gram * 22) / 24 },
+    "21k": { sell: (gram * 21) / 24 },
+    "18k": { sell: (gram * 18) / 24 },
+  };
+  return {
+    slug: "pakistan",
+    kind: "market",
+    markets: [
+      {
+        currency: "PKR",
+        prices,
+        coins: tola > 0 ? [{ name: { en: "1 tola of 24K (11.66 g)", ar: "تولة عيار 24 (11.66 جرام)", tr: "1 tola 24 ayar (11,66 g)", hi: "1 तोला 24 कैरेट (11.66 ग्राम)" }, sell: tola }] : [],
+        note: {
+          en: "22K, 21K and 18K are the 24K rate by purity, as the sarafa market quotes them.",
+          ar: "أسعار عيار 22 و21 و18 محسوبة من سعر عيار 24 حسب النقاء، كما يحسبها سوق الصاغة.",
+          tr: "22, 21 ve 18 ayar, 24 ayar fiyatından saflığa göre hesaplanır.",
+          hi: "22K, 21K और 18K के भाव 24K से शुद्धता के अनुसार निकाले गए हैं, जैसे सर्राफ़ा बाज़ार करता है।",
+        },
+      },
+    ],
+    asOf: null,
+    source: { name: { en: "Karachi sarafa rates (gold.pk)", ar: "أسعار سوق الصاغة في كراتشي (gold.pk)", tr: "Karaçi kuyumcu fiyatları (gold.pk)", hi: "कराची सर्राफ़ा भाव (gold.pk)" }, url: "https://gold.pk/" },
+  };
+}
+
+/**
+ * India: no free feed we may use (IBJA asks commercial users for its paid
+ * API). Indian prices carry import duty: the IBJA benchmark sat 15% above
+ * world x INR on 24 Dec 2026. Shown as an estimate, before 3% GST.
+ */
+const INDIA_PREMIUM = 1.15;
+async function india(spotGramUsd: Record<LocalKarat, number>, fx?: number): Promise<LocalQuote> {
+  if (!(fx && fx > 0)) throw new Error("india: no INR rate");
+  const prices: LocalMarket["prices"] = {};
+  for (const k of ["24k", "22k", "18k"] as const) prices[k] = { sell: spotGramUsd[k] * fx * INDIA_PREMIUM };
+  return {
+    slug: "india",
+    kind: "estimate",
+    markets: [
+      {
+        currency: "INR",
+        prices,
+        usdRate: fx * INDIA_PREMIUM,
+        coins: [{ name: { en: "10 g of 24K", ar: "10 جرام عيار 24", tr: "10 g 24 ayar", hi: "10 ग्राम 24 कैरेट" }, sell: spotGramUsd["24k"] * fx * INDIA_PREMIUM * 10 }],
+        note: {
+          en: "Estimate: world price + 15% for import duty (the IBJA benchmark level on 24 December 2026), before 3% GST and making charges.",
+          ar: "تقدير: السعر العالمي مضافًا إليه نحو 15% رسوم استيراد (مستوى مؤشر IBJA في 24 ديسمبر 2026)، قبل ضريبة 3% والمصنعية.",
+          tr: "Tahmin: dünya fiyatı + %15 ithalat vergisi (24 Aralık 2026 IBJA seviyesi), %3 GST ve işçilik hariç.",
+          hi: "अनुमान: विश्व भाव + 15% आयात शुल्क (24 दिसंबर 2026 का IBJA स्तर), 3% GST और बनवाई से पहले।",
+        },
+      },
+    ],
+    asOf: null,
+    source: { name: { en: "our estimate from the world price", ar: "تقديرنا من السعر العالمي", tr: "dünya fiyatından tahminimiz", hi: "विश्व भाव से हमारा अनुमान" }, url: "https://ibjarates.com/" },
+  };
+}
+
+export const LOCAL_SOURCES: Record<string, (spotGramUsd: Record<LocalKarat, number>, fxRate?: number) => Promise<LocalQuote>> = {
   jordan,
   syria,
   egypt,
   uae,
   yemen,
   libya,
+  algeria,
+  turkey,
+  pakistan,
+  india,
 };

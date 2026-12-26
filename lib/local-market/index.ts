@@ -1,3 +1,4 @@
+import { COUNTRY_BY_SLUG } from "@/lib/countries";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 
@@ -52,7 +53,9 @@ export async function readLocalQuote(
 ): Promise<LocalQuote | null> {
   if (!spot || !hasLocalSource(slug)) return null;
   try {
-    const q = await LOCAL_SOURCES[slug](spotGrams(spot));
+    const country = COUNTRY_BY_SLUG[slug];
+    const rate = country ? Number(fx[country.currency]) : NaN;
+    const q = await LOCAL_SOURCES[slug](spotGrams(spot), Number.isFinite(rate) && rate > 0 ? rate : undefined);
     q.fetchedAt = new Date(now).toISOString();
     if (plausible(q, spot, fx, now)) return q;
     console.warn(`[local-market] ${slug}: implausible values, hidden`);

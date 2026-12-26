@@ -15,6 +15,11 @@ const ORDER: LocalKarat[] = ["24k", "22k", "21k", "18k", "14k"];
 const frac = (n: number) => (n >= 1000 ? 0 : 2);
 const money = (n: number) => fmtNum(n, frac(n));
 
+function kLabel(locale: string, m: LocalMarket, k: LocalKarat): string {
+  const own = m.karatNames?.[k];
+  return own ? pick(locale, own) : karatLabel(locale, k);
+}
+
 function curName(locale: string, m: LocalMarket): string {
   const base = currencyName(m.currency, locale);
   return m.currencyNote ? `${base} (${pick(locale, m.currencyNote)})` : base;
@@ -22,9 +27,17 @@ function curName(locale: string, m: LocalMarket): string {
 
 function answer(locale: string, q: LocalQuote, m: LocalMarket, karat: LocalKarat, when: string, source: string): string {
   const p = m.prices[karat]!;
-  const k = karatLabel(locale, karat);
+  const k = kLabel(locale, m, karat);
   const cur = curName(locale, m);
   const where = m.label ? pick(locale, m.label) : "";
+  if (q.kind === "estimate") {
+    return pick(locale, {
+      en: `${k}: about ${money(p.sell)} ${cur} a gram in the local market (estimate), ${when}.`,
+      ar: `${k}: نحو ${money(p.sell)} ${cur} للجرام في السوق المحلية (تقدير)، ${when}.`,
+      tr: `${k}: yerel piyasada gramı yaklaşık ${money(p.sell)} ${cur} (tahmin), ${when}.`,
+      hi: `${k}: स्थानीय बाज़ार में लगभग ${money(p.sell)} ${cur} प्रति ग्राम (अनुमान), ${when}।`,
+    });
+  }
   if (q.kind === "parallel-fx") {
     const rate = m.usdRate ? fmtNum(m.usdRate) : "";
     return pick(locale, {
@@ -111,7 +124,7 @@ export function LocalMarketPrice({
                 const strong = k === karat;
                 return (
                   <tr key={k}>
-                    <th scope="row" className={`px-3 py-2 text-start text-sm ${strong ? "font-bold" : "font-semibold"} text-[var(--color-text)]`}>{karatLabel(locale, k)}</th>
+                    <th scope="row" className={`px-3 py-2 text-start text-sm ${strong ? "font-bold" : "font-semibold"} text-[var(--color-text)]`}>{kLabel(locale, m, k)}</th>
                     <td dir="ltr" className={`${td} ${strong ? "font-bold text-[var(--color-text)]" : "text-[var(--color-text-muted)]"}`}>{money(p.sell)}</td>
                     {hasBuy ? <td dir="ltr" className={`${td} text-[var(--color-text-muted)]`}>{p.buy !== undefined ? money(p.buy) : "—"}</td> : null}
                   </tr>
@@ -128,8 +141,11 @@ export function LocalMarketPrice({
           </table>
         </div>
       ))}
+      {quote.markets.filter((m) => m.note).map((m) => (
+        <p key={`n-${m.currency}`} className="text-[13px] leading-6 text-[var(--color-text-dim)]">{pick(locale, m.note!)}</p>
+      ))}
       <p className="text-[13px] leading-6 text-[var(--color-text-dim)]">
-        {quote.kind === "parallel-fx"
+        {quote.kind === "estimate" ? null : quote.kind === "parallel-fx"
           ? pick(locale, {
               en: "An estimate: the world price at the parallel-market dollar rate; shops can differ a little.",
               ar: "سعر تقديري: السعر العالمي محسوبًا بسعر الدولار في السوق الموازية، وقد يختلف قليلًا من محل لآخر.",
@@ -142,9 +158,13 @@ export function LocalMarketPrice({
               tr: "Kuyumcular işçilik ekler. Aşağıdaki dünya fiyatı anlık değişir ve kuyumcu payı içermez.",
               hi: "दुकानें बनवाई अलग से जोड़ती हैं। नीचे का विश्व भाव हर पल बदलता है और उसमें दुकान का मार्जिन नहीं है।",
             })}{" "}
-        <a href={quote.source.url} target="_blank" rel="nofollow noopener" className="text-[var(--color-gold)] hover:underline">
-          {pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}
-        </a>
+        {quote.kind === "estimate" ? (
+          <span>{pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}</span>
+        ) : (
+          <a href={quote.source.url} target="_blank" rel="nofollow noopener" className="text-[var(--color-gold)] hover:underline">
+            {pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}
+          </a>
+        )}
       </p>
     </section>
   );
