@@ -11,6 +11,7 @@ import { CALC_EXPLAINER } from "@/content/explainers";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { bundleSchemas, faqPageSchema, webApplicationSchema } from "@/lib/schemas";
 import { calcFaqs, calcWebAppText } from "./calculator.i18n";
+import { calcSeoText, WeightPrices } from "./weight-prices";
 
 export async function generateMetadata({
   params,
@@ -19,8 +20,13 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "SubPage" });
+  // Arabic and English carry today's 10 g 21K price, like the price pages do;
+  // the plain title stays when the feed is down and on the other locales.
+  const [spot, fx] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates()]).catch(() => [null, null] as const);
+  const live = calcSeoText(locale, spot, fx);
   return withSocial({
-    title: t("calcH1"), description: t("calcIntro"),
+    title: live ? { absolute: live.title } : t("calcH1"),
+    description: live?.description ?? t("calcIntro"),
     alternates: buildAlternates(locale, "/gold-calculator"),
     openGraph: buildOpenGraph(locale, "/gold-calculator"),
   });
@@ -77,6 +83,10 @@ export default async function GoldCalculatorPage({
         const [s, fx] = await Promise.all([spotPromise, fxPromise]);
         const calcSpot = calculatorQuote(s);
         return <Calculator spot={calcSpot} fx={fx} />;
+      })()}
+      {(async () => {
+        const [s, fx] = await Promise.all([spotPromise, fxPromise]);
+        return <WeightPrices locale={locale} spot={s} fx={fx} />;
       })()}
       <ExplainerSection id="calc-explainer" locale={locale} text={CALC_EXPLAINER} />
       <PageFaq

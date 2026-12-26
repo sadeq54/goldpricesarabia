@@ -11,6 +11,8 @@ import { pick } from "@/lib/i18n-text";
 import { buildPageMetadata, canonicalPath, SITE_URL } from "@/lib/metadata";
 import { fmtNum } from "@/lib/seo";
 
+import { HubQuestions, YearNowChart } from "./hub-answers";
+
 const FIRST_YEAR = FIRST_HISTORY_YEAR;
 
 /**
@@ -310,7 +312,8 @@ async function YearTable({ locale }: { locale: string }) {
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = hubText(locale, latestHistoryYear(await getCachedGoldHistory()));
+  const points = await getCachedGoldHistory();
+  const t = hubText(locale, latestHistoryYear(points));
 
   return (
     <>
@@ -338,7 +341,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
         {/* Inline, not in Suspense: an inner boundary streamed this after the footer,
             outside <main>. Data is "use cache". */}
+        <YearNowChart locale={locale} points={points} />
+
         <YearTable locale={locale} />
+
+        <HubQuestions locale={locale} points={points} />
 
         <HubStory locale={locale} />
       </main>

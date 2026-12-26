@@ -267,7 +267,12 @@ async function YearFaq({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
       <h2 id="year-faq-heading" className="mb-4 text-lg font-semibold text-[var(--color-text)]">
-        {yearNum}
+        {pick(locale, {
+          en: `Questions about the gold price in ${yearNum}`,
+          ar: `أسئلة عن سعر الذهب في ${yearNum}`,
+          tr: `${yearNum} altın fiyatı hakkında sorular`,
+          hi: `${yearNum} में सोने के भाव पर सवाल`,
+        })}
       </h2>
       <dl className="space-y-4">
         {faqs.map((f) => (
