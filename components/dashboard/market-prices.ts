@@ -20,7 +20,8 @@ export function dashboardMarket(locale: string, q: LocalQuote | null, currency: 
     sellLabel: estimate
       ? pick(locale, { en: "local market price (estimate)", ar: "سعر السوق المحلية (تقديري)", tr: "yerel piyasa fiyatı (tahmini)", hi: "स्थानीय बाज़ार भाव (अनुमान)" })
       : pick(locale, { en: "shop selling price", ar: "سعر البيع في محلات الذهب", tr: "kuyumcu satış fiyatı", hi: "दुकान का बिक्री भाव" }),
-    buyLabel: pick(locale, { en: "buying", ar: "الشراء", tr: "alış", hi: "ख़रीद" }),
+    buyLabel: pick(locale, { en: "Shops buy at", ar: "سعر الشراء (يدفعه لك المحل)", tr: "Kuyumcu alış", hi: "दुकान ख़रीद भाव" }),
+    diffLabel: pick(locale, { en: "difference", ar: "الفرق", tr: "fark", hi: "अंतर" }),
     worldLabel: pick(locale, { en: "World price now:", ar: "السعر العالمي الآن:", tr: "Şu an dünya fiyatı:", hi: "अभी विश्व भाव:" }),
   };
 }

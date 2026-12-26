@@ -26,7 +26,8 @@ import type { GoldApiResponse } from "@/lib/goldapi";
 /** Currencies offered first in the menu (the site's main markets), then the rest A-Z. */
 const FIRST = ["USD", "SAR", "AED", "EGP", "JOD", "KWD", "QAR", "BHD", "OMR", "IQD", "MAD", "DZD", "TND", "LYD", "EUR", "GBP", "TRY", "INR", "PKR"];
 
-export type DashboardLink = { href: string; label: string };
+/** `value`: a short price shown at the end of the row (homepage country list). */
+export type DashboardLink = { href: string; label: string; value?: string };
 
 /** Markets where 21K is the everyday jewellery karat. */
 const ARAB_21K = new Set(["saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qatar", "bahrain", "iraq", "lebanon", "palestine", "syria", "yemen", "libya"]);
@@ -422,14 +423,29 @@ export async function PriceDashboard({
         {sideLinks.length ? (
           <nav aria-label={sideTitle}>
             {sideTitle ? <h2 className={sideHead}>{sideTitle}</h2> : null}
-            <ul className="columns-2 gap-4 text-[14px] lg:columns-3">
-              {sideLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href as never} className="inline-flex min-h-9 items-center lg:min-h-7 text-[var(--color-gold)] hover:underline">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+            <ul
+              className={
+                sideLinks.some((l) => l.value)
+                  ? "grid grid-cols-1 gap-x-6 text-[14px] sm:grid-cols-2 lg:grid-cols-1"
+                  : "columns-2 gap-4 text-[14px] lg:columns-3"
+              }
+            >
+              {sideLinks.map((l) =>
+                l.value ? (
+                  <li key={l.href}>
+                    <Link href={l.href as never} className="flex min-h-9 items-center justify-between gap-2 border-b border-[var(--color-border)] lg:min-h-8 hover:bg-[var(--color-bg-card)]">
+                      <span className="text-[var(--color-gold)]">{l.label}</span>
+                      <span dir="ltr" className="num text-[13px] font-semibold text-[var(--color-text)]">{l.value}</span>
+                    </Link>
+                  </li>
+                ) : (
+                  <li key={l.href}>
+                    <Link href={l.href as never} className="inline-flex min-h-9 items-center lg:min-h-7 text-[var(--color-gold)] hover:underline">
+                      {l.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
             {sideMore ? (
               <Link href={sideMore.href as never} className="more-link mt-2 inline-block">

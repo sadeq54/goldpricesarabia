@@ -51,6 +51,7 @@ export type MarketPrice = {
   prices: Record<string, { sell: number; buy?: number }>;
   sellLabel: string;
   buyLabel: string;
+  diffLabel: string;
   worldLabel: string;
 };
 
@@ -183,16 +184,17 @@ export function DashboardQuotes({
               <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">
                 {fmtPrice(local.sell)}
               </span>
-              <span className="text-[13px] text-[var(--color-text-muted)]">
-                {market!.sellLabel}
-                {local.buy ? (
-                  <>
-                    {" · "}
-                    {market!.buyLabel} <span dir="ltr" className="num">{fmtPrice(local.buy)}</span>
-                  </>
-                ) : null}
-              </span>
+              <span className="text-[13px] font-medium text-[var(--color-text-muted)]">{market!.sellLabel}</span>
             </p>
+            {local.buy ? (
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[15px] text-[var(--color-text)]">
+                <span className="font-medium">{market!.buyLabel}:</span>
+                <span dir="ltr" className="num text-[20px] font-semibold">{fmtPrice(local.buy)}</span>
+                <span className="text-[13px] text-[var(--color-text-dim)]">
+                  {market!.diffLabel} <span dir="ltr" className="num">{fmtPrice(local.sell - local.buy)}</span>
+                </span>
+              </p>
+            ) : null}
             {gold ? (
               <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[13px] text-[var(--color-text-dim)]">
                 <span>{market!.worldLabel}</span>

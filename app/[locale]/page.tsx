@@ -105,7 +105,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // raw fetch() caches don't persist across lambda instances.
   const metalsPromise = getCachedMetals();
   const fxPromise = getCachedFxRates();
-  const [metals, markets] = await Promise.all([metalsPromise, allDashboardMarkets(locale)]);
+  const [metals, markets, fxNow] = await Promise.all([metalsPromise, allDashboardMarkets(locale), fxPromise]);
 
 
   // Arab markets first in the dashboard's side list; every link is the country's 21K page.
@@ -114,7 +114,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     "iraq", "morocco", "algeria", "tunisia", "libya", "lebanon", "palestine", "syria",
   ]
     .filter((slug) => COUNTRY_BY_SLUG[slug] && hasCountryPage(locale, slug))
-    .map((slug) => ({ href: `/${slug}/gold-price/21k`, label: countryName(COUNTRY_BY_SLUG[slug], locale) }));
+    .map((slug) => {
+      // Today's 21K gram in the country's money: the shop price where we read
+      // one (Jordan's syndicate...), else the world price at the day's rate.
+      const cur = COUNTRY_BY_SLUG[slug].currency;
+      const shop = markets[cur]?.prices["21k"]?.sell;
+      const rate = Number(fxNow[cur]);
+      const world = metals.XAU && rate > 0 ? metals.XAU.price_gram_21k * rate : 0;
+      const n = shop ?? world;
+      const value = n > 0 ? `${n.toLocaleString("en-US", { maximumFractionDigits: n >= 1000 ? 0 : 2, minimumFractionDigits: n >= 1000 ? 0 : 2 })} ${cur}` : undefined;
+      return { href: `/${slug}/gold-price/21k`, label: countryName(COUNTRY_BY_SLUG[slug], locale), value };
+    });
   const allCountries = pick(locale, {
     en: "All 54 countries",
     ar: "كل الدول (54)",
@@ -143,7 +153,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               unit="oz"
               karat="24k"
               geoMode="full"
-              sideTitle={t("countriesH2")}
+              sideTitle={pick(locale, {
+                en: "21K gold per gram today, by country",
+                ar: "سعر غرام الذهب عيار 21 اليوم حسب الدولة",
+                tr: "Ülkelere göre bugün 21 ayar gram altın",
+                hi: "देश के अनुसार आज 21K सोना प्रति ग्राम",
+              })}
               sideLinks={sideLinks}
               sideMore={{ href: "/gold-price", label: allCountries }}
               afterQuotes={<NextSteps locale={locale} part="links" home year={metals.XAU ? new Date(metals.XAU.timestamp * 1000).getUTCFullYear() : undefined} />}
