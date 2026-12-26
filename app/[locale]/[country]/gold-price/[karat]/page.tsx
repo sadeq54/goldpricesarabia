@@ -28,7 +28,9 @@ import type { GoldApiResponse } from "@/lib/goldapi";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 import { COUNTRY_HUB_KARAT, countryKaratHref, countryKarats, hasCountryKaratPage, hasCountryPage } from "@/lib/karat-pages";
 import { faqPageSchema } from "@/lib/schemas";
-import { getCachedAllHistory, getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
+import { getCachedAllHistory, getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
+import { LocalMarketPrice } from "@/components/LocalMarketPrice";
+import { localGram, quoteDate } from "@/lib/local-market";
 import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
 import {
@@ -70,6 +72,18 @@ function altGram(
   return { currency, gram: gramUsd(spot, karat) * r };
 }
 
+/** The FX feed's own day (it updates on weekends too, when spot is closed). */
+function fxDate(fx: FxRates): Date | null {
+  const d = new Date(String(fx.fetched_at ?? ""));
+  return Number.isFinite(d.getTime()) ? d : null;
+}
+
+/** The newest of the dates the title could carry, so Saturday's title says Saturday. */
+function latestDate(...ds: Array<Date | null>): Date | null {
+  const ok = ds.filter((d): d is Date => d !== null);
+  return ok.length ? new Date(Math.max(...ok.map((d) => d.getTime()))) : null;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -85,16 +99,19 @@ export async function generateMetadata({
   // Query-leading title with the live per-gram price + today's date (the
   // pattern every top-ranking Arabic gold page uses). Cached fetchers keep
   // this cheap (5-min revalidate); falls back to a static title on failure.
-  const [spot, fx] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates()]);
+  const [spot, fx, local] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates(), getCachedLocalQuote(slug)]);
   const rawRate = country.currency === "USD" ? 1 : (fx[country.currency] as number | undefined);
   const useLocal = typeof rawRate === "number" && Number.isFinite(rawRate) && rawRate > 0;
+  // Where the local market has its own price (syndicate, official bulletin),
+  // the title carries that sell price: it is the number locals compare.
+  const marketGram = localGram(local, karat, country.currency);
   const seo = {
     locale,
     karat: upper,
     country: name,
-    currency: useLocal ? country.currency : "USD",
-    gram: spot ? gramUsd(spot, karat) * (useLocal ? (rawRate as number) : 1) : null,
-    date: spotDate(spot),
+    currency: useLocal || marketGram ? country.currency : "USD",
+    gram: marketGram ?? (spot ? gramUsd(spot, karat) * (useLocal ? (rawRate as number) : 1) : null),
+    date: latestDate(spotDate(spot), fxDate(fx), marketGram ? quoteDate(local) : null),
     alt: altGram(spot, fx, karat, useLocal ? country.alsoQuoted : undefined),
     slug,
   };
@@ -177,7 +194,7 @@ export default async function CountryKaratPage({
   const spotPromise = getCachedSpot("XAU");
   const fxPromise = getCachedFxRates();
   const historyPromise = getCachedAllHistory("1y");
-  const [spot, fx] = await Promise.all([spotPromise, fxPromise]);
+  const [spot, fx, local] = await Promise.all([spotPromise, fxPromise, getCachedLocalQuote(slug)]);
   // A karat other than the country's 21K page: it gets its own table and question.
   const ownKarat = karat !== COUNTRY_HUB_KARAT;
   const fxRate = country.currency === "USD" ? 1 : fx[country.currency];
@@ -230,6 +247,8 @@ export default async function CountryKaratPage({
         />
         <div className="space-y-8">
             <CountryGoldPriceHeader locale={locale} slug={slug} karat={karat} part="intro" />
+
+            <LocalMarketPrice locale={locale} quote={local} karat={karat} countryName={name} />
 
             {/* Answer first, goldprice.org style: the dashboard opens on this karat,
                 per gram, in the local currency, with the karat table right under

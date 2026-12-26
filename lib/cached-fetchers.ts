@@ -28,6 +28,7 @@ import {
 } from "./history";
 import { routeHistoryYear } from "./history-years";
 import { fetchResearch, type ResearchDigest } from "./research";
+import { hasLocalSource, readLocalQuote, type LocalQuote } from "./local-market";
 
 // Spot/metals — revalidate >= 300s qualifies for static prerender shell on
 // serverless platforms (Netlify lambdas) where in-memory cache doesn't
@@ -106,4 +107,16 @@ export async function getCachedResearch(): Promise<ResearchDigest> {
   "use cache";
   cacheLife({ stale: 3600, revalidate: 86400, expire: 604800 });
   return fetchResearch();
+}
+
+// What the local market charges (jewellers' syndicate, official bulletin,
+// market table), for the countries in lib/local-market/sources.ts. Read every
+// 15 minutes at most; a failure or an implausible value gives null and the
+// page keeps the world price only.
+export async function getCachedLocalQuote(slug: string): Promise<LocalQuote | null> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 900, expire: 3600 });
+  if (!hasLocalSource(slug)) return null;
+  const [spot, fx] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates()]);
+  return readLocalQuote(slug, spot, fx, Date.now());
 }
