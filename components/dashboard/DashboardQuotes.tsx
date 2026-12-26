@@ -25,6 +25,7 @@ import { pick, withThe } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
 import { useLiveSnapshot, useNewerQuote } from "@/lib/live-quote";
 import { track } from "@/lib/track";
+import { PREVIEW_TABLE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
 
 export type QuoteMetal = { usdOz: number; ch: number; chp: number; ts: number } | null;
 /** Time zone → the visitor's likely country (no IP lookup, nothing leaves the browser). */
@@ -53,7 +54,10 @@ export type MarketPrice = {
   buyLabel: string;
   diffLabel: string;
   worldLabel: string;
+  /** Coins the market prices (Jordan's liras, Egypt's gold pound), names already in the page language. */
+  coins?: Array<{ name: string; sell: number; buy?: number }>;
 };
+
 
 export function DashboardQuotes({
   locale,
@@ -69,6 +73,7 @@ export function DashboardQuotes({
   geo,
   countryContext,
   markets,
+  table = false,
 }: {
   locale: string;
   /** Localised currency names, resolved on the server so SSR and hydration match. */
@@ -92,6 +97,8 @@ export function DashboardQuotes({
    *  and in grams, that price is the big number and the live world price
    *  becomes the line under it. */
   markets?: Record<string, MarketPrice>;
+  /** Homepage: a Roya-style table of every karat (sell / buy) under the price. */
+  table?: boolean;
 }) {
   const [currency, setCurrency] = useState(initialCurrency);
   const [unit, setUnit] = useState<UnitId>(initialUnit);
@@ -217,6 +224,15 @@ export function DashboardQuotes({
           </p>
         ) : null}
 
+        {table && gold ? (
+          <PriceRows
+            locale={locale}
+            market={market}
+            karat={karat}
+            onPick={setKarat}
+            worldGram={(k) => (gold.usdOz / OZ_G) * (KARAT_PURITY[k] ?? 1) * rate}
+          />
+        ) : null}
         {countryContext && currency !== countryContext.currency ? (
           <div role="note" className="mt-3 border-s-2 border-[var(--color-gold)] bg-[var(--color-bg-card)] px-3 py-2.5 text-[13.5px] leading-6">
             <p className="text-[var(--color-text)]">
@@ -394,5 +410,61 @@ function Choice({
         })}
       </span>
     </div>
+  );
+}
+
+/**
+ * Every karat in one table, the way Roya shows Jordan's prices: the shop's
+ * selling and buying price per gram where we read the market, else the world
+ * price. Tapping a row switches the big number to that karat.
+ */
+function PriceRows({
+  locale,
+  market,
+  karat,
+  onPick,
+  worldGram,
+}: {
+  locale: string;
+  market?: MarketPrice;
+  karat: string;
+  onPick: (k: string) => void;
+  worldGram: (k: string) => number;
+}) {
+  const withBuy = Boolean(market && Object.values(market.prices).some((p) => p.buy !== undefined));
+  const heads = priceTableHeads(locale, withBuy);
+  const rows: Array<{ key: string; label: string; sell: number; buy?: number; karat?: string }> = [];
+  for (const k of DASH_KARATS) {
+    const p = market ? market.prices[k] : { sell: worldGram(k) };
+    if (p && p.sell > 0) rows.push({ key: k, label: karatLabel(locale, k), sell: p.sell, buy: p.buy, karat: k });
+  }
+  for (const c of market?.coins ?? []) rows.push({ key: c.name, label: c.name, sell: c.sell, buy: c.buy });
+  if (!rows.length) return null;
+  const th = "px-2 py-1.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
+  return (
+    <table className={PREVIEW_TABLE_CLASS}>
+      <thead>
+        <tr className="border-b border-[var(--color-border)]">
+          {heads.map((h, i) => (
+            <th key={h} scope="col" className={`${th} ${i ? "text-right" : "text-start"}`}>{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr
+            key={r.key}
+            className={`border-b border-[var(--color-border)] ${r.karat ? "cursor-pointer hover:bg-[var(--color-bg-card)]" : ""} ${r.karat === karat ? "bg-[var(--color-bg-card)]" : ""}`}
+            onClick={r.karat ? () => onPick(r.karat!) : undefined}
+          >
+            <th scope="row" className={`px-2 py-1.5 text-start ${r.karat === karat ? "font-bold" : "font-semibold"} text-[var(--color-text)]`}>{r.label}</th>
+            <td dir="ltr" className={`num px-2 py-1.5 text-right ${r.karat === karat ? "font-bold" : ""} text-[var(--color-text)]`}>{fmtPrice(r.sell)}</td>
+            {withBuy ? (
+              <td dir="ltr" className="num px-2 py-1.5 text-right text-[var(--color-text-muted)]">{r.buy !== undefined ? fmtPrice(r.buy) : "—"}</td>
+            ) : null}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

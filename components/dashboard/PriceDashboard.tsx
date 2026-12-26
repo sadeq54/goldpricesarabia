@@ -1,6 +1,7 @@
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Arrow } from "@/components/Arrow";
 import { DashboardQuotes, type GeoSuggest, type MarketPrice, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
+import { PREVIEW_TABLE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +15,7 @@ import {
 import { ALL_CURRENCIES, COUNTRIES, COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { Flag } from "@/components/Flag";
 import { countryKaratHref, hasCountryPage } from "@/lib/karat-pages";
-import { KARAT_PURITY, OZ_G, UNIT_GRAMS, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
+import { DASH_KARATS, KARAT_PURITY, OZ_G, UNIT_GRAMS, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
 import { karatLabel } from "@/lib/karat-label";
 import { closesWithSpot } from "@/lib/history";
 import { currencyName } from "@/lib/seo";
@@ -90,7 +91,11 @@ function geoScript(zones: Record<string, string>, quotes: Record<string, unknown
     `c=m("span","num text-[15px] font-medium "+(p[3]>0?"text-[var(--color-up)]":p[3]<0?"text-[var(--color-down)]":"text-[var(--color-text-dim)]"),p[2]);` +
     `n.dir=c.dir="ltr";v.appendChild(n);v.appendChild(c);` +
     `var l=m("p","mt-3 text-[14px]"),h=m("a","font-medium text-[var(--color-gold)] hover:underline",p[6]+" "),s=m("span","","${rtl ? "\u2039" : "\u203a"}");` +
-    `s.dir="ltr";h.href=p[5];h.appendChild(s);l.appendChild(h);b.appendChild(a);b.appendChild(v);b.appendChild(l);` +
+    `s.dir="ltr";h.href=p[5];h.appendChild(s);l.appendChild(h);b.appendChild(a);b.appendChild(v);` +
+    `if(p[7]&&p[7].length){var t=m("table",${json(PREVIEW_TABLE_CLASS)}),hr=m("tr","border-b border-[var(--color-border)]"),hd=m("thead","");` +
+    `p[8].forEach(function(x,i){hr.appendChild(m("th","px-2 py-1.5 text-[12.5px] font-semibold text-[var(--color-text-dim)] "+(i?"text-right":"text-start"),x))});hd.appendChild(hr);t.appendChild(hd);var tb=m("tbody","");` +
+    `p[7].forEach(function(r){var tr=m("tr","border-b border-[var(--color-border)]");r.forEach(function(c,i){var d=m(i?"td":"th",i?"num px-2 py-1.5 text-right text-[var(--color-text)]":"px-2 py-1.5 text-start font-semibold text-[var(--color-text)]",c);if(i)d.dir="ltr";tr.appendChild(d)});tb.appendChild(tr)});t.appendChild(tb);b.appendChild(t)}` +
+    `b.appendChild(l);` +
     `document.documentElement.setAttribute("data-geo",k)}catch(x){}})();`
   );
 }
@@ -214,7 +219,23 @@ export async function PriceDashboard({
   // waiting for the page's JavaScript). They travel as data for one small inline
   // script: 53 ready-made hidden blocks, each with a hidden link, used to sit in
   // this HTML, more hidden words than visible ones on the homepage.
-  type PreviewCells = [label: string, value: string, change: string, sign: number, flag: string, href: string, link: string];
+  type PreviewCells = [
+    label: string, value: string, change: string, sign: number, flag: string, href: string, link: string,
+    rows: string[][], heads: string[],
+  ];
+  // The same karat table DashboardQuotes draws, so the first paint does not jump.
+  const previewTable = (cur: string): [string[][], string[]] => {
+    if (geoMode !== "full" || !spot) return [[], []];
+    const mk = markets?.[cur];
+    const withBuy = Boolean(mk && Object.values(mk.prices).some((p) => p.buy !== undefined));
+    const rows: string[][] = [];
+    for (const k of DASH_KARATS) {
+      const p = mk ? mk.prices[k] : { sell: (spot.price / OZ_G) * (KARAT_PURITY[k] ?? 1) * (fx[cur] ?? 1) };
+      if (p && p.sell > 0) rows.push(withBuy ? [karatLabel(locale, k), fmtPrice(p.sell), p.buy !== undefined ? fmtPrice(p.buy) : "—"] : [karatLabel(locale, k), fmtPrice(p.sell)]);
+    }
+    for (const c of mk?.coins ?? []) rows.push(withBuy ? [c.name, fmtPrice(c.sell), c.buy !== undefined ? fmtPrice(c.buy) : "—"] : [c.name, fmtPrice(c.sell)]);
+    return [rows, priceTableHeads(locale, withBuy)];
+  };
   const previews = new Map<string, { tzs: string[]; cells: PreviewCells }>();
   if (geo && spot) {
     for (const [tz, g] of Object.entries(geo)) {
@@ -241,6 +262,7 @@ export async function PriceDashboard({
           (currencyFlags[g.currency] ?? "").toLowerCase(),
           canonicalPath(locale, g.href),
           g.label,
+          ...previewTable(g.currency),
         ],
       });
     }
@@ -359,6 +381,7 @@ export async function PriceDashboard({
           geo={geo}
           countryContext={countryContext}
           markets={markets}
+          table={geoMode === "full"}
         />
         {afterQuotes}
       </div>

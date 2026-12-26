@@ -14,9 +14,11 @@ export function dashboardMarket(locale: string, q: LocalQuote | null, currency: 
   const prices: MarketPrice["prices"] = {};
   for (const [k, p] of Object.entries(m.prices)) if (p) prices[k] = p;
   const estimate = q.kind === "estimate" || q.kind === "parallel-fx";
+  const coins = (m.coins ?? []).map((c) => ({ name: pick(locale, c.name), sell: c.sell, buy: c.buy }));
   return {
     currency,
     prices,
+    coins,
     sellLabel: estimate
       ? pick(locale, { en: "local market price (estimate)", ar: "سعر السوق المحلية (تقديري)", tr: "yerel piyasa fiyatı (tahmini)", hi: "स्थानीय बाज़ार भाव (अनुमान)" })
       : pick(locale, { en: "shop selling price", ar: "سعر البيع في محلات الذهب", tr: "kuyumcu satış fiyatı", hi: "दुकान का बिक्री भाव" }),
