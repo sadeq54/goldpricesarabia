@@ -1,66 +1,65 @@
-import { karatLabel } from "@/lib/karat-label";
 import { pick } from "@/lib/i18n-text";
-import { quoteDate, type LocalKarat, type LocalMarket, type LocalQuote } from "@/lib/local-market";
-import { currencyName, dateLabel, fmtNum } from "@/lib/seo";
+import type { LocalKarat, LocalMarket, LocalQuote } from "@/lib/local-market";
+import { curName, kLabel, mainKarat, money, quoteWhen } from "@/lib/local-market/present";
+import { fmtNum } from "@/lib/seo";
 
 /**
- * The price local shops charge, before the live world price. Locals compare
- * our page with the syndicate or market price the other results show; a world
- * price 3% (Jordan) to 40% (Libya) lower read as a wrong price. This block
- * answers with the market's own sell/buy, names the source and its date, and
- * says what the live price below is. Server-rendered, so crawlers read it.
+ * The price local shops charge, as a sell / buy board before the live world
+ * price. Locals compare our page with the syndicate or market price the other
+ * results show (Roya for Jordan), and they look for both numbers and the gap
+ * between them. Server-rendered, so crawlers read every figure.
  */
 const ORDER: LocalKarat[] = ["24k", "22k", "21k", "18k", "14k"];
 
-const frac = (n: number) => (n >= 1000 ? 0 : 2);
-const money = (n: number) => fmtNum(n, frac(n));
-
-function kLabel(locale: string, m: LocalMarket, k: LocalKarat): string {
-  const own = m.karatNames?.[k];
-  return own ? pick(locale, own) : karatLabel(locale, k);
-}
-
-function curName(locale: string, m: LocalMarket): string {
-  const base = currencyName(m.currency, locale);
-  return m.currencyNote ? `${base} (${pick(locale, m.currencyNote)})` : base;
-}
-
-function answer(locale: string, q: LocalQuote, m: LocalMarket, karat: LocalKarat, when: string, source: string): string {
-  const p = m.prices[karat]!;
-  const k = kLabel(locale, m, karat);
+function Board({ locale, m, k, estimate }: { locale: string; m: LocalMarket; k: LocalKarat; estimate: boolean }) {
+  const p = m.prices[k]!;
   const cur = curName(locale, m);
-  const where = m.label ? pick(locale, m.label) : "";
-  if (q.kind === "estimate") {
-    return pick(locale, {
-      en: `${k}: about ${money(p.sell)} ${cur} a gram in the local market (estimate), ${when}.`,
-      ar: `${k}: نحو ${money(p.sell)} ${cur} للجرام في السوق المحلية (تقدير)، ${when}.`,
-      tr: `${k}: yerel piyasada gramı yaklaşık ${money(p.sell)} ${cur} (tahmin), ${when}.`,
-      hi: `${k}: स्थानीय बाज़ार में लगभग ${money(p.sell)} ${cur} प्रति ग्राम (अनुमान), ${when}।`,
-    });
-  }
-  if (q.kind === "parallel-fx") {
-    const rate = m.usdRate ? fmtNum(m.usdRate) : "";
-    return pick(locale, {
-      en: `${k}: about ${money(p.sell)} ${cur} a gram at the parallel-market dollar rate (${rate}), ${when}.`,
-      ar: `${k}: نحو ${money(p.sell)} ${cur} للجرام بسعر الدولار في السوق الموازية (${rate})، ${when}.`,
-      tr: `${k}: paralel piyasa dolar kuruyla (${rate}) gramı yaklaşık ${money(p.sell)} ${cur}, ${when}.`,
-      hi: `${k}: समानांतर बाज़ार की डॉलर दर (${rate}) पर लगभग ${money(p.sell)} ${cur} प्रति ग्राम, ${when}।`,
-    });
-  }
-  if (p.buy !== undefined) {
-    return pick(locale, {
-      en: `${where ? `${where}, ` : ""}${k}: shops sell at ${money(p.sell)} ${cur} a gram and buy at ${money(p.buy)}, according to ${source}, ${when}.`,
-      ar: `${where ? `في ${where}، ` : ""}${k}: سعر البيع ${money(p.sell)} ${cur} للجرام، وسعر الشراء ${money(p.buy)}، حسب ${source}، ${when}.`,
-      tr: `${where ? `${where}, ` : ""}${k}: satış gramı ${money(p.sell)} ${cur}, alış ${money(p.buy)} (${source}, ${when}).`,
-      hi: `${where ? `${where}, ` : ""}${k}: बिक्री भाव ${money(p.sell)} ${cur} प्रति ग्राम, ख़रीद ${money(p.buy)} (${source}, ${when})।`,
-    });
-  }
-  return pick(locale, {
-    en: `${where ? `${where}, ` : ""}${k}: ${money(p.sell)} ${cur} a gram, according to ${source}, ${when}.`,
-    ar: `${where ? `في ${where}، ` : ""}${k}: ${money(p.sell)} ${cur} للجرام، حسب ${source}، ${when}.`,
-    tr: `${where ? `${where}, ` : ""}${k}: gramı ${money(p.sell)} ${cur} (${source}, ${when}).`,
-    hi: `${where ? `${where}, ` : ""}${k}: ${money(p.sell)} ${cur} प्रति ग्राम (${source}, ${when})।`,
-  });
+  const cell = "flex flex-col gap-1 bg-[var(--color-bg-card)] p-4";
+  const label = "text-[13px] font-semibold text-[var(--color-text)]";
+  const sub = "text-[12px] text-[var(--color-text-dim)]";
+  const big = "num text-[30px] font-semibold leading-tight text-[var(--color-text)] sm:text-[34px]";
+  return (
+    <div>
+      {m.label ? <p className="mb-1.5 text-[13px] font-semibold text-[var(--color-text-muted)]">{pick(locale, m.label)}</p> : null}
+      <div className={`grid gap-px border border-[var(--color-border)] bg-[var(--color-border)] ${p.buy !== undefined ? "grid-cols-2" : "grid-cols-1"}`}>
+        <div className={cell}>
+          <span className={label}>
+            {p.buy !== undefined
+              ? pick(locale, { en: "Selling price", ar: "سعر البيع", tr: "Satış fiyatı", hi: "बिक्री भाव" })
+              : estimate
+                ? pick(locale, { en: "Market price (estimate)", ar: "سعر السوق (تقديري)", tr: "Piyasa fiyatı (tahmini)", hi: "बाज़ार भाव (अनुमान)" })
+                : pick(locale, { en: "Shop price", ar: "سعر المحلات", tr: "Kuyumcu fiyatı", hi: "दुकान भाव" })}
+            {" · "}
+            {kLabel(locale, m, k)}
+          </span>
+          <span dir="ltr" className={`${big} self-start`}>{money(p.sell)}</span>
+          <span className={sub}>
+            {cur} · {pick(locale, { en: "you pay the shop", ar: "تدفعه للمحل عند الشراء", tr: "kuyumcuya ödediğiniz", hi: "आप दुकान को देते हैं" })}
+          </span>
+        </div>
+        {p.buy !== undefined ? (
+          <div className={cell}>
+            <span className={label}>
+              {pick(locale, { en: "Buying price", ar: "سعر الشراء", tr: "Alış fiyatı", hi: "ख़रीद भाव" })}
+              {" · "}
+              {kLabel(locale, m, k)}
+            </span>
+            <span dir="ltr" className={`${big} self-start`}>{money(p.buy)}</span>
+            <span className={sub}>
+              {cur} · {pick(locale, { en: "the shop pays you", ar: "يدفعه لك المحل عند البيع", tr: "kuyumcunun size ödediği", hi: "दुकान आपको देती है" })}
+            </span>
+          </div>
+        ) : null}
+      </div>
+      {p.buy !== undefined ? (
+        <p className="mt-2 text-[13px] text-[var(--color-text-muted)]">
+          {pick(locale, { en: "Difference (shop margin):", ar: "الفرق بين البيع والشراء (هامش المحل):", tr: "Fark (kuyumcu payı):", hi: "अंतर (दुकान का मार्जिन):" })}{" "}
+          <span dir="ltr" className="num font-semibold text-[var(--color-text)]">{money(p.sell - p.buy)}</span>{" "}
+          <span dir="ltr" className="num">({(((p.sell - p.buy) / p.sell) * 100).toFixed(1)}%)</span>
+        </p>
+      ) : null}
+    </div>
+  );
 }
 
 export function LocalMarketPrice({
@@ -75,39 +74,51 @@ export function LocalMarketPrice({
   countryName: string;
 }) {
   if (!quote) return null;
-  const d = quoteDate(quote);
-  const when = d
-    ? pick(locale, { en: `on ${dateLabel(locale, d)}`, ar: `بتاريخ ${dateLabel(locale, d)}`, tr: dateLabel(locale, d), hi: dateLabel(locale, d) })
-    : "";
+  const w = quoteWhen(locale, quote);
   const source = pick(locale, quote.source.name);
+  const hasBuy = quote.markets.some((m) => Object.values(m.prices).some((p) => p?.buy !== undefined));
+  const estimate = quote.kind === "estimate" || quote.kind === "parallel-fx";
   const th = "px-3 py-2 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
   const td = "num px-3 py-2 text-right text-sm";
-  const hasBuy = quote.markets.some((m) => Object.values(m.prices).some((p) => p?.buy !== undefined));
+  const updated = w
+    ? `${pick(locale, { en: "Last update", ar: "آخر تحديث", tr: "Son güncelleme", hi: "आख़िरी अपडेट" })}: ${w.date}${w.time ? ` · ${w.time}` : ""}`
+    : "";
+  const rate = fmtNum(quote.markets[0]?.usdRate ?? 0);
 
   return (
-    <section aria-labelledby="local-market-heading" className="space-y-3 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 sm:p-5">
-      <h2 id="local-market-heading" className="text-lg font-semibold text-[var(--color-text)]">
-        {pick(locale, {
-          en: `Gold price in ${countryName}'s market today`,
-          ar: `سعر الذهب في سوق ${countryName} اليوم`,
-          tr: `${countryName} piyasasında bugün altın fiyatı`,
-          hi: `${countryName} के बाज़ार में आज सोने का भाव`,
+    <section aria-labelledby="local-market-heading" className="space-y-4 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="local-market-heading" className="text-lg font-semibold text-[var(--color-text)]">
+          {hasBuy
+            ? pick(locale, {
+                en: `Gold buying and selling prices in ${countryName} today`,
+                ar: `سعر بيع وشراء الذهب في ${countryName} اليوم`,
+                tr: `${countryName} altın alış ve satış fiyatları bugün`,
+                hi: `${countryName} में आज सोने का ख़रीद और बिक्री भाव`,
+              })
+            : pick(locale, {
+                en: `Gold price in ${countryName}'s market today`,
+                ar: `سعر الذهب في سوق ${countryName} اليوم`,
+                tr: `${countryName} piyasasında bugün altın fiyatı`,
+                hi: `${countryName} के बाज़ार में आज सोने का भाव`,
+              })}
+        </h2>
+        {updated ? <p className="text-[12.5px] text-[var(--color-text-dim)]">{updated}</p> : null}
+      </div>
+
+      <div className={`grid gap-4 ${quote.markets.length > 1 ? "md:grid-cols-2" : "max-w-xl"}`}>
+        {quote.markets.map((m) => {
+          const k = mainKarat(m, karat);
+          return k ? <Board key={m.label?.en ?? m.currency} locale={locale} m={m} k={k} estimate={estimate} /> : null;
         })}
-      </h2>
-      {quote.markets.map((m) => {
-        const main = (m.prices[karat as LocalKarat] ? karat : m.prices["21k"] ? "21k" : ORDER.find((k) => m.prices[k])) as LocalKarat;
-        return (
-          <p key={m.label?.en ?? m.currency} className="text-[15px] leading-[1.85] text-[var(--color-text)]">
-            {answer(locale, quote, m, main, when, source)}
-          </p>
-        );
-      })}
+      </div>
+
       {quote.markets.map((m) => (
         <div key={`t-${m.label?.en ?? m.currency}`} className="max-w-2xl overflow-x-auto">
           <table className="w-full border-collapse">
             <caption className="pb-1 text-start text-[13px] text-[var(--color-text-dim)]">
               {m.label ? `${pick(locale, m.label)} · ` : ""}
-              {pick(locale, { en: "Price per gram", ar: "السعر للجرام", tr: "Gram fiyatı", hi: "प्रति ग्राम भाव" })} ({curName(locale, m)})
+              {pick(locale, { en: "Price per gram", ar: "السعر للغرام", tr: "Gram fiyatı", hi: "प्रति ग्राम भाव" })} ({curName(locale, m)})
             </caption>
             <thead className="border-b border-[var(--color-border)]">
               <tr>
@@ -116,6 +127,7 @@ export function LocalMarketPrice({
                   {hasBuy ? pick(locale, { en: "Sell", ar: "البيع", tr: "Satış", hi: "बिक्री" }) : pick(locale, { en: "Price", ar: "السعر", tr: "Fiyat", hi: "भाव" })}
                 </th>
                 {hasBuy ? <th scope="col" className={`${th} text-right`}>{pick(locale, { en: "Buy", ar: "الشراء", tr: "Alış", hi: "ख़रीद" })}</th> : null}
+                {hasBuy ? <th scope="col" className={`${th} hidden text-right sm:table-cell`}>{pick(locale, { en: "Difference", ar: "الفرق", tr: "Fark", hi: "अंतर" })}</th> : null}
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--color-border)]">
@@ -127,6 +139,7 @@ export function LocalMarketPrice({
                     <th scope="row" className={`px-3 py-2 text-start text-sm ${strong ? "font-bold" : "font-semibold"} text-[var(--color-text)]`}>{kLabel(locale, m, k)}</th>
                     <td dir="ltr" className={`${td} ${strong ? "font-bold text-[var(--color-text)]" : "text-[var(--color-text-muted)]"}`}>{money(p.sell)}</td>
                     {hasBuy ? <td dir="ltr" className={`${td} text-[var(--color-text-muted)]`}>{p.buy !== undefined ? money(p.buy) : "—"}</td> : null}
+                    {hasBuy ? <td dir="ltr" className={`${td} hidden text-[var(--color-text-dim)] sm:table-cell`}>{p.buy !== undefined ? money(p.sell - p.buy) : "—"}</td> : null}
                   </tr>
                 );
               })}
@@ -135,29 +148,33 @@ export function LocalMarketPrice({
                   <th scope="row" className="px-3 py-2 text-start text-sm font-semibold text-[var(--color-text)]">{pick(locale, c.name)}</th>
                   <td dir="ltr" className={`${td} text-[var(--color-text-muted)]`}>{money(c.sell)}</td>
                   {hasBuy ? <td dir="ltr" className={`${td} text-[var(--color-text-muted)]`}>{c.buy !== undefined ? money(c.buy) : "—"}</td> : null}
+                  {hasBuy ? <td dir="ltr" className={`${td} hidden text-[var(--color-text-dim)] sm:table-cell`}>{c.buy !== undefined ? money(c.sell - c.buy) : "—"}</td> : null}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ))}
+
       {quote.markets.filter((m) => m.note).map((m) => (
         <p key={`n-${m.currency}`} className="text-[13px] leading-6 text-[var(--color-text-dim)]">{pick(locale, m.note!)}</p>
       ))}
       <p className="text-[13px] leading-6 text-[var(--color-text-dim)]">
-        {quote.kind === "estimate" ? null : quote.kind === "parallel-fx"
+        {quote.kind === "parallel-fx"
           ? pick(locale, {
-              en: "An estimate: the world price at the parallel-market dollar rate; shops can differ a little.",
-              ar: "سعر تقديري: السعر العالمي محسوبًا بسعر الدولار في السوق الموازية، وقد يختلف قليلًا من محل لآخر.",
-              tr: "Tahmini fiyat: paralel piyasa dolar kuruyla dünya fiyatı; kuyumcular biraz farklı olabilir.",
-              hi: "अनुमानित भाव: समानांतर बाज़ार की डॉलर दर पर विश्व भाव; दुकानों में थोड़ा अंतर हो सकता है।",
+              en: `An estimate: the world price at the parallel-market dollar rate (${rate}); shops can differ a little.`,
+              ar: `سعر تقديري: السعر العالمي محسوبًا بسعر الدولار في السوق الموازية (${rate})، وقد يختلف قليلًا من محل لآخر.`,
+              tr: `Tahmini fiyat: paralel piyasa dolar kuruyla (${rate}) dünya fiyatı; kuyumcular biraz farklı olabilir.`,
+              hi: `अनुमानित भाव: समानांतर बाज़ार डॉलर दर (${rate}) पर विश्व भाव; दुकानों में थोड़ा अंतर हो सकता है।`,
             })
-          : pick(locale, {
-              en: "Shops add a making charge. The world price below moves every second and has no shop margin.",
-              ar: "تضيف المحلات المصنعية فوق هذا السعر. أما السعر العالمي في الأسفل فيتحرك لحظيًا ولا يشمل هامش المحلات.",
-              tr: "Kuyumcular işçilik ekler. Aşağıdaki dünya fiyatı anlık değişir ve kuyumcu payı içermez.",
-              hi: "दुकानें बनवाई अलग से जोड़ती हैं। नीचे का विश्व भाव हर पल बदलता है और उसमें दुकान का मार्जिन नहीं है।",
-            })}{" "}
+          : quote.kind === "estimate"
+            ? null
+            : pick(locale, {
+                en: "Shops add a making charge on top of the selling price. The world price below moves every second and has no shop margin.",
+                ar: "تضيف المحلات المصنعية فوق سعر البيع. أما السعر العالمي في الأسفل فيتحرك لحظيًا ولا يشمل هامش المحلات.",
+                tr: "Kuyumcular satış fiyatına işçilik ekler. Aşağıdaki dünya fiyatı anlık değişir ve kuyumcu payı içermez.",
+                hi: "दुकानें बिक्री भाव के ऊपर बनवाई जोड़ती हैं। नीचे का विश्व भाव हर पल बदलता है और उसमें दुकान का मार्जिन नहीं है।",
+              })}{" "}
         {quote.kind === "estimate" ? (
           <span>{pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}</span>
         ) : (

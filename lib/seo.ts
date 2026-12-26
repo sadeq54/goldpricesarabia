@@ -178,6 +178,8 @@ type TitleInput = {
   alt?: { currency: string; gram: number };
   /** Country slug, for market-specific search phrasing (MARKET_ALIAS). */
   slug?: string;
+  /** The local market's buying price per gram (same currency), when it publishes one. */
+  buy?: number | null;
 };
 
 /**
@@ -208,14 +210,25 @@ export function priceTitle(i: TitleInput): string {
     const head = i.country
       ? `سعر الذهب اليوم في ${i.country} عيار ${k}`
       : `سعر الذهب اليوم عيار ${k}`;
-    const price = i.gram ? `: ${fmtNum(i.gram)} ${cur} للجرام` : "";
+    // "بيع وشراء" is how people search the shop prices (Roya, the syndicate).
+    const price =
+      i.gram && i.buy
+        ? `: بيع ${fmtNum(i.gram)} وشراء ${fmtNum(i.buy)} ${cur}`
+        : i.gram
+          ? `: ${fmtNum(i.gram)} ${cur} للجرام`
+          : "";
     const tail = date ? ` | ${date}` : " | تحديث لحظي";
     return `${head}${price}${tail}`;
   }
   const head = i.country
     ? `${i.karat} Gold Price per Gram in ${i.country} Today`
     : `${i.karat} Gold Price per Gram Today`;
-  const price = i.gram ? `: ${i.currency} ${fmtNum(i.gram)}` : "";
+  const price =
+    i.gram && i.buy
+      ? `: Sell ${i.currency} ${fmtNum(i.gram)}, Buy ${fmtNum(i.buy)}`
+      : i.gram
+        ? `: ${i.currency} ${fmtNum(i.gram)}`
+        : "";
   const tail = date ? ` | ${date}` : " | Live";
   return `${head}${price}${tail}`;
 }
@@ -243,6 +256,12 @@ export function priceDescription(i: TitleInput): string {
     const altAr = i.alt ? ` (${fmtNum(i.alt.gram)} ${currencyName(i.alt.currency, i.locale)})` : "";
     const price = i.gram ? `الجرام ${fmtNum(i.gram)} ${cur}${altAr}. ` : "";
     const day = i.date ? ` (${dateLabel(i.locale, i.date)})` : "";
+    if (i.gram && i.buy) {
+      return (
+        `سعر بيع وشراء الذهب اليوم${where} عيار ${k}${day}: البيع ${fmtNum(i.gram)} والشراء ${fmtNum(i.buy)} ${cur} للجرام، ` +
+        `والفرق ${fmtNum(i.gram - i.buy)}. مع عيار 24 و18 والليرات والسعر العالمي لحظيًا.`
+      );
+    }
     return (
       `سعر الذهب اليوم${where} عيار ${k}${day}: ${price}` +
       `أسعار عيار 24 و22 و21 و18 و14 للجرام والأونصة والكيلو، بتحديث كل دقيقة.`
@@ -254,6 +273,12 @@ export function priceDescription(i: TitleInput): string {
   const altEn = i.alt ? ` (${i.alt.currency} ${fmtNum(i.alt.gram)})` : "";
   const price = i.gram ? `: ${i.currency} ${fmtNum(i.gram)}${altEn}` : "";
   const day = i.date ? `, ${titleDateLabel(i.locale, i.date)}` : "";
+  if (i.gram && i.buy) {
+    return (
+      `${i.karat} gold buying and selling price${where} today${day}: shops sell at ${i.currency} ${fmtNum(i.gram)} a gram and buy at ${fmtNum(i.buy)}. ` +
+      `Plus 24K, 18K, coins and the live world price.`
+    );
+  }
   return (
     `${i.karat}${alias ? ` ${alias}` : " gold"} price per gram${where} today${day}${price}. ` +
     `Live 24K, 22K, 21K, 18K and 14K prices per gram, ounce and kilo, updated every minute.`

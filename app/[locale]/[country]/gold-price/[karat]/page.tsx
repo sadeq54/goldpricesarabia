@@ -30,7 +30,8 @@ import { COUNTRY_HUB_KARAT, countryKaratHref, countryKarats, hasCountryKaratPage
 import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
 import { LocalMarketPrice } from "@/components/LocalMarketPrice";
-import { localGram, quoteDate } from "@/lib/local-market";
+import { localGram, quoteDate, type LocalKarat } from "@/lib/local-market";
+import { buySellFaqs } from "@/lib/local-market/present";
 import { dashboardMarket } from "@/components/dashboard/market-prices";
 import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
@@ -108,6 +109,7 @@ export async function generateMetadata({
   // Where the local market has its own price (syndicate, official bulletin),
   // the title carries that sell price: it is the number locals compare.
   const marketGram = localGram(local, karat, country.currency);
+  const marketBuy = marketGram ? (local?.markets[0]?.prices[karat as LocalKarat]?.buy ?? null) : null;
   const seo = {
     locale,
     karat: upper,
@@ -115,6 +117,7 @@ export async function generateMetadata({
     currency: useLocal || marketGram ? country.currency : "USD",
     gram: marketGram ?? (spot ? gramUsd(spot, karat) * (useLocal ? (rawRate as number) : 1) : null),
     date: latestDate(spotDate(spot), fxDate(fx), marketGram ? quoteDate(local) : null),
+    buy: marketBuy,
     alt: altGram(spot, fx, karat, useLocal ? country.alsoQuoted : undefined),
     slug,
   };
@@ -225,7 +228,8 @@ export default async function CountryKaratPage({
     { name: leaf, url: pageUrl },
   ];
   const schemaPageName = countryPageText(locale, ctx).h1;
-  const ckFaqs = countryKaratFaqs(locale, ctx, faqPrice);
+  // Buying/selling questions first: what people ask once they see two prices.
+  const ckFaqs = [...buySellFaqs(locale, local, karat, name), ...countryKaratFaqs(locale, ctx, faqPrice)];
   const ckFaqSchema = faqPageSchema(pageUrl, ckFaqs, locale);
 
   return (
