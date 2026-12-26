@@ -1,6 +1,6 @@
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Arrow } from "@/components/Arrow";
-import { DashboardQuotes, type GeoSuggest, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
+import { DashboardQuotes, type GeoSuggest, type MarketPrice, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
@@ -111,6 +111,7 @@ export async function PriceDashboard({
   sideTitle,
   sideLinks = [],
   sideMore,
+  markets,
   gold,
   countryMode = false,
   pageCountry,
@@ -138,6 +139,8 @@ export async function PriceDashboard({
   sideTitle?: string;
   sideLinks?: DashboardLink[];
   sideMore?: DashboardLink;
+  /** Local market prices by currency for the big number (see DashboardQuotes). */
+  markets?: Record<string, MarketPrice>;
 }) {
   // Daily closes: 60 days / 30 days / 6 months / 1 year from the 1y series, 5 years
   // from the 10y one, 20 years from the full series since 2000.
@@ -225,13 +228,15 @@ export async function PriceDashboard({
         continue;
       }
       const f = (UNIT_GRAMS[u] / OZ_G) * (KARAT_PURITY[k] ?? 1) * (fx[g.currency] ?? 1);
+      // A market we read (Jordan's syndicate...) shows its own price, as the dashboard will.
+      const shop = u === "g" ? markets?.[g.currency]?.prices[k] : undefined;
       previews.set(key, {
         tzs: [tz],
         cells: [
           `${metalLabel(locale, "XAU")} · ${karatLabel(locale, k)} · ${currencyNames[g.currency] ?? g.currency} / ${unitLabel(locale, u)}`,
-          fmtPrice(spot.price * f),
-          `${signed(spot.ch * f)} (${signed(spot.chp)}%)`,
-          Math.sign(spot.chp),
+          fmtPrice(shop ? shop.sell : spot.price * f),
+          shop ? markets![g.currency].sellLabel : `${signed(spot.ch * f)} (${signed(spot.chp)}%)`,
+          shop ? 0 : Math.sign(spot.chp),
           (currencyFlags[g.currency] ?? "").toLowerCase(),
           canonicalPath(locale, g.href),
           g.label,
@@ -352,6 +357,7 @@ export async function PriceDashboard({
           clock={{ intl, tz: clockTz, name: clockName }}
           geo={geo}
           countryContext={countryContext}
+          markets={markets}
         />
         {afterQuotes}
       </div>

@@ -78,8 +78,8 @@ const karatOf = (s: string): LocalKarat | null => {
   return m ? (`${m[1]}k` as LocalKarat) : null;
 };
 
-/** Jordan: the jewellers' syndicate price, from saghah.com's page data. */
-async function jordan(): Promise<LocalQuote> {
+/** Jordan, fallback: saghah.com's copy of the syndicate price (it lagged Roya by 0.20 JOD on 2026-12-26). */
+async function jordanSaghah(): Promise<LocalQuote> {
   const html = await getText("https://saghah.com/prices");
   const prices: LocalMarket["prices"] = {};
   const coins: NonNullable<LocalMarket["coins"]> = [];
@@ -129,6 +129,56 @@ async function jordan(): Promise<LocalQuote> {
       url: "https://saghah.com/prices",
     },
   };
+}
+
+type RoyaType = { key?: string; price?: string };
+type RoyaEntry = { gold_types?: RoyaType[]; updated_at?: string };
+
+/**
+ * Jordan: the syndicate price exactly as Roya News publishes it (its public
+ * API; api.royanews.tv/robots.txt allows everything). Locals check Roya, so
+ * our numbers must be the same to the fils.
+ */
+async function jordan(): Promise<LocalQuote> {
+  try {
+    const d = JSON.parse(await getText("https://api.royanews.tv/api/v3/gold-prices")) as { data?: { gold_prices?: RoyaEntry[] } };
+    const e = d.data?.gold_prices?.[0];
+    const val = (key: string) => num(e?.gold_types?.find((t) => t.key === key)?.price);
+    const prices: LocalMarket["prices"] = {};
+    for (const k of ["24k", "21k", "18k", "14k"] as const) {
+      const sell = val(`sell_${k}`);
+      const buy = val(`buy_${k}`);
+      if (sell > 0) prices[k] = { sell, buy: buy > 0 ? buy : undefined };
+    }
+    if (!prices["21k"]) throw new Error("no 21K");
+    const coins: NonNullable<LocalMarket["coins"]> = [];
+    const lira = (key: string, name: LocaleText) => {
+      const sell = val(`sell_${key}`);
+      const buy = val(`buy_${key}`);
+      if (sell > 0) coins.push({ name, sell, buy: buy > 0 ? buy : undefined });
+    };
+    lira("lira_english", { en: "English gold lira (8 g)", ar: "الليرة الإنجليزي (8 غرام)", tr: "İngiliz altın lirası (8 g)", hi: "इंग्लिश सोने की लीरा (8 ग्राम)" });
+    lira("lira_rshadi", { en: "Rashadi gold lira (7 g)", ar: "الليرة الرشادي (7 غرام)", tr: "Reşadi altın (7 g)", hi: "रशादी सोने की लीरा (7 ग्राम)" });
+    // "17:11 2026-12-24" is Amman time (UTC+3).
+    const m = e?.updated_at?.match(/(\d{1,2}):(\d{2})\s+(\d{4}-\d{2}-\d{2})/);
+    return {
+      slug: "jordan",
+      kind: "official",
+      markets: [{ currency: "JOD", prices, coins }],
+      asOf: m ? `${m[3]}T${m[1].padStart(2, "0")}:${m[2]}:00+03:00` : null,
+      source: {
+        name: {
+          en: "the Jordanian jewellers' syndicate (as published by Roya News)",
+          ar: "نقابة أصحاب محلات الحلي والمجوهرات (كما تنشرها رؤيا)",
+          tr: "Ürdün kuyumcular sendikası (Roya News)",
+          hi: "जॉर्डन ज्वैलर्स संघ (Roya News)",
+        },
+        url: "https://royanews.tv/goldprice",
+      },
+    };
+  } catch {
+    return jordanSaghah();
+  }
 }
 
 /** Syria: the government precious-metals authority's own bulletin (JSON). */

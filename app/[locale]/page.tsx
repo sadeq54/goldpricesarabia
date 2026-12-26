@@ -16,6 +16,7 @@ import { CalculatorSkeleton } from "@/components/skeletons";
 import { TradingViewChart } from "@/components/TradingViewChart";
 import { NextSteps } from "@/components/NextSteps";
 import { PriceDashboard } from "@/components/dashboard/PriceDashboard";
+import { allDashboardMarkets } from "@/components/dashboard/market-prices";
 import { Link } from "@/i18n/navigation";
 import { calculatorQuote } from "@/lib/calculator-quote";
 import { getCachedFxRates, getCachedMetals } from "@/lib/cached-fetchers";
@@ -104,7 +105,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // raw fetch() caches don't persist across lambda instances.
   const metalsPromise = getCachedMetals();
   const fxPromise = getCachedFxRates();
-  const metals = await metalsPromise;
+  const [metals, markets] = await Promise.all([metalsPromise, allDashboardMarkets(locale)]);
 
 
   // Arab markets first in the dashboard's side list; every link is the country's 21K page.
@@ -147,6 +148,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               sideMore={{ href: "/gold-price", label: allCountries }}
               afterQuotes={<NextSteps locale={locale} part="links" home year={metals.XAU ? new Date(metals.XAU.timestamp * 1000).getUTCFullYear() : undefined} />}
               sideFirstOnPhones
+              markets={markets}
             />
 
             {/* Order set by the owner 2026-12-11: traders' chart right under the

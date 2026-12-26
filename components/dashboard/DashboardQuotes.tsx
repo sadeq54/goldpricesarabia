@@ -46,6 +46,14 @@ const SAVED_KEY = "ga.currency";
  * No redirect: the page stays one cached URL for search engines and the
  * reader decides (Google's advice for locale-adaptive sites).
  */
+export type MarketPrice = {
+  currency: string;
+  prices: Record<string, { sell: number; buy?: number }>;
+  sellLabel: string;
+  buyLabel: string;
+  worldLabel: string;
+};
+
 export function DashboardQuotes({
   locale,
   currencyNames,
@@ -59,6 +67,7 @@ export function DashboardQuotes({
   clock,
   geo,
   countryContext,
+  markets,
 }: {
   locale: string;
   /** Localised currency names, resolved on the server so SSR and hydration match. */
@@ -78,6 +87,10 @@ export function DashboardQuotes({
   /** Country pages: whose price this is, its own currency, and other countries'
    *  pages by currency (for the "shown in another currency" line). */
   countryContext?: { name: string; currency: string; others: Record<string, { href: string; name: string }> };
+  /** Local market prices by currency (syndicate, bulletin): in that currency
+   *  and in grams, that price is the big number and the live world price
+   *  becomes the line under it. */
+  markets?: Record<string, MarketPrice>;
 }) {
   const [currency, setCurrency] = useState(initialCurrency);
   const [unit, setUnit] = useState<UnitId>(initialUnit);
@@ -144,6 +157,9 @@ export function DashboardQuotes({
   const per = `${name} / ${unitLabel(locale, unit)}`;
   const units = Object.keys(UNIT_GRAMS) as UnitId[];
   const upd = gold ? updatedBits(locale, gold.ts, clock, live?.closed ?? false) : null;
+  // The market's own price, when the visitor looks at grams in its currency.
+  const market = markets?.[currency];
+  const local = market && unit === "g" ? market.prices[karat] : undefined;
 
   return (
     <div className="geo-default grid gap-6 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -161,7 +177,33 @@ export function DashboardQuotes({
           </span>
           <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
-        {gold ? (
+        {local ? (
+          <>
+            <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
+              <span dir="ltr" className="num text-[36px] font-semibold leading-tight text-[var(--color-text)]">
+                {fmtPrice(local.sell)}
+              </span>
+              <span className="text-[13px] text-[var(--color-text-muted)]">
+                {market!.sellLabel}
+                {local.buy ? (
+                  <>
+                    {" · "}
+                    {market!.buyLabel} <span dir="ltr" className="num">{fmtPrice(local.buy)}</span>
+                  </>
+                ) : null}
+              </span>
+            </p>
+            {gold ? (
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[13px] text-[var(--color-text-dim)]">
+                <span>{market!.worldLabel}</span>
+                <span key={newGold?.ts ?? 0} dir="ltr" className={`num font-medium text-[var(--color-text-muted)]${tick}`}>
+                  {fmtPrice(gold.usdOz * factor(KARAT_PURITY[karat] ?? 1))}
+                </span>
+                <span dir="ltr" className={`num ${trendClass(gold.ch)}`}>({signed(gold.chp)}%)</span>
+              </p>
+            ) : null}
+          </>
+        ) : gold ? (
           <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3">
             {/* The key restarts the short colour flash on each new quote. */}
             <span key={newGold?.ts ?? 0} dir="ltr" className={`num text-[36px] font-semibold leading-tight text-[var(--color-text)]${tick}`}>

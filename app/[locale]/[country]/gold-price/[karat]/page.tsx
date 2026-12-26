@@ -31,6 +31,7 @@ import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
 import { LocalMarketPrice } from "@/components/LocalMarketPrice";
 import { localGram, quoteDate } from "@/lib/local-market";
+import { dashboardMarket } from "@/components/dashboard/market-prices";
 import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
 import {
@@ -83,6 +84,8 @@ function latestDate(...ds: Array<Date | null>): Date | null {
   const ok = ds.filter((d): d is Date => d !== null);
   return ok.length ? new Date(Math.max(...ok.map((d) => d.getTime()))) : null;
 }
+
+const marketsFor = (m: ReturnType<typeof dashboardMarket>) => (m ? { [m.currency]: m } : undefined);
 
 export async function generateMetadata({
   params,
@@ -294,6 +297,7 @@ export default async function CountryKaratPage({
                 .slice(0, 12)
                 .map((nb) => ({ href: countryKaratHref(locale, nb.slug, karat), label: countryName(nb, locale) }))}
               sideMore={{ href: "/gold-price", label: nearby.allLabel }}
+              markets={marketsFor(dashboardMarket(locale, local, country.currency))}
             />
 
             <RecentPricesSection
