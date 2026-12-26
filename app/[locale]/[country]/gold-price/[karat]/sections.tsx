@@ -69,6 +69,7 @@ export async function PriceTableSection({
   slug,
   karat,
   altCurrency,
+  worldHeading,
 }: {
   promise: Promise<GoldApiResponse | null>;
   fxPromise: Promise<FxRates>;
@@ -78,6 +79,7 @@ export async function PriceTableSection({
   slug: string;
   karat: string;
   altCurrency?: string;
+  worldHeading?: boolean;
 }) {
   const [s, fx] = await Promise.all([promise, fxPromise]);
   return (
@@ -90,6 +92,7 @@ export async function PriceTableSection({
       countryName={cName}
       slug={slug}
       highlightKarat={karat}
+      worldHeading={worldHeading}
     />
   );
 }

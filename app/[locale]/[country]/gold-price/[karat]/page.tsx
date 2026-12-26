@@ -195,9 +195,15 @@ export default async function CountryKaratPage({
 
   // Cached: an uncached call waited on the upstream timeout on every request.
   const spotPromise = getCachedSpot("XAU");
-  const fxPromise = getCachedFxRates();
+  const rawFxPromise = getCachedFxRates();
   const historyPromise = getCachedAllHistory("1y");
-  const [spot, fx, local] = await Promise.all([spotPromise, fxPromise, getCachedLocalQuote(slug)]);
+  const [spot, rawFx, local] = await Promise.all([spotPromise, rawFxPromise, getCachedLocalQuote(slug)]);
+  // Libya and Algeria price gold at the parallel dollar: every table on the
+  // page uses that rate, so the lower tables agree with the market block.
+  const parallel = local?.kind === "parallel-fx" ? local.markets[0] : undefined;
+  const fx: FxRates =
+    parallel?.usdRate && parallel.currency === country.currency ? { ...rawFx, [country.currency]: parallel.usdRate } : rawFx;
+  const fxPromise = Promise.resolve(fx);
   // A karat other than the country's 21K page: it gets its own table and question.
   const ownKarat = karat !== COUNTRY_HUB_KARAT;
   const fxRate = country.currency === "USD" ? 1 : fx[country.currency];
@@ -273,6 +279,7 @@ export default async function CountryKaratPage({
                     fxPromise={fxPromise}
                     currency={country.currency}
                     altCurrency={country.alsoQuoted}
+                    worldHeading={Boolean(local) && local?.kind !== "parallel-fx"}
                     locale={locale}
                     countryName={name}
                     slug={slug}

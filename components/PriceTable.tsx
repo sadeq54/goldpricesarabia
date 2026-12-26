@@ -21,6 +21,7 @@ import {
   priceTableCaption,
   priceTableFootnote,
   priceTableHeading,
+  worldPriceTableHeading,
   tableText,
 } from "./tables.i18n";
 
@@ -42,6 +43,7 @@ export function PriceTable({
   slug,
   highlightKarat,
   altCurrency,
+  worldHeading = false,
 }: {
   spot: GoldApiResponse | null;
   fx?: FxRates | null;
@@ -52,6 +54,8 @@ export function PriceTable({
   highlightKarat?: string;
   /** Second per-gram column in this currency (Country.alsoQuoted). */
   altCurrency?: string;
+  /** The page also shows the local market price: say this table is the world price. */
+  worldHeading?: boolean;
 }) {
   if (!spot) return null;
 
@@ -85,7 +89,7 @@ export function PriceTable({
   });
   const k21 = rows.find((r) => r.key === "21k");
 
-  const heading = priceTableHeading(locale, countryName);
+  const heading = worldHeading && countryName ? worldPriceTableHeading(locale, countryName) : priceTableHeading(locale, countryName);
 
   const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
   const td = "num px-3 py-2.5 font-mono text-sm text-[var(--color-text)]";

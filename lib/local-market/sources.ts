@@ -431,6 +431,14 @@ const TOLA_G = 11.6638038;
 /** Pakistan: the Karachi sarafa rate per tola and per gram (24K), from gold.pk. */
 async function pakistan(): Promise<LocalQuote> {
   const text = cellText(await getText("https://gold.pk/"));
+  // The rate's own stamp, e.g. "Thu, Dec 24 2026, 17:14 PST" (PST = Pakistan, UTC+5).
+  const stamp = text.match(/([A-Z][a-z]{2}) (\d{1,2}) (\d{4}),? (\d{1,2}):(\d{2}) PST/);
+  const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
+  const month = stamp ? MONTHS.indexOf(stamp[1]) / 3 + 1 : 0;
+  const asOf =
+    stamp && month > 0
+      ? `${stamp[3]}-${String(month).padStart(2, "0")}-${stamp[2].padStart(2, "0")}T${stamp[4].padStart(2, "0")}:${stamp[5]}:00+05:00`
+      : null;
   const tola = num(text.match(/Rs\.?\s*([\d,.]+)\s*24 Karat Gold Rate \(1 Tola\)/)?.[1]);
   const gram = num(text.match(/Rs\.?\s*([\d,.]+)\s*24 Karat Gold Rate \(1 Gram\)/)?.[1]) || tola / TOLA_G;
   if (!(gram > 0)) throw new Error("pakistan: no 24K rate");
@@ -456,7 +464,7 @@ async function pakistan(): Promise<LocalQuote> {
         },
       },
     ],
-    asOf: null,
+    asOf,
     source: { name: { en: "Karachi sarafa rates (gold.pk)", ar: "أسعار سوق الصاغة في كراتشي (gold.pk)", tr: "Karaçi kuyumcu fiyatları (gold.pk)", hi: "कराची सर्राफ़ा भाव (gold.pk)" }, url: "https://gold.pk/" },
   };
 }
@@ -470,7 +478,7 @@ const INDIA_PREMIUM = 1.15;
 async function india(spotGramUsd: Record<LocalKarat, number>, fx?: number): Promise<LocalQuote> {
   if (!(fx && fx > 0)) throw new Error("india: no INR rate");
   const prices: LocalMarket["prices"] = {};
-  for (const k of ["24k", "22k", "18k"] as const) prices[k] = { sell: spotGramUsd[k] * fx * INDIA_PREMIUM };
+  for (const k of ["24k", "22k", "21k", "18k"] as const) prices[k] = { sell: spotGramUsd[k] * fx * INDIA_PREMIUM };
   return {
     slug: "india",
     kind: "estimate",

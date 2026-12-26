@@ -45,6 +45,13 @@ export function plausible(q: LocalQuote, spot: GoldApiResponse, fx: FxRates, now
   return true;
 }
 
+/**
+ * The last good quote per country, kept in the server process. A source that
+ * times out once (Turkey's feed did, right after a deploy) then shows its
+ * previous price, still checked for age, instead of the world price.
+ */
+const lastGood = new Map<string, LocalQuote>();
+
 export async function readLocalQuote(
   slug: string,
   spot: GoldApiResponse | null,
@@ -57,12 +64,17 @@ export async function readLocalQuote(
     const rate = country ? Number(fx[country.currency]) : NaN;
     const q = await LOCAL_SOURCES[slug](spotGrams(spot), Number.isFinite(rate) && rate > 0 ? rate : undefined);
     q.fetchedAt = new Date(now).toISOString();
-    if (plausible(q, spot, fx, now)) return q;
+    if (plausible(q, spot, fx, now)) {
+      lastGood.set(slug, q);
+      return q;
+    }
     console.warn(`[local-market] ${slug}: implausible values, hidden`);
   } catch (e) {
     console.warn(`[local-market] ${slug}: ${(e as Error).message}`);
   }
-  return null;
+  const prev = lastGood.get(slug);
+  const prevAge = prev ? now - Date.parse(prev.fetchedAt ?? "") : Infinity;
+  return prev && prevAge < 2 * 86_400_000 && plausible(prev, spot, fx, now) ? prev : null;
 }
 
 /** The market's price for one karat in the country's own currency (first market), if any. */
