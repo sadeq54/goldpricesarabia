@@ -213,7 +213,7 @@ export function priceTitle(i: TitleInput): string {
     // "بيع وشراء" is how people search the shop prices (Roya, the syndicate).
     const price =
       i.gram && i.buy
-        ? `: بيع ${fmtNum(i.gram)} وشراء ${fmtNum(i.buy)} ${cur}`
+        ? `: بيع ${fmtNum(i.gram, i.gram >= 1000 ? 0 : 2)} وشراء ${fmtNum(i.buy, i.buy >= 1000 ? 0 : 2)} ${cur}`
         : i.gram
           ? `: ${fmtNum(i.gram)} ${cur} للجرام`
           : "";
@@ -225,7 +225,7 @@ export function priceTitle(i: TitleInput): string {
     : `${i.karat} Gold Price per Gram Today`;
   const price =
     i.gram && i.buy
-      ? `: Sell ${i.currency} ${fmtNum(i.gram)}, Buy ${fmtNum(i.buy)}`
+      ? `: ${i.currency} ${fmtNum(i.gram, i.gram >= 1000 ? 0 : 2)}, Shops Pay ${fmtNum(i.buy, i.buy >= 1000 ? 0 : 2)}`
       : i.gram
         ? `: ${i.currency} ${fmtNum(i.gram)}`
         : "";

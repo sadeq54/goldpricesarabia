@@ -501,6 +501,55 @@ async function india(spotGramUsd: Record<LocalKarat, number>, fx?: number): Prom
   };
 }
 
+/**
+ * Iraq: the Baghdad market per mithqal (5 g), from iraqsm.com (robots allow
+ * all but /api/). "Gulf" 21K is the imported jewellery most shops price;
+ * "Iraqi" 21K is made locally and sells a little lower. On 2026-12-24 it
+ * matched Shafaq News' market report to the dinar.
+ */
+async function iraq(): Promise<LocalQuote> {
+  const html = await getText("https://iraqsm.com/gold");
+  const card = (cls: string) => {
+    const at = html.indexOf(`iqg-card ${cls}`);
+    if (at < 0) return null;
+    const seg = cellText(html.slice(at, at + 2500));
+    const sell = num(seg.match(/بيع\s*([\d,]+)/)?.[1]);
+    const buy = num(seg.match(/شراء\s*([\d,]+)/)?.[1]);
+    return sell > 0 ? { sell, buy: buy > 0 ? buy : undefined } : null;
+  };
+  const gulf = card("is-gulf");
+  const local = card("is-iraqi");
+  if (!gulf) throw new Error("iraq: no Gulf 21K card");
+  const MITHQAL = 5;
+  const perGram = (p: LocalPrice): LocalPrice => ({ sell: p.sell / MITHQAL, buy: p.buy ? p.buy / MITHQAL : undefined });
+  const coins: NonNullable<LocalMarket["coins"]> = [
+    { name: { en: "Mithqal (5 g) of Gulf 21K", ar: "مثقال الذهب الخليجي عيار 21 (5 غرام)", tr: "Körfez 21 ayar miskal (5 g)", hi: "खाड़ी 21K मिस्क़ाल (5 ग्राम)" }, ...gulf },
+  ];
+  if (local) {
+    coins.push({ name: { en: "Mithqal (5 g) of Iraqi 21K", ar: "مثقال الذهب العراقي عيار 21 (5 غرام)", tr: "Irak 21 ayar miskal (5 g)", hi: "इराक़ी 21K मिस्क़ाल (5 ग्राम)" }, ...local });
+  }
+  return {
+    slug: "iraq",
+    kind: "market",
+    markets: [
+      {
+        currency: "IQD",
+        prices: { "21k": perGram(gulf) },
+        coins,
+        karatNames: { "21k": { en: "Gulf 21K", ar: "عيار 21 خليجي", tr: "Körfez 21 ayar", hi: "खाड़ी 21K" } },
+        note: {
+          en: "Baghdad quotes gold per mithqal (5 g); the gram price is the mithqal price divided by five.",
+          ar: "يُسعَّر الذهب في بغداد بالمثقال (5 غرامات)، وسعر الغرام هو سعر المثقال مقسومًا على خمسة.",
+          tr: "Bağdat'ta altın miskal (5 g) ile fiyatlanır; gram fiyatı miskal fiyatının beşte biridir.",
+          hi: "बग़दाद में सोना मिस्क़ाल (5 ग्राम) में बिकता है; ग्राम भाव मिस्क़ाल भाव का पाँचवाँ हिस्सा है।",
+        },
+      },
+    ],
+    asOf: null,
+    source: { name: { en: "Baghdad market prices (iraqsm.com)", ar: "أسعار سوق بغداد (موقع iraqsm)", tr: "Bağdat piyasa fiyatları (iraqsm.com)", hi: "बग़दाद बाज़ार भाव (iraqsm.com)" }, url: "https://iraqsm.com/gold" },
+  };
+}
+
 export const LOCAL_SOURCES: Record<string, (spotGramUsd: Record<LocalKarat, number>, fxRate?: number) => Promise<LocalQuote>> = {
   jordan,
   syria,
@@ -512,4 +561,5 @@ export const LOCAL_SOURCES: Record<string, (spotGramUsd: Record<LocalKarat, numb
   turkey,
   pakistan,
   india,
+  iraq,
 };

@@ -89,7 +89,7 @@ export function buySellFaqs(locale: string, q: LocalQuote | null, karat: string,
     {
       q: pick(locale, {
         en: `How much do shops in ${country} pay for used ${kl} gold?`,
-        ar: `كم يشتري الصايغ غرام الذهب المستعمل ${kl} في ${country}؟`,
+        ar: `كم سعر شراء الذهب المستعمل (الكسر) ${kl} في ${country}؟`,
         tr: `${country}'da kuyumcular kullanılmış ${kl} altına ne kadar veriyor?`,
         hi: `${country} में दुकानें पुराने ${kl} सोने का कितना देती हैं?`,
       }),

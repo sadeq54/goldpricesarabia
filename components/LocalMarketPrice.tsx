@@ -84,6 +84,9 @@ export function LocalMarketPrice({
     ? `${pick(locale, { en: "Last update", ar: "آخر تحديث", tr: "Son güncelleme", hi: "आख़िरी अपडेट" })}: ${w.date}${w.time ? ` · ${w.time}` : ""}`
     : "";
   const rate = fmtNum(quote.markets[0]?.usdRate ?? 0);
+  const first = quote.markets[0];
+  const firstK = first ? mainKarat(first, karat) : null;
+  const headK = first && firstK ? kLabel(locale, first, firstK) : "";
 
   return (
     <section aria-labelledby="local-market-heading" className="space-y-4 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 sm:p-5">
@@ -91,8 +94,8 @@ export function LocalMarketPrice({
         <h2 id="local-market-heading" className="text-lg font-semibold text-[var(--color-text)]">
           {hasBuy
             ? pick(locale, {
-                en: `Gold buying and selling prices in ${countryName} today`,
-                ar: `سعر بيع وشراء الذهب في ${countryName} اليوم`,
+                en: `${countryName} gold buying and selling price today${headK ? ` (${headK})` : ""}`,
+                ar: `سعر بيع وشراء جرام الذهب${headK ? ` ${headK}` : ""} في ${countryName} اليوم`,
                 tr: `${countryName} altın alış ve satış fiyatları bugün`,
                 hi: `${countryName} में आज सोने का ख़रीद और बिक्री भाव`,
               })
