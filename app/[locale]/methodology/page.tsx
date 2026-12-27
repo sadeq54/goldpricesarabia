@@ -63,6 +63,7 @@ export default async function MethodologyPage({
     { h2: t("methodologySpotH2"), body: t("methodologySpot") },
     { h2: t("methodologyKaratH2"), body: t("methodologyKarat") },
     { h2: t("methodologyFxH2"), body: t("methodologyFx") },
+    { h2: t("methodologyLocalH2"), body: t("methodologyLocal") },
     { h2: t("methodologyOtherH2"), body: t("methodologyOther") },
     { h2: t("methodologyHistoryH2"), body: t("methodologyHistory") },
     { h2: t("methodologyLimitsH2"), body: t("methodologyLimits") },

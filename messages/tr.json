@@ -228,7 +228,7 @@
       },
       {
         "q": "Hangi para birimleri destekleniyor?",
-        "a": "54 pazarımız için 51 yerel para birimi (Suudi riyalinden Mısır lirasına ve Filipin pesosuna kadar), ayrıca ABD doları. Kurlar günlük orta piyasa kurlarıdır; bankanızın kuru farklı olur, işlemden önce teyit edin."
+        "a": "52 para birimi: 54 pazarımız için 51 yerel para birimi (Suudi riyalinden Mısır lirasına ve Filipin pesosuna kadar), ayrıca ABD doları. Kurlar günlük orta piyasa kurlarıdır; bankanızın kuru farklı olur, işlemden önce teyit edin."
       },
       {
         "q": "Fiyatlar nereden geliyor?",
@@ -242,7 +242,7 @@
   },
   "InfoPage": {
     "aboutH1": "Gold Prices Arabia Hakkında",
-    "aboutIntro": "Gold Prices Arabia, Arap dünyası ve ötesindeki altın piyasası için bağımsız bir canlı fiyat referansıdır. Uluslararası spot altını (Swissquote XAU/USD) alır, beş ayara ve 54 pazarın yerel para birimine çeviririz; böylece okur kuyumcunun fiyatını spotla karşılaştırabilir.",
+    "aboutIntro": "Gold Prices Arabia, Arap dünyası ve ötesindeki altın piyasası için bağımsız bir canlı fiyat referansıdır. Uluslararası spot altını (Swissquote XAU/USD) alır, beş ayara ve 54 pazarın yerel para birimine çeviririz; böylece okur kuyumcunun fiyatını spotla karşılaştırabilir. Bazı pazarlar için kuyumcuların satış ve alış fiyatını da piyasanın kendi kaynağından gösteriyoruz (örneğin Ürdün kuyumcular sendikası). Spot sayfasının canlı akışı dahil tüm kaynaklarımız metodoloji sayfamızda listelenir.",
     "aboutMissionH2": "Misyonumuz",
     "aboutMission": "Canlı spot altın fiyatını — ve Suudi riyali, Ürdün dinarı, BAE dirhemi, Mısır lirası ile kapsadığımız diğer para birimlerindeki karşılıklarını — Arap dünyasında ve ötesinde her tüketici, kuyumcu ve tüccar için ücretsiz ve doğru kılmak.",
     "aboutTeamH2": "Yayın ekibi",
@@ -256,7 +256,9 @@
     "methodologyKaratH2": "Ayar fiyatları (24K, 22K, 21K, 18K, 14K)",
     "methodologyKarat": "Ayar başına gram fiyatı şöyle hesaplanır: spot ons fiyatı ÷ 31,1035 g × ayarın altın oranı: 24 ayar saf altın (%100), 22 ayar %91,7, 21 ayar %87,5, 18 ayar %75 ve 14 ayar %58,3 olarak hesaplanır. Perakende primi, işçilik, rafinaj kaybı veya KDV eklenmez; bunlar saf spot karşılıklarıdır, bu yüzden kuyumcu fiyatı daha yüksek olur.",
     "methodologyFxH2": "Döviz kurları",
-    "methodologyFx": "Kapsadığımız 51 yerel para birimine çeviri, günlük orta piyasa kurlarını sunan açık kaynaklı fawazahmed0/currency-api akışıyla yapılır. Bunu birkaç saatte bir yeniden okuruz ve perakende marjı eklemeyiz; işlemden önce kuru bankanızla teyit edin.",
+    "methodologyFx": "Kapsadığımız 52 para birimine (51 yerel para birimi ve ABD doları) çeviri, günlük orta piyasa kurlarını sunan açık kaynaklı fawazahmed0/currency-api akışıyla yapılır. Bunu birkaç saatte bir yeniden okuruz ve perakende marjı eklemeyiz; işlemden önce kuru bankanızla teyit edin.",
+    "methodologyLocalH2": "Yerel kuyumcu fiyatları",
+    "methodologyLocal": "Bazı pazarlarda ülke sayfası, kuyumcuların istediği fiyatı da piyasanın kendi kaynağından gösterir: Ürdün kuyumcular sendikası (Roya News'in yayımladığı), Suriye Değerli Madenler Genel Kurumu, Mısır'da iSagha piyasa tablosu, Dubai Kuyumcular Grubu, Yemen'de Sana ve Aden piyasaları, İstanbul Kapalıçarşı ve Karaçi kuyumcu fiyatı. Akış olmayan yerlerde etiketli bir tahmin gösteririz: Libya ve Cezayir paralel piyasa dolar kuruyla, Hindistan ithalat vergisiyle. Her değer gösterilmeden önce dünya fiyatıyla karşılaştırılır ve kaynağı ile güncelleme zamanını taşır; kaynak çalışmazsa sayfa yalnızca dünya fiyatını gösterir.",
     "methodologyOtherH2": "Gümüş, platin, paladyum",
     "methodologyOther": "Gümüş (XAG), platin (XPT) ve paladyum (XPD) spot fiyatları Swissquote spot akışından gelir ve birkaç dakikada bir güncellenir; günlük değişim ve gün aralığı COMEX vadeli işlemlerinden (Yahoo Finance üzerinden) alınır. Bu piyasalar altından daha az likit olduğu için WebSocket ile yayınlanmaz; birkaç dakikalık güncelleme yeterlidir.",
     "methodologyHistoryH2": "Geçmiş veriler",
@@ -286,7 +288,7 @@
     "h1": "Sadeq Sayed Ahmad",
     "role": "Kurucu ve Baş Geliştirici",
     "bio1": "Sadeq Sayed Ahmad, yazılım geliştirici ve Gold Prices Arabia'nın kurucusudur. Platformu, uluslararası altın fiyatlandırmasını MENA bölgesindeki Arapça konuşan kullanıcılar için şeffaf ve erişilebilir kılmak amacıyla geliştirdi.",
-    "bio2": "Site, uluslararası spot altını (XAU/USD) Swissquote'tan alır, fiyat sayfası açıkken her dakika yeniler ve açık verilerden günlük orta piyasa kurlarıyla Suudi riyali, Ürdün dinarı, BAE dirhemi ve Mısır lirası dahil 51 yerel para birimine çevirir.",
+    "bio2": "Site, uluslararası spot altını (XAU/USD) Swissquote'tan alır, fiyat sayfası açıkken her dakika yeniler ve açık verilerden günlük orta piyasa kurlarıyla Suudi riyali, Ürdün dinarı, BAE dirhemi ve Mısır lirası dahil 52 para birimine çevirir.",
     "bio3": "Sadeq alım satım veya yatırım tavsiyesi vermez. Platform, gözlemlenebilir piyasa verisi yayımlar; finansal yönlendirme değil. Alım satım veya yatırım önerisi arayan kullanıcılar, bulundukları ülkede lisanslı bir finansal danışmana başvurmalıdır.",
     "expertiseH2": "Özgeçmiş",
     "expertise1": "Platformu geliştirir ve sürdürür — gerçek zamanlı altın fiyatı takibi, 40'tan fazla para birimi dönüşümü ve Arapça öncelikli web deneyimi.",

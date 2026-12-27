@@ -89,7 +89,11 @@ export function PriceTable({
   });
   const k21 = rows.find((r) => r.key === "21k");
 
-  const heading = worldHeading && countryName ? worldPriceTableHeading(locale, countryName) : priceTableHeading(locale, countryName);
+  const tradeDay = spotDate(spot);
+  const heading =
+    worldHeading && countryName
+      ? worldPriceTableHeading(locale, countryName, tradeDay ? dateLabel(locale, tradeDay) : undefined)
+      : priceTableHeading(locale, countryName);
 
   const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
   const td = "num px-3 py-2.5 font-mono text-sm text-[var(--color-text)]";

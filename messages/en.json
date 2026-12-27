@@ -228,7 +228,7 @@
       },
       {
         "q": "Which currencies are supported?",
-        "a": "51 local currencies for our 54 markets, from the Saudi riyal and Egyptian pound to the Philippine peso, plus the US dollar. Rates are daily mid-market; your bank's will differ, so check it before a transaction."
+        "a": "52 currencies: 51 local currencies for our 54 markets, from the Saudi riyal and Egyptian pound to the Philippine peso, plus the US dollar. Rates are daily mid-market; your bank's will differ, so check it before a transaction."
       },
       {
         "q": "Where do the prices come from?",
@@ -242,7 +242,7 @@
   },
   "InfoPage": {
     "aboutH1": "About Gold Prices Arabia",
-    "aboutIntro": "Gold Prices Arabia is an independent live-price reference for the gold market in the Arab world and beyond. We take international spot gold (Swissquote XAU/USD) and convert it into five karats and the local currencies of 54 markets, so a reader can check a jeweller's price against spot.",
+    "aboutIntro": "Gold Prices Arabia is an independent live-price reference for the gold market in the Arab world and beyond. We take international spot gold (Swissquote XAU/USD) and convert it into five karats and the local currencies of 54 markets, so a reader can check a jeweller's price against spot. For several markets we also show the selling and buying price local shops quote, read from the market's own source (for example Jordan's jewellers' syndicate). Every source, including the live feed of the spot page, is listed on our methodology page.",
     "aboutMissionH2": "Our mission",
     "aboutMission": "Make the live spot gold price — and its equivalents in the Saudi riyal, Jordanian dinar, UAE dirham, Egyptian pound and the other currencies we cover — free and accurate for every consumer, jeweller and trader in the Arab world and beyond.",
     "aboutTeamH2": "Editorial team",
@@ -256,7 +256,9 @@
     "methodologyKaratH2": "Karat prices (24K, 22K, 21K, 18K, 14K)",
     "methodologyKarat": "Karat prices per gram are computed as spot ounce price ÷ 31.1035 g × the karat's gold content: 24K is counted as pure gold (100%), 22K as 91.7%, 21K as 87.5%, 18K as 75% and 14K as 58.3%. No retailer premium, making charge, refining loss or VAT is added; these are pure spot equivalents, so a jeweller will quote above them.",
     "methodologyFxH2": "FX rates",
-    "methodologyFx": "Conversion into the 51 local currencies we cover uses the open-source fawazahmed0/currency-api feed of daily mid-market rates. We re-read it every few hours and apply no retail spread, so confirm the counter rate with your bank before a transaction.",
+    "methodologyFx": "Conversion into the 52 currencies we cover (51 local currencies plus the US dollar) uses the open-source fawazahmed0/currency-api feed of daily mid-market rates. We re-read it every few hours and apply no retail spread, so confirm the counter rate with your bank before a transaction.",
+    "methodologyLocalH2": "Local shop prices",
+    "methodologyLocal": "For several markets the country page also shows the price local shops quote, read from the market's own source: Jordan's jewellers' syndicate (as published by Roya News), Syria's General Authority for Precious Metals, Egypt's iSagha market table, the Dubai Jewellery Group, the Sanaa and Aden markets in Yemen, Istanbul's Grand Bazaar and Karachi's sarafa rate. Where no feed exists we show a labelled estimate: Libya and Algeria at the parallel-market dollar rate, India with import duty. Each value is checked against the world price before it is shown and carries its source and update time; if a source fails, the page shows the world price only.",
     "methodologyOtherH2": "Silver, platinum, palladium",
     "methodologyOther": "Silver (XAG), platinum (XPT) and palladium (XPD) spot prices come from the Swissquote spot feed and refresh every few minutes; the daily change and day range come from COMEX futures (via Yahoo Finance). These are not WebSocket-streamed because the underlying markets are less liquid than gold; a few minutes is sufficient.",
     "methodologyHistoryH2": "Historical data",
@@ -286,7 +288,7 @@
     "h1": "Sadeq Sayed Ahmad",
     "role": "Founder & Lead Developer",
     "bio1": "Sadeq Sayed Ahmad is a software developer and the founder of Gold Prices Arabia. He built the platform to make international gold pricing transparent and accessible to Arabic-speaking users across the MENA region.",
-    "bio2": "The site takes international spot gold (XAU/USD) from Swissquote, refreshes it every minute while a price page is open, and converts it into 51 local currencies, including the Saudi riyal, Jordanian dinar, UAE dirham and Egyptian pound, using daily mid-market rates from open data.",
+    "bio2": "The site takes international spot gold (XAU/USD) from Swissquote, refreshes it every minute while a price page is open, and converts it into 52 currencies, including the Saudi riyal, Jordanian dinar, UAE dirham and Egyptian pound, using daily mid-market rates from open data.",
     "bio3": "Sadeq does not provide trading or investment advice. The platform publishes observable market data, not financial guidance. Users seeking trading or investment recommendations should consult a licensed financial advisor in their jurisdiction.",
     "expertiseH2": "Background",
     "expertise1": "Builds and maintains the platform — real-time gold price tracking, 40+ currency conversions, and Arabic-first web experience.",

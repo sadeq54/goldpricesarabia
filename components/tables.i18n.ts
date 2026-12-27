@@ -88,13 +88,16 @@ export function priceTableHeading(locale: string, countryName?: string): string 
 }
 
 /** Country pages that also show the local market price: this table is the world price. */
-export function worldPriceTableHeading(locale: string, countryName: string): string {
-  return pick(locale, {
+export function worldPriceTableHeading(locale: string, countryName: string, lastTrade?: string): string {
+  const head = pick(locale, {
     en: `World gold price in ${withThe(countryName)}'s currency by karat (no shop margin)`,
     ar: `السعر العالمي للذهب بعملة ${countryName} حسب العيار (بدون هامش المحلات)`,
     tr: `${countryName} para biriminde ayar bazında dünya altın fiyatı (kuyumcu payı hariç)`,
     hi: `${countryName} की मुद्रा में कैरेट के अनुसार विश्व सोने का भाव (दुकान मार्जिन के बिना)`,
   });
+  // The world market's own date, so it is not read as the shop price's date.
+  if (!lastTrade) return head;
+  return `${head} · ${pick(locale, { en: "last world trade", ar: "آخر تداول عالمي", tr: "son dünya işlemi", hi: "आख़िरी विश्व कारोबार" })}: ${lastTrade}`;
 }
 
 export function priceTableCaption(locale: string, cur: string): string {
