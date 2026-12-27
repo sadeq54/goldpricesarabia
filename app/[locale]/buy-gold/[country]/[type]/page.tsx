@@ -5,6 +5,7 @@ import { bullionNum, BullionTable, pureGram } from "@/components/BullionTable";
 import { Flag } from "@/components/Flag";
 import { PageFaq } from "@/components/PageFaq";
 import { PageShell } from "@/components/PageShell";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { Link } from "@/i18n/navigation";
 import { buyGoldTarget, hasBuyGoldPage } from "@/lib/buy-gold-pages";
 import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
@@ -84,7 +85,7 @@ export default async function BuyGoldBarsPage({ params }: { params: Params }) {
       introKey="buyBarsIntro"
       titleVars={{ country: name }}
       introVars={heads}
-      chartCurrency={c.currency}
+      showChart={false}
       badge={<><Flag cc={c.cc} name={name} locale={locale} size={12} className="me-1" /> {name}</>}
     >
       <script
@@ -133,6 +134,8 @@ export default async function BuyGoldBarsPage({ params }: { params: Params }) {
       </section>
 
       <PageFaq id="bars-faq" heading={text.faqHeading} items={text.faqs} />
+
+      <TradingViewChart currency={c.currency} />
 
       <nav aria-label={text.relatedHeading} className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <Link href={`/buy-gold/${slug}`} className={link}>{text.guideLabel}</Link>

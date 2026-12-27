@@ -8,6 +8,7 @@ import { Flag } from "@/components/Flag";
 import { HeroSpot } from "@/components/HeroSpot";
 import { PageFaq } from "@/components/PageFaq";
 import { PageShell } from "@/components/PageShell";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { Link } from "@/i18n/navigation";
 import { calculatorQuote } from "@/lib/calculator-quote";
 import { getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
@@ -104,6 +105,7 @@ export default async function BuyGoldCountryPage({
       introKey="buyIntro"
       titleVars={{ country: name }}
       introVars={{ country: name }}
+      showChart={false}
       badge={<><Flag cc={c.cc} name={name} locale={locale} size={12} className="me-1" /> {name}</>}
     >
       <script
@@ -146,6 +148,8 @@ export default async function BuyGoldCountryPage({
           />
         );
       })()}
+
+      <TradingViewChart currency={c.currency} />
 
       {editorial ? (
         <section

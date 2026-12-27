@@ -33,6 +33,7 @@ import { LocalMarketPrice } from "@/components/LocalMarketPrice";
 import { localGram, quoteDate, type LocalKarat, type LocalQuote } from "@/lib/local-market";
 import { buySellFaqs } from "@/lib/local-market/present";
 import { dashboardMarket } from "@/components/dashboard/market-prices";
+import { YearAgoPrice } from "@/components/YearAgoPrice";
 import { fxDate, gramUsd, latestDate, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
 import {
@@ -320,6 +321,19 @@ export default async function CountryKaratPage({
               karat={karat}
               countryName={name}
             />
+
+            {(async () => (
+              <YearAgoPrice
+                locale={locale}
+                slug={slug}
+                countryName={name}
+                currency={country.currency}
+                karat={karat}
+                spot={spot}
+                fx={fx}
+                history={(await historyPromise).XAU}
+              />
+            ))()}
 
             {/* What is written for this country and this karat comes before the
                 charts and tables every country page shares (it sat at screen 7 of 10). */}

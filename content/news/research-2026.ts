@@ -40,16 +40,18 @@ We read each market's own published prices on 27 December 2026 and set them agai
 
 ## What did each market charge?
 
-| Market | Item | Shops sell | Shops buy | World value | Above world value |
-|---|---|---|---|---|---|
-| Jordan | 21K, dinar per gram | 74.60 | 71.30 | 72.53 | 2.8% |
-| Egypt | 21K, pound per gram | 5,630 | 5,580 | 5,512 | 2.1% |
-| Syria | 21K, US dollar per gram | 104 | 102 | 102.30 | 1.7% |
-| UAE | 21K, dirham per gram | 389.25 | not published | 375.69 | 3.6% |
-| Turkey | 22K bracelet, lira per gram | 5,701 | 5,504 | 5,533 | 3.1% |
-| Iraq | 21K, dinar per mithqal (5 g) | 863,000 | 859,000 | 863,100 | 0.0% |
-| Yemen, Sanaa | 21K, rial per gram | 60,500 | 56,400 | 54,525 | 11.0% |
-| Yemen, Aden | 21K, rial per gram | 185,000 | 163,000 | 161,530 | 14.5% |
+| Market | Shops sell | Shops buy | Above world value |
+|---|---|---|---|
+| Jordan (dinar) | 74.60 | 71.30 | 2.8% |
+| Egypt (pound) | 5,630 | 5,580 | 2.1% |
+| Syria (US dollar) | 104 | 102 | 1.7% |
+| UAE (dirham) | 389.25 | not published | 3.6% |
+| Turkey (lira, 22K bracelet) | 5,701 | 5,504 | 3.1% |
+| Iraq (dinar, per mithqal) | 863,000 | 859,000 | 0.0% |
+| Yemen, Sanaa (rial) | 60,500 | 56,400 | 11.0% |
+| Yemen, Aden (rial) | 185,000 | 163,000 | 14.5% |
+
+Prices are for one gram of 21K gold. Two rows differ: Turkey's is a 22K bracelet, and Iraq sells by the mithqal of five grams.
 
 None of these prices includes the making charge. A jeweller adds that on top, and it depends on the piece.
 
@@ -89,6 +91,19 @@ Yemen has two rials. Old notes in Sanaa trade near 533 to the dollar and new not
 - Currency: the dollar rate each market really uses. That is the bank rate for Jordan, Egypt and the UAE, the feed's own rate for Turkey, the city rate for Yemen and the exchange-shop rate for Iraq. Syria's authority publishes a dollar price, so no conversion was needed.
 - Shop prices: Jordan's jewellers' syndicate as Roya News publishes it, Syria's precious-metals authority, the iSagha market table in Egypt, the Dubai Jewellery Group's suggested retail rate, Truncgil's feed for Turkey, iraqsm for Iraq and ye-rial for Yemen.
 
+The dollar rate and the world value we compared each price with:
+
+| Market | One US dollar | World value |
+|---|---|---|
+| Jordan | 0.709 | 72.53 |
+| Egypt | 53.88 | 5,512 |
+| Syria | priced in dollars | 102.30 |
+| UAE | 3.6725 | 375.69 |
+| Turkey | 51.62 | 5,533 |
+| Iraq | 1,687.5 | 863,100 |
+| Yemen, Sanaa | 533 | 54,525 |
+| Yemen, Aden | 1,579 | 161,530 |
+
 This is one weekend's reading. Shop margins widen when the price moves fast, so the percentages will not stay exactly here.
 
 ## What to do with this before you buy
@@ -103,16 +118,18 @@ This is one weekend's reading. Shop margins widen when the price moves fast, so 
 
 ## كم كان السعر في كل سوق؟
 
-| السوق | الصنف | المحل يبيع | المحل يشتري | القيمة العالمية | الزيادة على العالمي |
-|---|---|---|---|---|---|
-| الأردن | عيار 21، دينار للجرام | 74.60 | 71.30 | 72.53 | 2.8% |
-| مصر | عيار 21، جنيه للجرام | 5,630 | 5,580 | 5,512 | 2.1% |
-| سوريا | عيار 21، دولار للجرام | 104 | 102 | 102.30 | 1.7% |
-| الإمارات | عيار 21، درهم للجرام | 389.25 | غير منشور | 375.69 | 3.6% |
-| تركيا | سوار عيار 22، ليرة للجرام | 5,701 | 5,504 | 5,533 | 3.1% |
-| العراق | عيار 21، دينار للمثقال (5 جرام) | 863,000 | 859,000 | 863,100 | 0.0% |
-| اليمن، صنعاء | عيار 21، ريال للجرام | 60,500 | 56,400 | 54,525 | 11.0% |
-| اليمن، عدن | عيار 21، ريال للجرام | 185,000 | 163,000 | 161,530 | 14.5% |
+| السوق | المحل يبيع | المحل يشتري | الزيادة على العالمي |
+|---|---|---|---|
+| الأردن (دينار) | 74.60 | 71.30 | 2.8% |
+| مصر (جنيه) | 5,630 | 5,580 | 2.1% |
+| سوريا (دولار) | 104 | 102 | 1.7% |
+| الإمارات (درهم) | 389.25 | غير منشور | 3.6% |
+| تركيا (ليرة، سوار عيار 22) | 5,701 | 5,504 | 3.1% |
+| العراق (دينار، للمثقال) | 863,000 | 859,000 | 0.0% |
+| اليمن، صنعاء (ريال) | 60,500 | 56,400 | 11.0% |
+| اليمن، عدن (ريال) | 185,000 | 163,000 | 14.5% |
+
+الأسعار لجرام واحد من عيار 21. ويختلف سطران: سعر تركيا لسوار عيار 22، والعراق يبيع بالمثقال، وهو خمسة جرامات.
 
 لا يشمل أي من هذه الأسعار المصنعية. يضيفها الصائغ فوق السعر، وتختلف من قطعة إلى أخرى.
 
@@ -151,6 +168,19 @@ This is one weekend's reading. Shop margins widen when the price moves fast, so 
 - القيمة العالمية للجرام: سعر الأونصة ÷ 31.1035 × نسبة الذهب في العيار (عيار 21 هو 87.5%، وعيار 22 هو 91.7%).
 - العملة: سعر الدولار الذي تستخدمه كل سوق فعلًا. وهو سعر البنوك في الأردن ومصر والإمارات، وسعر المصدر نفسه في تركيا، وسعر المدينة في اليمن، وسعر محال الصيرفة في العراق. أما الهيئة السورية فتنشر سعرًا بالدولار، فلم نحتج إلى تحويل.
 - أسعار المحلات: نقابة أصحاب محلات الحلي والمجوهرات في الأردن كما تنشرها رؤيا، والهيئة العامة لإدارة المعادن الثمينة في سوريا، وجدول سوق آي صاغة في مصر، والسعر الاسترشادي لمجموعة دبي للذهب والمجوهرات، وتغذية Truncgil في تركيا، وموقع iraqsm في العراق، وموقع ye-rial في اليمن.
+
+سعر الدولار والقيمة العالمية اللذان قارنّا بهما كل سعر:
+
+| السوق | الدولار الواحد | القيمة العالمية |
+|---|---|---|
+| الأردن | 0.709 | 72.53 |
+| مصر | 53.88 | 5,512 |
+| سوريا | مسعّر بالدولار | 102.30 |
+| الإمارات | 3.6725 | 375.69 |
+| تركيا | 51.62 | 5,533 |
+| العراق | 1,687.5 | 863,100 |
+| اليمن، صنعاء | 533 | 54,525 |
+| اليمن، عدن | 1,579 | 161,530 |
 
 هذه قراءة عطلة نهاية أسبوع واحدة. وتتسع هوامش المحلات حين يتحرك السعر بسرعة، فلن تبقى النسب كما هي تمامًا.
 

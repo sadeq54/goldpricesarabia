@@ -7,17 +7,17 @@ import { pick, type LocaleText } from "@/lib/i18n-text";
 const QUICK_LINKS: Array<{ href: string; label: LocaleText; note: LocaleText }> = [
   {
     href: "/gold-price/24k",
-    label: { en: "24K Gold Price", ar: "سعر الذهب 24K", fr: "Cours de l'or 24 carats", tr: "24 ayar altın fiyatı", ur: "24 قیراط سونے کی قیمت", hi: "24 कैरेट सोने का भाव" },
+    label: { en: "24K Gold Price", ar: "سعر الذهب عيار 24", fr: "Cours de l'or 24 carats", tr: "24 ayar altın fiyatı", ur: "24 قیراط سونے کی قیمت", hi: "24 कैरेट सोने का भाव" },
     note: { en: "Highest purity — investment grade", ar: "أعلى نقاء — استثمار", fr: "Pureté maximale — qualité investissement", tr: "En yüksek saflık — yatırımlık", ur: "سب سے زیادہ خالص — سرمایہ کاری کے لیے", hi: "सर्वोच्च शुद्धता — निवेश ग्रेड" },
   },
   {
     href: "/gold-price/21k",
-    label: { en: "21K Gold Price", ar: "سعر الذهب 21K", fr: "Cours de l'or 21 carats", tr: "21 ayar altın fiyatı", ur: "21 قیراط سونے کی قیمت", hi: "21 कैरेट सोने का भाव" },
+    label: { en: "21K Gold Price", ar: "سعر الذهب عيار 21", fr: "Cours de l'or 21 carats", tr: "21 ayar altın fiyatı", ur: "21 قیراط سونے کی قیمت", hi: "21 कैरेट सोने का भाव" },
     note: { en: "Most-traded in Gulf markets", ar: "الأكثر تداولاً في الخليج", fr: "Le plus échangé dans le Golfe", tr: "Körfez piyasalarında en çok işlem gören", ur: "خلیجی منڈیوں میں سب سے زیادہ رائج", hi: "खाड़ी बाज़ारों में सबसे अधिक प्रचलित" },
   },
   {
     href: "/gold-price/18k",
-    label: { en: "18K Gold Price", ar: "سعر الذهب 18K", fr: "Cours de l'or 18 carats", tr: "18 ayar altın fiyatı", ur: "18 قیراط سونے کی قیمت", hi: "18 कैरेट सोने का भाव" },
+    label: { en: "18K Gold Price", ar: "سعر الذهب عيار 18", fr: "Cours de l'or 18 carats", tr: "18 ayar altın fiyatı", ur: "18 قیراط سونے کی قیمت", hi: "18 कैरेट सोने का भाव" },
     note: { en: "Daily-wear jewellery", ar: "مجوهرات يومية", fr: "Bijoux du quotidien", tr: "Günlük takı", ur: "روزمرہ کے زیورات", hi: "रोज़ पहनने के आभूषण" },
   },
   {
@@ -64,7 +64,7 @@ export async function NotFoundPage({ locale }: { locale: string }) {
           </p>
           <Link
             href="/"
-            className="mt-6 inline-block rounded-md bg-[var(--color-gold)] px-5 py-2.5 text-sm font-semibold text-black transition hover:opacity-90"
+            className="mt-6 inline-block rounded-md bg-[var(--color-gold)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
           >
             ← {t("home")}
           </Link>

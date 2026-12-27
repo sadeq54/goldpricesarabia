@@ -35,7 +35,7 @@ export const METAL_META: Record<string, { name: string; nameAr: string; tint: st
   XAU: { name: "Gold", nameAr: "ذهب", tint: "#e2b54e", symbol: "Au" },
   XAG: { name: "Silver", nameAr: "فضة", tint: "#c0c0c0", symbol: "Ag" },
   XPT: { name: "Platinum", nameAr: "بلاتين", tint: "#a8c0d8", symbol: "Pt" },
-  XPD: { name: "Palladium", nameAr: "بالاديوم", tint: "#7ec4ae", symbol: "Pd" },
+  XPD: { name: "Palladium", nameAr: "بلاديوم", tint: "#7ec4ae", symbol: "Pd" },
 };
 
 const OZ_TO_GRAM = 31.1034768;

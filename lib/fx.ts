@@ -87,6 +87,28 @@ async function tryFetch(
   }
 }
 
+/**
+ * The rates of a past day, units per US dollar. The feed keeps a copy of every
+ * day since March 2024. Null when that day and the one before are both missing.
+ */
+export async function fetchFxOn(date: string): Promise<Record<string, number> | null> {
+  const dayEarlier = new Date(Date.parse(`${date}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  for (const day of [date, dayEarlier]) {
+    const data =
+      (await tryFetch(`https://${day}.currency-api.pages.dev/v1/currencies/usd.json`)) ??
+      (await tryFetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${day}/v1/currencies/usd.json`));
+    if (data) {
+      return Object.fromEntries(
+        ALL_CURRENCIES.flatMap((c) => {
+          const v = data.rates[c.toLowerCase()];
+          return v > 0 ? [[c, v]] : [];
+        }),
+      );
+    }
+  }
+  return null;
+}
+
 export async function fetchFxRates(): Promise<FxRates> {
   const data = (await tryFetch(PRIMARY)) ?? (await tryFetch(FALLBACK));
 

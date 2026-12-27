@@ -2,9 +2,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageShell } from "@/components/PageShell";
 import { ExplainerSection } from "@/components/ExplainerSection";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { RATIO_EXPLAINER } from "@/content/explainers";
-import { getCachedMetals } from "@/lib/cached-fetchers";
+import { getCachedMetals, getCachedRatioHistory } from "@/lib/cached-fetchers";
 import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
+import { fmtNum } from "@/lib/seo";
+
+import { RatioYears } from "./ratio-years";
 
 export async function generateMetadata({
   params,
@@ -29,7 +33,7 @@ export default async function GoldSilverRatioPage({
   setRequestLocale(locale);
   const t = await getTranslations("SubPage");
 
-  const metals = await getCachedMetals();
+  const [metals, history] = await Promise.all([getCachedMetals(), getCachedRatioHistory()]);
   const xau = metals.XAU?.price ?? 0;
   const xag = metals.XAG?.price ?? 0;
   const ratio = xag > 0 ? xau / xag : null;
@@ -40,6 +44,7 @@ export default async function GoldSilverRatioPage({
       namespace="SubPage"
       titleKey="ratioH1"
       introKey="ratioIntro"
+      showChart={false}
     >
       <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6">
         <div className="text-[12px] font-medium text-[var(--color-text-dim)]">
@@ -54,7 +59,7 @@ export default async function GoldSilverRatioPage({
               XAU/USD
             </div>
             <div className="font-mono text-lg font-semibold text-[var(--color-text)]">
-              ${xau.toFixed(2)}
+              ${fmtNum(xau)}
             </div>
           </div>
           <div>
@@ -62,11 +67,13 @@ export default async function GoldSilverRatioPage({
               XAG/USD
             </div>
             <div className="font-mono text-lg font-semibold text-[var(--color-text)]">
-              ${xag.toFixed(2)}
+              ${fmtNum(xag)}
             </div>
           </div>
         </div>
       </section>
+      <RatioYears locale={locale} history={history} now={ratio} />
+      <TradingViewChart symbol="TVC:GOLDSILVER" />
       <ExplainerSection id="ratio-explainer" locale={locale} text={RATIO_EXPLAINER} />
     </PageShell>
   );

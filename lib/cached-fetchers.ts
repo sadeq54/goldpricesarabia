@@ -7,7 +7,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 
-import { fetchFxRates, type FxRates } from "./fx";
+import { fetchFxOn, fetchFxRates, type FxRates } from "./fx";
 import {
   fetchMetals,
   fetchSpot,
@@ -16,6 +16,7 @@ import {
 } from "./goldapi";
 import {
   fetchAllHistory,
+  fetchDaily,
   fetchGoldDaily,
   fetchHistory,
   fetchIntraday,
@@ -27,6 +28,7 @@ import {
   type MetalHistory,
 } from "./history";
 import { routeHistoryYear } from "./history-years";
+import { ratioHistory, type RatioHistory } from "./price-moves";
 import { fetchResearch, type ResearchDigest } from "./research";
 import { hasLocalSource, readLocalQuote, type LocalQuote } from "./local-market";
 
@@ -73,6 +75,21 @@ export async function getCachedGoldHistory(): Promise<HistoricalPoint[]> {
   cacheLife({ stale: 600, revalidate: 3600, expire: 21600 });
   const daily = await fetchGoldDaily();
   return daily.length > 1000 ? daily : fetchHistory("XAU", "max");
+}
+
+/** Gold/silver ratio by year since 2000. Only the sums are cached, not 13,000 daily bars. */
+export async function getCachedRatioHistory(): Promise<RatioHistory | null> {
+  "use cache";
+  cacheLife({ stale: 3600, revalidate: 21600, expire: 604800 });
+  const [gold, silver] = await Promise.all([fetchDaily("XAU"), fetchDaily("XAG")]);
+  return ratioHistory(gold, silver);
+}
+
+/** Exchange rates of a past day; they never change once published. */
+export async function getCachedFxOn(date: string): Promise<Record<string, number> | null> {
+  "use cache";
+  cacheLife({ stale: 86400, revalidate: 604800, expire: 2592000 });
+  return fetchFxOn(date);
 }
 
 /** Daily USD/EGP since 2001, for the Egyptian-pound table on the year pages. */

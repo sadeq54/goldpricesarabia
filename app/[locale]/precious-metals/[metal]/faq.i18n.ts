@@ -1,5 +1,6 @@
 import { pick, pickList } from "@/lib/i18n-text";
 import type { FaqQA } from "@/lib/schemas";
+import { fmtNum, OZ_G } from "@/lib/seo";
 
 export type MetalSlug = "gold" | "silver" | "platinum" | "palladium";
 export const METAL_SLUGS: readonly MetalSlug[] = ["gold", "silver", "platinum", "palladium"];
@@ -20,28 +21,28 @@ type MetalForms = {
 
 const METAL_FORMS: Record<MetalSlug, MetalForms> = {
   gold: {
-    en: "Gold", ar: "ذهب",
+    en: "Gold", ar: "الذهب",
     fr: { name: "Or", de: "de l'or", le: "l'or" },
     tr: { name: "Altın", low: "altın" },
     ur: { name: "سونا", obl: "سونے" },
     hi: { name: "सोना", obl: "सोने" },
   },
   silver: {
-    en: "Silver", ar: "فضة",
+    en: "Silver", ar: "الفضة",
     fr: { name: "Argent", de: "de l'argent", le: "l'argent" },
     tr: { name: "Gümüş", low: "gümüş" },
     ur: { name: "چاندی", obl: "چاندی" },
     hi: { name: "चांदी", obl: "चांदी" },
   },
   platinum: {
-    en: "Platinum", ar: "بلاتين",
+    en: "Platinum", ar: "البلاتين",
     fr: { name: "Platine", de: "du platine", le: "le platine" },
     tr: { name: "Platin", low: "platin" },
     ur: { name: "پلاٹینم", obl: "پلاٹینم" },
     hi: { name: "प्लैटिनम", obl: "प्लैटिनम" },
   },
   palladium: {
-    en: "Palladium", ar: "بالاديوم",
+    en: "Palladium", ar: "البلاديوم",
     fr: { name: "Palladium", de: "du palladium", le: "le palladium" },
     tr: { name: "Paladyum", low: "paladyum" },
     ur: { name: "پیلیڈیم", obl: "پیلیڈیم" },
@@ -53,6 +54,27 @@ const METAL_FORMS: Record<MetalSlug, MetalForms> = {
 export function metalName(slug: MetalSlug, locale: string): string {
   const f = METAL_FORMS[slug];
   return pick(locale, { en: f.en, ar: f.ar, fr: f.fr.name, tr: f.tr.name, ur: f.ur.name, hi: f.hi.name });
+}
+
+/** The price itself in the title and snippet, as on the gold pages. */
+export function metalMeta(slug: MetalSlug, locale: string, ounceUsd: number): { title: string; description: string } {
+  const n = metalName(slug, locale);
+  const oz = fmtNum(ounceUsd);
+  const g = fmtNum(ounceUsd / OZ_G);
+  return {
+    title: pick(locale, {
+      en: `${n} Price Today: $${g} per Gram, $${oz} per Ounce`,
+      ar: `سعر ${n} اليوم: الجرام ${g} دولار والأونصة ${oz} دولار`,
+      tr: `${n} Fiyatı Bugün: Gram ${g} Dolar, Ons ${oz} Dolar`,
+      hi: `आज ${METAL_FORMS[slug].hi.obl} का भाव: ग्राम $${g}, औंस $${oz}`,
+    }),
+    description: pick(locale, {
+      en: `${n} today: $${g} per gram and $${oz} per ounce. The gram price in riyals, dirhams, pounds and 12 more currencies, and how it moved over the last year.`,
+      ar: `${n} اليوم: ${g} دولار للجرام و${oz} دولار للأونصة. سعر الجرام بالريال والدرهم والجنيه و12 عملة أخرى، وكيف تحرّك خلال سنة.`,
+      tr: `${n} bugün: gram ${g} dolar, ons ${oz} dolar. Riyal, dirhem, lira ve 12 para biriminde daha gram fiyatı ve son bir yıldaki değişim.`,
+      hi: `${n} आज: $${g} प्रति ग्राम, $${oz} प्रति औंस। रियाल, दिरहम, रुपये और 12 अन्य मुद्राओं में प्रति ग्राम भाव, और पिछले साल का बदलाव।`,
+    }),
+  };
 }
 
 type Facts = { drivers: string; uses: string };
@@ -115,7 +137,7 @@ export function metalFaqs(slug: MetalSlug, id: string, locale: string): FaqQA[] 
       { q: `ما هو سعر ${f.ar} اليوم؟`, a: `سعر ${f.ar} يُحدّث في الوقت الفعلي في الجدول أعلاه. السعر بالدولار للأونصة الترويسية (XAU/USD مكافئ لـ${id}). للحصول على السعر بالعملة المحلية، استخدم الحاسبة لاختيار 40+ عملة.` },
       { q: `ما العوامل التي تؤثر على سعر ${f.ar}؟`, a: x.ar.drivers },
       { q: `ما استخدامات ${f.ar} الرئيسية؟`, a: x.ar.uses },
-      { q: `كيف يُسعّر ${f.ar}؟`, a: `يُسعّر ${f.ar} بالأونصة الترويسية (31.1035 جرام) بالدولار الأمريكي. السعر العالمي يتشكل عبر البورصات الرئيسية (COMEX، LBMA، Shanghai). نحن نتتبع السعر اللحظي عبر تغذية Swissquote الفورية.` },
+      { q: `كيف يتحدد سعر ${f.ar}؟`, a: `يُحدَّد سعر ${f.ar} بالأونصة الترويسية (31.1035 جرام) بالدولار الأمريكي. السعر العالمي يتشكل عبر البورصات الرئيسية (COMEX، LBMA، Shanghai). نحن نتتبع السعر اللحظي عبر تغذية Swissquote الفورية.` },
       { q: `هل ${f.ar} استثمار جيد؟`, a: `كل معدن ثمين له ملف مخاطر مختلف. الذهب أكثر استقراراً (الملاذ الآمن). الفضة أكثر تقلباً وطلباً صناعياً. البلاتين/البلاديوم مرتبطان بصناعة السيارات. تنويع المحفظة عبر معادن متعددة يقلل المخاطر.` },
     ],
     fr: [

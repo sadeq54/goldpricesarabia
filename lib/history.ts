@@ -140,8 +140,13 @@ const GOLD_SINCE = 946684800;
  * 2026-12-07. Prices are rounded to cents to keep the cached copy small.
  */
 export async function fetchGoldDaily(): Promise<HistoricalPoint[]> {
+  return fetchDaily("XAU");
+}
+
+/** The same request for any metal; silver's future also starts on 2000-08-30. */
+export async function fetchDaily(metal: keyof MetalHistory): Promise<HistoricalPoint[]> {
   try {
-    const url = `${YAHOO_BASE}/${encodeURIComponent("GC=F")}?period1=${GOLD_SINCE}&period2=9999999999&interval=1d`;
+    const url = `${YAHOO_BASE}/${encodeURIComponent(YAHOO_SYMBOL[metal])}?period1=${GOLD_SINCE}&period2=9999999999&interval=1d`;
     const r = await fetch(url, {
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; GoldPricesArabiaBot/1.0)",
