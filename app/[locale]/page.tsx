@@ -123,7 +123,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       const world = metals.XAU && rate > 0 ? metals.XAU.price_gram_21k * rate : 0;
       const n = shop ?? world;
       const value = n > 0 ? `${n.toLocaleString("en-US", { maximumFractionDigits: n >= 1000 ? 0 : 2, minimumFractionDigits: n >= 1000 ? 0 : 2 })} ${cur}` : undefined;
-      return { href: `/${slug}/gold-price/21k`, label: countryName(COUNTRY_BY_SLUG[slug], locale), value };
+      const tag = !shop
+        ? pick(locale, { en: "world", ar: "عالمي", tr: "dünya", hi: "विश्व" })
+        : markets[cur].estimate
+          ? pick(locale, { en: "estimate", ar: "تقديري", tr: "tahmini", hi: "अनुमान" })
+          : pick(locale, { en: "shops", ar: "محلات", tr: "kuyumcu", hi: "दुकान" });
+      return { href: `/${slug}/gold-price/21k`, label: countryName(COUNTRY_BY_SLUG[slug], locale), value, tag };
     });
   const allCountries = pick(locale, {
     en: "All 54 countries",
@@ -160,6 +165,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 hi: "देश के अनुसार आज 21K सोना प्रति ग्राम",
               })}
               sideLinks={sideLinks}
+              sideNote={pick(locale, {
+                en: "Shops: the selling price local shops publish. World: the international price in local money, before any shop margin.",
+                ar: "محلات: سعر البيع الذي تنشره السوق المحلية. عالمي: السعر الدولي بالعملة المحلية قبل هامش المحلات.",
+                tr: "Kuyumcu: yerel piyasanın yayımladığı satış fiyatı. Dünya: kuyumcu payı eklenmeden uluslararası fiyat.",
+                hi: "दुकान: स्थानीय बाज़ार का प्रकाशित बिक्री भाव। विश्व: दुकान मार्जिन से पहले का अंतरराष्ट्रीय भाव।",
+              })}
               sideMore={{ href: "/gold-price", label: allCountries }}
               afterQuotes={<NextSteps locale={locale} part="links" home year={metals.XAU ? new Date(metals.XAU.timestamp * 1000).getUTCFullYear() : undefined} />}
               sideFirstOnPhones

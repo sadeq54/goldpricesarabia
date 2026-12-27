@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/gen-lastmod.mjs",
+    "prebuild": "node scripts/check-routes.mjs && node scripts/gen-lastmod.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",

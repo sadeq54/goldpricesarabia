@@ -11,7 +11,6 @@ import { AdSenseScript, ConsentDefaultsScript } from "@/components/AdSenseScript
 import { Footer } from "@/components/Footer";
 import { IntlClientProvider } from "@/components/IntlClientProvider";
 import { JsonLd } from "@/components/JsonLd";
-import { LivePriceProvider } from "@/components/LivePriceProvider";
 import { PwaRegister } from "@/components/PwaRegister";
 import { localeMeta, routing } from "@/i18n/routing";
 import { ADSENSE_CLIENT } from "@/lib/ads";
@@ -212,8 +211,6 @@ export const metadata: Metadata = {
     "gold futures",
     "XAU USD",
     "XAU/USD",
-    "PAXG",
-    "PAX Gold",
 
     // ─── EN — chart / analysis ──────────────────────────
     "gold price chart",
@@ -731,14 +728,12 @@ export default async function LocaleLayout({
           <SiteJsonLd locale={locale} />
         </Suspense>
           <PwaRegister />
-          <LivePriceProvider>
-            <I18nProvider locale={locale}>
-              {children}
-              <Suspense fallback={null}>
-                <FooterGate />
-              </Suspense>
-            </I18nProvider>
-          </LivePriceProvider>
+          <I18nProvider locale={locale}>
+            {children}
+            <Suspense fallback={null}>
+              <FooterGate />
+            </Suspense>
+          </I18nProvider>
       </body>
     </html>
   );

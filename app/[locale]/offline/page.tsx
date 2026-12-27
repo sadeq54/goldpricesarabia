@@ -91,12 +91,12 @@ export default async function OfflinePage({
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
         {pick(locale, {
-          en: "Live gold prices need a connection. Reconnect and this page will pick up where you left off — prices refresh every second once you're back online.",
-          ar: "أسعار الذهب الحية تحتاج إلى اتصال بالإنترنت. أعد الاتصال وستعود الصفحة للعمل — تتحدث الأسعار كل ثانية فور عودة الاتصال.",
+          en: "Live gold prices need a connection. Reconnect and this page will pick up where you left off — prices refresh once a minute once you're back online.",
+          ar: "أسعار الذهب الحية تحتاج إلى اتصال بالإنترنت. أعد الاتصال وستعود الصفحة للعمل — تتحدث الأسعار كل دقيقة بعد عودة الاتصال.",
           fr: "Le cours de l'or en direct nécessite une connexion. Reconnectez-vous et la page reprendra — les prix se rafraîchissent chaque seconde dès le retour en ligne.",
-          tr: "Canlı altın fiyatları için bağlantı gerekir. Yeniden bağlanın; fiyatlar çevrimiçi olur olmaz her saniye güncellenir.",
+          tr: "Canlı altın fiyatları için bağlantı gerekir. Yeniden bağlanın; fiyatlar yeniden çevrimiçi olunca dakikada bir güncellenir.",
           ur: "لائیو سونے کی قیمتوں کے لیے انٹرنیٹ کنکشن ضروری ہے۔ دوبارہ جڑیں — آن لائن ہوتے ہی قیمتیں ہر سیکنڈ اپ ڈیٹ ہوں گی۔",
-          hi: "लाइव सोने के भाव के लिए कनेक्शन ज़रूरी है। दोबारा जुड़ें — ऑनलाइन होते ही भाव हर सेकंड अपडेट होंगे।",
+          hi: "लाइव सोने के भाव के लिए कनेक्शन ज़रूरी है। दोबारा जुड़ें — ऑनलाइन होते ही भाव हर मिनट अपडेट होंगे।",
         })}
       </p>
       <nav

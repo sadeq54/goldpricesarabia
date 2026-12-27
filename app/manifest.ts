@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Gold Prices Arabia — Live Gold Prices",
     short_name: "Gold Prices Arabia",
     description:
-      "Live gold prices for the Arab world and beyond. 54 countries, 52 currencies, every karat — streamed in real time.",
+      "Live gold prices for the Arab world and beyond. 54 countries, 52 currencies, five karats, from the Swissquote spot price, updated once a minute while a page is open.",
     // Stable identity across renames/start_url changes — lets browsers treat
     // future manifest edits as an update of the same installed app.
     id: "/",

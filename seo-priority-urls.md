@@ -322,3 +322,9 @@ Invoke-RestMethod -Uri "https://goldpricesarabia.com/api/indexnow" -Method Post 
 **Priority 0.6 — New product pages (2026-08-21)**
 - [ ] https://goldpricesarabia.com/widgets
 - [ ] https://goldpricesarabia.com/en/widgets
+
+**Priority 0.8 — Original studies (2026-12-27)**
+- [ ] https://goldpricesarabia.com/news/gold-shop-price-vs-world-price-seven-markets
+- [ ] https://goldpricesarabia.com/en/news/gold-shop-price-vs-world-price-seven-markets
+- [ ] https://goldpricesarabia.com/news/how-often-gold-buyers-lose-money-26-years
+- [ ] https://goldpricesarabia.com/en/news/how-often-gold-buyers-lose-money-26-years

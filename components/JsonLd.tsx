@@ -30,6 +30,61 @@ const KARAT_PURITY: Record<string, string> = {
 
 type BreadcrumbItem = { name: string; url: string };
 
+/** A local market's selling prices per gram, by karat ("21k"), in the page's currency. */
+export type MarketPrices = { prices: Record<string, number>; estimate: boolean; date: Date | null };
+
+/**
+ * Overrides a karat's quote where the page leads with the local market's price,
+ * so the markup and the headline give one number: Jordan's page said 74.60 in
+ * its title and 72.53, the converted spot price, here (2026-12-27).
+ */
+function marketQuote(L: string, karat: string, priceCurrency: string, market: MarketPrices | undefined) {
+  const price = market?.prices[karat.toLowerCase()];
+  if (!market || !price) return {};
+  const k = karat.replace(/k/i, "");
+  return {
+    name: market.estimate
+      ? pick(L, {
+          en: `${k}K Gold: Market Price (Estimate)`,
+          ar: `سعر الذهب عيار ${k} في السوق (تقديري)`,
+          tr: `${k} ayar altın: piyasa fiyatı (tahmini)`,
+          hi: `${k} कैरेट सोना: बाज़ार भाव (अनुमान)`,
+        })
+      : pick(L, {
+          en: `${k}K Gold: Selling Price in Local Shops`,
+          ar: `سعر بيع الذهب عيار ${k} في المحلات`,
+          tr: `${k} ayar altın: kuyumcu satış fiyatı`,
+          hi: `${k} कैरेट सोना: दुकानों का बिक्री भाव`,
+        }),
+    description: market.estimate
+      ? pick(L, {
+          en: "Estimated market price per gram, before the making charge.",
+          ar: "سعر السوق التقديري للجرام، قبل المصنعية.",
+          tr: "Gram başına tahmini piyasa fiyatı, işçilik hariç.",
+          hi: "प्रति ग्राम अनुमानित बाज़ार भाव, बनवाई से पहले।",
+        })
+      : pick(L, {
+          en: "The selling price per gram that the local market publishes, before the making charge.",
+          ar: "سعر بيع الجرام الذي تنشره السوق المحلية، قبل المصنعية.",
+          tr: "Yerel piyasanın yayımladığı gram satış fiyatı, işçilik hariç.",
+          hi: "स्थानीय बाज़ार का प्रकाशित प्रति ग्राम बिक्री भाव, बनवाई से पहले।",
+        }),
+    offers: {
+      "@type": "Offer",
+      priceCurrency,
+      price: String(price),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        priceCurrency,
+        price: String(price),
+        unitCode: "GRM",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "GRM" },
+      },
+      ...(market.date ? { validFrom: market.date.toISOString() } : {}),
+    },
+  };
+}
+
 export function JsonLd({
   spot,
   siteUrl,
@@ -42,6 +97,7 @@ export function JsonLd({
   priceCurrency = "USD",
   fxRate = 1,
   locale,
+  market,
 }: {
   spot?: GoldApiResponse | null;
   siteUrl: string;
@@ -67,6 +123,8 @@ export function JsonLd({
    *  1 (USD). This is the same conversion the UI uses — HeroSpot/KaratGrid
    *  render `usdValue × fxRate`. */
   fxRate?: number;
+  /** The local market's own price, where the page leads with it (Jordan, Egypt …). */
+  market?: MarketPrices;
 }) {
   // Language of this page's descriptive schema text (names, quote text, breadcrumb).
   const L = locale ?? (pageUrl ? langFromPath(pageUrl) : "ar");
@@ -99,7 +157,6 @@ export function JsonLd({
       "Spot gold",
       "Gold karats",
       "Foreign exchange",
-      "Cryptocurrency",
     ],
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
@@ -115,12 +172,6 @@ export function JsonLd({
         "@type": "ContactPoint",
         contactType: "customer support",
         email: "support@goldpricesarabia.com",
-        availableLanguage: SITE_LANGS,
-      },
-      {
-        "@type": "ContactPoint",
-        contactType: "advertising",
-        email: "ads@goldpricesarabia.com",
         availableLanguage: SITE_LANGS,
       },
     ],
@@ -224,6 +275,7 @@ export function JsonLd({
           },
           validFrom: new Date(spot.timestamp * 1000).toISOString(),
         },
+        ...marketQuote(L, karat, priceCurrency, market),
       }))
     : [];
 

@@ -3,6 +3,8 @@
  * price + today's date (the pattern every #1 result in the Arabic gold SERPs
  * uses), locale-aware currency names, and the canonical karat table.
  */
+import { pick } from "@/lib/i18n-text";
+import { isWeekendQuote, tradeDay } from "@/lib/market-hours";
 import { localeMeta } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import { withThe } from "@/lib/i18n-text";
@@ -165,6 +167,31 @@ export function spotDate(spot: GoldApiResponse | null | undefined): Date | null 
   const ms = spot.timestamp > 1e12 ? spot.timestamp : spot.timestamp * 1000;
   const d = new Date(ms);
   return Number.isFinite(d.getTime()) ? d : null;
+}
+
+/** The FX feed's own day: it moves on at weekends too, when spot is closed. */
+export function fxDate(fx: { fetched_at?: unknown } | null | undefined): Date | null {
+  const d = new Date(String(fx?.fetched_at ?? ""));
+  return Number.isFinite(d.getTime()) ? d : null;
+}
+
+/** The newest of the dates a title could carry, so Saturday's title says Saturday. */
+export function latestDate(...ds: Array<Date | null>): Date | null {
+  const ok = ds.filter((d): d is Date => d !== null);
+  return ok.length ? new Date(Math.max(...ok.map((d) => d.getTime()))) : null;
+}
+
+/** "Friday 25 December 2026", with the closing note when it is the last price before a weekend. */
+export function priceDay(locale: string, spot: GoldApiResponse): string {
+  const day = dateLabel(locale, tradeDay(spot.timestamp), true);
+  return isWeekendQuote(spot.timestamp)
+    ? pick(locale, {
+        en: `last world price before the weekend, ${day}`,
+        ar: `آخر سعر عالمي قبل عطلة السوق، ${day}`,
+        tr: `hafta sonu öncesi son dünya fiyatı, ${day}`,
+        hi: `सप्ताहांत से पहले का आख़िरी विश्व भाव, ${day}`,
+      })
+    : day;
 }
 
 type TitleInput = {

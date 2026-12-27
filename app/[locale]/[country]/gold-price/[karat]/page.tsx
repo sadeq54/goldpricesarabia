@@ -30,10 +30,10 @@ import { COUNTRY_HUB_KARAT, countryKaratHref, countryKarats, hasCountryKaratPage
 import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
 import { LocalMarketPrice } from "@/components/LocalMarketPrice";
-import { localGram, quoteDate, type LocalKarat } from "@/lib/local-market";
+import { localGram, quoteDate, type LocalKarat, type LocalQuote } from "@/lib/local-market";
 import { buySellFaqs } from "@/lib/local-market/present";
 import { dashboardMarket } from "@/components/dashboard/market-prices";
-import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
+import { fxDate, gramUsd, latestDate, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 
 import {
   KaratWeightsSection,
@@ -72,18 +72,6 @@ function altGram(
   const r = currency ? fx[currency] : undefined;
   if (!spot || !currency || typeof r !== "number" || !Number.isFinite(r) || r <= 0) return undefined;
   return { currency, gram: gramUsd(spot, karat) * r };
-}
-
-/** The FX feed's own day (it updates on weekends too, when spot is closed). */
-function fxDate(fx: FxRates): Date | null {
-  const d = new Date(String(fx.fetched_at ?? ""));
-  return Number.isFinite(d.getTime()) ? d : null;
-}
-
-/** The newest of the dates the title could carry, so Saturday's title says Saturday. */
-function latestDate(...ds: Array<Date | null>): Date | null {
-  const ok = ds.filter((d): d is Date => d !== null);
-  return ok.length ? new Date(Math.max(...ok.map((d) => d.getTime()))) : null;
 }
 
 const marketsFor = (m: ReturnType<typeof dashboardMarket>) => (m ? { [m.currency]: m } : undefined);
@@ -136,9 +124,9 @@ export async function generateMetadata({
  * carries real prices without blocking the page's streamed HTML. `pageOnly`
  * skips Organization/WebSite/Service/FAQ — the layout already emits those.
  *
- * Product offer prices are emitted in the country's local currency (USD value ×
- * FX rate — the same conversion HeroSpot/KaratGrid render) so the structured
- * data matches the visible page. An undocumented or invalid rate falls back to
+ * Offer prices are the ones the page leads with: the local market's selling
+ * price where there is one, else the USD value × FX rate that HeroSpot and
+ * KaratGrid render. An undocumented or invalid rate falls back to
  * USD so the schema never publishes a wrong or zeroed price.
  */
 async function CountrySchema({
@@ -148,6 +136,7 @@ async function CountrySchema({
   crumbs,
   pageUrl,
   pageName,
+  local,
 }: {
   spotPromise: Promise<GoldApiResponse | null>;
   fxPromise: Promise<FxRates>;
@@ -155,8 +144,18 @@ async function CountrySchema({
   crumbs: { name: string; url: string }[];
   pageUrl: string;
   pageName: string;
+  local: LocalQuote | null;
 }) {
   const [spot, fx] = await Promise.all([spotPromise, fxPromise]);
+  const shops = local?.markets[0];
+  const market =
+    local && shops?.currency === currency
+      ? {
+          prices: Object.fromEntries(Object.entries(shops.prices).flatMap(([k, p]) => (p ? [[k, p.sell]] : []))),
+          estimate: local.kind === "estimate" || local.kind === "parallel-fx",
+          date: quoteDate(local),
+        }
+      : undefined;
   const rate = fx[currency];
   const useLocal =
     currency !== "USD" && typeof rate === "number" && Number.isFinite(rate) && rate > 0;
@@ -171,6 +170,7 @@ async function CountrySchema({
       breadcrumb={crumbs}
       priceCurrency={useLocal ? currency : "USD"}
       fxRate={useLocal ? (rate as number) : 1}
+      market={market}
     />
   );
 }
@@ -246,6 +246,7 @@ export default async function CountryKaratPage({
         crumbs={schemaCrumbs}
         pageUrl={pageUrl}
         pageName={schemaPageName}
+        local={local}
       />
       <Header country={country.slug} />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
@@ -333,6 +334,7 @@ export default async function CountryKaratPage({
               pagePath={`/${slug}/gold-price/${karat}`}
               range="1y"
               karat={karat}
+              rate={parallel?.usdRate}
             />
             <TradingViewChart currency={country.currency} />
 

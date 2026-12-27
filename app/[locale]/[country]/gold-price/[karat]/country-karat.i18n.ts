@@ -242,10 +242,10 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
             hi: `अभी लगभग ${p1} ${currency} प्रति ग्राम। यह मेकिंग चार्ज और टैक्स से पहले सिर्फ़ सोने का मूल्य है और अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है।`,
           })
         : pick(locale, {
-            en: `The table above shows it per gram in ${currency}, before making charges and VAT. It moves live with the international spot price.`,
-            ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتحرك لحظيًا مع السعر الفوري العالمي.`,
-            tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotla canlı hareket eder.`,
-            hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ लाइव चलता है।`,
+            en: `The table above shows it per gram in ${currency}, before making charges and VAT. It follows the international spot price and is updated once a minute while the page is open.`,
+            ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتبع السعر الفوري العالمي، ويتحدث كل دقيقة ما دامت الصفحة مفتوحة.`,
+            tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotu izler ve sayfa açıkken dakikada bir güncellenir.`,
+            hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है और पेज खुला रहने तक हर मिनट अपडेट होता है।`,
           }),
     },
     {

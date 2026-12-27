@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { StudyLink } from "@/components/StudyLink";
 import { GoldChart } from "@/components/charts/GoldChart";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
@@ -223,6 +224,7 @@ function HubStory({ locale }: { locale: string }) {
           {p}
         </p>
       ))}
+      <StudyLink locale={locale} study="holding" />
     </section>
   );
 }

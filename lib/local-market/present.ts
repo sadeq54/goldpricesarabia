@@ -24,10 +24,10 @@ export function kLabel(locale: string, m: LocalMarket, k: LocalKarat): string {
  */
 export function quoteWhen(locale: string, q: LocalQuote): { date: string; time: string | null } | null {
   const iso = q.asOf ?? q.fetchedAt;
-  const m = iso?.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
+  const m = iso?.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2}))?/);
   if (!m) return null;
   const date = dateLabel(locale, new Date(`${m[1]}T12:00:00Z`));
-  return { date, time: q.asOf ? `${m[2]}:${m[3]}` : null };
+  return { date, time: q.asOf && m[2] ? `${m[2]}:${m[3]}` : null };
 }
 
 /** The karat to lead with: the page's own, else 21K, else the first the market has. */

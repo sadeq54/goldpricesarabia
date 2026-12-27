@@ -13,12 +13,40 @@ const SOURCES: Array<{ label: LocaleText; href: string }> = [
     href: "https://www.swissquote.com/",
   },
   {
-    label: { en: "Paxos — PAX Gold (PAXG)", ar: "Paxos — رمز الذهب PAXG", tr: "Paxos — PAX Gold (PAXG)", hi: "Paxos — PAX Gold (PAXG)" },
-    href: "https://www.paxos.com/assets/paxg",
-  },
-  {
     label: { en: "fawazahmed0/exchange-api (daily exchange rates)", ar: "fawazahmed0/exchange-api (أسعار الصرف اليومية)", tr: "fawazahmed0/exchange-api (günlük döviz kurları)", hi: "fawazahmed0/exchange-api (रोज़ाना विनिमय दरें)" },
     href: "https://github.com/fawazahmed0/exchange-api",
+  },
+  {
+    label: { en: "Roya News: Jordan's jewellers' syndicate prices", ar: "رؤيا: أسعار نقابة أصحاب محلات الحلي والمجوهرات في الأردن", tr: "Roya News: Ürdün kuyumcular sendikası fiyatları", hi: "Roya News: जॉर्डन ज्वैलर्स संघ के भाव" },
+    href: "https://royanews.tv/goldprice",
+  },
+  {
+    label: { en: "General Authority for Precious Metals, Syria", ar: "الهيئة العامة لإدارة المعادن الثمينة، سوريا", tr: "Değerli Madenler Genel Kurumu, Suriye", hi: "बहुमूल्य धातु प्राधिकरण, सीरिया" },
+    href: "https://pma.gov.sy/prices",
+  },
+  {
+    label: { en: "iSagha: market prices, Egypt", ar: "آي صاغة: أسعار السوق، مصر", tr: "iSagha: piyasa fiyatları, Mısır", hi: "iSagha: बाज़ार भाव, मिस्र" },
+    href: "https://market.isagha.com/prices",
+  },
+  {
+    label: { en: "Dubai City of Gold: Dubai Jewellery Group rate, UAE", ar: "مدينة دبي للذهب: سعر مجموعة دبي للذهب والمجوهرات، الإمارات", tr: "Dubai City of Gold: Dubai Kuyumcular Grubu fiyatı, BAE", hi: "Dubai City of Gold: दुबई ज्वेलरी ग्रुप का भाव, UAE" },
+    href: "https://dubaicityofgold.com/",
+  },
+  {
+    label: { en: "ye-rial: Sanaa and Aden prices, Yemen", ar: "ye-rial: أسعار صنعاء وعدن، اليمن", tr: "ye-rial: Sana ve Aden fiyatları, Yemen", hi: "ye-rial: सना और अदन के भाव, यमन" },
+    href: "https://ye-rial.com/",
+  },
+  {
+    label: { en: "Truncgil Finans: Grand Bazaar prices, Türkiye", ar: "Truncgil Finans: أسعار البازار الكبير، تركيا", tr: "Truncgil Finans: Kapalıçarşı fiyatları, Türkiye", hi: "Truncgil Finans: ग्रैंड बाज़ार भाव, तुर्की" },
+    href: "https://finans.truncgil.com/",
+  },
+  {
+    label: { en: "gold.pk: Karachi sarafa rate, Pakistan", ar: "gold.pk: سعر سوق الصاغة في كراتشي، باكستان", tr: "gold.pk: Karaçi kuyumcu fiyatı, Pakistan", hi: "gold.pk: कराची सर्राफ़ा भाव, पाकिस्तान" },
+    href: "https://gold.pk/",
+  },
+  {
+    label: { en: "Ean Libya and SarfDZ: parallel-market dollar, Libya and Algeria", ar: "عين ليبيا وSarfDZ: الدولار في السوق الموازية، ليبيا والجزائر", tr: "Ean Libya ve SarfDZ: paralel piyasa doları, Libya ve Cezayir", hi: "Ean Libya और SarfDZ: समानांतर बाज़ार का डॉलर, लीबिया और अल्जीरिया" },
+    href: "https://www.eanlibya.com/exchangerate/",
   },
   {
     label: { en: "Yahoo Finance — GC=F (COMEX gold future)", ar: "Yahoo Finance — GC=F (عقد الذهب الآجل في COMEX)", tr: "Yahoo Finance — GC=F (COMEX altın vadeli)", hi: "Yahoo Finance — GC=F (COMEX सोना वायदा)" },
@@ -57,7 +85,7 @@ export default async function MethodologyPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "InfoPage" });
-  const now = "2026-10-20";
+  const now = "2026-12-27";
 
   const sections: Array<{ h2: string; body: string }> = [
     { h2: t("methodologySpotH2"), body: t("methodologySpot") },

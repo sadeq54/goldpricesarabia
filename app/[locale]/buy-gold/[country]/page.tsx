@@ -1,21 +1,26 @@
-import { calculatorQuote } from "@/lib/calculator-quote";
 import { withLocales } from "@/lib/static-params";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { bullionNum, BullionTable, pureGram } from "@/components/BullionTable";
 import { Calculator } from "@/components/Calculator";
 import { Flag } from "@/components/Flag";
 import { HeroSpot } from "@/components/HeroSpot";
+import { PageFaq } from "@/components/PageFaq";
 import { PageShell } from "@/components/PageShell";
 import { Link } from "@/i18n/navigation";
-import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
+import { calculatorQuote } from "@/lib/calculator-quote";
+import { getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
 import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { buyGoldTarget, hasBuyGoldPage } from "@/lib/buy-gold-pages";
 import { BUY_GOLD_EDITORIAL } from "@/lib/content/buy-gold-editorial";
 import { pick } from "@/lib/i18n-text";
+import { localGram } from "@/lib/local-market";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
 import { faqPageSchema } from "@/lib/schemas";
+import { currencyName, gramUsd, priceDay } from "@/lib/seo";
 
+import { bullionRows, bullionText, buyGoldMeta, MAIN_KARAT } from "./buy-gold.i18n";
 import { buyGoldFaqs } from "./faq.i18n";
 
 const SUPPORTED = [
@@ -35,10 +40,26 @@ export async function generateMetadata({
   const { locale, country: slug } = await params;
   const c = COUNTRY_BY_SLUG[slug];
   if (!c) return {};
+  const name = countryName(c, locale);
+  const [spot, fx, local] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates(), getCachedLocalQuote(slug)]);
+  const karat = MAIN_KARAT[slug] ?? "21k";
+  const pure = pureGram(spot, fx, c.currency);
+  // Where the local market publishes a price, that is the one buyers pay.
+  const gram = localGram(local, karat, c.currency) ?? (spot && pure ? (gramUsd(spot, karat) / gramUsd(spot, "24k")) * pure : null);
   const t = await getTranslations({ locale, namespace: "SubPage" });
+  const meta =
+    gram && pure
+      ? buyGoldMeta(locale, {
+          country: name,
+          karat,
+          currency: locale === "ar" ? currencyName(c.currency, locale) : c.currency,
+          gram: bullionNum(gram),
+          bar10: bullionNum(pure * 10),
+        })
+      : { title: t("buyH1", { country: name }), description: t("buyIntro", { country: name }) };
   return withSocial({
-    title: t("buyH1", { country: countryName(c, locale) }),
-    description: t("buyIntro", { country: countryName(c, locale) }),
+    title: { absolute: meta.title },
+    description: meta.description,
     alternates: buildAlternates(locale, `/buy-gold/${slug}`),
     openGraph: buildOpenGraph(locale, `/buy-gold/${slug}`),
   });
@@ -62,13 +83,7 @@ export default async function BuyGoldCountryPage({
   const fxPromise = getCachedFxRates();
 
   const pageUrl = canonicalPath(locale, `/buy-gold/${slug}`);
-  const subPages = (
-    [
-      { type: "coins", key: "buyCoinsH1" },
-      { type: "small-coins", key: "buySmallH1" },
-      { type: "bars", key: "buyBarsH1" },
-    ] as const
-  ).filter((p) => hasBuyGoldPage(locale, slug, p.type));
+  const barsPage = hasBuyGoldPage(locale, slug, "bars");
   // Editorial is bilingual (ar/en) only. It used to reach fr/tr/ur/hi through
   // pick()'s English fallback, which made those pages ~30% English (measured
   // 2026-10-10). Omit it there rather than ship mixed-language body copy; the
@@ -101,13 +116,36 @@ export default async function BuyGoldCountryPage({
         return <HeroSpot spot={s} fx={fx} displayCurrency={c.currency} />;
       })()}
 
-      {subPages.length ? (
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          {subPages.map((p) => (
-            <SubLink key={p.type} href={`/buy-gold/${slug}/${p.type}`} label={t(p.key, { country: name })} />
-          ))}
-        </ul>
+      {barsPage ? (
+        <Link
+          href={`/buy-gold/${slug}/bars`}
+          className="block max-w-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-sm font-semibold text-[var(--color-gold)] hover:underline"
+        >
+          {t("buyBarsH1", { country: name })}
+        </Link>
       ) : null}
+
+      {(async () => {
+        const [s, fx] = await Promise.all([spotPromise, fxPromise]);
+        if (!s) return null;
+        const text = bullionText(locale, name, priceDay(locale, s));
+        const rows = bullionRows(locale);
+        return (
+          <BullionTable
+            id="bullion-heading"
+            locale={locale}
+            spot={s}
+            fx={fx}
+            currency={c.currency}
+            heading={text.heading}
+            note={text.note}
+            groups={[
+              { name: text.bars, rows: rows.bars },
+              { name: text.coins, rows: rows.coins },
+            ]}
+          />
+        );
+      })()}
 
       {editorial ? (
         <section
@@ -155,19 +193,13 @@ export default async function BuyGoldCountryPage({
         const calcSpot = calculatorQuote(s);
         return <Calculator spot={calcSpot} fx={fx} defaultCurrency={c.currency} />;
       })()}
-    </PageShell>
-  );
-}
 
-function SubLink({ href, label }: { href: string; label: string }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-sm font-semibold text-[var(--color-gold)] transition hover:border-[var(--color-gold)]/40"
-      >
-        {label}
-      </Link>
-    </li>
+      {/* Visible, because the same questions are in the FAQPage markup above. */}
+      <PageFaq
+        id="buy-faq"
+        heading={pick(locale, { en: "Questions about buying gold", ar: "أسئلة عن شراء الذهب" })}
+        items={buyFaqs}
+      />
+    </PageShell>
   );
 }

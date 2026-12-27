@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import { useLivePrice } from "@/components/LivePriceProvider";
+import { useLivePrice } from "@/lib/live-quote";
 import { BidAskGaugeSkeleton } from "@/components/skeletons";
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";

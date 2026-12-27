@@ -31,7 +31,7 @@ import { karatLabel } from "@/lib/karat-label";
 import { withSocial, buildAlternates, canonicalPath, SITE_URL, buildOpenGraph } from "@/lib/metadata";
 import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import { gramUsd, priceDescription, priceTitle, spotDate } from "@/lib/seo";
+import { fxDate, gramUsd, latestDate, priceDescription, priceTitle, spotDate } from "@/lib/seo";
 import { HOME_LABEL, karatCrumbName, karatFaqs, RELATED_HEADING, relatedLinks } from "./karat.i18n";
 
 const KARAT_PURITY: Record<string, string> = {
@@ -57,13 +57,13 @@ export async function generateMetadata({
   const { locale, karat } = await params;
   const upper = karat.toUpperCase();
   // Live USD per-gram price + today's date in the title (see lib/seo.ts).
-  const spot = await getCachedSpot("XAU");
+  const [spot, fx] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates()]);
   const seo = {
     locale,
     karat: upper,
     currency: "USD",
     gram: spot ? gramUsd(spot, karat) : null,
-    date: spotDate(spot),
+    date: latestDate(spotDate(spot), fxDate(fx)),
   };
   return withSocial({
     title: { absolute: priceTitle(seo) },

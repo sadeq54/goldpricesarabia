@@ -28,13 +28,13 @@
   },
   "KaratPage": {
     "title": "{karat} Gold Price Today | Per Gram & Ounce in USD, SAR, JOD, AED",
-    "description": "{karat} gold price today per gram, ounce and kilo in USD, Saudi Riyal, Jordanian Dinar, UAE Dirham and Egyptian Pound, with bid/ask. Streamed live from three exchanges.",
+    "description": "{karat} gold price today per gram, ounce and kilo in USD, Saudi Riyal, Jordanian Dinar, UAE Dirham and Egyptian Pound, with bid/ask. From the Swissquote spot price, updated once a minute.",
     "h1": "{karat} Gold Price Today",
     "intro": "Today's {karat} gold price, derived from international spot gold (Swissquote XAU/USD, refreshed every minute while the page is open) and converted to 52 currencies at the day's mid-market rate."
   },
   "GoldPriceHub": {
     "h1": "Gold Price by Country — Live Rates",
-    "intro": "Live 24K, 22K, 21K, 18K and 14K gold prices in local currency for every country we cover, grouped by region. Pick a country for per-gram and per-ounce rates updated in real time."
+    "intro": "Live 24K, 22K, 21K, 18K and 14K gold prices in local currency for every country we cover, grouped by region. Pick a country for per-gram and per-ounce rates updated once a minute while the page is open."
   },
   "PriceChart": {
     "heading": "{metal} · Daily Close",
@@ -49,8 +49,7 @@
     "source": "Daily OHLC sourced from Yahoo Finance futures (GC=F, SI=F, PL=F, PA=F). FX from fawazahmed0/currency-api."
   },
   "HeroSpot": {
-    "label": "Spot Gold · XAU/USD · {exchange}",
-    "streamBadge": "stream",
+    "streamBadge": "updates every minute",
     "perOz": "/ troy oz",
     "vsPrev": "vs prev close {value}",
     "bidAsk": "Bid / Ask",
@@ -130,7 +129,7 @@
     "connected": "{n}/{total} connected",
     "medianAcross": "median across {n} sources",
     "totalTicks": "{n} ticks",
-    "footnote": "Live while the page is open: median of PAXG/USD quotes on Binance, Coinbase and Kraken over WebSocket. Each PAXG token is backed by one troy ounce of London Good Delivery gold held by Paxos Trust Company.",
+    "footnote": "Swissquote spot quote, checked once a minute while the page is open.",
     "live": "live",
     "offline": "offline",
     "stale": "stale",
@@ -165,8 +164,8 @@
     "palladium": "Palladium"
   },
   "SubPage": {
-    "spotGoldH1": "Spot Gold Price (XAU/SAR Live)",
-    "spotGoldIntro": "Live spot gold (XAU/USD): the Swissquote spot price, refreshed at least every five minutes, then the live median of PAXG/USD on Binance, Coinbase and Kraken while the page is open.",
+    "spotGoldH1": "Spot Gold Price (XAU/USD Live)",
+    "spotGoldIntro": "Live spot gold (XAU/USD) from Swissquote: our server re-reads it at least every five minutes, and an open page asks for the newest quote once a minute.",
     "priceChartH1": "Gold Price Chart",
     "priceChartIntro": "Interactive daily OHLC gold price chart over 30 days, 60 days, 90 days, 180 days and 1 year.",
     "perOzH1": "Gold Price per Ounce",
@@ -179,25 +178,20 @@
     "ratioIntro": "Live ratio of gold to silver: how many ounces of silver equal one ounce of gold.",
     "ratioCurrent": "Current ratio",
     "sgeH1": "Shanghai Gold Exchange Gold Price",
-    "sgeIntro": "Live gold price in Chinese yuan (CNY): derived from spot XAU/USD (Swissquote, then live PAXG/USD quotes) at the day's mid-market rate. A proxy for the Shanghai Gold Exchange, not its official price.",
+    "sgeIntro": "Live gold price in Chinese yuan (CNY): derived from the Swissquote XAU/USD spot quote at the day's mid-market rate. A proxy for the Shanghai Gold Exchange, not its official price.",
     "calcH1": "Gold Price Calculator",
     "calcIntro": "Calculate the value of any gold weight (gram, ounce, kilogram) in any karat and any currency.",
     "widgetsH1": "Gold Price Charts For Websites",
     "widgetsIntro": "Embed live gold price charts on your website or blog using free widgets and embeds.",
     "metalH1": "{metal} Price",
-    "metalIntro": "Live spot price of {metal} in USD and 52 currencies. Updated every few minutes from Swissquote.",
+    "metalIntro": "Live spot price of {metal} in USD and 52 currencies, from Swissquote. An open page asks for the newest quote once a minute.",
     "newsH1": "Gold Price News",
     "newsIntro": "Guides and analysis on gold prices, buying, selling and saving, written for Arab markets.",
     "newsReadMore": "Read more →",
-    "buyH1": "Buy Gold {country}",
+    "buyH1": "Buy Gold in {country}",
     "buyIntro": "Live gold prices for {country} buyers — coins, small coins and bars — and what to check before you buy.",
-    "buyCoinsH1": "{country} Gold Coin Prices",
-    "buyCoinsIntro": "Live spot price of major gold bullion coins (1 oz, 1/2 oz, 1/4 oz) in {country}.",
-    "buySmallH1": "{country} Small Gold Coins",
-    "buySmallIntro": "Live spot price of small denomination gold coins (1/10 oz, 1/20 oz) in {country}.",
-    "buyBarsH1": "{country} Gold Bar Prices",
-    "buyBarsIntro": "Live spot price of gold bars (1 g, 10 g, 100 g, 1 kg) in {country}.",
-    "denominationsTitle": "Common denominations"
+    "buyBarsH1": "Gold Bar Prices in {country} Today",
+    "buyBarsIntro": "The gold in a 10 g bar is worth {g10}, in 100 g {g100}, and in 1 kg {kg}. The dealer's premium comes on top."
   },
   "Loading": {
     "label": "Loading live gold data…"
@@ -220,11 +214,11 @@
     "items": [
       {
         "q": "How often does Gold Prices Arabia update gold prices?",
-        "a": "The server reads the Swissquote spot price at least every five minutes, and an open price page refreshes its numbers every minute. The spot gold page also follows live PAXG/USD quotes from Binance, Coinbase and Kraken."
+        "a": "Every price starts from the Swissquote spot quote. Our server re-reads it at least every five minutes, and an open page asks for the newest quote once a minute."
       },
       {
         "q": "Which karats can I track?",
-        "a": "Five: 24K (99.9% gold), 22K (91.7%), 21K (87.5%), 18K (75%) and 14K (58.3%). Each comes per gram, ounce and kilo, and per tola for Gulf and South Asian markets."
+        "a": "Five: 24K (pure gold, 999 or 999.9), 22K (91.7%), 21K (87.5%), 18K (75%) and 14K (58.3%). Each comes per gram, ounce and kilo, and per tola for Gulf and South Asian markets."
       },
       {
         "q": "Which currencies are supported?",
@@ -242,7 +236,7 @@
   },
   "InfoPage": {
     "aboutH1": "About Gold Prices Arabia",
-    "aboutIntro": "Gold Prices Arabia is an independent live-price reference for the gold market in the Arab world and beyond. We take international spot gold (Swissquote XAU/USD) and convert it into five karats and the local currencies of 54 markets, so a reader can check a jeweller's price against spot. For several markets we also show the selling and buying price local shops quote, read from the market's own source (for example Jordan's jewellers' syndicate). Every source, including the live feed of the spot page, is listed on our methodology page.",
+    "aboutIntro": "Gold Prices Arabia is an independent live-price reference for the gold market in the Arab world and beyond. We take international spot gold (Swissquote XAU/USD) and convert it into five karats and the local currencies of 54 markets, so a reader can check a jeweller's price against spot. For several markets we also show the selling and buying price local shops quote, read from the market's own source (for example Jordan's jewellers' syndicate). Every source is listed on our methodology page.",
     "aboutMissionH2": "Our mission",
     "aboutMission": "Make the live spot gold price — and its equivalents in the Saudi riyal, Jordanian dinar, UAE dirham, Egyptian pound and the other currencies we cover — free and accurate for every consumer, jeweller and trader in the Arab world and beyond.",
     "aboutTeamH2": "Editorial team",
@@ -252,15 +246,15 @@
     "methodologyH1": "Methodology — How we calculate gold prices",
     "methodologyIntro": "Every number on this site is derived from observable, third-party market data. Below is exactly how it is sourced, transformed and presented.",
     "methodologySpotH2": "Spot gold (XAU/USD)",
-    "methodologySpot": "Gold, silver, platinum and palladium spot prices come from Swissquote's XAU/USD (and XAG, XPT, XPD) spot feed; the server re-reads it at least every five minutes, and that is the price a page opens with. While a price page stays open, its numbers refresh from the same feed every minute. The spot gold page and a few others instead follow live PAXG/USD quotes from Binance, Coinbase and Kraken, taking the median of the three so a single venue cannot skew it. PAX Gold (PAXG) is a token backed 1:1 by allocated gold held in London Good Delivery bars and trades close to spot, usually within a few dollars an ounce. The day's change and range come from the COMEX gold future (via Yahoo Finance), rescaled to spot.",
+    "methodologySpot": "Gold, silver, platinum and palladium prices come from one source: Swissquote's spot quotes (XAU/USD, XAG, XPT, XPD). Our server re-reads them at least every five minutes, and that is the price a page opens with. While a page stays open, it asks our server for the newest quote once a minute. The day's change and range come from the COMEX futures (via Yahoo Finance), rescaled to spot. If Swissquote does not answer, the COMEX future price stands in; if both fail, the page shows a dated reference price.",
     "methodologyKaratH2": "Karat prices (24K, 22K, 21K, 18K, 14K)",
-    "methodologyKarat": "Karat prices per gram are computed as spot ounce price ÷ 31.1035 g × the karat's gold content: 24K is counted as pure gold (100%), 22K as 91.7%, 21K as 87.5%, 18K as 75% and 14K as 58.3%. No retailer premium, making charge, refining loss or VAT is added; these are pure spot equivalents, so a jeweller will quote above them.",
+    "methodologyKarat": "Karat prices per gram are computed as spot ounce price ÷ 31.1035 g × the karat's gold content: 24K is counted as pure gold (100%), 22K as 91.7%, 21K as 87.5%, 18K as 75% and 14K as 58.3%. No retailer premium, making charge, refining loss or VAT is added; these are pure spot equivalents, so a jeweller will quote above them. 24K bars are sold as 999 or 999.9 fine and we count them as pure gold, a difference of at most 0.1%.",
     "methodologyFxH2": "FX rates",
     "methodologyFx": "Conversion into the 52 currencies we cover (51 local currencies plus the US dollar) uses the open-source fawazahmed0/currency-api feed of daily mid-market rates. We re-read it every few hours and apply no retail spread, so confirm the counter rate with your bank before a transaction.",
     "methodologyLocalH2": "Local shop prices",
-    "methodologyLocal": "For several markets the country page also shows the price local shops quote, read from the market's own source: Jordan's jewellers' syndicate (as published by Roya News), Syria's General Authority for Precious Metals, Egypt's iSagha market table, the Dubai Jewellery Group, the Sanaa and Aden markets in Yemen, Istanbul's Grand Bazaar and Karachi's sarafa rate. Where no feed exists we show a labelled estimate: Libya and Algeria at the parallel-market dollar rate, India with import duty. Each value is checked against the world price before it is shown and carries its source and update time; if a source fails, the page shows the world price only.",
+    "methodologyLocal": "For several markets the country page also shows the price local shops quote, read from the market's own source: Jordan's jewellers' syndicate (as published by Roya News), Syria's General Authority for Precious Metals, Egypt's iSagha market table, the Dubai Jewellery Group, the Sanaa and Aden markets in Yemen, Istanbul's Grand Bazaar and Karachi's sarafa rate. Where no feed exists we show a labelled estimate: Libya and Algeria at the parallel-market dollar rate, India with import duty. Each value is checked against the world price before it is shown and carries its source and update time; if a source fails, the last checked price stays for up to two days; after that the page shows the world price only.",
     "methodologyOtherH2": "Silver, platinum, palladium",
-    "methodologyOther": "Silver (XAG), platinum (XPT) and palladium (XPD) spot prices come from the Swissquote spot feed and refresh every few minutes; the daily change and day range come from COMEX futures (via Yahoo Finance). These are not WebSocket-streamed because the underlying markets are less liquid than gold; a few minutes is sufficient.",
+    "methodologyOther": "Silver (XAG), platinum (XPT) and palladium (XPD) follow the same rule as gold: Swissquote spot quotes, re-read by our server at least every five minutes and requested once a minute by an open page. The daily change and day range come from COMEX futures (via Yahoo Finance).",
     "methodologyHistoryH2": "Historical data",
     "methodologyHistory": "Historical daily open, high, low and close prices for gold come from Yahoo Finance (query1.finance.yahoo.com) for the GC=F ticker, the COMEX gold future. We re-read them every hour.",
     "methodologyLimitsH2": "Known limitations",
@@ -272,15 +266,15 @@
     "editorialAccuracyH2": "Accuracy & corrections",
     "editorialAccuracy": "Spot, karat and FX numbers come from third-party feeds; if a feed fails, a page shows the time of the last price it has. If you spot a calculation or factual error, email support@goldpricesarabia.com and we correct it as soon as it is confirmed.",
     "editorialAffiliateH2": "Funding and independence",
-    "editorialAffiliate": "The site carries no affiliate links and has no revenue-sharing arrangement with any dealer, broker or financial product. Advertising through Google AdSense is our only source of revenue. Nothing we earn influences a published price, our methodology, or which dealers or markets we cover.",
+    "editorialAffiliate": "The site carries no affiliate links and has no revenue-sharing arrangement with any dealer, broker or financial product. The site has no income today. If ads appear, they will come only from Google AdSense. Ads will never influence a published price, our methodology, or which markets we cover.",
     "editorialAdsH2": "Advertising policy",
-    "editorialAds": "Display advertising is served via Google AdSense and nothing else. We run no direct ad sales, no sponsored placements and no affiliate arrangements.",
+    "editorialAds": "If ads appear on this site, they will come only from Google AdSense. We sell no ads directly, run no sponsored placements and have no affiliate arrangements.",
     "editorialPrivacyH2": "Privacy & cookies",
     "editorialPrivacy": "We use Google Analytics, Microsoft Clarity and Google AdSense, as described in our privacy policy. For visitors in the EEA, the UK and Switzerland, analytics and advertising cookies stay off until they consent. Email support@goldpricesarabia.com to request data deletion.",
     "lastUpdated": "Last updated",
     "aboutCoverH2": "What you will find here",
-    "aboutCover": "Live gold prices per gram and per ounce for 54 markets in five karats (24K, 22K, 21K, 18K and 14K), with silver, platinum and palladium; a gold price history for every year since 2000, built from COMEX daily closes; a gram, ounce and karat calculator; and guides on buying, selling, hallmarks and taxes, which we check against published sources. The site is free to use, needs no sign-up and is supported by advertising.",
-    "methodologySourcesH2": "Data sources"
+    "aboutCover": "Live gold prices per gram and per ounce for 54 markets in five karats (24K, 22K, 21K, 18K and 14K), with silver, platinum and palladium; a gold price history for every year since 2000, built from COMEX daily closes; a gram, ounce and karat calculator; and guides on buying, selling, hallmarks and taxes, which we check against published sources. The site is free to use, needs no sign-up. The site has no income today. If ads appear, they will come only from Google AdSense.",
+    "methodologySourcesH2": "Data sources and references"
   },
   "AuthorPage": {
     "title": "Sadeq Sayed Ahmad — Founder of Gold Prices Arabia",
@@ -291,7 +285,7 @@
     "bio2": "The site takes international spot gold (XAU/USD) from Swissquote, refreshes it every minute while a price page is open, and converts it into 52 currencies, including the Saudi riyal, Jordanian dinar, UAE dirham and Egyptian pound, using daily mid-market rates from open data.",
     "bio3": "Sadeq does not provide trading or investment advice. The platform publishes observable market data, not financial guidance. Users seeking trading or investment recommendations should consult a licensed financial advisor in their jurisdiction.",
     "expertiseH2": "Background",
-    "expertise1": "Builds and maintains the platform — real-time gold price tracking, 40+ currency conversions, and Arabic-first web experience.",
+    "expertise1": "Builds and maintains the platform — real-time gold price tracking, conversion into 52 currencies, and Arabic-first web experience.",
     "expertise2": "Focused on transparency: every price calculation is documented at /methodology. No hidden markup, no paid analysts.",
     "expertise3": "Built specifically for Arabic-speaking users — full RTL support, local currency defaults, and MENA jewellery market conventions.",
     "connectH2": "Connect",
@@ -311,15 +305,15 @@
     "notAdviceH2": "Not financial advice",
     "notAdvice": "Nothing on this site constitutes investment advice, financial advice, trading advice, or any other sort of professional advice. No content here is a recommendation to buy, sell, or hold any asset. Always consult a licensed financial advisor in your country before making investment decisions.",
     "accuracyH2": "Accuracy and timeliness",
-    "accuracy": "Live prices come from third-party sources (Swissquote spot quotes for all four metals; PAXG/USD on Binance, Coinbase and Kraken for the live updates on the spot gold page; daily mid-market FX from the open-source currency-api feed). Upstream outages, latency, or errors are outside our control. Retail jewellery prices, dealer spreads, refining loss, and local taxes are NOT included. The actual price you pay at a jeweller or dealer will differ from the spot price shown here.",
+    "accuracy": "Live world prices come from Swissquote spot quotes for all four metals, converted with daily mid-market rates from the open-source currency-api feed. Local shop prices, where shown, come from the source named beside them. Upstream outages, latency, or errors are outside our control. World prices do not include jewellery making charges, dealer spreads, refining loss or local taxes. The price you pay at a jeweller or dealer will differ.",
     "noLiabilityH2": "No liability",
     "noLiability": "To the maximum extent permitted by law, Gold Prices Arabia, its founder, contributors, and parent organisations accept no liability for any loss or damage — direct, indirect, incidental, consequential, or otherwise — arising from use of this site, its data, or any decision made based on its content. Use of the site is at your own risk.",
     "affiliateH2": "Funding disclosure",
-    "affiliate": "This site carries no affiliate links and earns no commission from dealers, brokers or financial products. Advertising through Google AdSense is our only source of revenue, and it never influences the prices we display or the markets we cover.",
+    "affiliate": "The site carries no affiliate links and has no revenue-sharing arrangement with any dealer, broker or financial product. The site has no income today. If ads appear, they will come only from Google AdSense. Ads will never influence a published price, our methodology, or which markets we cover.",
     "thirdPartyH2": "Third-party content",
     "thirdParty": "News articles, charts, widgets, and advertisements may originate from third parties. We do not endorse, verify, or guarantee any third-party content. External links open in a new tab; visit at your own discretion.",
     "jurisdictionH2": "Jurisdiction and updates",
-    "jurisdiction": "This disclaimer is governed by the laws of the jurisdiction in which Gold Prices Arabia operates. We may update this disclaimer at any time without notice. The current version always lives at this URL — check the date below for the last revision.",
+    "jurisdiction": "This disclaimer is governed by the laws of the Hashemite Kingdom of Jordan, where the site is operated. We may update this disclaimer at any time without notice. The current version always lives at this URL — check the date below for the last revision.",
     "contactH2": "Contact",
     "contact": "Questions or corrections: support@goldpricesarabia.com. Editorial corrections are issued within 24 hours. See /editorial-standards for full corrections policy."
   },

@@ -1,7 +1,7 @@
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Arrow } from "@/components/Arrow";
 import { DashboardQuotes, type GeoSuggest, type MarketPrice, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
-import { PREVIEW_TABLE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
+import { PREVIEW_TABLE_CLASS, SOURCE_LINE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
@@ -15,6 +15,7 @@ import {
 import { ALL_CURRENCIES, COUNTRIES, COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
 import { Flag } from "@/components/Flag";
 import { countryKaratHref, hasCountryPage } from "@/lib/karat-pages";
+import { TZ_COUNTRY } from "@/lib/tz-country";
 import { DASH_KARATS, KARAT_PURITY, OZ_G, UNIT_GRAMS, fmtPrice, performanceRows, signed, trendClass, unitLabel, metalLabel, type MetalId, type UnitId } from "@/lib/dashboard";
 import { karatLabel } from "@/lib/karat-label";
 import { closesWithSpot } from "@/lib/history";
@@ -27,50 +28,11 @@ import type { GoldApiResponse } from "@/lib/goldapi";
 /** Currencies offered first in the menu (the site's main markets), then the rest A-Z. */
 const FIRST = ["USD", "SAR", "AED", "EGP", "JOD", "KWD", "QAR", "BHD", "OMR", "IQD", "MAD", "DZD", "TND", "LYD", "EUR", "GBP", "TRY", "INR", "PKR"];
 
-/** `value`: a short price shown at the end of the row (homepage country list). */
-export type DashboardLink = { href: string; label: string; value?: string };
+/** `value`: a short price at the end of the row; `tag`: whose price it is (homepage country list). */
+export type DashboardLink = { href: string; label: string; value?: string; tag?: string };
 
 /** Markets where 21K is the everyday jewellery karat. */
 const ARAB_21K = new Set(["saudi-arabia", "uae", "egypt", "jordan", "kuwait", "qatar", "bahrain", "iraq", "lebanon", "palestine", "syria", "yemen", "libya"]);
-
-/** Browser time zone → country page. Read in the browser only; no IP lookup. */
-const TZ_COUNTRY: Record<string, string> = {
-  "Asia/Riyadh": "saudi-arabia", "Asia/Dubai": "uae", "Africa/Cairo": "egypt", "Asia/Amman": "jordan",
-  "Asia/Kuwait": "kuwait", "Asia/Qatar": "qatar", "Asia/Bahrain": "bahrain", "Asia/Baghdad": "iraq",
-  "Africa/Casablanca": "morocco", "Africa/Algiers": "algeria", "Africa/Tunis": "tunisia", "Africa/Tripoli": "libya",
-  "Asia/Beirut": "lebanon", "Asia/Hebron": "palestine", "Asia/Gaza": "palestine", "Asia/Damascus": "syria",
-  "Asia/Aden": "yemen", "Europe/Istanbul": "turkey", "Asia/Kolkata": "india", "Asia/Calcutta": "india",
-  "Asia/Karachi": "pakistan", "Asia/Manila": "philippines", "Asia/Jakarta": "indonesia", "Asia/Kuala_Lumpur": "malaysia",
-  "Asia/Singapore": "singapore", "Asia/Bangkok": "thailand", "Asia/Ho_Chi_Minh": "vietnam", "Asia/Saigon": "vietnam",
-  "Asia/Tbilisi": "georgia",
-  "America/New_York": "usa", "America/Chicago": "usa", "America/Denver": "usa", "America/Phoenix": "usa",
-  "America/Los_Angeles": "usa", "America/Anchorage": "usa", "Pacific/Honolulu": "usa", "America/Detroit": "usa",
-  "America/Edmonton": "canada", "America/Winnipeg": "canada", "America/Halifax": "canada", "America/Regina": "canada",
-  "America/St_Johns": "canada", "America/Montreal": "canada",
-  "Australia/Brisbane": "australia", "Australia/Perth": "australia", "Australia/Adelaide": "australia",
-  "Australia/Hobart": "australia", "Australia/Darwin": "australia", "Australia/Canberra": "australia",
-  "America/Cancun": "mexico", "America/Monterrey": "mexico", "America/Tijuana": "mexico", "America/Merida": "mexico",
-  "America/Manaus": "brazil", "America/Fortaleza": "brazil", "America/Recife": "brazil", "America/Bahia": "brazil",
-  "America/Belem": "brazil", "America/Cuiaba": "brazil",
-  "Asia/Makassar": "indonesia", "Asia/Jayapura": "indonesia", "Asia/Pontianak": "indonesia",
-  "Europe/Samara": "russia", "Asia/Yekaterinburg": "russia", "Asia/Novosibirsk": "russia", "Asia/Krasnoyarsk": "russia",
-  "Asia/Irkutsk": "russia", "Asia/Vladivostok": "russia", "Europe/Kaliningrad": "russia", "Asia/Omsk": "russia",
-  "Asia/Kuching": "malaysia", "Asia/Chongqing": "china", "Asia/Urumqi": "china",
-  "America/Argentina/Cordoba": "argentina", "America/Argentina/Mendoza": "argentina",
-  "Europe/Luxembourg": "europe", "Europe/Bratislava": "europe", "Europe/Ljubljana": "europe", "Europe/Tallinn": "europe",
-  "Europe/Riga": "europe", "Europe/Vilnius": "europe", "Europe/Malta": "europe", "Asia/Nicosia": "europe", "Asia/Famagusta": "europe",
-  "Asia/Shanghai": "china", "Asia/Hong_Kong": "hong-kong", "Asia/Macau": "macau", "Asia/Taipei": "taiwan",
-  "Asia/Seoul": "south-korea", "Asia/Tokyo": "japan", "Asia/Yangon": "myanmar", "Europe/London": "uk",
-  "Europe/Moscow": "russia", "Africa/Lagos": "nigeria", "Africa/Johannesburg": "south-africa",
-  "Europe/Zurich": "switzerland", "Europe/Stockholm": "sweden", "Europe/Oslo": "norway", "Europe/Copenhagen": "denmark",
-  "Europe/Budapest": "hungary", "Europe/Belgrade": "serbia", "Europe/Zagreb": "croatia", "Europe/Skopje": "north-macedonia",
-  "Europe/Paris": "europe", "Europe/Berlin": "europe", "Europe/Madrid": "europe", "Europe/Rome": "europe",
-  "Europe/Amsterdam": "europe", "Europe/Brussels": "europe", "Europe/Vienna": "europe", "Europe/Dublin": "europe",
-  "Europe/Lisbon": "europe", "Europe/Athens": "europe", "Europe/Helsinki": "europe",
-  "America/Toronto": "canada", "America/Vancouver": "canada", "America/Mexico_City": "mexico", "America/Sao_Paulo": "brazil",
-  "America/Argentina/Buenos_Aires": "argentina", "America/Bogota": "colombia", "Australia/Sydney": "australia",
-  "Australia/Melbourne": "australia", "Pacific/Auckland": "new-zealand",
-};
 
 /**
  * Inline script: picks the visitor's quote by time zone, builds it inside
@@ -95,6 +57,7 @@ function geoScript(zones: Record<string, string>, quotes: Record<string, unknown
     `if(p[7]&&p[7].length){var t=m("table",${json(PREVIEW_TABLE_CLASS)}),hr=m("tr","border-b border-[var(--color-border)]"),hd=m("thead","");` +
     `p[8].forEach(function(x,i){hr.appendChild(m("th","px-2 py-1.5 text-[12.5px] font-semibold text-[var(--color-text-dim)] "+(i?"text-right":"text-start"),x))});hd.appendChild(hr);t.appendChild(hd);var tb=m("tbody","");` +
     `p[7].forEach(function(r){var tr=m("tr","border-b border-[var(--color-border)]");r.forEach(function(c,i){var d=m(i?"td":"th",i?"num px-2 py-1.5 text-right text-[var(--color-text)]":"px-2 py-1.5 text-start font-semibold text-[var(--color-text)]",c);if(i)d.dir="ltr";tr.appendChild(d)});tb.appendChild(tr)});t.appendChild(tb);b.appendChild(t)}` +
+    `if(p[9])b.appendChild(m("p",${json(SOURCE_LINE_CLASS)},p[9]));` +
     `b.appendChild(l);` +
     `document.documentElement.setAttribute("data-geo",k)}catch(x){}})();`
   );
@@ -116,8 +79,9 @@ export async function PriceDashboard({
   afterQuotes,
   sideTitle,
   sideLinks = [],
+  sideNote,
   sideMore,
-  markets,
+  markets: marketsIn,
   gold,
   countryMode = false,
   pageCountry,
@@ -144,6 +108,8 @@ export async function PriceDashboard({
   afterQuotes?: React.ReactNode;
   sideTitle?: string;
   sideLinks?: DashboardLink[];
+  /** One line under the side title. */
+  sideNote?: string;
   sideMore?: DashboardLink;
   /** Local market prices by currency for the big number (see DashboardQuotes). */
   markets?: Record<string, MarketPrice>;
@@ -162,6 +128,12 @@ export async function PriceDashboard({
 
   const fx: Record<string, number> = { USD: 1 };
   for (const [k, v] of Object.entries(fxAll)) if (typeof v === "number" && Number.isFinite(v)) fx[k] = v;
+  // Libya and Algeria price gold at the parallel dollar: their currency uses it
+  // in every unit, and the bank rate stays for the comparison line only.
+  const markets = marketsIn
+    ? Object.fromEntries(Object.entries(marketsIn).map(([cur, m]) => [cur, m.usdRate && fx[cur] ? { ...m, officialRate: fx[cur] } : m]))
+    : undefined;
+  for (const m of Object.values(markets ?? {})) if (m.usdRate && m.officialRate) fx[m.currency] = m.usdRate;
   const codes = Array.from(new Set(["USD", ...ALL_CURRENCIES])).filter((c) => fx[c]);
   const currencies = [...FIRST.filter((c) => codes.includes(c)), ...codes.filter((c) => !FIRST.includes(c)).sort()];
   let dn: Intl.DisplayNames | null = null;
@@ -221,7 +193,7 @@ export async function PriceDashboard({
   // this HTML, more hidden words than visible ones on the homepage.
   type PreviewCells = [
     label: string, value: string, change: string, sign: number, flag: string, href: string, link: string,
-    rows: string[][], heads: string[],
+    rows: string[][], heads: string[], source: string,
   ];
   // The same karat table DashboardQuotes draws, so the first paint does not jump.
   const previewTable = (cur: string): [string[][], string[]] => {
@@ -263,6 +235,7 @@ export async function PriceDashboard({
           canonicalPath(locale, g.href),
           g.label,
           ...previewTable(g.currency),
+          (geoMode === "full" && markets?.[g.currency]?.sourceLine) || "",
         ],
       });
     }
@@ -446,6 +419,7 @@ export async function PriceDashboard({
         {sideLinks.length ? (
           <nav aria-label={sideTitle}>
             {sideTitle ? <h2 className={sideHead}>{sideTitle}</h2> : null}
+            {sideNote ? <p className="mb-2 text-[12.5px] leading-5 text-[var(--color-text-dim)]">{sideNote}</p> : null}
             <ul
               className={
                 sideLinks.some((l) => l.value)
@@ -458,7 +432,10 @@ export async function PriceDashboard({
                   <li key={l.href}>
                     <Link href={l.href as never} className="flex min-h-9 items-center justify-between gap-2 border-b border-[var(--color-border)] lg:min-h-8 hover:bg-[var(--color-bg-card)]">
                       <span className="text-[var(--color-gold)]">{l.label}</span>
-                      <span dir="ltr" className="num text-[13px] font-semibold text-[var(--color-text)]">{l.value}</span>
+                      <span className="flex items-baseline gap-2">
+                        {l.tag ? <span className="text-[12px] text-[var(--color-text-dim)]">{l.tag}</span> : null}
+                        <span dir="ltr" className="num text-[13px] font-semibold text-[var(--color-text)]">{l.value}</span>
+                      </span>
                     </Link>
                   </li>
                 ) : (

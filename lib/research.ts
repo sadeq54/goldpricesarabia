@@ -82,12 +82,11 @@ export const RESEARCH_TOPICS: Array<Omit<ResearchTopic, "papers">> = [
 
 import { fetchJson, fetchText, gatherSettled, mapSequential } from "./crawler";
 
-const REVALIDATE = 86400; // daily
 const PER_SOURCE = 8;
 const PER_TOPIC = 6;
 
-const getText = (url: string) => fetchText(url, { revalidate: REVALIDATE });
-const getJson = <T>(url: string) => fetchJson<T>(url, { revalidate: REVALIDATE });
+const getText = (url: string) => fetchText(url);
+const getJson = <T>(url: string) => fetchJson<T>(url);
 
 function stripMarkup(s: string): string {
   return s
@@ -326,8 +325,14 @@ async function fetchTopic(query: string): Promise<ResearchPaper[]> {
 
 /** Aggregate all topics; papers matching several topics stay in the first. */
 export async function fetchResearch(): Promise<ResearchDigest> {
-  // Topics hit the same four hosts → sequential with politeness spacing.
-  const perTopic = await mapSequential(RESEARCH_TOPICS, (t) => fetchTopic(t.query));
+  // Topics hit the same four hosts → sequential with politeness spacing. One
+  // silent host costs every topic its full 10 s, and Next fails the build when
+  // a cached function takes 50 s: after 30 s the topics that are left stay
+  // empty until the next refresh.
+  const deadline = Date.now() + 30_000;
+  const perTopic = await mapSequential(RESEARCH_TOPICS, (t) =>
+    Date.now() < deadline ? fetchTopic(t.query) : Promise.resolve<ResearchPaper[]>([]),
+  );
   const seen = new Set<string>();
   const topics: ResearchTopic[] = RESEARCH_TOPICS.map((t, i) => {
     const papers = perTopic[i].filter((p) => {

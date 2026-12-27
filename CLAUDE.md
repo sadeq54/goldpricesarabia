@@ -18,7 +18,7 @@ Priority URLs for manual indexing submission: [seo-priority-urls.md](./seo-prior
 - IndexNow route: `app/api/indexnow/route.ts` — POST `{ urls: [...] }` pushes to Bing + Yandex.
 - Verification env vars: `NEXT_PUBLIC_GOOGLE_VERIFICATION`, `NEXT_PUBLIC_BING_VERIFICATION`, `NEXT_PUBLIC_YANDEX_VERIFICATION`, `INDEXNOW_KEY`.
 
-When adding new public-facing pages: update `sitemap.ts` (`dual()`), add to `seo-priority-urls.md`, add the 6-locale title/description via `buildPageMetadata`, optionally push via IndexNow after deploy.
+When adding new public-facing pages or articles: add the path or slug to `lib/valid-routes.ts` (`proxy.ts` answers 404 for anything it does not list; `scripts/check-routes.mjs` fails the build if you forget), update `sitemap.ts` (`dual()`), add to `seo-priority-urls.md`, add the 6-locale title/description via `buildPageMetadata`, optionally push via IndexNow after deploy.
 
 ## Verify before and after every deploy
 

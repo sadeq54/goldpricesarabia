@@ -1,7 +1,7 @@
 import type { FxRates } from "@/lib/fx";
 import type { GoldApiResponse } from "@/lib/goldapi";
 import { pick } from "@/lib/i18n-text";
-import { dateLabel, fmtNum, OZ_G, spotDate, titleDateLabel } from "@/lib/seo";
+import { fmtNum, fxDate, latestDate, OZ_G, priceDay, spotDate, titleDateLabel } from "@/lib/seo";
 
 /**
  * "10 جرام ذهب عيار 21 كم سعره" and its many weight/karat variants carry most of
@@ -47,7 +47,7 @@ export function calcSeoText(
   if (!ten || !d) return null;
   const usd = fmtNum(ten.usd);
   const g24 = fmtNum(spot?.price_gram_24k ?? 0);
-  const date = titleDateLabel(locale, d);
+  const date = titleDateLabel(locale, latestDate(d, fxDate(fx)) ?? d);
   return {
     title: pick(locale, {
       en: `Gold Calculator: 10 Grams of 21K = $${usd} Today | ${date}`,
@@ -79,7 +79,7 @@ export function WeightPrices({
   const ten = tenGrams21(spot, fx);
   const d = spotDate(spot);
   if (!ten || !d || !spot) return null;
-  const when = dateLabel(locale, d);
+  const when = priceDay(locale, spot);
   const sar = ten.sar > 0 ? fmtNum(ten.sar) : null;
   const egp = ten.egp > 0 ? fmtNum(ten.egp) : null;
   const local =
@@ -102,8 +102,8 @@ export function WeightPrices({
       </h2>
       <p className="text-[15px] leading-[1.85] text-[var(--color-text-muted)]">
         {pick(locale, {
-          en: `10 grams of 21K gold are worth $${fmtNum(ten.usd)} today${local}. That is the value of the metal only: shops add a making charge and tax. Price of ${when}.`,
-          ar: `سعر 10 جرامات من الذهب عيار 21 اليوم ${fmtNum(ten.usd)} دولار أمريكي${local}. هذه قيمة الذهب نفسه فقط، ويضيف المحل المصنعية والضريبة. السعر بتاريخ ${when}.`,
+          en: `10 grams of 21K gold are worth $${fmtNum(ten.usd)} today${local}. That is the value of the metal only: shops add a making charge and tax. Price: ${when}.`,
+          ar: `سعر 10 جرامات من الذهب عيار 21 اليوم ${fmtNum(ten.usd)} دولار أمريكي${local}. هذه قيمة الذهب نفسه فقط، ويضيف المحل المصنعية والضريبة. السعر: ${when}.`,
         })}
       </p>
       <div className="overflow-x-auto border border-[var(--color-border)] bg-[var(--color-bg-card)]">

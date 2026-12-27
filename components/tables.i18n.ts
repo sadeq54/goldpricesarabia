@@ -35,16 +35,16 @@ export const TABLE_TEXT = {
     hi: "COMEX वायदा का दैनिक बंद भाव, लाइव तालिका वाले शुद्धता और विनिमय दर फ़ॉर्मूले से प्रति ग्राम भाव में बदला गया।",
   },
   currencyHeading: {
-    en: "Gold price per gram in major currencies",
-    ar: "سعر جرام الذهب بالعملات الرئيسية",
+    en: "World gold price per gram in major currencies",
+    ar: "السعر العالمي لجرام الذهب بالعملات الرئيسية",
     fr: "Cours de l'or au gramme dans les principales devises",
-    tr: "Başlıca para birimlerinde gram altın fiyatı",
+    tr: "Başlıca para birimlerinde dünya gram altın fiyatı",
     ur: "بڑی کرنسیوں میں فی گرام سونے کی قیمت",
-    hi: "प्रमुख मुद्राओं में प्रति ग्राम सोने का भाव",
+    hi: "प्रमुख मुद्राओं में प्रति ग्राम विश्व सोने का भाव",
   },
   currencyCaption: {
-    en: "Gold price per gram by karat in major currencies",
-    ar: "سعر جرام الذهب حسب العيار في العملات الرئيسية",
+    en: "World gold price per gram by karat in major currencies, before any shop margin",
+    ar: "السعر العالمي لجرام الذهب حسب العيار في العملات الرئيسية، قبل هامش المحلات",
     fr: "Cours de l'or au gramme par carat dans les principales devises",
     tr: "Başlıca para birimlerinde ayar bazında gram altın fiyatı",
     ur: "بڑی کرنسیوں میں قیراط کے لحاظ سے فی گرام سونے کی قیمت",
@@ -88,16 +88,13 @@ export function priceTableHeading(locale: string, countryName?: string): string 
 }
 
 /** Country pages that also show the local market price: this table is the world price. */
-export function worldPriceTableHeading(locale: string, countryName: string, lastTrade?: string): string {
-  const head = pick(locale, {
+export function worldPriceTableHeading(locale: string, countryName: string): string {
+  return pick(locale, {
     en: `World gold price in ${withThe(countryName)}'s currency by karat (no shop margin)`,
     ar: `السعر العالمي للذهب بعملة ${countryName} حسب العيار (بدون هامش المحلات)`,
     tr: `${countryName} para biriminde ayar bazında dünya altın fiyatı (kuyumcu payı hariç)`,
     hi: `${countryName} की मुद्रा में कैरेट के अनुसार विश्व सोने का भाव (दुकान मार्जिन के बिना)`,
   });
-  // The world market's own date, so it is not read as the shop price's date.
-  if (!lastTrade) return head;
-  return `${head} · ${pick(locale, { en: "last world trade", ar: "آخر تداول عالمي", tr: "son dünya işlemi", hi: "आख़िरी विश्व कारोबार" })}: ${lastTrade}`;
 }
 
 export function priceTableCaption(locale: string, cur: string): string {
@@ -185,11 +182,11 @@ export function changeHeader(locale: string, label: string): string {
 
 export function currencyIntro(locale: string, price: string): string {
   return pick(locale, {
-    en: `From the live spot of $${price} per ounce at daily mid-market exchange rates. Pick a country for its full page.`,
-    ar: `من السعر الفوري ${price} دولار للأونصة، بأسعار الصرف الوسطية اليومية. اختر الدولة لصفحتها الكاملة.`,
+    en: `From the live spot of $${price} per ounce at daily mid-market exchange rates. Shops add their margin: pick a country for its shop price where we have one.`,
+    ar: `من السعر الفوري ${price} دولار للأونصة، بأسعار الصرف الوسطية اليومية. تضيف المحلات هامشها، فاختر الدولة لترى سعر محلاتها حيث يتوفر.`,
     fr: `À partir du spot en direct de ${price} $ l'once, aux taux de change horaires. Choisissez un pays pour sa page complète.`,
-    tr: `Ons başına ${price} $ canlı spot fiyatından, günlük orta piyasa kurlarıyla. Tam sayfası için bir ülke seçin.`,
+    tr: `Ons başına ${price} $ canlı spot fiyatından, günlük orta piyasa kurlarıyla. Kuyumcular kendi payını ekler: kuyumcu fiyatı bulunan ülkeler için ülkeyi seçin.`,
     ur: `فی اونس ${price} ڈالر کی لائیو اسپاٹ قیمت سے، گھنٹہ وار ایکسچینج ریٹ پر۔ مکمل صفحے کے لیے ملک منتخب کریں۔`,
-    hi: `प्रति औंस $${price} के लाइव स्पॉट से, दैनिक मिड-मार्केट विनिमय दरों पर। पूरे पृष्ठ के लिए देश चुनें।`,
+    hi: `प्रति औंस $${price} के लाइव स्पॉट से, दैनिक मिड-मार्केट विनिमय दरों पर। दुकानें अपना मार्जिन जोड़ती हैं: दुकान का भाव देखने के लिए देश चुनें।`,
   });
 }

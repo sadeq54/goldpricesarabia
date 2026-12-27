@@ -111,10 +111,10 @@ const TRUST_BULLETS: Bullet[] = [
       hi: "लगातार अपडेट: ",
     },
     text: {
-      en: "Gold at least every five minutes, and live while the page is open. Silver, platinum and palladium every five minutes.",
-      ar: "الذهب كل خمس دقائق على الأقل، ولحظيًا ما دامت الصفحة مفتوحة. والفضة والبلاتين والبلاديوم كل خمس دقائق.",
-      tr: "Altın en az beş dakikada bir, sayfa açıkken canlı. Gümüş, platin ve paladyum beş dakikada bir.",
-      hi: "सोना कम से कम हर पाँच मिनट में, और पेज खुला रहने तक लाइव। चांदी, प्लैटिनम और पैलेडियम हर पाँच मिनट में।",
+      en: "Gold, silver, platinum and palladium: at least every five minutes on our server, and once a minute on an open page.",
+      ar: "الذهب والفضة والبلاتين والبلاديوم: كل 5 دقائق على الأقل على خادمنا، ومرة كل دقيقة في الصفحة المفتوحة.",
+      tr: "Altın, gümüş, platin ve paladyum: sunucumuzda en az beş dakikada bir, açık sayfada dakikada bir.",
+      hi: "सोना, चांदी, प्लैटिनम और पैलेडियम: हमारे सर्वर पर कम से कम हर पाँच मिनट में, और खुले पेज पर हर मिनट।",
     },
   },
   {

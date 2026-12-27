@@ -19,7 +19,7 @@ export const MARKET_ARTICLES: Article[] = [
   {
     slug: "from-london-benchmark-to-your-jewellers-window",
     publishedAt: "2026-07-30T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    updatedAt: "2026-12-27T05:00:00Z",
     title_en: "From the London Benchmark to Your Jeweller's Window",
     title_ar: "من مؤشّر لندن إلى واجهة الصائغ في حيّك",
     description_en:
@@ -47,7 +47,7 @@ Between the fixes, gold trades continuously — over-the-counter in London, and 
 
 Spot and futures differ slightly and predictably. A futures contract for delivery in three months costs a little more than metal today, because someone must finance and store the metal in the meantime. That gap is normal market structure, not a discrepancy.
 
-*Prices on this site start from the Swissquote XAU/USD spot quote, re-read at least every five minutes. While a page is open, the figure follows the median of live PAXG/USD quotes on Binance, Coinbase and Kraken — PAXG is a token backed by allocated gold held in London Good Delivery bars, and it usually trades within a few dollars of spot. Taking the median of three venues rather than one price keeps a single exchange's glitch from moving the number. The day's change and range come from the COMEX gold future.*
+*Prices on this site start from the Swissquote XAU/USD spot quote, re-read at least every five minutes. While a page is open, it asks our server for the newest quote once a minute. The day's change and range come from the COMEX gold future.*
 
 ## Link 3: the local physical premium
 
@@ -112,7 +112,7 @@ The last row is the most useful check you can run. Take the day's ounce price, d
 
 ويختلف الفوري عن الآجل اختلافًا طفيفًا ومتوقّعًا. فالعقد الآجل للتسليم بعد ثلاثة أشهر يكلّف أكثر قليلًا من المعدن اليوم، لأن على أحدهم تمويل المعدن وتخزينه في الأثناء. وهذه الفجوة بنية سوق طبيعية لا تناقض.
 
-*تنطلق الأسعار على هذا الموقع من سعر XAU/USD الفوري لدى Swissquote، ويُعاد قراءته كل خمس دقائق على الأقل. وما دامت الصفحة مفتوحة، يتبع الرقم الوسيط بين أسعار PAXG/USD اللحظية في Binance وCoinbase وKraken — وPAXG رمز مدعوم بذهب مخصّص محفوظ في سبائك London Good Delivery، ويُتداول عادةً على بُعد دولارات قليلة من السعر الفوري. وأخذ الوسيط بين ثلاث منصّات بدل سعر واحد يمنع خللًا في منصّة بعينها من تحريك الرقم. أمّا تغيّر اليوم ونطاقه فمن عقد كومكس الآجل للذهب.*
+*تنطلق الأسعار على هذا الموقع من سعر XAU/USD الفوري لدى Swissquote، ويُعاد قراءته كل خمس دقائق على الأقل. وما دامت الصفحة مفتوحة تطلب من خادمنا أحدث سعر مرة كل دقيقة. أمّا تغيّر اليوم ونطاقه فمن عقد كومكس الآجل للذهب.*
 
 ## الحلقة الثالثة: العلاوة المحلية على المعدن
 
@@ -301,7 +301,7 @@ You are not trying to catch the shop out — a retail price is legitimately abov
   {
     slug: "why-turkish-gold-prices-move-differently",
     publishedAt: "2026-08-25T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    updatedAt: "2026-12-27T05:00:00Z",
     title_en: "Why Turkish Gold Prices Move Differently",
     title_ar: "لماذا تتحرّك أسعار الذهب في تركيا بشكل مختلف",
     description_en:
@@ -357,7 +357,7 @@ Turkish gold does not protect a saver from a falling world gold price. It protec
 
 For anyone tracking the market, the discipline is simply to look at both numbers. Watch the dollar ounce price to know what gold did, and the lira gram price to know what your money did. They answer different questions, and confusing them is where most of the frustration comes from.
 
-*Turkey's live gram prices for every karat, in lira, are on this site's Turkey page; on larger screens the live dollar ounce price they derive from sits in the site header above them, so you can see both halves of the move at once.*`,
+*Turkey's live gram prices for every karat, in lira, are on this site's Turkey page; the dollar ounce price they derive from is on our [spot gold page](/spot-gold).*`,
     body_ar: `من بين الأسواق التي يغطّيها هذا الموقع، تركيا من أكثرها إرباكًا للقرّاء الذين يتابعون سعر الذهب العالمي. فيرى القارئ سعر الذهب بالدولار ساكنًا أسبوعًا كاملًا، ثم يرى سعر الجرام في إسطنبول يسجّل قممًا متتالية. ولا خطأ في أي من الرقمين، فهما يقيسان شيئين مختلفين.
 
 ## الليرة تقوم بمعظم العمل
@@ -405,6 +405,6 @@ For anyone tracking the market, the discipline is simply to look at both numbers
 
 ولمن يتابع السوق، فالانضباط ببساطة أن ينظر إلى الرقمين معًا: سعر الأونصة بالدولار ليعرف ما فعله الذهب، وسعر الجرام بالليرة ليعرف ما فعله ماله. فهما يجيبان عن سؤالين مختلفين، ومن الخلط بينهما يأتي أكثر الإحباط.
 
-*أسعار الجرام المباشرة في تركيا لكل عيار، بالليرة، على صفحة تركيا في هذا الموقع؛ وعلى الشاشات الكبيرة يظهر سعر الأونصة بالدولار المشتقّة منه مباشرةً في رأس الموقع فوقها — لترى شطرَي الحركة معًا.*`,
+*أسعار الجرام المباشرة في تركيا لكل عيار، بالليرة، على صفحة تركيا في هذا الموقع؛ وسعر الأونصة بالدولار المشتقّة منه موجود على [صفحة السعر الفوري](/spot-gold).*`,
   },
 ];

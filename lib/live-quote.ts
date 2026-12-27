@@ -5,7 +5,17 @@ import { useSyncExternalStore } from "react";
 import type { MetalId } from "@/lib/dashboard";
 
 /** One metal's newest quote (USD per ounce). `ts` is the quote's own time, in seconds. */
-export type LiveQuote = { price: number; ch: number; chp: number; low: number; high: number; ts: number; dir: -1 | 0 | 1 };
+export type LiveQuote = {
+  price: number;
+  bid: number;
+  ask: number;
+  ch: number;
+  chp: number;
+  low: number;
+  high: number;
+  ts: number;
+  dir: -1 | 0 | 1;
+};
 export type LiveSnapshot = {
   quotes: Partial<Record<MetalId, LiveQuote>>;
   /** The newest gold quote is old: the market is closed (weekend, daily break). */
@@ -26,6 +36,8 @@ const listeners = new Set<() => void>();
 
 type ApiQuote = {
   price?: number;
+  bid?: number;
+  ask?: number;
   ch?: number;
   chp?: number;
   low_price?: number;
@@ -52,6 +64,8 @@ async function pull() {
       const price = Number(q.price);
       quotes[m] = {
         price,
+        bid: Number(q.bid) || price,
+        ask: Number(q.ask) || price,
         ch: Number(q.ch) || 0,
         chp: Number(q.chp) || 0,
         low: Number(q.low_price) || price,
@@ -107,4 +121,50 @@ export function useLiveSnapshot(): LiveSnapshot {
 export function useNewerQuote(metal: MetalId, sinceTs: number | undefined): LiveQuote | null {
   const q = useLiveSnapshot()?.quotes[metal];
   return q && q.ts > (sinceTs ?? 0) ? q : null;
+}
+
+export type LivePrice = {
+  xau: number | null;
+  bid: number | null;
+  ask: number | null;
+  high24: number | null;
+  low24: number | null;
+  change24: number | null;
+  changePct24: number | null;
+  /** A quote arrived and the market is open. */
+  isLive: boolean;
+};
+
+const NO_LIVE_PRICE: LivePrice = {
+  xau: null,
+  bid: null,
+  ask: null,
+  high24: null,
+  low24: null,
+  change24: null,
+  changePct24: null,
+  isLive: false,
+};
+
+/**
+ * Gold's newest quote for the spot, per-ounce, per-gram, per-kilo and metals
+ * pages. Until 2026-12-27 these followed PAXG, a gold-backed crypto token, on
+ * three exchanges. It trades when the gold market is closed, so on a Sunday
+ * they showed $3,613 while every other page showed Friday's $3,636. All pages
+ * now read the one Swissquote quote.
+ */
+export function useLivePrice(): LivePrice {
+  const snap = useLiveSnapshot();
+  const q = snap?.quotes.XAU;
+  if (!q) return NO_LIVE_PRICE;
+  return {
+    xau: q.price,
+    bid: q.bid,
+    ask: q.ask,
+    high24: q.high,
+    low24: q.low,
+    change24: q.ch,
+    changePct24: q.chp,
+    isLive: !snap.closed,
+  };
 }

@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 
-import { useLivePrice } from "@/components/LivePriceProvider";
+import { useLivePrice } from "@/lib/live-quote";
 import type { MetalsBundle } from "@/lib/goldapi";
 import { METAL_META } from "@/lib/goldapi";
 

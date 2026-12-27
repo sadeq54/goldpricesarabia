@@ -104,12 +104,16 @@ export default async function NewsPage({
                       hi: "संपादकीय",
                     })}
                   </span>
-                  <time
-                    dateTime={a.publishedAt}
-                    className="text-[10px] text-[var(--color-text-dim)]"
-                  >
-                    {formatDate(a.publishedAt, locale)}
-                  </time>
+                  <p className="text-[12px] text-[var(--color-text-dim)]">
+                    <time dateTime={a.publishedAt}>{formatDate(a.publishedAt, locale)}</time>
+                    {a.updatedAt && a.updatedAt.slice(0, 10) > a.publishedAt.slice(0, 10) ? (
+                      <>
+                        {" · "}
+                        {pick(locale, { en: "updated", ar: "حُدّث", tr: "güncellendi", hi: "अपडेट" })}{" "}
+                        <time dateTime={a.updatedAt}>{formatDate(a.updatedAt, locale)}</time>
+                      </>
+                    ) : null}
+                  </p>
                 </div>
                 <Link
                   href={`/news/${a.slug}` as never}

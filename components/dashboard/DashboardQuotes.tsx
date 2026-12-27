@@ -25,7 +25,7 @@ import { pick, withThe } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
 import { useLiveSnapshot, useNewerQuote } from "@/lib/live-quote";
 import { track } from "@/lib/track";
-import { PREVIEW_TABLE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
+import { PREVIEW_TABLE_CLASS, SOURCE_LINE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
 
 export type QuoteMetal = { usdOz: number; ch: number; chp: number; ts: number } | null;
 /** Time zone → the visitor's likely country (no IP lookup, nothing leaves the browser). */
@@ -56,6 +56,14 @@ export type MarketPrice = {
   worldLabel: string;
   /** Coins the market prices (Jordan's liras, Egypt's gold pound), names already in the page language. */
   coins?: Array<{ name: string; sell: number; buy?: number }>;
+  /** Computed by us (parallel dollar, import duty), not a published shop price. */
+  estimate: boolean;
+  /** "Source: ... · last update: ...", in the page language. */
+  sourceLine: string;
+  /** The parallel dollar this market prices gold at (Libya, Algeria). */
+  usdRate?: number;
+  /** The bank rate beside it, for the comparison line (set by PriceDashboard). */
+  officialRate?: number;
 };
 
 
@@ -168,6 +176,9 @@ export function DashboardQuotes({
   // The market's own price, when the visitor looks at grams in its currency.
   const market = markets?.[currency];
   const local = market && unit === "g" ? market.prices[karat] : undefined;
+  const worldFactor = market?.officialRate
+    ? (UNIT_GRAMS[unit] / OZ_G) * (KARAT_PURITY[karat] ?? 1) * market.officialRate
+    : factor(KARAT_PURITY[karat] ?? 1);
 
   return (
     <div className="geo-default grid gap-6 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -206,7 +217,7 @@ export function DashboardQuotes({
               <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[13px] text-[var(--color-text-dim)]">
                 <span>{market!.worldLabel}</span>
                 <span key={newGold?.ts ?? 0} dir="ltr" className={`num font-medium text-[var(--color-text-muted)]${tick}`}>
-                  {fmtPrice(gold.usdOz * factor(KARAT_PURITY[karat] ?? 1))}
+                  {fmtPrice(gold.usdOz * worldFactor)}
                 </span>
                 <span dir="ltr" className={`num ${trendClass(gold.ch)}`}>({signed(gold.chp)}%)</span>
               </p>
@@ -233,6 +244,7 @@ export function DashboardQuotes({
             worldGram={(k) => (gold.usdOz / OZ_G) * (KARAT_PURITY[k] ?? 1) * rate}
           />
         ) : null}
+        {table && market ? <p className={SOURCE_LINE_CLASS}>{market.sourceLine}</p> : null}
         {countryContext && currency !== countryContext.currency ? (
           <div role="note" className="mt-3 border-s-2 border-[var(--color-gold)] bg-[var(--color-bg-card)] px-3 py-2.5 text-[13.5px] leading-6">
             <p className="text-[var(--color-text)]">

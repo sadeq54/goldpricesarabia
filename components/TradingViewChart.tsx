@@ -3,8 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 
-import { currencyForCC } from "@/lib/countries";
+import { COUNTRY_BY_SLUG } from "@/lib/countries";
 import { pick } from "@/lib/i18n-text";
+import { TZ_COUNTRY } from "@/lib/tz-country";
 
 declare global {
   interface Window {
@@ -93,43 +94,18 @@ function warmTradingView() {
   }
 }
 
-function readCountryCookie(): string | null {
-  if (typeof document === "undefined") return null;
-  const m = document.cookie.split("; ").find((r) => r.startsWith("gpa-country="));
-  return m ? decodeURIComponent(m.substring("gpa-country=".length)) : null;
-}
-
-function writeCountryCookie(cc: string) {
-  if (typeof document === "undefined") return;
-  const expires = new Date(Date.now() + 90 * 86400_000).toUTCString();
-  document.cookie = `gpa-country=${encodeURIComponent(cc)}; expires=${expires}; path=/; samesite=lax`;
-}
-
-let detectInflight: Promise<string | null> | null = null;
-async function detectCountryOnce(): Promise<string | null> {
-  if (typeof window === "undefined") return null;
-  const q = new URLSearchParams(window.location.search).get("geo");
-  if (q) return q.toUpperCase();
-  if (detectInflight) return detectInflight;
-  detectInflight = (async () => {
-    const endpoints = ["https://ipapi.co/json/", "https://ipwho.is/", "https://api.country.is/"];
-    for (const url of endpoints) {
-      try {
-        const r = await fetch(url, { cache: "no-store" });
-        if (!r.ok) continue;
-        const data = (await r.json()) as Record<string, unknown>;
-        const code =
-          (data.country_code as string | undefined) ||
-          (data.country as string | undefined) ||
-          (data.countryCode as string | undefined);
-        if (code && typeof code === "string" && code.length === 2) return code.toUpperCase();
-      } catch {
-        // try next
-      }
-    }
+/**
+ * The visitor's currency from the browser's time zone. This used to send their
+ * IP address to three lookup services and keep the answer in a cookie, before
+ * any consent (removed 2026-12-27); the price boxes already used the time zone.
+ */
+function currencyFromTimeZone(): string | null {
+  try {
+    const slug = TZ_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone];
+    return (slug && COUNTRY_BY_SLUG[slug]?.currency) || null;
+  } catch {
     return null;
-  })();
-  return detectInflight;
+  }
 }
 
 function readTheme(): "dark" | "light" {
@@ -220,23 +196,9 @@ export function TradingViewChart({
 
   useEffect(() => {
     if (!active || currency || symbol) return;
-    let cancelled = false;
-    const cached = readCountryCookie();
-    if (cached) {
-      const ccy = currencyForCC(cached);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (ccy) setAutoCurrency(ccy);
-      return;
-    }
-    detectCountryOnce().then((cc) => {
-      if (cancelled || !cc) return;
-      writeCountryCookie(cc);
-      const ccy = currencyForCC(cc);
-      if (ccy) setAutoCurrency(ccy);
-    });
-    return () => {
-      cancelled = true;
-    };
+    const ccy = currencyFromTimeZone();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the time zone is known only in the browser
+    if (ccy) setAutoCurrency(ccy);
   }, [active, currency, symbol]);
 
   const effectiveCurrency = currency ?? autoCurrency ?? undefined;

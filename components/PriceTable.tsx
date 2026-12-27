@@ -10,7 +10,7 @@ import {
   TOLA_G,
   TOLA_MARKETS,
   currencyName,
-  dateLabel,
+  priceDay,
   spotDate,
 } from "@/lib/seo";
 
@@ -89,10 +89,9 @@ export function PriceTable({
   });
   const k21 = rows.find((r) => r.key === "21k");
 
-  const tradeDay = spotDate(spot);
   const heading =
     worldHeading && countryName
-      ? worldPriceTableHeading(locale, countryName, tradeDay ? dateLabel(locale, tradeDay) : undefined)
+      ? worldPriceTableHeading(locale, countryName)
       : priceTableHeading(locale, countryName);
 
   const th = "px-3 py-2.5 text-[12.5px] font-semibold text-[var(--color-text-dim)]";
@@ -114,7 +113,7 @@ export function PriceTable({
         </h2>
         {when ? (
           <p className="text-xs text-[var(--color-text-dim)]">
-            <time dateTime={when.toISOString()}>{dateLabel(locale, when, true)}</time>
+            <time dateTime={when.toISOString()}>{priceDay(locale, spot)}</time>
           </p>
         ) : null}
       </div>

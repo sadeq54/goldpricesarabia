@@ -1,3 +1,4 @@
+import { isWeekendQuote, tradeDay } from "@/lib/market-hours";
 import type { HistoricalPoint } from "./history";
 import { pick } from "./i18n-text";
 import { TOLA_G } from "./seo";
@@ -152,17 +153,24 @@ export function updatedBits(
   clock: { intl: string; tz: string; name: string },
   closed: boolean,
 ): { time: string; rest: string } {
+  const source = pick(locale, { en: "Swissquote spot", ar: "سعر Swissquote الفوري", tr: "Swissquote spot", hi: "Swissquote स्पॉट" });
+  // Closed: name the day the price belongs to instead of a bare clock time.
+  if (closed || isWeekendQuote(ts)) {
+    const day = new Intl.DateTimeFormat(clock.intl, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(tradeDay(ts));
+    return {
+      time: pick(locale, { en: `Last world price: ${day}`, ar: `آخر سعر عالمي: ${day}`, tr: `Son dünya fiyatı: ${day}`, hi: `आख़िरी विश्व भाव: ${day}` }),
+      rest: `${pick(locale, { en: "world market closed now", ar: "السوق العالمي مغلق الآن", tr: "dünya piyasası şu an kapalı", hi: "विश्व बाज़ार अभी बंद है" })} · ${source}`,
+    };
+  }
   const time = new Intl.DateTimeFormat(clock.intl, {
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
     timeZone: clock.tz,
   }).format(new Date(ts * 1000));
-  const state = closed
-    ? pick(locale, { en: "market closed now", ar: "السوق مغلق الآن", tr: "piyasa şu an kapalı", hi: "बाज़ार अभी बंद है" })
-    : pick(locale, { en: "refreshes every minute", ar: "يتحدّث كل دقيقة", tr: "her dakika yenilenir", hi: "हर मिनट अपडेट होता है" });
+  const state = pick(locale, { en: "refreshes every minute", ar: "يتحدّث كل دقيقة", tr: "her dakika yenilenir", hi: "हर मिनट अपडेट होता है" });
   return {
     time: pick(locale, { en: `Updated ${time} ${clock.name}`, ar: `آخر تحديث ${time} ${clock.name}`, tr: `Güncelleme ${time} ${clock.name}`, hi: `अपडेट ${time} ${clock.name}` }),
-    rest: pick(locale, { en: `${state} · Swissquote spot`, ar: `${state} · سعر Swissquote الفوري`, tr: `${state} · Swissquote spot`, hi: `${state} · Swissquote स्पॉट` }),
+    rest: `${state} · ${source}`,
   };
 }

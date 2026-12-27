@@ -14,6 +14,7 @@
  */
 
 import { GUIDE_ARTICLES } from "@/content/news/guides";
+import { RESEARCH_ARTICLES } from "@/content/news/research-2026";
 import { SELLING_ARTICLES } from "@/content/news/guides-selling";
 import { SAVING_ARTICLES } from "@/content/news/guides-saving";
 import { MARKET_ARTICLES } from "@/content/news/guides-market";
@@ -161,7 +162,7 @@ A handmade design from a named goldsmith carries genuine craftsmanship value abo
   {
     slug: "spot-gold-vs-retail-jeweller-spread",
     publishedAt: "2026-05-13T10:00:00Z",
-    updatedAt: "2026-11-23T12:00:00Z",
+    updatedAt: "2026-12-27T05:00:00Z",
     title_en: "Spot Gold vs. Your Jeweller's Price — Where the Spread Goes",
     title_ar: "السعر الفوري للذهب مقابل سعر الصائغ",
     description_en:
@@ -172,7 +173,7 @@ A handmade design from a named goldsmith carries genuine craftsmanship value abo
 
 ## What "spot" actually means
 
-The price on [our live spot page](/spot-gold) starts from Swissquote's XAU/USD spot quote, re-read at least every 5 minutes. While the page is open, it follows the median of live PAXG/USD quotes on Binance, Coinbase and Kraken. PAXG is a token backed by allocated gold held in London Good Delivery bars of about 400 oz each, one token per fine troy ounce, and it usually trades within a few dollars of spot.
+The price on [our live spot page](/spot-gold) starts from Swissquote's XAU/USD spot quote, re-read at least every 5 minutes. While the page is open, it asks our server for the newest quote once a minute.
 
 Spot is quoted per troy ounce of pure gold for wholesale trades in large bars — in London, **Good Delivery bars of about 400 oz and at least 99.5% purity**. Almost nobody outside the wholesale market actually buys gold at that price — including jewellers themselves.
 
@@ -217,7 +218,7 @@ Gold Prices Arabia is a **price-reference site**, not a marketplace or affiliate
 
 ## ما الذي يعنيه "السعر الفوري" فعلاً
 
-يبدأ السعر على [صفحة السعر الفوري الحية لدينا](/spot-gold) من سعر XAU/USD الفوري لدى Swissquote، ويُعاد قراءته كل 5 دقائق على الأكثر. وأثناء فتح الصفحة يتبع الوسيط لأسعار PAXG/USD الحية على Binance و Coinbase و Kraken. وPAXG رمز رقمي مدعوم بذهب مخصّص محفوظ في سبائك London Good Delivery تزن كل منها نحو 400 أونصة، يقابل كل رمز أونصة ترويسية من الذهب الخالص، ويُتداول عادةً على بُعد دولارات قليلة من السعر الفوري.
+يبدأ السعر على [صفحة السعر الفوري الحية لدينا](/spot-gold) من سعر XAU/USD الفوري لدى Swissquote، ويُعاد قراءته كل 5 دقائق على الأكثر. وأثناء فتح الصفحة تطلب من خادمنا أحدث سعر مرة كل دقيقة.
 
 يُسعَّر السعر الفوري لكل أونصة ترويسية من الذهب الخالص في صفقات الجملة على سبائك كبيرة — في لندن، **سبائك Good Delivery بوزن نحو 400 أونصة ونقاء لا يقل عن 99.5%**. تقريباً لا أحد خارج سوق الجملة يشتري الذهب بهذا السعر فعلاً — بما في ذلك الصاغة أنفسهم.
 
@@ -261,7 +262,6 @@ Gold Prices Arabia هو **موقع مرجعي للأسعار**، ليس سوقا
     tags: ["spot-gold", "retail", "buying-guide", "education"],
     author: DEFAULT_AUTHOR,
     sources: [
-      { title: "Paxos — PAX Gold (PAXG)", url: "https://paxos.com/paxgold/" },
       { title: "LBMA — Good Delivery rules: technical specifications", url: "https://www.lbma.org.uk/publications/good-delivery-rules/technical-specifications" },
       { title: "ZATCA — Guideline for the investment metals sector under VAT", url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf" },
       { title: "اليوم السابع — ضريبة القيمة المضافة على مصنعية الذهب", url: "https://www.youm7.com/5724630" },
@@ -631,7 +631,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
   {
     slug: "silver-platinum-palladium-investment-comparison",
     publishedAt: "2026-05-13T15:00:00Z",
-    updatedAt: "2026-11-23T12:00:00Z",
+    updatedAt: "2026-12-27T05:00:00Z",
     title_en: "Silver vs Platinum vs Palladium — A Practical Investment Comparison",
     title_ar: "الفضة والبلاتين والبلاديوم — مقارنة استثمارية",
     description_en:
@@ -699,7 +699,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 ## How to track each metal
 
 We publish prices for all four metals:
-- [Gold](/spot-gold) — Swissquote XAU/USD spot, re-read at least every 5 minutes; while the page is open it follows the median of live PAXG/USD quotes on Binance, Coinbase and Kraken
+- [Gold](/spot-gold) — Swissquote XAU/USD spot, re-read at least every 5 minutes; an open page asks for the newest quote once a minute
 - [Silver](/precious-metals/silver) — Swissquote XAG/USD spot, re-read at least every 5 minutes
 - [Platinum](/precious-metals/platinum) — Swissquote XPT/USD spot, re-read at least every 5 minutes
 - [Palladium](/precious-metals/palladium) — Swissquote XPD/USD spot, re-read at least every 5 minutes
@@ -767,7 +767,7 @@ Bookmark our [precious-metals hub](/precious-metals) to track all four; each met
 ## كيف تتتبّع كل معدن
 
 ننشر أسعار المعادن الأربعة:
-- [الذهب](/spot-gold) — سعر XAU/USD الفوري من Swissquote، يُعاد قراءته كل 5 دقائق على الأكثر؛ وأثناء فتح الصفحة يتبع الوسيط لأسعار PAXG/USD الحية على Binance و Coinbase و Kraken
+- [الذهب](/spot-gold) — سعر XAU/USD الفوري من Swissquote، يُعاد قراءته كل 5 دقائق على الأكثر؛ والصفحة المفتوحة تطلب أحدث سعر مرة كل دقيقة
 - [الفضة](/precious-metals/silver) — سعر XAG/USD الفوري من Swissquote، يُعاد قراءته كل 5 دقائق على الأكثر
 - [البلاتين](/precious-metals/platinum) — سعر XPT/USD الفوري من Swissquote، يُعاد قراءته كل 5 دقائق على الأكثر
 - [البلاديوم](/precious-metals/palladium) — سعر XPD/USD الفوري من Swissquote، يُعاد قراءته كل 5 دقائق على الأكثر
@@ -798,6 +798,7 @@ Bookmark our [precious-metals hub](/precious-metals) to track all four; each met
  * only `ARTICLES` and are unaffected by the split.
  */
 export const ARTICLES: Article[] = [
+  ...RESEARCH_ARTICLES,
   ...NEWS_ARTICLES,
   ...GUIDE_ARTICLES,
   ...SELLING_ARTICLES,

@@ -64,8 +64,9 @@ const USAGE_NOTE: Record<string, LocaleText> = {
 export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
   const kNum = upper.replace("K", "");
   const kl = karatLabel(locale, karat);
-  const ratio = (parseFloat(purity) / 100).toFixed(3);
-  const example = ((4500 / 31.1035) * (parseFloat(purity) / 100) * 3.75).toFixed(2);
+  const calcPurity = upper === "24K" ? "100%" : purity;
+  const ratio = (parseFloat(calcPurity) / 100).toFixed(3);
+  const example = ((4500 / 31.1035) * (parseFloat(calcPurity) / 100) * 3.75).toFixed(2);
   const note = pick(locale, USAGE_NOTE[upper] ?? USAGE_NOTE["14K"]);
 
   switch (locale) {
@@ -77,7 +78,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `كيف يُحسب سعر جرام الذهب عيار ${kNum}؟`,
-          a: `سعر الجرام = (السعر الفوري للأونصة بالدولار ÷ 31.1035) × نسبة النقاء (${purity}) × سعر صرف العملة. مثلاً، إذا كان السعر الفوري 4500$/أونصة وسعر الصرف 3.75 ريال/دولار، فإن سعر جرام ${upper} ≈ (4500/31.1035) × ${ratio} × 3.75 = ${example} ريال.`,
+          a: `سعر الجرام = (السعر الفوري للأونصة بالدولار ÷ 31.1035) × نسبة النقاء (${calcPurity}) × سعر صرف العملة. مثلاً، إذا كان السعر الفوري 4500$/أونصة وسعر الصرف 3.75 ريال/دولار، فإن سعر جرام ${upper} ≈ (4500/31.1035) × ${ratio} × 3.75 = ${example} ريال.`,
         },
         {
           q: `ما الفرق بين عيار ${kNum} والعيارات الأخرى؟`,
@@ -123,7 +124,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `${kl} gram altın fiyatı nasıl hesaplanır?`,
-          a: `Gram fiyatı = (ons başına USD spot fiyat ÷ 31.1035) × saflık oranı (${purity}) × yerel döviz kuru. Örneğin 4500 USD/ons spot ve 3.75 SAR/USD kurunda ${kl} gram fiyatı yaklaşık (4500/31.1035) × ${ratio} × 3.75 = ${example} SAR olur.`,
+          a: `Gram fiyatı = (ons başına USD spot fiyat ÷ 31.1035) × saflık oranı (${calcPurity}) × yerel döviz kuru. Örneğin 4500 USD/ons spot ve 3.75 SAR/USD kurunda ${kl} gram fiyatı yaklaşık (4500/31.1035) × ${ratio} × 3.75 = ${example} SAR olur.`,
         },
         {
           q: `${kl} ile diğer ayarlar arasındaki fark nedir?`,
@@ -169,7 +170,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `${kl} सोने का प्रति ग्राम भाव कैसे निकाला जाता है?`,
-          a: `प्रति ग्राम भाव = (प्रति ट्रॉय औंस USD स्पॉट भाव ÷ 31.1035) × शुद्धता अनुपात (${purity}) × स्थानीय मुद्रा की विनिमय दर। उदाहरण: 4500 USD/औंस स्पॉट और 3.75 SAR/USD दर पर ${kl} का प्रति ग्राम भाव लगभग (4500/31.1035) × ${ratio} × 3.75 = ${example} SAR होता है।`,
+          a: `प्रति ग्राम भाव = (प्रति ट्रॉय औंस USD स्पॉट भाव ÷ 31.1035) × शुद्धता अनुपात (${calcPurity}) × स्थानीय मुद्रा की विनिमय दर। उदाहरण: 4500 USD/औंस स्पॉट और 3.75 SAR/USD दर पर ${kl} का प्रति ग्राम भाव लगभग (4500/31.1035) × ${ratio} × 3.75 = ${example} SAR होता है।`,
         },
         {
           q: `${kl} और अन्य कैरेट में क्या अंतर है?`,
@@ -192,7 +193,7 @@ export function karatFaqs({ locale, karat, upper, purity }: Ctx): KaratFaq[] {
         },
         {
           q: `How is the ${upper} gold price per gram calculated?`,
-          a: `Per-gram price = (Spot price per troy ounce in USD / 31.1035) × purity ratio (${purity}) × local currency FX rate. For example, at a 4500 USD/oz spot and a 3.75 SAR/USD rate, ${upper} per gram in SAR is approximately (4500/31.1035) × ${ratio} × 3.75 = ${example} SAR.`,
+          a: `Per-gram price = (Spot price per troy ounce in USD / 31.1035) × purity ratio (${calcPurity}) × local currency FX rate. For example, at a 4500 USD/oz spot and a 3.75 SAR/USD rate, ${upper} per gram in SAR is approximately (4500/31.1035) × ${ratio} × 3.75 = ${example} SAR.`,
         },
         {
           q: `What is the difference between ${upper} and other karats?`,

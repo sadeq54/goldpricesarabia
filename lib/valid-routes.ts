@@ -62,6 +62,8 @@ const NEWS = new Set([
   "what-actually-moves-the-gold-price",
   "why-central-banks-buy-gold",
   "how-much-gold-in-a-family-budget",
+  "gold-shop-price-vs-world-price-seven-markets",
+  "how-often-gold-buyers-lose-money-26-years",
 ]);
 const BUY_GOLD_COUNTRIES = new Set(["usa", "uk", "canada", "australia", "saudi-arabia", "uae", "egypt", "morocco"]);
 const BUY_GOLD_TYPES = new Set(["coins", "small-coins", "bars"]);
@@ -69,16 +71,55 @@ const BUY_GOLD_TYPES = new Set(["coins", "small-coins", "bars"]);
 const isYear = (s: string) =>
   /^\d{4}$/.test(s) && +s >= FIRST_HISTORY_YEAR && +s <= routeHistoryYear(Date.now());
 
+/** Every page without a parameter, as its path. ADD A LINE WHEN YOU ADD A PAGE. */
+const STATIC_PAGES = new Set([
+  "about",
+  "about/disclaimer",
+  "about/privacy",
+  "about/sadeq",
+  "contact",
+  "editorial-standards",
+  "embed/ticker",
+  "gold-calculator",
+  "gold-price",
+  "gold-price-chart",
+  "gold-price-per-gram",
+  "gold-price-per-kilo",
+  "gold-price-per-ounce",
+  "gold-silver-ratio",
+  "historical-gold-prices",
+  "methodology",
+  "news",
+  "offline",
+  "page-not-found", // the 404 page itself: proxy.ts reads it from this server
+  "precious-metals",
+  "research",
+  "shanghai-gold-exchange",
+  "spot-gold",
+  "terms",
+  "widgets",
+]);
+
+/** `/jordan` or `/jordan/gold-price`: people type it; proxy.ts sends them to the 21K page. */
+export function bareCountry(segments: readonly string[]): string | null {
+  const [a, b] = segments;
+  return COUNTRY_SLUGS.has(a) && (segments.length === 1 || (segments.length === 2 && b === "gold-price")) ? a : null;
+}
+
 /**
- * `false` only when the path matches one of our dynamic route shapes with an
- * unknown value. Anything else (static pages, assets, unknown top-level paths)
- * returns `true` and is left to Next's own routing.
+ * `false` when no page exists at the path: an unknown value in a dynamic
+ * route, or an address we never had. proxy.ts then answers with our own 404.
  *
  * `segments` must already have the locale prefix stripped.
  */
 export function isKnownDynamicRoute(segments: readonly string[]): boolean {
   const [a, b, c] = segments;
   if (!a) return true;
+
+  // A page's share image lives under it: /{country}/gold-price/{karat}/opengraph-image-1abc
+  if (segments.length > 1 && segments[segments.length - 1].startsWith("opengraph-image")) {
+    return isKnownDynamicRoute(segments.slice(0, -1));
+  }
 
   // /{country}/gold-price/{karat}
   if (segments.length === 3 && b === "gold-price") {
@@ -98,5 +139,5 @@ export function isKnownDynamicRoute(segments: readonly string[]): boolean {
     return BUY_GOLD_COUNTRIES.has(b) && BUY_GOLD_TYPES.has(c);
   }
 
-  return true;
+  return STATIC_PAGES.has(segments.join("/"));
 }

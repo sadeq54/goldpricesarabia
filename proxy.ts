@@ -5,7 +5,7 @@ import { routing } from "./i18n/routing";
 import { buyGoldTarget, hasBuyGoldPage } from "./lib/buy-gold-pages";
 import { countryKaratHref, hasCountryKaratPage } from "./lib/karat-pages";
 import { BILINGUAL_SECTIONS, SITE_URL } from "./lib/metadata";
-import { isKnownDynamicRoute } from "./lib/valid-routes";
+import { bareCountry, isKnownDynamicRoute } from "./lib/valid-routes";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -40,16 +40,62 @@ function publicHost(req: NextRequest): string | null {
  * such soft 404s. Middleware runs before rendering, so the status is ours to
  * set here.
  */
-function rejectUnknownRoute(req: NextRequest): NextResponse | null {
+function rejectUnknownRoute(req: NextRequest): Promise<NextResponse> | null {
   const segments = req.nextUrl.pathname.split("/").filter(Boolean);
   const locale = segments.length && LOCALES.has(segments[0]) ? segments.shift()! : routing.defaultLocale;
   if (isKnownDynamicRoute(segments)) return null;
-  // Rewrite to a path no route matches, but keep the locale segment so the
-  // translated `app/[locale]/not-found.tsx` renders instead of the bare
-  // fallback. The explicit status keeps it a hard 404 for crawlers.
+  return notFoundPage(req, locale);
+}
+
+const notFoundHtml = new Map<string, string>();
+
+/**
+ * Our own 404 page (app/[locale]/page-not-found) in the visitor's language,
+ * with status 404.
+ *
+ * A rewrite cannot do both: to the page itself it answers 200, because Next
+ * ignores a rewrite's status, and every junk address would be a soft 404; to a
+ * path no route matches it answers 404 with Next's bare English page. So the
+ * proxy reads the page once per language from this same server and sends its
+ * HTML with the right status.
+ */
+async function notFoundPage(req: NextRequest, locale: string): Promise<NextResponse> {
+  if (req.method !== "GET" && req.method !== "HEAD") return new NextResponse(null, { status: 404 });
+  let html = notFoundHtml.get(locale);
+  if (!html) {
+    const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+    try {
+      const page = await fetch(`http://127.0.0.1:${process.env.PORT ?? 3000}${prefix}/page-not-found`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      if (page.ok) {
+        html = await page.text();
+        notFoundHtml.set(locale, html);
+      }
+    } catch {
+      /* the bare page below */
+    }
+  }
+  if (html) {
+    return new NextResponse(html, {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    });
+  }
   const url = req.nextUrl.clone();
   url.pathname = `/${locale}/__not-found`;
   return NextResponse.rewrite(url, { status: 404 });
+}
+
+/** `/jordan` and `/en/egypt/gold-price` go to that country's 21K page. */
+function redirectBareCountry(req: NextRequest): NextResponse | null {
+  const segments = req.nextUrl.pathname.split("/").filter(Boolean);
+  const locale = segments.length && LOCALES.has(segments[0]) ? segments.shift()! : routing.defaultLocale;
+  const country = bareCountry(segments);
+  if (!country) return null;
+  const url = req.nextUrl.clone();
+  url.pathname = `${locale === routing.defaultLocale ? "" : `/${locale}`}${countryKaratHref(locale, country, "21k")}`;
+  return withForwardedOrigin(req, NextResponse.redirect(url, 308));
 }
 
 /**
@@ -280,8 +326,17 @@ export default function middleware(req: NextRequest) {
   const merged = redirectMergedKarat(req) ?? redirectMergedBuyGold(req);
   if (merged) return merged;
 
+  const country = redirectBareCountry(req);
+  if (country) return country;
+
   const rejected = rejectUnknownRoute(req);
   if (rejected) return rejected;
+
+  // A share image's address carries its locale (/ar/jordan/gold-price/21k/opengraph-image):
+  // serve it there. next-intl answers the Arabic ones with a redirect, which not
+  // every chat app follows for a preview.
+  const path = req.nextUrl.pathname.split("/");
+  if (LOCALES.has(path[1]) && path[path.length - 1].startsWith("opengraph-image")) return NextResponse.next();
 
   const res = intlMiddleware(req);
   if (!res) return res;

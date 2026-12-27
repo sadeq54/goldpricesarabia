@@ -13,3 +13,4 @@ export function priceTableHeads(locale: string, withBuy: boolean): string[] {
 }
 
 export const PREVIEW_TABLE_CLASS = "mt-3 w-full max-w-md border-collapse text-[14px]";
+export const SOURCE_LINE_CLASS = "mt-2 max-w-md text-[12px] leading-5 text-[var(--color-text-dim)]";

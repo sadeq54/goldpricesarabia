@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { Sparkline } from "@/components/dashboard/Sparkline";
+import { StudyLink } from "@/components/StudyLink";
 import { Header } from "@/components/Header";
 import { TradingViewChart } from "@/components/TradingViewChart";
 import { AdSensePlacement } from "@/components/AdSensePlacement";
@@ -186,6 +187,8 @@ export default async function HistoricalPage({
                 <p className="max-w-3xl text-[15px] leading-[1.85] text-[var(--color-text-muted)]">{context}</p>
               </section>
             ) : null}
+
+            <StudyLink locale={locale} study="holding" />
 
             <TradingViewChart />
 

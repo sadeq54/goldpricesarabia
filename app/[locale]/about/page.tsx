@@ -32,7 +32,7 @@ export default async function AboutPage({
   // Hardcoded build date — `new Date()` forbidden in pure-static server
   // components per Next 16 (would make output non-deterministic). Bump on
   // major content updates; harmless for low-change info pages.
-  const now = "2026-11-04";
+  const now = "2026-12-27";
 
   return (
     <>

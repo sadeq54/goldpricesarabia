@@ -34,17 +34,22 @@ export function isSafeApiUrl(raw: string): boolean {
 
 type FetchOpts = {
   headers?: Record<string, string>;
-  /** Next data-cache revalidation window for the underlying fetch. */
-  revalidate?: number;
   timeoutMs?: number;
 };
 
+/**
+ * `no-store` because the callers are cached themselves (`"use cache"` in
+ * lib/cached-fetchers.ts). With `next.revalidate` Next drops the abort signal
+ * when it refreshes an old entry (patch-fetch.js: "don't pass through signal
+ * when revalidating"), so one silent host had no time limit and failed the
+ * whole build after 50 s (arXiv, 2026-12-27).
+ */
 export async function fetchJson<T>(url: string, opts: FetchOpts = {}): Promise<T | null> {
   if (!isSafeApiUrl(url)) return null;
   try {
     const r = await fetch(url, {
       headers: { "User-Agent": CRAWLER_UA, Accept: "application/json", ...opts.headers },
-      next: { revalidate: opts.revalidate ?? 86400 },
+      cache: "no-store",
       signal: AbortSignal.timeout(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS),
     });
     if (!r.ok) return null;
@@ -63,7 +68,7 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
         Accept: "application/xml, text/xml, text/plain, */*",
         ...opts.headers,
       },
-      next: { revalidate: opts.revalidate ?? 86400 },
+      cache: "no-store",
       signal: AbortSignal.timeout(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS),
     });
     if (!r.ok) return null;

@@ -1,3 +1,4 @@
+import { StudyLink } from "@/components/StudyLink";
 import { pick } from "@/lib/i18n-text";
 import type { LocalKarat, LocalMarket, LocalQuote } from "@/lib/local-market";
 import { curName, kLabel, mainKarat, money, quoteWhen } from "@/lib/local-market/present";
@@ -173,10 +174,10 @@ export function LocalMarketPrice({
           : quote.kind === "estimate"
             ? null
             : pick(locale, {
-                en: "Shops add a making charge on top of the selling price. The world price below moves every second and has no shop margin.",
-                ar: "تضيف المحلات المصنعية فوق سعر البيع. أما السعر العالمي في الأسفل فيتحرك لحظيًا ولا يشمل هامش المحلات.",
-                tr: "Kuyumcular satış fiyatına işçilik ekler. Aşağıdaki dünya fiyatı anlık değişir ve kuyumcu payı içermez.",
-                hi: "दुकानें बिक्री भाव के ऊपर बनवाई जोड़ती हैं। नीचे का विश्व भाव हर पल बदलता है और उसमें दुकान का मार्जिन नहीं है।",
+                en: "Shops add a making charge on top of the selling price. The world price below is updated once a minute and has no shop margin.",
+                ar: "تضيف المحلات المصنعية فوق سعر البيع. أما السعر العالمي في الأسفل فيتحدث كل دقيقة ولا يشمل هامش المحلات.",
+                tr: "Kuyumcular satış fiyatına işçilik ekler. Aşağıdaki dünya fiyatı dakikada bir güncellenir ve kuyumcu payı içermez.",
+                hi: "दुकानें बिक्री भाव के ऊपर बनवाई जोड़ती हैं। नीचे का विश्व भाव हर मिनट अपडेट होता है और उसमें दुकान का मार्जिन नहीं है।",
               })}{" "}
         {quote.kind === "estimate" ? (
           <span>{pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}</span>
@@ -186,6 +187,7 @@ export function LocalMarketPrice({
           </a>
         )}
       </p>
+      <StudyLink locale={locale} study="shops" />
     </section>
   );
 }

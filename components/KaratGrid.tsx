@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 
-import { useLivePrice } from "@/components/LivePriceProvider";
+import { useLivePrice } from "@/lib/live-quote";
 import { KaratGridSkeleton } from "@/components/skeletons";
 import { isRtl } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";

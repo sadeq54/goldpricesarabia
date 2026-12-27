@@ -12,9 +12,9 @@ import { pick } from "@/lib/i18n-text";
  * Isolated embed route — designed to be loaded inside a third-party <iframe>.
  *
  * Isolation: the locale layout detects `/embed/` (via `x-pathname`) and skips
- * the Footer, site JSON-LD and GTM/GA. `LivePriceProvider` skips its exchange
- * WebSockets when not the top window. So this route ships none of the site
- * chrome, analytics, or 3 live sockets into the host page.
+ * the Footer, site JSON-LD and GTM/GA. The ticker polls the site's own
+ * quote. So this route ships none of the site
+ * chrome or analytics into the host page.
  *
  * Data: server-rendered snapshot from the cached fetchers (one shared, cached
  * upstream call regardless of embed traffic) + a 60s client poll of `/api/spot`

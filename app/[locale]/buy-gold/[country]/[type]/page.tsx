@@ -1,215 +1,144 @@
-import { withLocales } from "@/lib/static-params";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
+import { bullionNum, BullionTable, pureGram } from "@/components/BullionTable";
 import { Flag } from "@/components/Flag";
-import { HeroSpot } from "@/components/HeroSpot";
+import { PageFaq } from "@/components/PageFaq";
 import { PageShell } from "@/components/PageShell";
-import { localeMeta } from "@/i18n/routing";
-import { COUNTRY_BY_SLUG, countryName } from "@/lib/countries";
-import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
-import type { FxRates } from "@/lib/fx";
-import type { GoldApiResponse } from "@/lib/goldapi";
-import { pick, type LocaleText } from "@/lib/i18n-text";
+import { Link } from "@/i18n/navigation";
 import { buyGoldTarget, hasBuyGoldPage } from "@/lib/buy-gold-pages";
-import { withSocial, buildAlternates, buildOpenGraph, canonicalPath } from "@/lib/metadata";
+import { getCachedFxRates, getCachedSpot } from "@/lib/cached-fetchers";
+import { BUY_GOLD_EDITORIAL } from "@/lib/content/buy-gold-editorial";
+import { COUNTRY_BY_SLUG, countryName, type Country } from "@/lib/countries";
+import { buildAlternates, buildOpenGraph, canonicalPath, withSocial } from "@/lib/metadata";
+import { faqPageSchema } from "@/lib/schemas";
+import { currencyName, gramUsd, priceDay } from "@/lib/seo";
+import { withLocales } from "@/lib/static-params";
 
-const SUPPORTED_COUNTRIES = [
-  "usa", "uk", "canada", "australia",
-  "saudi-arabia", "uae", "egypt", "morocco",
-] as const;
-const SUPPORTED_TYPES = ["coins", "small-coins", "bars"] as const;
-type Type = (typeof SUPPORTED_TYPES)[number];
+import { BAR_ROWS, barsText } from "./bars.i18n";
 
-const OZ_TO_GRAM = 31.1034768;
+type Params = Promise<{ locale: string; country: string; type: string }>;
 
-const oz = (n: string): LocaleText => ({
-  en: `${n} oz`, ar: `${n} أونصة`, fr: `${n} once`, tr: `${n} ons`, ur: `${n} اونس`, hi: `${n} औंस`,
-});
-const g = (n: string): LocaleText => ({
-  en: `${n} g`, ar: `${n} جم`, fr: `${n} g`, tr: `${n} g`, ur: `${n} گرام`, hi: `${n} ग्राम`,
-});
-const kg = (n: string): LocaleText => ({
-  en: `${n} kg`, ar: `${n} كجم`, fr: `${n} kg`, tr: `${n} kg`, ur: `${n} کلو`, hi: `${n} किलो`,
-});
-
-const DENOMS: Record<Type, Array<{ label: LocaleText; oz?: number; g?: number; kg?: number }>> = {
-  coins: [
-    { label: oz("1"), oz: 1 },
-    { label: oz("1/2"), oz: 0.5 },
-    { label: oz("1/4"), oz: 0.25 },
-  ],
-  "small-coins": [
-    { label: oz("1/10"), oz: 0.1 },
-    { label: oz("1/20"), oz: 0.05 },
-    { label: g("1"), g: 1 },
-  ],
-  bars: [
-    { label: g("1"), g: 1 },
-    { label: g("10"), g: 10 },
-    { label: g("100"), g: 100 },
-    { label: kg("1"), kg: 1 },
-  ],
-};
-
-const DENOM_TH: LocaleText = {
-  en: "Denomination", ar: "الفئة", fr: "Format", tr: "Gramaj", ur: "وزن", hi: "वज़न",
-};
-
+/** Only bars pages are left (lib/buy-gold-pages.ts); the other types 308 to the country's guide. */
 export function generateStaticParams() {
-  const params: Array<{ country: string; type: string }> = [];
-  for (const country of SUPPORTED_COUNTRIES) {
-    for (const type of SUPPORTED_TYPES) {
-      params.push({ country, type });
-    }
-  }
-  return withLocales(params).filter((p) => hasBuyGoldPage(p.locale, p.country, p.type));
+  return withLocales(Object.keys(BUY_GOLD_EDITORIAL).map((country) => ({ country, type: "bars" }))).filter((p) =>
+    hasBuyGoldPage(p.locale, p.country, p.type),
+  );
 }
 
-function titleFor(type: Type, t: (k: string, v: { country: string }) => string, country: string) {
-  if (type === "coins") return t("buyCoinsH1", { country });
-  if (type === "small-coins") return t("buySmallH1", { country });
-  return t("buyBarsH1", { country });
+/** Today's values and every sentence that carries one. */
+async function barsPage(c: Country, locale: string) {
+  const [spot, fx] = await Promise.all([getCachedSpot("XAU"), getCachedFxRates()]);
+  const gram = pureGram(spot, fx, c.currency);
+  if (!spot || !gram) return null;
+  const cur = currencyName(c.currency, locale);
+  const v = (n: number) => `${bullionNum(n)} ${cur}`;
+  const text = barsText({
+    country: countryName(c, locale),
+    v1: v(gram),
+    v10: v(gram * 10),
+    v10Asked: v(gram * 10.5),
+    v100: v(gram * 100),
+    v1000: v(gram * 1000),
+    k18: v((gramUsd(spot, "18k") / gramUsd(spot, "24k")) * gram),
+    day: priceDay(locale, spot),
+    vatAnswer: BUY_GOLD_EDITORIAL[c.slug]?.ar.vatAnswer ?? "",
+  });
+  return { spot, fx, text, heads: { g10: v(gram * 10), g100: v(gram * 100), kg: v(gram * 1000) } };
 }
 
-function introFor(type: Type, t: (k: string, v: { country: string }) => string, country: string) {
-  if (type === "coins") return t("buyCoinsIntro", { country });
-  if (type === "small-coins") return t("buySmallIntro", { country });
-  return t("buyBarsIntro", { country });
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; country: string; type: string }>;
-}) {
+export async function generateMetadata({ params }: { params: Params }) {
   const { locale, country: slug, type } = await params;
   const c = COUNTRY_BY_SLUG[slug];
-  if (!c || !SUPPORTED_TYPES.includes(type as Type)) return {};
-  const t = await getTranslations({ locale, namespace: "SubPage" });
-  const name = countryName(c, locale);
+  if (!c || !hasBuyGoldPage(locale, slug, type)) return {};
+  const page = await barsPage(c, locale);
+  if (!page) return {};
   return withSocial({
-    title: titleFor(type as Type, t, name),
-    description: introFor(type as Type, t, name),
+    title: { absolute: page.text.title },
+    description: page.text.description,
     alternates: buildAlternates(locale, `/buy-gold/${slug}/${type}`),
     openGraph: buildOpenGraph(locale, `/buy-gold/${slug}/${type}`),
   });
 }
 
-export default async function BuyGoldTypePage({
-  params,
-}: {
-  params: Promise<{ locale: string; country: string; type: string }>;
-}) {
+export default async function BuyGoldBarsPage({ params }: { params: Params }) {
   const { locale, country: slug, type } = await params;
   const c = COUNTRY_BY_SLUG[slug];
-  if (!c || !SUPPORTED_TYPES.includes(type as Type)) notFound();
+  if (!c) notFound();
   // proxy.ts already 308s merged pages; this covers any render that bypasses it.
   if (!hasBuyGoldPage(locale, slug, type)) permanentRedirect(canonicalPath(locale, buyGoldTarget(locale, slug, type)));
   setRequestLocale(locale);
-  const t = await getTranslations("SubPage");
+  const page = await barsPage(c, locale);
+  if (!page) permanentRedirect(canonicalPath(locale, `/buy-gold/${slug}`));
+  const { spot, fx, text, heads } = page;
   const name = countryName(c, locale);
-
-  const spotPromise = getCachedSpot("XAU");
-  const fxPromise = getCachedFxRates();
-
-  const titleKey =
-    type === "coins" ? "buyCoinsH1" : type === "small-coins" ? "buySmallH1" : "buyBarsH1";
-  const introKey =
-    type === "coins" ? "buyCoinsIntro" : type === "small-coins" ? "buySmallIntro" : "buyBarsIntro";
+  const h2 = "text-xl font-semibold text-[var(--color-text)]";
+  const p = "text-[15px] leading-[1.85] text-[var(--color-text-muted)]";
+  const link = "inline-flex min-h-6 items-center text-[var(--color-gold)] hover:underline";
 
   return (
     <PageShell
       locale={locale}
       namespace="SubPage"
-      titleKey={titleKey}
-      introKey={introKey}
+      titleKey="buyBarsH1"
+      introKey="buyBarsIntro"
       titleVars={{ country: name }}
-      introVars={{ country: name }}
+      introVars={heads}
+      chartCurrency={c.currency}
       badge={<><Flag cc={c.cc} name={name} locale={locale} size={12} className="me-1" /> {name}</>}
     >
-      {(async () => {
-        const [s, fx] = await Promise.all([spotPromise, fxPromise]);
-        return <HeroSpot spot={s} fx={fx} displayCurrency={c.currency} />;
-      })()}
-      {(async () => {
-        const [s, fx] = await Promise.all([spotPromise, fxPromise]);
-        return (
-          <DenomTable
-            spot={s}
-            fx={fx}
-            type={type as Type}
-            currency={c.currency}
-            locale={locale}
-            heading={t("denominationsTitle")}
-          />
-        );
-      })()}
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            faqPageSchema(canonicalPath(locale, `/buy-gold/${slug}/${type}`), text.faqs, locale),
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
+      <BullionTable
+        id="bars-heading"
+        locale={locale}
+        spot={spot}
+        fx={fx}
+        currency={c.currency}
+        heading={text.tableHeading}
+        note={text.tableNote}
+        groups={[{ rows: BAR_ROWS }]}
+      />
+
+      <section aria-labelledby="fair-heading" className="max-w-3xl space-y-3">
+        <h2 id="fair-heading" className={h2}>{text.fair.heading}</h2>
+        {text.fair.paragraphs.map((x) => (
+          <p key={x.slice(0, 24)} className={p}>{x}</p>
+        ))}
+      </section>
+
+      <section aria-labelledby="checks-heading" className="max-w-3xl space-y-3">
+        <h2 id="checks-heading" className={h2}>{text.checks.heading}</h2>
+        <ul className={`${p} list-disc space-y-1 ps-5`}>
+          {text.checks.items.map((x) => (
+            <li key={x.slice(0, 24)}>{x}</li>
+          ))}
+        </ul>
+        <a href={text.checks.link.href} target="_blank" rel="noopener noreferrer" className={`${link} text-sm`}>
+          {text.checks.link.label} ↗
+        </a>
+      </section>
+
+      <section aria-labelledby="jewellery-heading" className="max-w-3xl space-y-3">
+        <h2 id="jewellery-heading" className={h2}>{text.jewellery.heading}</h2>
+        <p className={p}>{text.jewellery.paragraph}</p>
+        <Link href={text.jewellery.link.href} className={`${link} text-sm`}>{text.jewellery.link.label}</Link>
+      </section>
+
+      <PageFaq id="bars-faq" heading={text.faqHeading} items={text.faqs} />
+
+      <nav aria-label={text.relatedHeading} className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <Link href={`/buy-gold/${slug}`} className={link}>{text.guideLabel}</Link>
+        <Link href={`/${slug}/gold-price/21k`} className={link}>{text.priceLabel}</Link>
+        <Link href="/gold-calculator" className={link}>{text.calculatorLabel}</Link>
+      </nav>
     </PageShell>
-  );
-}
-
-function DenomTable({
-  spot,
-  fx,
-  type,
-  currency,
-  locale,
-  heading,
-}: {
-  spot: GoldApiResponse | null;
-  fx: FxRates;
-  type: Type;
-  currency: string;
-  locale: string;
-  heading: string;
-}) {
-  const intl = localeMeta(locale).intl;
-  const rate = (fx[currency] as number | undefined) ?? 1;
-  const perGramUsd = spot?.price_gram_24k ?? 0;
-  const denoms = DENOMS[type];
-
-  return (
-    <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6">
-      <h2 className="mb-4 text-lg font-semibold text-[var(--color-text)]">{heading}</h2>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-[var(--color-border)] text-left">
-            <th className="py-2 text-[12px] font-medium text-[var(--color-text-dim)]">
-              {pick(locale, DENOM_TH)}
-            </th>
-            <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
-              USD
-            </th>
-            <th className="py-2 text-right text-[12px] font-medium text-[var(--color-text-dim)]">
-              {currency}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {denoms.map((d) => {
-            const grams =
-              (d.oz ?? 0) * OZ_TO_GRAM + (d.g ?? 0) + (d.kg ?? 0) * 1000;
-            const usd = grams * perGramUsd;
-            const local = usd * rate;
-            const label = pick(locale, d.label);
-            return (
-              <tr
-                key={d.label.en}
-                className="border-b border-[var(--color-border)] last:border-b-0"
-              >
-                <td className="py-3 font-semibold text-[var(--color-text)]">{label}</td>
-                <td className="py-3 text-right font-mono text-[var(--color-text)]">
-                  ${usd.toLocaleString(intl, { maximumFractionDigits: 2 })}
-                </td>
-                <td className="py-3 text-right font-mono text-[var(--color-gold)]">
-                  {local.toLocaleString(intl, { maximumFractionDigits: 2 })}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </section>
   );
 }

@@ -15,9 +15,9 @@ import type { FaqQA } from "@/lib/schemas";
 type Pair = { en: FaqQA[]; ar: FaqQA[] };
 
 const SOURCE_EN =
-  "This page opens with Swissquote's XAU/USD spot quote, which the server re-reads at least every five minutes. While the page stays open, the price follows live PAXG/USD quotes from Binance, Coinbase and Kraken, taking the median of the three; PAXG is a token backed 1:1 by allocated gold bars and trades close to spot, usually within a few dollars an ounce.";
+  "This page opens with Swissquote's XAU/USD spot quote, which the server re-reads at least every five minutes. While the page stays open, it asks our server for the newest quote once a minute.";
 const SOURCE_AR =
-  "تفتح هذه الصفحة على سعر Swissquote الفوري لزوج XAU/USD، الذي يعيد الخادم قراءته كل خمس دقائق على الأقل. وما دامت الصفحة مفتوحة يتبع السعر أسعار PAXG/USD اللحظية من Binance وCoinbase وKraken، مع أخذ الوسيط بين الثلاث؛ وPAXG رمز مدعوم 1:1 بسبائك ذهب مخصصة ويتداول قريبًا من السعر الفوري، عادةً بفارق بضعة دولارات للأونصة.";
+  "تفتح هذه الصفحة على سعر Swissquote الفوري لزوج XAU/USD، الذي يعيد الخادم قراءته كل خمس دقائق على الأقل. وما دامت الصفحة مفتوحة تطلب من خادمنا أحدث سعر مرة كل دقيقة.";
 
 const VAT_EN =
   "In Saudi Arabia jewellery carries 15% VAT and in the UAE 5%, while investment-grade bars and coins of 99% purity or more are zero-rated in both.";

@@ -1,3 +1,4 @@
+import { isWeekendQuote } from "@/lib/market-hours";
 import Image from "next/image";
 
 import { HistoryChart, type ChartRangeView, type ChartSeries } from "@/components/charts/HistoryChart";
@@ -71,6 +72,7 @@ export async function GoldChart({
   pagePath,
   range = "1y",
   karat,
+  rate: ownRate,
 }: {
   currency: string;
   locale: string;
@@ -78,6 +80,8 @@ export async function GoldChart({
   pagePath: string;
   range?: GoldChartRange;
   karat?: string;
+  /** Local currency per dollar, where the market does not use the bank rate (Algeria, Libya). */
+  rate?: number;
 }) {
   const [fx, spot, oneYear, tenYears, all] = await Promise.all([
     getCachedFxRates(),
@@ -86,7 +90,7 @@ export async function GoldChart({
     getCachedAllHistory("10y"),
     getCachedGoldHistory(),
   ]);
-  const raw = currency === "USD" ? 1 : fx[currency];
+  const raw = ownRate ?? (currency === "USD" ? 1 : fx[currency]);
   const rate = typeof raw === "number" && Number.isFinite(raw) && raw > 0 ? raw : null;
   if (!rate || !spot || !(spot.price > 0)) return null;
   const pegged = DOLLAR_PEGGED.has(currency);
@@ -142,7 +146,11 @@ export async function GoldChart({
       from,
       label: pick(locale, RANGE_LABEL[id]),
       x: [t[0], t[Math.round((t.length - 1) / 2)], end].map((v) => date(v, long)),
-      lastLabel: `${pick(locale, { en: "Now", ar: "الآن", tr: "Şimdi", hi: "अभी" })} · ${date(end, false)}`,
+      lastLabel: `${
+        isWeekendQuote(spot.timestamp)
+          ? pick(locale, { en: "Last price", ar: "آخر سعر", tr: "Son fiyat", hi: "आख़िरी भाव" })
+          : pick(locale, { en: "Now", ar: "الآن", tr: "Şimdi", hi: "अभी" })
+      } · ${date(end, false)}`,
     });
   };
   add("1m", "d", 30);
@@ -185,10 +193,10 @@ export async function GoldChart({
       <figcaption className="border-t border-[var(--color-border)] px-4 py-3 text-xs leading-5 text-[var(--color-text-dim)]">
         {name}.{" "}
         {pick(locale, {
-          en: "Past days are COMEX closing prices; the last point is the spot price now.",
-          ar: "الأيام السابقة أسعار إغلاق COMEX، وآخر نقطة هي السعر الفوري الآن.",
-          tr: "Geçmiş günler COMEX kapanış fiyatlarıdır; son nokta şu anki spot fiyattır.",
-          hi: "पिछले दिन COMEX के बंद भाव हैं; आख़िरी बिंदु अभी का स्पॉट भाव है।",
+          en: "Past days are COMEX closing prices; the last point is the latest spot price.",
+          ar: "الأيام السابقة أسعار إغلاق COMEX، وآخر نقطة هي أحدث سعر فوري.",
+          tr: "Geçmiş günler COMEX kapanış fiyatlarıdır; son nokta en güncel spot fiyattır.",
+          hi: "पिछले दिन COMEX के बंद भाव हैं; आख़िरी बिंदु सबसे नया स्पॉट भाव है।",
         })}
         {pegged
           ? null

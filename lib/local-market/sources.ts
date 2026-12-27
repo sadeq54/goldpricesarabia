@@ -132,7 +132,23 @@ async function jordanSaghah(): Promise<LocalQuote> {
 }
 
 type RoyaType = { key?: string; price?: string };
-type RoyaEntry = { gold_types?: RoyaType[]; updated_at?: string };
+type RoyaEntry = { gold_types?: RoyaType[]; updated_at?: string; updated_at_en?: string };
+
+/**
+ * Roya stamps a price "24-12-2026 17:11" (Amman time) or, for the newest one,
+ * "51 seconds ago" / "20 hours ago". Hours and days are too coarse for a clock
+ * time, so those give the date alone.
+ */
+function royaTime(e: RoyaEntry | undefined, now: number): string | null {
+  const exact = e?.updated_at?.match(/(\d{1,2}):(\d{2})\s+(\d{4}-\d{2}-\d{2})/);
+  if (exact) return `${exact[3]}T${exact[1].padStart(2, "0")}:${exact[2]}:00+03:00`;
+  const ago = e?.updated_at_en?.match(/(\d+)\s+(second|minute|hour|day)s?\s+ago/i);
+  if (!ago) return null;
+  const unit = ago[2].toLowerCase() as "second" | "minute" | "hour" | "day";
+  const ms = Number(ago[1]) * { second: 1e3, minute: 6e4, hour: 36e5, day: 864e5 }[unit];
+  const amman = new Date(now - ms + 3 * 36e5).toISOString();
+  return unit === "hour" || unit === "day" ? amman.slice(0, 10) : `${amman.slice(0, 16)}:00+03:00`;
+}
 
 /**
  * Jordan: the syndicate price exactly as Roya News publishes it (its public
@@ -159,13 +175,11 @@ async function jordan(): Promise<LocalQuote> {
     };
     lira("lira_english", { en: "English gold lira (8 g)", ar: "الليرة الإنجليزي (8 غرام)", tr: "İngiliz altın lirası (8 g)", hi: "इंग्लिश सोने की लीरा (8 ग्राम)" });
     lira("lira_rshadi", { en: "Rashadi gold lira (7 g)", ar: "الليرة الرشادي (7 غرام)", tr: "Reşadi altın (7 g)", hi: "रशादी सोने की लीरा (7 ग्राम)" });
-    // "17:11 2026-12-24" is Amman time (UTC+3).
-    const m = e?.updated_at?.match(/(\d{1,2}):(\d{2})\s+(\d{4}-\d{2}-\d{2})/);
     return {
       slug: "jordan",
       kind: "official",
       markets: [{ currency: "JOD", prices, coins }],
-      asOf: m ? `${m[3]}T${m[1].padStart(2, "0")}:${m[2]}:00+03:00` : null,
+      asOf: royaTime(e, Date.now()),
       source: {
         name: {
           en: "the Jordanian jewellers' syndicate (as published by Roya News)",

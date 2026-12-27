@@ -21,7 +21,7 @@ export const CONTEXT_ARTICLES: Article[] = [
   {
     slug: "what-actually-moves-the-gold-price",
     publishedAt: "2026-05-28T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    updatedAt: "2026-12-27T05:00:00Z",
     title_en: "What Actually Moves the Gold Price",
     title_ar: "ما الذي يحرّك سعر الذهب فعلًا",
     description_en:
@@ -94,7 +94,7 @@ That last row is the one worth internalising in this region. A great many "gold 
 
 We do not forecast. Anyone who states confidently where gold will be in six months is describing a guess, and an article built on one ages into a liability. What is useful is understanding the mechanisms — because those keep working long after any particular prediction has expired.
 
-*On larger screens this site's header shows the live dollar ounce price above every local gram price — exactly the comparison the last row of that table requires.*`,
+*Our [spot gold page](/spot-gold) shows the live dollar ounce price — exactly the comparison the last row of that table requires.*`,
     body_ar: `الذهب بلا أرباح ولا توزيعات ولا إدارة. وهذا يجعل تقويمه صعبًا على نحو غير معتاد، وشرحه شرحًا رديئًا سهلًا على نحو غير معتاد. ومعظم ما يُقال عن الذهب في يوم بعينه سردية رُكِّبت بعد وقوع الحدث. غير أن عددًا قليلًا من المحرّكات يقوم فعلًا بمعظم العمل.
 
 ## أسعار الفائدة الحقيقية
@@ -159,7 +159,7 @@ We do not forecast. Anyone who states confidently where gold will be in six mont
 
 نحن لا نتوقّع. فمن يقرّر بثقة أين سيكون الذهب بعد ستة أشهر إنما يصف تخمينًا، والمقال المبني على تخمين يشيخ ليصير عبئًا. والمفيد هو فهم الآليات — لأنها تظلّ تعمل بعد انتهاء صلاحية أي تنبّؤ بعينه بزمن طويل.
 
-*وعلى الشاشات الكبيرة يعرض رأس هذا الموقع سعر الأونصة بالدولار مباشرةً فوق كل سعر جرام محلي، وهي بالضبط المقارنة التي يتطلّبها السطر الأخير من ذلك الجدول.*`,
+*وتعرض [صفحة السعر الفوري](/spot-gold) لدينا سعر الأونصة المباشر بالدولار، وهي بالضبط المقارنة التي يتطلّبها السطر الأخير من ذلك الجدول.*`,
   },
   {
     slug: "why-central-banks-buy-gold",

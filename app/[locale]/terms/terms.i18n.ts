@@ -1,7 +1,7 @@
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { pick, type LocaleText } from "@/lib/i18n-text";
 
-export const TERMS_UPDATED = "2026-08-27";
+export const TERMS_UPDATED = "2026-12-27";
 
 export const TITLE: LocaleText = {
   en: "Terms of Use",
@@ -43,12 +43,12 @@ export const SECTIONS: Section[] = [
       hi: "भाव क्या हैं",
     },
     body: {
-      en: "Every figure on this site is derived: an international spot price for the metal, converted at a market exchange rate and divided down to the karat and weight shown. That is a reference value, not a quote. A jeweller in your city adds making charges, VAT and a retail margin, so what you pay at the counter is normally higher — often meaningfully so. Our methodology page sets out each step of the calculation.",
-      ar: "كل رقم في هذا الموقع مشتق: سعر فوري عالمي للمعدن، محوَّل بسعر صرف السوق ومقسَّم إلى العيار والوزن المعروضين. هذه قيمة استرشادية وليست عرض سعر. الصائغ في مدينتك يضيف أجرة الصياغة وضريبة القيمة المضافة وهامش التجزئة، لذا فما تدفعه عند الشراء يكون عادةً أعلى، وبفارق ملموس غالباً. توضح صفحة المنهجية كل خطوة في الحساب.",
+      en: "Apart from local shop prices, which are quoted from the source named beside them, every price on this site is derived: an international spot price for the metal, converted at a market exchange rate and divided down to the karat and weight shown. That is a reference value, not a quote. A jeweller in your city adds making charges, VAT and a retail margin, so what you pay at the counter is normally higher — often meaningfully so. Our methodology page sets out each step of the calculation.",
+      ar: "باستثناء أسعار المحلات المحلية المنقولة عن المصدر المذكور بجانبها، كل سعر في هذا الموقع مشتق: سعر فوري عالمي للمعدن، محوَّل بسعر صرف السوق ومقسَّم إلى العيار والوزن المعروضين. هذه قيمة استرشادية وليست عرض سعر. الصائغ في مدينتك يضيف أجرة الصياغة وضريبة القيمة المضافة وهامش التجزئة، لذا فما تدفعه عند الشراء يكون عادةً أعلى، وبفارق ملموس غالباً. توضح صفحة المنهجية كل خطوة في الحساب.",
       fr: "Chaque chiffre du site est dérivé : un cours spot international, converti à un taux de change de marché puis ramené au carat et au poids affichés. C'est une valeur de référence, pas une offre. Un bijoutier ajoute façon, TVA et marge de détail : ce que vous payez au comptoir est normalement plus élevé, souvent nettement. La page méthodologie détaille chaque étape.",
-      tr: "Bu sitedeki her rakam türetilmiştir: metalin uluslararası spot fiyatı, piyasa kuruyla çevrilir ve gösterilen ayar ile ağırlığa bölünür. Bu bir referans değerdir, teklif değil. Şehrinizdeki kuyumcu işçilik, KDV ve perakende marjı ekler; tezgâhta ödediğiniz normalde daha yüksektir, çoğu zaman belirgin şekilde. Metodoloji sayfası her adımı açıklar.",
+      tr: "Yanında kaynağı belirtilen yerel kuyumcu fiyatları dışında, bu sitedeki her fiyat türetilmiştir: metalin uluslararası spot fiyatı, piyasa kuruyla çevrilir ve gösterilen ayar ile ağırlığa bölünür. Bu bir referans değerdir, teklif değil. Şehrinizdeki kuyumcu işçilik, KDV ve perakende marjı ekler; tezgâhta ödediğiniz normalde daha yüksektir, çoğu zaman belirgin şekilde. Metodoloji sayfası her adımı açıklar.",
       ur: "اس سائٹ کا ہر عدد اخذ کردہ ہے: دھات کی بین الاقوامی اسپاٹ قیمت، مارکیٹ کی شرحِ مبادلہ پر تبدیل کر کے دکھائے گئے کیرٹ اور وزن پر تقسیم کی جاتی ہے۔ یہ ایک حوالہ قیمت ہے، پیشکش نہیں۔ آپ کے شہر کا جوہری بنوائی، ویٹ اور خوردہ مارجن شامل کرتا ہے، اس لیے کاؤنٹر پر آپ جو ادا کرتے ہیں وہ عموماً زیادہ ہوتا ہے، اکثر نمایاں طور پر۔ طریقۂ کار کا صفحہ ہر مرحلہ بیان کرتا ہے۔",
-      hi: "इस साइट का हर आँकड़ा व्युत्पन्न है: धातु का अंतरराष्ट्रीय स्पॉट भाव, बाज़ार विनिमय दर पर बदला और दिखाए गए कैरेट व वज़न पर विभाजित। यह एक संदर्भ मूल्य है, प्रस्ताव नहीं। आपके शहर का जौहरी मजदूरी, वैट और खुदरा मार्जिन जोड़ता है, इसलिए काउंटर पर आप जो चुकाते हैं वह सामान्यतः अधिक होता है, अक्सर काफ़ी। कार्यप्रणाली पेज हर चरण बताता है।",
+      hi: "साथ लिखे स्रोत से लिए गए स्थानीय दुकान भाव को छोड़कर, इस साइट का हर भाव व्युत्पन्न है: धातु का अंतरराष्ट्रीय स्पॉट भाव, बाज़ार विनिमय दर पर बदला और दिखाए गए कैरेट व वज़न पर विभाजित। यह एक संदर्भ मूल्य है, प्रस्ताव नहीं। आपके शहर का जौहरी मजदूरी, वैट और खुदरा मार्जिन जोड़ता है, इसलिए काउंटर पर आप जो चुकाते हैं वह सामान्यतः अधिक होता है, अक्सर काफ़ी। कार्यप्रणाली पेज हर चरण बताता है।",
     },
   },
   {
@@ -115,12 +115,12 @@ export const SECTIONS: Section[] = [
       hi: "हमारी सामग्री का उपयोग",
     },
     body: {
-      en: "Quote a figure, a chart or a paragraph with a visible link back to the page it came from — that is welcome and needs no permission. Republishing whole tables, scraping the site at volume, or passing our data off as your own is not permitted. The free embeddable widgets are the supported way to put our prices on your own site.",
-      ar: "اقتباس رقم أو رسم بياني أو فقرة مع رابط ظاهر يعود إلى الصفحة المأخوذ منها أمر مرحَّب به ولا يحتاج إذناً. أما إعادة نشر جداول كاملة أو سحب الموقع آلياً بكثافة أو تقديم بياناتنا على أنها بياناتك فغير مسموح. الأدوات المجانية القابلة للتضمين هي الطريقة المدعومة لعرض أسعارنا على موقعك.",
+      en: "Quote a figure, a chart or a paragraph with a visible link back to the page it came from — that is welcome and needs no permission. Republishing whole tables, scraping the site at volume, or passing our data off as your own is not permitted. The free widgets, chart images and JSON endpoint are the supported ways to put our prices on your own site.",
+      ar: "اقتباس رقم أو رسم بياني أو فقرة مع رابط ظاهر يعود إلى الصفحة المأخوذ منها أمر مرحَّب به ولا يحتاج إذناً. أما إعادة نشر جداول كاملة أو سحب الموقع آلياً بكثافة أو تقديم بياناتنا على أنها بياناتك فغير مسموح. الأدوات المجانية القابلة للتضمين وصور الرسوم البيانية وواجهة JSON هي الطرق المدعومة لعرض أسعارنا على موقعك.",
       fr: "Citer un chiffre, un graphique ou un paragraphe avec un lien visible vers la page d'origine est bienvenu et ne requiert aucune autorisation. Republier des tableaux entiers, aspirer le site en volume ou présenter nos données comme les vôtres n'est pas autorisé. Les widgets intégrables gratuits sont la voie prévue pour afficher nos cours sur votre site.",
-      tr: "Bir rakamı, grafiği veya paragrafı, alındığı sayfaya görünür bir bağlantı vererek alıntılamak serbesttir ve izin gerektirmez. Tabloların tamamını yeniden yayımlamak, siteyi toplu şekilde kazımak veya verilerimizi kendinizinmiş gibi sunmak yasaktır. Ücretsiz gömülebilir bileşenler, fiyatlarımızı kendi sitenizde göstermenin desteklenen yoludur.",
+      tr: "Bir rakamı, grafiği veya paragrafı, alındığı sayfaya görünür bir bağlantı vererek alıntılamak serbesttir ve izin gerektirmez. Tabloların tamamını yeniden yayımlamak, siteyi toplu şekilde kazımak veya verilerimizi kendinizinmiş gibi sunmak yasaktır. Ücretsiz gömülebilir bileşenler, grafik görselleri ve JSON uç noktası, fiyatlarımızı kendi sitenizde göstermenin desteklenen yollarıdır.",
       ur: "کسی عدد، چارٹ یا پیراگراف کو اس صفحے کے واضح لنک کے ساتھ نقل کرنا خوش آئند ہے اور اجازت درکار نہیں۔ مکمل جدول دوبارہ شائع کرنا، سائٹ کو بڑے پیمانے پر اسکریپ کرنا، یا ہمارے ڈیٹا کو اپنا ظاہر کرنا ممنوع ہے۔ مفت ایمبیڈ ویجٹس ہماری قیمتیں آپ کی سائٹ پر دکھانے کا معاون طریقہ ہیں۔",
-      hi: "किसी आँकड़े, चार्ट या अनुच्छेद को उस पेज के दृश्य लिंक के साथ उद्धृत करना स्वागतयोग्य है और इसके लिए अनुमति नहीं चाहिए। पूरी तालिकाएँ पुनःप्रकाशित करना, साइट को थोक में स्क्रैप करना, या हमारे डेटा को अपना बताना अनुमत नहीं है। मुफ़्त एम्बेड विजेट हमारे भाव आपकी साइट पर दिखाने का समर्थित तरीक़ा हैं।",
+      hi: "किसी आँकड़े, चार्ट या अनुच्छेद को उस पेज के दृश्य लिंक के साथ उद्धृत करना स्वागतयोग्य है और इसके लिए अनुमति नहीं चाहिए। पूरी तालिकाएँ पुनःप्रकाशित करना, साइट को थोक में स्क्रैप करना, या हमारे डेटा को अपना बताना अनुमत नहीं है। मुफ़्त एम्बेड विजेट, चार्ट चित्र और JSON एंडपॉइंट हमारे भाव आपकी साइट पर दिखाने के समर्थित तरीक़े हैं।",
     },
   },
   {
@@ -133,12 +133,12 @@ export const SECTIONS: Section[] = [
       hi: "विज्ञापन",
     },
     body: {
-      en: "The site is funded by advertising. That money never moves a published price and never buys editorial coverage — the rule is written into our editorial standards. Advertisers are third parties: what they offer is between you and them.",
-      ar: "يُموَّل الموقع عبر الإعلانات. هذا المال لا يحرّك أبداً سعراً منشوراً ولا يشتري تغطية تحريرية — والقاعدة مكتوبة في معايير التحرير لدينا. المعلنون أطراف ثالثة: ما يعرضونه شأن بينك وبينهم.",
+      en: "The site has no income today. If ads appear, they will come only from Google AdSense. Advertising never moves a published price and never buys editorial coverage — the rule is written into our editorial standards. Advertisers are third parties: what they offer is between you and them.",
+      ar: "لا يحقق الموقع أي دخل حاليًا. وإذا ظهرت إعلانات فلن تأتي إلا من Google AdSense. والإعلان لا يحرّك أبدًا سعرًا منشورًا ولا يشتري تغطية تحريرية — والقاعدة مكتوبة في معايير التحرير لدينا. المعلنون أطراف ثالثة: ما يعرضونه شأن بينك وبينهم.",
       fr: "Le site est financé par la publicité. Cet argent ne modifie jamais un prix publié ni n'achète de couverture éditoriale — la règle figure dans notre charte. Les annonceurs sont des tiers : leurs offres relèvent de vous et d'eux.",
-      tr: "Site reklamlarla finanse edilir. Bu para yayımlanmış bir fiyatı asla değiştirmez ve editoryal içerik satın almaz — kural editoryal standartlarımızda yazılıdır. Reklamverenler üçüncü taraftır: sundukları sizinle onlar arasındadır.",
+      tr: "Sitenin bugün hiçbir geliri yok. Reklam görünürse yalnızca Google AdSense'ten gelecektir. Reklam, yayımlanmış bir fiyatı asla değiştirmez ve editoryal içerik satın almaz — kural editoryal standartlarımızda yazılıdır. Reklamverenler üçüncü taraftır: sundukları sizinle onlar arasındadır.",
       ur: "سائٹ اشتہارات سے چلتی ہے۔ یہ رقم کبھی کسی شائع شدہ قیمت کو نہیں بدلتی اور نہ ادارتی کوریج خریدتی ہے — یہ اصول ہمارے ادارتی معیارات میں درج ہے۔ اشتہار دہندگان تھرڈ پارٹی ہیں: ان کی پیشکش آپ کے اور ان کے درمیان معاملہ ہے۔",
-      hi: "साइट विज्ञापन से चलती है। यह पैसा किसी प्रकाशित भाव को कभी नहीं बदलता और न संपादकीय कवरेज ख़रीदता है — यह नियम हमारे संपादकीय मानकों में लिखा है। विज्ञापनदाता तृतीय पक्ष हैं: उनकी पेशकश आपके और उनके बीच है।",
+      hi: "साइट की आज कोई आय नहीं है। अगर विज्ञापन दिखें, तो वे केवल Google AdSense से होंगे। विज्ञापन किसी प्रकाशित भाव को कभी नहीं बदलता और न संपादकीय कवरेज ख़रीदता है — यह नियम हमारे संपादकीय मानकों में लिखा है। विज्ञापनदाता तृतीय पक्ष हैं: उनकी पेशकश आपके और उनके बीच है।",
     },
   },
   {

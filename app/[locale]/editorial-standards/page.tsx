@@ -28,7 +28,7 @@ export default async function EditorialPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "InfoPage" });
-  const now = "2026-10-20";
+  const now = "2026-12-27";
 
   const sections: Array<{ h2: string; body: string }> = [
     { h2: t("editorialIndependenceH2"), body: t("editorialIndependence") },

@@ -15,7 +15,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "ما الفرق بين الذهب عيار 21 و24؟",
-      a: "عيار 24 ذهب صافٍ بنسبة 99.9% (سبائك الاستثمار)؛ عيار 21 ذهب 87.5% مع 12.5% معادن صلابة (الأكثر شيوعاً في المجوهرات الخليجية). السعر النسبي: 21K ≈ 87.5% من سعر 24K لنفس الوزن.",
+      a: "عيار 24 ذهب خالص يُباع بنقاء 999 أو 999.9 (سبائك الاستثمار)؛ عيار 21 ذهب 87.5% مع 12.5% معادن صلابة (الأكثر شيوعاً في المجوهرات الخليجية). السعر النسبي: 21K ≈ 87.5% من سعر 24K لنفس الوزن.",
     },
     {
       q: "هل تشمل الحاسبة المصنعية؟",
@@ -37,7 +37,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "What is the difference between 21K and 24K gold?",
-      a: "24K is pure 99.9% gold (investment bullion); 21K is 87.5% gold alloyed with 12.5% hardening metals (the most common karat in Gulf jewelry). Price relationship: 21K equals approximately 87.5% of the 24K price for the same weight.",
+      a: "24K is pure gold, sold as 999 or 999.9 fine (investment bullion); 21K is 87.5% gold alloyed with 12.5% hardening metals (the most common karat in Gulf jewelry). Price relationship: 21K equals approximately 87.5% of the 24K price for the same weight.",
     },
     {
       q: "Does the calculator include making charges?",
@@ -81,7 +81,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "21 ayar ile 24 ayar altın arasındaki fark nedir?",
-      a: "24 ayar %99.9 saf altındır (yatırımlık külçe); 21 ayar ise %87.5 altın ve %12.5 sertleştirici metalden oluşur (Körfez kuyumculuğunda en yaygın ayar). Fiyat ilişkisi: 21K, aynı ağırlıkta 24K fiyatının yaklaşık %87.5'idir.",
+      a: "24 ayar saf altındır; 999 veya 999,9 saflıkta satılır (yatırımlık külçe); 21 ayar ise %87.5 altın ve %12.5 sertleştirici metalden oluşur (Körfez kuyumculuğunda en yaygın ayar). Fiyat ilişkisi: 21K, aynı ağırlıkta 24K fiyatının yaklaşık %87.5'idir.",
     },
     {
       q: "Hesaplayıcı işçiliği içeriyor mu?",
@@ -125,7 +125,7 @@ const FAQS: { en: CalcFaq[]; ar: CalcFaq[]; fr: CalcFaq[]; tr: CalcFaq[]; ur: Ca
     },
     {
       q: "21 कैरेट और 24 कैरेट सोने में क्या अंतर है?",
-      a: "24 कैरेट 99.9% शुद्ध सोना है (निवेश बुलियन); 21 कैरेट में 87.5% सोना और 12.5% कठोर बनाने वाली धातुएँ होती हैं (खाड़ी देशों के आभूषणों में सबसे आम कैरेट)। भाव का संबंध: समान वज़न पर 21K का भाव 24K के भाव का लगभग 87.5% होता है।",
+      a: "24 कैरेट शुद्ध सोना है, जो 999 या 999.9 शुद्धता में बिकता है (निवेश बुलियन); 21 कैरेट में 87.5% सोना और 12.5% कठोर बनाने वाली धातुएँ होती हैं (खाड़ी देशों के आभूषणों में सबसे आम कैरेट)। भाव का संबंध: समान वज़न पर 21K का भाव 24K के भाव का लगभग 87.5% होता है।",
     },
     {
       q: "क्या कैलकुलेटर में मेकिंग चार्ज शामिल है?",
@@ -156,21 +156,21 @@ const WEBAPP_NAME: LocaleText = {
 };
 
 const WEBAPP_DESC: LocaleText = {
-  en: "Calculate the live spot-equivalent value of gold for any weight (gram/ounce/kilogram), karat (24/21/18/14) and currency (40+ supported) using real-time market prices.",
-  ar: "احسب قيمة الذهب الفعلية لأي وزن (جرام/أونصة/كيلوغرام) وعيار (24/21/18/14) وعملة (40+ عملة) باستخدام السعر الفوري المباشر.",
+  en: "Calculate the live spot-equivalent value of gold for any weight (gram/ounce/kilogram), karat (24/21/18/14) and currency (52 supported) using the Swissquote spot price.",
+  ar: "احسب قيمة الذهب الفعلية لأي وزن (جرام/أونصة/كيلوغرام) وعيار (24/21/18/14) وعملة (52 عملة) باستخدام سعر Swissquote الفوري.",
   fr: "Calculez la valeur spot en direct de l'or pour n'importe quel poids (gramme/once/kilogramme), titre (24/21/18/14) et devise (40+ prises en charge) à partir des cours en temps réel.",
-  tr: "Gerçek zamanlı piyasa fiyatlarıyla herhangi bir ağırlık (gram/ons/kilogram), ayar (24/21/18/14) ve para birimi (40+ destekli) için altının canlı spot karşılığını hesaplayın.",
+  tr: "Swissquote spot fiyatıyla herhangi bir ağırlık (gram/ons/kilogram), ayar (24/21/18/14) ve para birimi (52 destekli) için altının spot karşılığını hesaplayın.",
   ur: "ریئل ٹائم مارکیٹ قیمتوں سے کسی بھی وزن (گرام/اونس/کلوگرام)، قیراط (24/21/18/14) اور کرنسی (40+ سپورٹڈ) کے لیے سونے کی لائیو اسپاٹ قیمت نکالیں۔",
-  hi: "रीयल-टाइम बाज़ार भाव से किसी भी वज़न (ग्राम/औंस/किलोग्राम), कैरेट (24/21/18/14) और मुद्रा (40+ समर्थित) के लिए सोने का लाइव स्पॉट-समतुल्य मूल्य निकालें।",
+  hi: "Swissquote के स्पॉट भाव से किसी भी वज़न (ग्राम/औंस/किलोग्राम), कैरेट (24/21/18/14) और मुद्रा (52 समर्थित) के लिए सोने का लाइव स्पॉट-समतुल्य मूल्य निकालें।",
 };
 
 const WEBAPP_FEATURES = {
-  en: ["Multi-currency", "Multi-karat", "Real-time pricing", "Zakat calculation"],
-  ar: ["متعدد العملات", "متعدد العيارات", "تحديث لحظي", "حساب الزكاة"],
+  en: ["Multi-currency", "Multi-karat", "Price updated every minute"],
+  ar: ["متعدد العملات", "متعدد العيارات", "تحديث كل دقيقة"],
   fr: ["Multi-devises", "Multi-titres", "Cours en temps réel", "Calcul de la zakat"],
-  tr: ["Çoklu para birimi", "Çoklu ayar", "Gerçek zamanlı fiyat", "Zekât hesabı"],
+  tr: ["Çoklu para birimi", "Çoklu ayar", "Dakikada bir güncellenen fiyat"],
   ur: ["متعدد کرنسیاں", "متعدد قیراط", "ریئل ٹائم قیمت", "زکوٰۃ کا حساب"],
-  hi: ["मल्टी-करेंसी", "मल्टी-कैरेट", "रीयल-टाइम भाव", "ज़कात गणना"],
+  hi: ["मल्टी-करेंसी", "मल्टी-कैरेट", "हर मिनट अपडेट होने वाला भाव"],
 };
 
 export function calcWebAppText(locale: string) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLivePrice } from "@/components/LivePriceProvider";
+import { useLivePrice } from "@/lib/live-quote";
 import { pick } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
 import { currencyName, fmtNum, karatDef, OZ_G, spotDate, timeLabelUtc } from "@/lib/seo";
@@ -18,7 +18,7 @@ import { tableText } from "./tables.i18n";
  * caveat a jewellery buyer needs.
  *
  * The server render carries the real figure (crawlers and LCP see it); live
- * exchange ticks then move it, at most once a second (LivePriceProvider).
+ * exchange ticks then move it, at most once a second (useLivePrice (lib/live-quote)).
  * Change is measured against the previous close, so the number stays "today's
  * change" when the live feed takes over.
  */
