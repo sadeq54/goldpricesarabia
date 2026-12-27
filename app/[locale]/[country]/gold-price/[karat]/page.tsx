@@ -28,13 +28,13 @@ import type { GoldApiResponse } from "@/lib/goldapi";
 import { withSocial, buildAlternates, buildOpenGraph, canonicalPath, SITE_URL } from "@/lib/metadata";
 import { COUNTRY_HUB_KARAT, countryKaratHref, countryKarats, hasCountryKaratPage, hasCountryPage } from "@/lib/karat-pages";
 import { faqPageSchema } from "@/lib/schemas";
-import { getCachedAllHistory, getCachedFxRates, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
+import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
 import { LocalMarketPrice } from "@/components/LocalMarketPrice";
 import { localGram, quoteDate, type LocalKarat, type LocalQuote } from "@/lib/local-market";
 import { buySellFaqs } from "@/lib/local-market/present";
 import { dashboardMarket } from "@/components/dashboard/market-prices";
 import { YearAgoPrice } from "@/components/YearAgoPrice";
-import { fxDate, gramUsd, latestDate, priceDescription, priceTitle, spotDate } from "@/lib/seo";
+import { fxDate, gramUsd, latestDate, priceDescription, priceDay, priceTitle, spotDate } from "@/lib/seo";
 
 import {
   KaratWeightsSection,
@@ -215,7 +215,7 @@ export default async function CountryKaratPage({
   // Today's gram price of this karat for the FAQ, with the decimals the tables use.
   const faqPrice =
     spot && localRate
-      ? { gram: gramUsd(spot, karat) * localRate, frac: spot.price_gram_24k * localRate > 500 ? 0 : 2 }
+      ? { gram: gramUsd(spot, karat) * localRate, frac: spot.price_gram_24k * localRate > 500 ? 0 : 2, day: priceDay(locale, spot) }
       : null;
 
 
@@ -331,7 +331,7 @@ export default async function CountryKaratPage({
                 karat={karat}
                 spot={spot}
                 fx={fx}
-                history={(await historyPromise).XAU}
+                history={await getCachedGoldHistory()}
               />
             ))()}
 

@@ -30,11 +30,11 @@
     "title": "{karat} Altın Fiyatı Bugün | Gram ve Ons USD, SAR, JOD, AED",
     "description": "Bugün {karat} altın fiyatı gram, ons ve kilo bazında USD, Suudi Riyali, Ürdün Dinarı, BAE Dirhemi ve Mısır Lirası cinsinden, alış/satış ile. Swissquote spot fiyatından, dakikada bir güncellenir.",
     "h1": "{karat} Altın Fiyatı Bugün",
-    "intro": "Bugünkü {karat} altın fiyatı, uluslararası spot altından (Swissquote XAU/USD; sayfa açıkken dakikada bir yenilenir) türetilir ve günün orta piyasa kuruyla 52 para birimine çevrilir."
+    "intro": "Bugünkü {karat} altın fiyatı, uluslararası spot altından (Swissquote XAU/USD; dünya piyasası açıkken dakikada bir yenilenir) türetilir ve günün orta piyasa kuruyla 52 para birimine çevrilir."
   },
   "GoldPriceHub": {
     "h1": "Ülkelere Göre Altın Fiyatı — Canlı Fiyatlar",
-    "intro": "Kapsadığımız her ülke için yerel para biriminde canlı 24, 22, 21, 18 ve 14 ayar altın fiyatları, bölgelere göre gruplanmış. Sayfa açıkken dakikada bir güncellenen gram ve ons fiyatları için bir ülke seçin."
+    "intro": "Kapsadığımız her ülke için yerel para biriminde canlı 24, 22, 21, 18 ve 14 ayar altın fiyatları, bölgelere göre gruplanmış. Dünya piyasası açıkken dakikada bir güncellenen gram ve ons fiyatları için bir ülke seçin."
   },
   "PriceChart": {
     "heading": "{metal} · Günlük Kapanış",
@@ -129,7 +129,7 @@
     "connected": "{n}/{total} bağlı",
     "medianAcross": "{n} kaynağın medyanı",
     "totalTicks": "{n} tik",
-    "footnote": "Swissquote spot fiyatı; sayfa açıkken dakikada bir yenilenir.",
+    "footnote": "Swissquote spot fiyatı; dünya piyasası açıkken dakikada bir yenilenir.",
     "live": "canlı",
     "offline": "çevrimdışı",
     "stale": "eski",
@@ -246,7 +246,7 @@
     "methodologyH1": "Metodoloji — Altın fiyatlarını nasıl hesaplıyoruz",
     "methodologyIntro": "Bu sitedeki her rakam, gözlemlenebilir üçüncü taraf piyasa verilerinden türetilir. Verinin tam olarak nasıl alındığı, dönüştürüldüğü ve sunulduğu aşağıdadır.",
     "methodologySpotH2": "Spot altın (XAU/USD)",
-    "methodologySpot": "Altın, gümüş, platin ve paladyum fiyatları tek kaynaktan gelir: Swissquote spot fiyatları (XAU/USD, XAG, XPT, XPD). Sunucumuz bunları en az beş dakikada bir yeniden okur ve sayfa bu fiyatla açılır. Sayfa açık kaldıkça sunucumuzdan en yeni fiyatı dakikada bir ister. Günlük değişim ve aralık, spota göre ölçeklenen COMEX vadelilerinden (Yahoo Finance üzerinden) gelir. Swissquote yanıt vermezse COMEX vadeli fiyatı kullanılır; ikisi de çalışmazsa sayfa tarihli bir referans fiyat gösterir.",
+    "methodologySpot": "Altın, gümüş, platin ve paladyum fiyatları tek kaynaktan gelir: Swissquote spot fiyatları (XAU/USD, XAG, XPT, XPD). Sunucumuz bunları en az beş dakikada bir yeniden okur ve sayfa bu fiyatla açılır. Sayfa açık kaldıkça sunucumuzdan en yeni fiyatı dakikada bir ister. Günlük değişim ve aralık, spota göre ölçeklenen COMEX vadelilerinden (Yahoo Finance üzerinden) gelir. Swissquote yanıt vermezse COMEX vadeli fiyatı kullanılır; ikisi de çalışmazsa sayfa tarihli bir referans fiyat gösterir. Dünya piyasası New York saatiyle pazar akşamından cuma akşamına kadar işlem görür. Kapalıyken sayfalar son fiyatı tarihiyle gösterir.",
     "methodologyKaratH2": "Ayar fiyatları (24K, 22K, 21K, 18K, 14K)",
     "methodologyKarat": "Ayar başına gram fiyatı şöyle hesaplanır: spot ons fiyatı ÷ 31,1035 g × ayarın altın oranı: 24 ayar saf altın (%100), 22 ayar %91,7, 21 ayar %87,5, 18 ayar %75 ve 14 ayar %58,3 olarak hesaplanır. Perakende primi, işçilik, rafinaj kaybı veya KDV eklenmez; bunlar saf spot karşılıklarıdır, bu yüzden kuyumcu fiyatı daha yüksek olur. 24 ayar külçeler 999 veya 999,9 saflıkta satılır; biz bunları saf altın sayarız, fark en fazla %0,1'dir.",
     "methodologyFxH2": "Döviz kurları",

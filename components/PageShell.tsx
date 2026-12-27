@@ -75,8 +75,10 @@ export function PageShell(props: PageShellProps) {
           ) : (
             <PageHero title={props.title ?? ""} intro={props.intro} badge={badge} />
           )}
-          {showChart ? <TradingViewChart currency={chartCurrency} /> : null}
           {children}
+          {/* After the content: at the top it was a blank 560 px box while it loaded,
+              above the articles, the calculator and the prices (2026-12-27). */}
+          {showChart ? <TradingViewChart currency={chartCurrency} /> : null}
           <AdSensePlacement name="inContent" />
           {showFaq ? <Faq /> : null}
         </section>

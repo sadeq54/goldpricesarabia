@@ -30,11 +30,11 @@
     "title": "{karat} Gold Price Today | Per Gram & Ounce in USD, SAR, JOD, AED",
     "description": "{karat} gold price today per gram, ounce and kilo in USD, Saudi Riyal, Jordanian Dinar, UAE Dirham and Egyptian Pound, with bid/ask. From the Swissquote spot price, updated once a minute.",
     "h1": "{karat} Gold Price Today",
-    "intro": "Today's {karat} gold price, derived from international spot gold (Swissquote XAU/USD, refreshed every minute while the page is open) and converted to 52 currencies at the day's mid-market rate."
+    "intro": "Today's {karat} gold price, derived from international spot gold (Swissquote XAU/USD, refreshed every minute while the world market is open) and converted to 52 currencies at the day's mid-market rate."
   },
   "GoldPriceHub": {
     "h1": "Gold Price by Country — Live Rates",
-    "intro": "Live 24K, 22K, 21K, 18K and 14K gold prices in local currency for every country we cover, grouped by region. Pick a country for per-gram and per-ounce rates updated once a minute while the page is open."
+    "intro": "Live 24K, 22K, 21K, 18K and 14K gold prices in local currency for every country we cover, grouped by region. Pick a country for per-gram and per-ounce rates updated every minute while the world market is open."
   },
   "PriceChart": {
     "heading": "{metal} · Daily Close",
@@ -129,7 +129,7 @@
     "connected": "{n}/{total} connected",
     "medianAcross": "median across {n} sources",
     "totalTicks": "{n} ticks",
-    "footnote": "Swissquote spot quote, checked once a minute while the page is open.",
+    "footnote": "Swissquote spot quote, checked every minute while the world market is open.",
     "live": "live",
     "offline": "offline",
     "stale": "stale",
@@ -246,7 +246,7 @@
     "methodologyH1": "Methodology — How we calculate gold prices",
     "methodologyIntro": "Every number on this site is derived from observable, third-party market data. Below is exactly how it is sourced, transformed and presented.",
     "methodologySpotH2": "Spot gold (XAU/USD)",
-    "methodologySpot": "Gold, silver, platinum and palladium prices come from one source: Swissquote's spot quotes (XAU/USD, XAG, XPT, XPD). Our server re-reads them at least every five minutes, and that is the price a page opens with. While a page stays open, it asks our server for the newest quote once a minute. The day's change and range come from the COMEX futures (via Yahoo Finance), rescaled to spot. If Swissquote does not answer, the COMEX future price stands in; if both fail, the page shows a dated reference price.",
+    "methodologySpot": "Gold, silver, platinum and palladium prices come from one source: Swissquote's spot quotes (XAU/USD, XAG, XPT, XPD). Our server re-reads them at least every five minutes, and that is the price a page opens with. While a page stays open, it asks our server for the newest quote once a minute. The day's change and range come from the COMEX futures (via Yahoo Finance), rescaled to spot. If Swissquote does not answer, the COMEX future price stands in; if both fail, the page shows a dated reference price. The world market trades from Sunday evening to Friday evening, New York time. While it is closed, pages show the last quote with its date.",
     "methodologyKaratH2": "Karat prices (24K, 22K, 21K, 18K, 14K)",
     "methodologyKarat": "Karat prices per gram are computed as spot ounce price ÷ 31.1035 g × the karat's gold content: 24K is counted as pure gold (100%), 22K as 91.7%, 21K as 87.5%, 18K as 75% and 14K as 58.3%. No retailer premium, making charge, refining loss or VAT is added; these are pure spot equivalents, so a jeweller will quote above them. 24K bars are sold as 999 or 999.9 fine and we count them as pure gold, a difference of at most 0.1%.",
     "methodologyFxH2": "FX rates",

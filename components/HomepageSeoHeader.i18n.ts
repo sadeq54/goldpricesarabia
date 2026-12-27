@@ -42,16 +42,16 @@ export type Segment = string | { b: string };
 
 const DELIVERS: Record<"en" | "ar" | "tr" | "hi", Segment[]> = {
   en: [
-    "We publish ", { b: "live gold prices" }, " for 54 countries in 52 currencies. Prices come from ", { b: "Swissquote's spot price" }, " and refresh every minute while the page is open.",
+    "We publish ", { b: "live gold prices" }, " for 54 countries in 52 currencies. Prices come from ", { b: "Swissquote's spot price" }, " and refresh every minute while the world market is open.",
   ],
   ar: [
-    "ننشر ", { b: "أسعار الذهب الحية" }, " في 54 دولة بـ52 عملة. تأتي الأسعار من ", { b: "سعر Swissquote الفوري" }, " وتتحدّث كل دقيقة ما دامت الصفحة مفتوحة.",
+    "ننشر ", { b: "أسعار الذهب الحية" }, " في 54 دولة بـ52 عملة. تأتي الأسعار من ", { b: "سعر Swissquote الفوري" }, " وتتحدّث كل دقيقة ما دام السوق العالمي مفتوحًا.",
   ],
   tr: [
     "54 ülke için 52 para biriminde ", { b: "canlı altın fiyatları" }, " yayımlıyoruz. Fiyatlar ", { b: "Swissquote spot fiyatından" }, " gelir ve sayfa açıkken her dakika yenilenir.",
   ],
   hi: [
-    "हम 54 देशों के लिए 52 मुद्राओं में ", { b: "सोने के लाइव भाव" }, " प्रकाशित करते हैं। भाव ", { b: "Swissquote के स्पॉट भाव" }, " से आते हैं और पेज खुला रहने तक हर मिनट अपडेट होते हैं।",
+    "हम 54 देशों के लिए 52 मुद्राओं में ", { b: "सोने के लाइव भाव" }, " प्रकाशित करते हैं। भाव ", { b: "Swissquote के स्पॉट भाव" }, " से आते हैं और विश्व बाज़ार खुला रहने तक हर मिनट अपडेट होते हैं।",
   ],
 };
 

@@ -5,6 +5,7 @@ import { MovesTable } from "@/components/MovesTable";
 import { ExplainerSection } from "@/components/ExplainerSection";
 import { CHART_EXPLAINER } from "@/content/explainers";
 import { PriceChart } from "@/components/PriceChart";
+import { TradingViewChart } from "@/components/TradingViewChart";
 import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory } from "@/lib/cached-fetchers";
 import { chartHistory } from "@/lib/history";
 import { pick } from "@/lib/i18n-text";
@@ -41,7 +42,9 @@ export default async function GoldPriceChartPage({
       namespace="SubPage"
       titleKey="priceChartH1"
       introKey="priceChartIntro"
+      showChart={false}
     >
+      <TradingViewChart />
       {(async () => {
         const [h, fx] = await Promise.all([historyPromise, fxPromise]);
         return <PriceChart histories={chartHistory(h)} fx={fx} />;

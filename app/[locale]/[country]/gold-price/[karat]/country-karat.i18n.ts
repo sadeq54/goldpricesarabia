@@ -91,7 +91,12 @@ export function karatCrumb(locale: string, karat: string) {
 export type FaqCtx = { karat: string; country: string; currency: string; slug: string };
 
 /** Today's price of one gram of the page's karat in the page currency, and the decimals the page's tables use. */
-export type FaqPrice = { gram: number; frac: number };
+export type FaqPrice = {
+  gram: number;
+  frac: number;
+  /** When the price is from, in the page's language. */
+  day: string;
+};
 
 /** "7.5" / "9.167": grams of pure gold, at most three decimals. */
 export const fineGrams = (grams: number) => grams.toLocaleString("en-US", { maximumFractionDigits: 3 });
@@ -236,16 +241,16 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
       }),
       a: price
         ? pick(locale, {
-            en: `About ${currency} ${p1} per gram right now. That is the value of the gold itself, before making charges and VAT, and it follows the international spot price.`,
-            ar: `نحو ${p1} ${curAr} للجرام الآن. هذا سعر الذهب الخام قبل المصنعية والضريبة، ويتحرك مع السعر الفوري العالمي.`,
-            tr: `Şu an gram başına yaklaşık ${p1} ${currency}. Bu, işçilik ve KDV hariç altının kendi değeridir ve uluslararası spot fiyatı izler.`,
-            hi: `अभी लगभग ${p1} ${currency} प्रति ग्राम। यह मेकिंग चार्ज और टैक्स से पहले सिर्फ़ सोने का मूल्य है और अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है।`,
+            en: `About ${currency} ${p1} per gram. That is the value of the gold itself at the world price (${price.day}), before making charges and VAT.`,
+            ar: `نحو ${p1} ${curAr} للجرام. هذه قيمة الذهب نفسه بالسعر العالمي (${price.day})، قبل المصنعية والضريبة.`,
+            tr: `Gram başına yaklaşık ${p1} ${currency}. Bu, işçilik ve KDV hariç, altının dünya fiyatıyla kendi değeridir (${price.day}).`,
+            hi: `लगभग ${p1} ${currency} प्रति ग्राम। यह विश्व भाव पर सिर्फ़ सोने का मूल्य है (${price.day}), मेकिंग चार्ज और टैक्स से पहले।`,
           })
         : pick(locale, {
-            en: `The table above shows it per gram in ${currency}, before making charges and VAT. It follows the international spot price and is updated once a minute while the page is open.`,
-            ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتبع السعر الفوري العالمي، ويتحدث كل دقيقة ما دامت الصفحة مفتوحة.`,
-            tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotu izler ve sayfa açıkken dakikada bir güncellenir.`,
-            hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है और पेज खुला रहने तक हर मिनट अपडेट होता है।`,
+            en: `The table above shows it per gram in ${currency}, before making charges and VAT. It follows the international spot price and is updated every minute while the world market is open.`,
+            ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتبع السعر الفوري العالمي، ويتحدث كل دقيقة ما دام السوق العالمي مفتوحًا.`,
+            tr: `Yukarıdaki tablo bunu gram başına ${currency} cinsinden, işçilik ve KDV hariç gösterir; fiyat uluslararası spotu izler ve dünya piyasası açıkken dakikada bir güncellenir.`,
+            hi: `ऊपर की तालिका इसे प्रति ग्राम ${currency} में, मेकिंग चार्ज और टैक्स से पहले दिखाती है; यह अंतरराष्ट्रीय स्पॉट भाव के साथ चलता है और विश्व बाज़ार खुला रहने तक हर मिनट अपडेट होता है।`,
           }),
     },
     {

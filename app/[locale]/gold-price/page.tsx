@@ -35,12 +35,12 @@ const TITLE = {
 };
 
 const INTRO = {
-  en: "Live 24K, 22K, 21K, 18K and 14K gold prices in local currency for every country we cover, grouped by region. Pick a country for per-gram and per-ounce rates updated once a minute while the page is open.",
-  ar: "أسعار الذهب الحية لعيارات 24 و22 و21 و18 و14 بالعملة المحلية لكل دولة نغطيها، مرتبة حسب المنطقة. اختر دولة لعرض الأسعار للجرام وللأونصة تتحدث كل دقيقة ما دامت الصفحة مفتوحة.",
+  en: "Live 24K, 22K, 21K, 18K and 14K gold prices in local currency for every country we cover, grouped by region. Pick a country for per-gram and per-ounce rates updated every minute while the world market is open.",
+  ar: "أسعار الذهب الحية لعيارات 24 و22 و21 و18 و14 بالعملة المحلية لكل دولة نغطيها، مرتبة حسب المنطقة. اختر دولة لعرض الأسعار للجرام وللأونصة تتحدث كل دقيقة ما دام السوق العالمي مفتوحًا.",
   fr: "Prix de l'or 24, 22, 21, 18 et 14 carats en direct, en monnaie locale, pour chaque pays couvert, classés par région. Choisissez un pays pour les cours au gramme et à l'once mis à jour en temps réel.",
-  tr: "Kapsadığımız her ülke için yerel para biriminde canlı 24, 22, 21, 18 ve 14 ayar altın fiyatları, bölgelere göre gruplanmış. Sayfa açıkken dakikada bir güncellenen gram ve ons fiyatları için bir ülke seçin.",
+  tr: "Kapsadığımız her ülke için yerel para biriminde canlı 24, 22, 21, 18 ve 14 ayar altın fiyatları, bölgelere göre gruplanmış. Dünya piyasası açıkken dakikada bir güncellenen gram ve ons fiyatları için bir ülke seçin.",
   ur: "ہر اس ملک کے لیے جسے ہم کور کرتے ہیں، مقامی کرنسی میں 24، 22، 21، 18 اور 14 قیراط سونے کی لائیو قیمتیں، خطے کے لحاظ سے ترتیب شدہ۔ ریئل ٹائم اپڈیٹ ہونے والے فی گرام اور فی اونس ریٹ کے لیے کوئی ملک چنیں۔",
-  hi: "हमारे कवर किए हर देश के लिए स्थानीय मुद्रा में 24, 22, 21, 18 और 14 कैरेट सोने का लाइव भाव, क्षेत्र के अनुसार व्यवस्थित। पेज खुला रहने तक हर मिनट अपडेट होने वाले प्रति ग्राम और प्रति औंस भाव के लिए कोई देश चुनें।",
+  hi: "हमारे कवर किए हर देश के लिए स्थानीय मुद्रा में 24, 22, 21, 18 और 14 कैरेट सोने का लाइव भाव, क्षेत्र के अनुसार व्यवस्थित। विश्व बाज़ार खुला रहने तक हर मिनट अपडेट होने वाले प्रति ग्राम और प्रति औंस भाव के लिए कोई देश चुनें।",
 };
 
 const HOME = { en: "Home", ar: "الرئيسية", fr: "Accueil", tr: "Ana sayfa", ur: "ہوم", hi: "होम" };

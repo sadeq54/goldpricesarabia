@@ -27,12 +27,12 @@ export const TABLE_TEXT = {
     hi: "गोल्ड पाउंड (8 ग्राम 21 कैरेट): ",
   },
   recentFootnote: {
-    en: "Daily COMEX futures close converted to a per-gram price with the same purity and FX formula as the live table.",
-    ar: "سعر الإغلاق اليومي لعقود COMEX الآجلة محوّلًا إلى سعر الجرام بنفس معادلة النقاء وسعر الصرف المستخدمة في الجدول المباشر.",
+    en: "Daily COMEX futures close converted to a per-gram price with the same purity and FX formula as the price table.",
+    ar: "سعر الإغلاق اليومي لعقود COMEX الآجلة محوّلًا إلى سعر الجرام بنفس معادلة النقاء وسعر الصرف المستخدمة في جدول الأسعار.",
     fr: "Clôture quotidienne des contrats à terme COMEX convertie en prix du gramme avec la même formule de titre et de change que le tableau en direct.",
-    tr: "Günlük COMEX vadeli işlem kapanışı, canlı tablodaki aynı saflık ve kur formülüyle gram fiyatına çevrilmiştir.",
+    tr: "Günlük COMEX vadeli işlem kapanışı, fiyat tablosundaki aynı saflık ve kur formülüyle gram fiyatına çevrilmiştir.",
     ur: "COMEX فیوچرز کی روزانہ بند قیمت، لائیو جدول والے خالصیت اور ایکسچینج ریٹ کے فارمولے سے فی گرام قیمت میں بدلی گئی۔",
-    hi: "COMEX वायदा का दैनिक बंद भाव, लाइव तालिका वाले शुद्धता और विनिमय दर फ़ॉर्मूले से प्रति ग्राम भाव में बदला गया।",
+    hi: "COMEX वायदा का दैनिक बंद भाव, भाव तालिका वाले शुद्धता और विनिमय दर फ़ॉर्मूले से प्रति ग्राम भाव में बदला गया।",
   },
   currencyHeading: {
     en: "World gold price per gram in major currencies",
@@ -110,12 +110,12 @@ export function priceTableCaption(locale: string, cur: string): string {
 
 export function priceTableFootnote(locale: string, cur: string): string {
   return pick(locale, {
-    en: `Prices are international spot gold (Swissquote XAU/USD, refreshed every minute while the page is open) converted to ${cur} at the day's mid-market rate, before making charges, retailer margin and local tax. Bid/ask are the live spot quotes.`,
-    ar: `الأسعار هي السعر الفوري العالمي للذهب (XAU/USD من Swissquote، ويتحدث كل دقيقة ما دامت الصفحة مفتوحة) محوّلًا إلى ${cur} بسعر الصرف المتوسط لليوم، قبل المصنعية وهامش المحل وأي ضريبة محلية. «شراء/بيع» هما سعرا العرض والطلب الفوريان.`,
+    en: `Prices are international spot gold (Swissquote XAU/USD, refreshed every minute while the world market is open) converted to ${cur} at the day's mid-market rate, before making charges, retailer margin and local tax. Bid/ask are the live spot quotes.`,
+    ar: `الأسعار هي السعر الفوري العالمي للذهب (XAU/USD من Swissquote، ويتحدث كل دقيقة ما دام السوق العالمي مفتوحًا) محوّلًا إلى ${cur} بسعر الصرف المتوسط لليوم، قبل المصنعية وهامش المحل وأي ضريبة محلية. «شراء/بيع» هما سعرا العرض والطلب الفوريان.`,
     fr: `Les prix correspondent au spot mondial (médiane de Binance, Coinbase et Kraken) converti en ${cur} au taux de change horaire, hors façon, marge du détaillant et taxes locales. Achat/vente sont les cotations spot en direct.`,
-    tr: `Fiyatlar, uluslararası spot altının (Swissquote XAU/USD; sayfa açıkken dakikada bir yenilenir) günün orta piyasa kuruyla ${cur} cinsine çevrilmiş hâlidir; işçilik, satıcı marjı ve yerel vergi dahil değildir. Alış/satış canlı spot kotasyonlarıdır.`,
+    tr: `Fiyatlar, uluslararası spot altının (Swissquote XAU/USD; dünya piyasası açıkken dakikada bir yenilenir) günün orta piyasa kuruyla ${cur} cinsine çevrilmiş hâlidir; işçilik, satıcı marjı ve yerel vergi dahil değildir. Alış/satış canlı spot kotasyonlarıdır.`,
     ur: `قیمتیں عالمی اسپاٹ (Binance، Coinbase اور Kraken کی میڈین) ہیں جو گھنٹہ وار ایکسچینج ریٹ سے ${cur} میں بدلی گئی ہیں، بنوائی، دکاندار کے منافع اور مقامی ٹیکس سے پہلے۔ خرید/فروخت لائیو اسپاٹ کوٹس ہیں۔`,
-    hi: `भाव अंतरराष्ट्रीय स्पॉट सोना हैं (Swissquote XAU/USD, पेज खुला रहने तक हर मिनट ताज़ा) जो दिन की मध्य-बाज़ार विनिमय दर से ${cur} में बदले गए हैं, मेकिंग चार्ज, विक्रेता मार्जिन और स्थानीय कर से पहले। खरीद/बिक्री लाइव स्पॉट कोट हैं।`,
+    hi: `भाव अंतरराष्ट्रीय स्पॉट सोना हैं (Swissquote XAU/USD, विश्व बाज़ार खुला रहने तक हर मिनट ताज़ा) जो दिन की मध्य-बाज़ार विनिमय दर से ${cur} में बदले गए हैं, मेकिंग चार्ज, विक्रेता मार्जिन और स्थानीय कर से पहले। खरीद/बिक्री लाइव स्पॉट कोट हैं।`,
   });
 }
 
