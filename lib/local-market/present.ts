@@ -30,6 +30,16 @@ export function quoteWhen(locale: string, q: LocalQuote): { date: string; time: 
   return { date, time: q.asOf && m[2] ? `${m[2]}:${m[3]}` : null };
 }
 
+/**
+ * Whether the market set this price today (Mecca's date). A source that last
+ * changed yesterday evening gives the latest price, not today's.
+ */
+export function isTodaysPrice(q: LocalQuote): boolean {
+  const set = (q.asOf ?? q.fetchedAt)?.slice(0, 10);
+  const made = q.checkedAt ?? q.fetchedAt;
+  return !!set && !!made && set >= new Date(Date.parse(made) + 3 * 3_600_000).toISOString().slice(0, 10);
+}
+
 /** The karat to lead with: the page's own, else 21K, else the first the market has. */
 export function mainKarat(m: LocalMarket, karat: string): LocalKarat | null {
   if (m.prices[karat as LocalKarat]) return karat as LocalKarat;
@@ -80,10 +90,10 @@ export function buySellFaqs(locale: string, q: LocalQuote | null, karat: string,
         hi: "बिक्री भाव और ख़रीद भाव में क्या फ़र्क़ है?",
       }),
       a: pick(locale, {
-        en: `The selling price is what you pay the shop when you buy gold; the buying price is what the shop pays you when you sell it. The gap (${diff} ${cur} a gram for ${kl} today) is the shop's margin, and the making charge is added on top of the selling price.`,
-        ar: `سعر البيع هو ما تدفعه للمحل عندما تشتري الذهب، وسعر الشراء هو ما يدفعه لك المحل عندما تبيعه ذهبك. الفرق (${diff} ${cur} للغرام ${kl} اليوم) هو هامش المحل، والمصنعية تُضاف فوق سعر البيع.`,
-        tr: `Satış fiyatı altın alırken kuyumcuya ödediğiniz, alış fiyatı ise altınınızı satarken kuyumcunun size ödediği fiyattır. Aradaki fark (bugün ${kl} için gramda ${diff} ${cur}) kuyumcunun payıdır; işçilik satış fiyatına eklenir.`,
-        hi: `बिक्री भाव वह है जो आप सोना ख़रीदते समय दुकान को देते हैं; ख़रीद भाव वह है जो दुकान आपका सोना ख़रीदते समय आपको देती है। अंतर (आज ${kl} के लिए ${diff} ${cur} प्रति ग्राम) दुकान का मार्जिन है, और बनवाई बिक्री भाव के ऊपर जुड़ती है।`,
+        en: `The selling price is what you pay the shop when you buy gold; the buying price is what the shop pays you when you sell it. The gap (${diff} ${cur} a gram for ${kl} on ${when}) is the shop's margin, and the making charge is added on top of the selling price.`,
+        ar: `سعر البيع هو ما تدفعه للمحل عندما تشتري الذهب، وسعر الشراء هو ما يدفعه لك المحل عندما تبيعه ذهبك. الفرق (${diff} ${cur} للغرام ${kl} بتاريخ ${when}) هو هامش المحل، والمصنعية تُضاف فوق سعر البيع.`,
+        tr: `Satış fiyatı altın alırken kuyumcuya ödediğiniz, alış fiyatı ise altınınızı satarken kuyumcunun size ödediği fiyattır. Aradaki fark (${when}: ${kl} için gramda ${diff} ${cur}) kuyumcunun payıdır; işçilik satış fiyatına eklenir.`,
+        hi: `बिक्री भाव वह है जो आप सोना ख़रीदते समय दुकान को देते हैं; ख़रीद भाव वह है जो दुकान आपका सोना ख़रीदते समय आपको देती है। अंतर (${when}: ${kl} के लिए ${diff} ${cur} प्रति ग्राम) दुकान का मार्जिन है, और बनवाई बिक्री भाव के ऊपर जुड़ती है।`,
       }),
     },
     {
@@ -94,10 +104,10 @@ export function buySellFaqs(locale: string, q: LocalQuote | null, karat: string,
         hi: `${country} में दुकानें पुराने ${kl} सोने का कितना देती हैं?`,
       }),
       a: pick(locale, {
-        en: `Around the buying price: ${money(p.buy)} ${cur} a gram today (${source}). A shop can pay a little less for scratched or mixed pieces.`,
-        ar: `بحدود سعر الشراء: ${money(p.buy)} ${cur} للغرام اليوم (${source}). وقد يدفع المحل أقل بقليل للقطع المتضررة أو المخلوطة.`,
-        tr: `Alış fiyatı civarında: bugün gramı ${money(p.buy)} ${cur} (${source}). Hasarlı parçalar için biraz daha az ödenebilir.`,
-        hi: `लगभग ख़रीद भाव पर: आज ${money(p.buy)} ${cur} प्रति ग्राम (${source})। टूटे या मिले-जुले गहनों के लिए थोड़ा कम मिल सकता है।`,
+        en: `Around the buying price: ${money(p.buy)} ${cur} a gram on ${when} (${source}). A shop can pay a little less for scratched or mixed pieces.`,
+        ar: `بحدود سعر الشراء: ${money(p.buy)} ${cur} للغرام بتاريخ ${when} (${source}). وقد يدفع المحل أقل بقليل للقطع المتضررة أو المخلوطة.`,
+        tr: `Alış fiyatı civarında: gramı ${money(p.buy)} ${cur} (${source}, ${when}). Hasarlı parçalar için biraz daha az ödenebilir.`,
+        hi: `लगभग ख़रीद भाव पर: ${money(p.buy)} ${cur} प्रति ग्राम (${source}, ${when})। टूटे या मिले-जुले गहनों के लिए थोड़ा कम मिल सकता है।`,
       }),
     },
   ];

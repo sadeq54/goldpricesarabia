@@ -64,6 +64,7 @@ export async function readLocalQuote(
     const rate = country ? Number(fx[country.currency]) : NaN;
     const q = await LOCAL_SOURCES[slug](spotGrams(spot), Number.isFinite(rate) && rate > 0 ? rate : undefined);
     q.fetchedAt = new Date(now).toISOString();
+    q.checkedAt = q.fetchedAt;
     if (plausible(q, spot, fx, now)) {
       lastGood.set(slug, q);
       return q;
@@ -74,7 +75,9 @@ export async function readLocalQuote(
   }
   const prev = lastGood.get(slug);
   const prevAge = prev ? now - Date.parse(prev.fetchedAt ?? "") : Infinity;
-  return prev && prevAge < 2 * 86_400_000 && plausible(prev, spot, fx, now) ? prev : null;
+  return prev && prevAge < 2 * 86_400_000 && plausible(prev, spot, fx, now)
+    ? { ...prev, checkedAt: new Date(now).toISOString() }
+    : null;
 }
 
 /** The market's price for one karat in the country's own currency (first market), if any. */

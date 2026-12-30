@@ -39,6 +39,8 @@ export type LocalQuote = {
   asOf: string | null;
   /** When we read it (set by index.ts). */
   fetchedAt?: string;
+  /** When the page that shows it was made; later than fetchedAt for a kept last-good quote. */
+  checkedAt?: string;
   source: { name: LocaleText; url: string };
 };
 

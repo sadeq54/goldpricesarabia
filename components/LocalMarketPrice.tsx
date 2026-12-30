@@ -1,7 +1,7 @@
 import { StudyLink } from "@/components/StudyLink";
-import { pick } from "@/lib/i18n-text";
+import { pick, withThe } from "@/lib/i18n-text";
 import type { LocalKarat, LocalMarket, LocalQuote } from "@/lib/local-market";
-import { curName, kLabel, mainKarat, money, quoteWhen } from "@/lib/local-market/present";
+import { curName, isTodaysPrice, kLabel, mainKarat, money, quoteWhen } from "@/lib/local-market/present";
 import { fmtNum } from "@/lib/seo";
 
 /**
@@ -93,19 +93,33 @@ export function LocalMarketPrice({
     <section aria-labelledby="local-market-heading" className="space-y-4 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="local-market-heading" className="text-lg font-semibold text-[var(--color-text)]">
-          {hasBuy
-            ? pick(locale, {
-                en: `${countryName} gold buying and selling price today${headK ? ` (${headK})` : ""}`,
-                ar: `سعر بيع وشراء جرام الذهب${headK ? ` ${headK}` : ""} في ${countryName} اليوم`,
-                tr: `${countryName} altın alış ve satış fiyatları bugün`,
-                hi: `${countryName} में आज सोने का ख़रीद और बिक्री भाव`,
-              })
-            : pick(locale, {
-                en: `Gold price in ${countryName}'s market today`,
-                ar: `سعر الذهب في سوق ${countryName} اليوم`,
-                tr: `${countryName} piyasasında bugün altın fiyatı`,
-                hi: `${countryName} के बाज़ार में आज सोने का भाव`,
-              })}
+          {!isTodaysPrice(quote)
+            ? hasBuy
+              ? pick(locale, {
+                  en: `Latest gold buying and selling price in ${withThe(countryName)}${headK ? ` (${headK})` : ""}`,
+                  ar: `أحدث سعر بيع وشراء لجرام الذهب${headK ? ` ${headK}` : ""} في ${countryName}`,
+                  tr: `${countryName}: son altın alış ve satış fiyatları`,
+                  hi: `${countryName} में सोने का ताज़ा ख़रीद और बिक्री भाव`,
+                })
+              : pick(locale, {
+                  en: `Latest gold price in ${withThe(countryName)}'s market`,
+                  ar: `أحدث سعر للذهب في سوق ${countryName}`,
+                  tr: `${countryName} piyasasında son altın fiyatı`,
+                  hi: `${countryName} के बाज़ार में सोने का ताज़ा भाव`,
+                })
+            : hasBuy
+              ? pick(locale, {
+                  en: `${countryName} gold buying and selling price today${headK ? ` (${headK})` : ""}`,
+                  ar: `سعر بيع وشراء جرام الذهب${headK ? ` ${headK}` : ""} في ${countryName} اليوم`,
+                  tr: `${countryName} altın alış ve satış fiyatları bugün`,
+                  hi: `${countryName} में आज सोने का ख़रीद और बिक्री भाव`,
+                })
+              : pick(locale, {
+                  en: `Gold price in ${withThe(countryName)}'s market today`,
+                  ar: `سعر الذهب في سوق ${countryName} اليوم`,
+                  tr: `${countryName} piyasasında bugün altın fiyatı`,
+                  hi: `${countryName} के बाज़ार में आज सोने का भाव`,
+                })}
         </h2>
         {updated ? <p className="text-[12.5px] text-[var(--color-text-dim)]">{updated}</p> : null}
       </div>

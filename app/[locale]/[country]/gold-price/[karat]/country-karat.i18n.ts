@@ -97,7 +97,7 @@ export type FaqPrice = {
   /** When the price is from, in the page's language. */
   day: string;
   /** What the local market itself asks, when the page leads with it. */
-  shop?: { gram: number; estimate: boolean };
+  shop?: { gram: number; estimate: boolean; day: string };
   /** The market's price is on the page in another currency (Yemen's two rials). */
   shopElsewhere?: boolean;
 };
@@ -253,10 +253,10 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
             })
           : price.shop
             ? pick(locale, {
-                en: `Shops sell it at ${currency} ${n(price.shop.gram)} per gram, before the making charge. The gold itself is worth about ${currency} ${p1} at the world price (${price.day}).`,
-                ar: `تبيعه المحلات بـ${n(price.shop.gram)} ${curAr} للجرام قبل المصنعية. وقيمة الذهب نفسه نحو ${p1} ${curAr} بالسعر العالمي (${price.day}).`,
-                tr: `Kuyumcular gramını işçilik hariç ${n(price.shop.gram)} ${currency} fiyatla satıyor. Altının kendi değeri dünya fiyatıyla yaklaşık ${p1} ${currency} (${price.day}).`,
-                hi: `दुकानें इसे बनवाई से पहले ${n(price.shop.gram)} ${currency} प्रति ग्राम पर बेचती हैं। विश्व भाव पर सोने का अपना मूल्य लगभग ${p1} ${currency} है (${price.day})।`,
+                en: `Shops sell it at ${currency} ${n(price.shop.gram)} per gram (${price.shop.day}), before the making charge. The gold itself is worth about ${currency} ${p1} at the world price (${price.day}).`,
+                ar: `تبيعه المحلات بـ${n(price.shop.gram)} ${curAr} للجرام (${price.shop.day})، قبل المصنعية. وقيمة الذهب نفسه نحو ${p1} ${curAr} بالسعر العالمي (${price.day}).`,
+                tr: `Kuyumcular gramını işçilik hariç ${n(price.shop.gram)} ${currency} fiyatla satıyor (${price.shop.day}). Altının kendi değeri dünya fiyatıyla yaklaşık ${p1} ${currency} (${price.day}).`,
+                hi: `दुकानें इसे बनवाई से पहले ${n(price.shop.gram)} ${currency} प्रति ग्राम पर बेचती हैं (${price.shop.day})। विश्व भाव पर सोने का अपना मूल्य लगभग ${p1} ${currency} है (${price.day})।`,
               })
             : pick(locale, {
                 en: `About ${currency} ${p1} per gram. That is the value of the gold itself at the world price (${price.day}), before making charges and VAT.`,

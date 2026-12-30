@@ -31,7 +31,7 @@ import { faqPageSchema } from "@/lib/schemas";
 import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory, getCachedLocalQuote, getCachedSpot } from "@/lib/cached-fetchers";
 import { LocalMarketPrice } from "@/components/LocalMarketPrice";
 import { localGram, quoteDate, type LocalKarat, type LocalQuote } from "@/lib/local-market";
-import { buySellFaqs } from "@/lib/local-market/present";
+import { buySellFaqs, quoteWhen } from "@/lib/local-market/present";
 import { dashboardMarket } from "@/components/dashboard/market-prices";
 import { YearAgoPrice } from "@/components/YearAgoPrice";
 import { fxDate, gramUsd, latestDate, priceDescription, priceDay, priceTitle, spotDate } from "@/lib/seo";
@@ -220,7 +220,14 @@ export default async function CountryKaratPage({
           gram: gramUsd(spot, karat) * localRate,
           frac: spot.price_gram_24k * localRate > 500 ? 0 : 2,
           day: priceDay(locale, spot),
-          shop: shopGram ? { gram: shopGram, estimate: local?.kind === "estimate" || local?.kind === "parallel-fx" } : undefined,
+          shop:
+            local && shopGram
+              ? {
+                  gram: shopGram,
+                  estimate: local.kind === "estimate" || local.kind === "parallel-fx",
+                  day: quoteWhen(locale, local)?.date ?? "",
+                }
+              : undefined,
           shopElsewhere: Boolean(local) && !shopGram,
         }
       : null;
