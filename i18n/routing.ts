@@ -18,6 +18,7 @@ export const routing = defineRouting({
   defaultLocale: "ar",
   localePrefix: "as-needed",
   localeDetection: false,
+  localeCookie: { secure: true },
   // No `Link: rel="alternate"` response header. Hreflang is in the HTML
   // (buildAlternates), which knows the merged pages and the ar/en-only sections;
   // this header did not, and cached pages re-stored it on every revalidation, so

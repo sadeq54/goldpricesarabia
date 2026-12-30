@@ -21,6 +21,14 @@ const SOURCES: Array<{ label: LocaleText; href: string }> = [
     href: "https://royanews.tv/goldprice",
   },
   {
+    label: { en: "saghah.com: Jordan, when Roya does not answer", ar: "saghah.com: الأردن حين لا تستجيب رؤيا", tr: "saghah.com: Roya yanıt vermediğinde Ürdün", hi: "saghah.com: Roya जवाब न दे तब जॉर्डन" },
+    href: "https://saghah.com/prices",
+  },
+  {
+    label: { en: "iraqsm.com: Baghdad gold per mithqal, Iraq", ar: "iraqsm.com: سعر مثقال الذهب في بغداد، العراق", tr: "iraqsm.com: Bağdat miskal altın fiyatı, Irak", hi: "iraqsm.com: बग़दाद में प्रति मिथक़ाल सोना, इराक़" },
+    href: "https://iraqsm.com/gold",
+  },
+  {
     label: { en: "General Authority for Precious Metals, Syria", ar: "الهيئة العامة لإدارة المعادن الثمينة، سوريا", tr: "Değerli Madenler Genel Kurumu, Suriye", hi: "बहुमूल्य धातु प्राधिकरण, सीरिया" },
     href: "https://pma.gov.sy/prices",
   },
@@ -85,7 +93,7 @@ export default async function MethodologyPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "InfoPage" });
-  const now = "2026-12-27";
+  const now = "2026-12-30";
 
   const sections: Array<{ h2: string; body: string }> = [
     { h2: t("methodologySpotH2"), body: t("methodologySpot") },

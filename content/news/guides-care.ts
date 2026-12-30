@@ -18,7 +18,8 @@ const AUTHOR = {
 export const CARE_ARTICLES: Article[] = [
   {
     slug: "storing-gold-safely-home-or-bank",
-    publishedAt: "2026-06-11T09:00:00Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Storing Gold: Home Safe, Bank Box, or Vault",
     title_ar: "تخزين الذهب: خزنة المنزل أم صندوق البنك أم الخزائن المتخصّصة",
     description_en:
@@ -27,6 +28,12 @@ export const CARE_ARTICLES: Article[] = [
       "كل خيار يوازن بين الكلفة وسهولة الوصول والمخاطرة، والفروق أكبر ممّا يدرك معظم المالكين — بما فيها النقطة التي لا يتحقّق منها أحد تقريبًا: هل ما في الصندوق مؤمَّن أصلًا؟",
     tags: ["storage", "security", "savings", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "FDIC: Five things to know about safe deposit boxes, home safes and your valuables", url: "https://fdic.gov/consumer-resource-center/five-things-know-about-safe-deposit-boxes-home-safes-and-your-valuables" },
+      { title: "البنك الوطني العُماني: شروط وأحكام خزائن الأمانات", url: "https://www.nbo.om/ar/Download%20Documents/Safe%20deposit%20lockers_T%26C_V3.pdf" },
+      { title: "The Royal Mint: Are the contents of The Vault secure and insured?", url: "https://www.royalmint.com/faqs/storage/are-the-contents-of-the-vault-secure-and-insured" },
+      { title: "National Bank of Canada: Coverage limits in your insurance contract", url: "https://www.nbc.ca/en/insurance/advices-benefits/limits.html" },
+    ],
     body_en: `Buying gold is the part people research. Storing it is the part they improvise. That is backwards, because storage is where the ownership actually happens — for years, quietly, and usually without being revisited until something goes wrong.
 
 There are three realistic options, and the right one depends on how much you hold and how often you need to touch it.
@@ -152,8 +159,8 @@ Most families land on a split, and it is a sensible one: the pieces actually wor
   },
   {
     slug: "caring-for-gold-jewellery",
-    publishedAt: "2026-07-23T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Caring for Gold Jewellery Without Damaging It",
     title_ar: "العناية بالمشغولات الذهبية دون إتلافها",
     description_en:
@@ -162,6 +169,12 @@ Most families land on a split, and it is a sensible one: the pieces actually wor
       "الذهب الخالص لا يصدأ، لكن ما حوله قد يُتلف القطعة — الكلور، وأجهزة التنظيف بالموجات فوق الصوتية بإعدادات خاطئة، والطلاء الذي ينكشط. ما هو آمن، وما ليس كذلك، ومتى تترك الأمر للصائغ.",
     tags: ["care", "jewellery", "buying-guide", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "GIA: Tips on caring for jewelry", url: "https://my.gia.edu/gia-news-research-tips-caring-jewelry" },
+      { title: "GIA 4Cs: Ultrasonic cleaners for gems", url: "https://4cs.gia.edu/en-us/blog/gems-ultrasonic-cleaners/" },
+      { title: "GIA 4Cs: White, yellow and rose gold buying guide", url: "https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/" },
+      { title: "الجزيرة نت: كيف تستعيدين لمعان وبريق الحلي", url: "https://www.aljazeera.net/women/2024/6/18/%D9%83%D9%8A%D9%81-%D8%AA%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF%D9%8A%D9%86-%D9%84%D9%85%D8%B9%D8%A7%D9%86-%D9%88%D8%A8%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%AD%D9%84%D9%8A" },
+    ],
     body_en: `Pure gold does not rust, tarnish or corrode. That is one of the reasons it became money. But the jewellery in your drawer is not pure gold — it is an alloy, often plated, sometimes set with stones, and every one of those additions is more fragile than the metal itself.
 
 Most damage to gold jewellery is avoidable and is caused by things people believe are harmless.
@@ -275,8 +288,8 @@ Put jewellery on last and take it off first. After hair products, perfume and lo
   },
   {
     slug: "insuring-gold-what-policies-cover",
-    publishedAt: "2026-08-19T14:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Insuring Gold: What Policies Actually Cover",
     title_ar: "تأمين الذهب: ما تغطّيه الوثائق فعلًا",
     description_en:
@@ -285,6 +298,12 @@ Put jewellery on last and take it off first. After hair products, perfume and lo
       "يفترض معظم المالكين أن وثيقة تأمين المنزل تغطّي ذهبهم. ومعظم وثائق المنزل تضع له سقفًا أدنى بكثير من قيمة طقم عائلي، وبعضها يستثني السبائك كليًا. ماذا تتحقّق منه، وماذا توثّق، وكيف تُقوَّم المطالبة فعلًا.",
     tags: ["insurance", "storage", "risk", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "Allianz UK: Jewellery and valuables insurance", url: "https://www.allianz.co.uk/insurance/magazine/home-magazine/jewellery-and-valuables-insurance.html" },
+      { title: "National Bank of Canada: Coverage limits in your insurance contract", url: "https://www.nbc.ca/en/insurance/advices-benefits/limits.html" },
+      { title: "Financial Ombudsman Service: Unoccupied properties", url: "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/home-insurance/unoccupied-properties" },
+      { title: "البنك الوطني العُماني: شروط وأحكام خزائن الأمانات", url: "https://www.nbo.om/ar/Download%20Documents/Safe%20deposit%20lockers_T%26C_V3.pdf" },
+    ],
     body_en: `Insurance is the part of gold ownership that people discover after a loss rather than before it. The pattern is consistent: an owner assumes the household policy covers everything in the house, discovers a valuables sub-limit at claim time, and recovers a fraction of what the pieces were worth.
 
 The fix is a twenty-minute reading job, done once.

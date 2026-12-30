@@ -49,7 +49,7 @@ export async function Header({ country }: { country?: string } = {}) {
     },
     {
       href: "/news",
-      label: pick(locale, { en: "News", ar: "الأخبار", fr: "Actualités", tr: "Haberler", ur: "خبریں", hi: "समाचार" }),
+      label: pick(locale, { en: "Guides", ar: "أدلة", tr: "Rehberler", hi: "गाइड" }),
     },
   ];
   // Who runs the site, one tap from every page (owner, 2026-12-11).

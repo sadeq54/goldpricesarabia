@@ -129,7 +129,7 @@ export function HistoryChart({
             <div key={t} aria-hidden>
               <div className="absolute inset-x-0 border-t border-dashed border-[var(--color-border)]" style={{ top: pct(t) }} />
               <span
-                className="num absolute -right-14 w-[52px] -translate-y-1/2 text-right text-[11px] text-[var(--color-text-dim)]"
+                className="num absolute -right-14 w-[52px] -translate-y-1/2 text-right text-[12px] text-[var(--color-text-dim)]"
                 style={{ top: pct(t) }}
               >
                 {t >= 1e6 ? `${+(t / 1e6).toFixed(2)}M` : fmt(t, hi - lo < 4 ? 2 : hi - lo < 20 ? 1 : 0)}
@@ -155,7 +155,7 @@ export function HistoryChart({
             tip={false}
           />
         </div>
-        <div className="absolute inset-x-0 bottom-0 right-14 flex justify-between text-[11px] text-[var(--color-text-dim)]">
+        <div className="absolute inset-x-0 bottom-0 right-14 flex justify-between text-[12px] text-[var(--color-text-dim)]">
           {r.x.map((l, k) => (
             <span key={k} dir="auto">
               {l}

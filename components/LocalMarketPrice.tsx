@@ -182,7 +182,7 @@ export function LocalMarketPrice({
         {quote.kind === "estimate" ? (
           <span>{pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}</span>
         ) : (
-          <a href={quote.source.url} target="_blank" rel="nofollow noopener" className="text-[var(--color-gold)] hover:underline">
+          <a href={quote.source.url} target="_blank" rel="nofollow noopener" className="text-[var(--color-gold)] underline underline-offset-2">
             {pick(locale, { en: "Source", ar: "المصدر", tr: "Kaynak", hi: "स्रोत" })}: {source}
           </a>
         )}

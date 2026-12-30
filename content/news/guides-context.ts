@@ -20,8 +20,8 @@ const AUTHOR = {
 export const CONTEXT_ARTICLES: Article[] = [
   {
     slug: "what-actually-moves-the-gold-price",
-    publishedAt: "2026-05-28T09:00:00Z",
-    updatedAt: "2026-12-27T05:00:00Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "What Actually Moves the Gold Price",
     title_ar: "ما الذي يحرّك سعر الذهب فعلًا",
     description_en:
@@ -30,6 +30,12 @@ export const CONTEXT_ARTICLES: Article[] = [
       "أسعار الفائدة الحقيقية، والدولار، وشراء البنوك المركزية، وتدفّقات الصناديق من أبرز القوى وراء تحرّكات الذهب الكبيرة. ماذا يفعل كل عامل، ولماذا التضخّم مؤشّر أضعف ممّا يُظنّ، وكيف تقرأ حركة لم تتوقّعها.",
     tags: ["market-drivers", "macro", "education", "spot-price"],
     author: AUTHOR,
+    sources: [
+      { title: "European Central Bank: Gold demand: the role of the official sector and geopolitics", url: "https://www.ecb.europa.eu/press/other-publications/ire/focus/html/ecb.irebox202506_01~f93400a4aa.en.html" },
+      { title: "World Gold Council: Gold Demand Trends Q3 2026", url: "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026" },
+      { title: "BIS: Learning from the dash for cash", url: "https://www.bis.org/speeches/20220210-learning-dash-cash-findings-and-next-steps-margining-practices" },
+      { title: "صندوق النقد الدولي: هيمنة الدولار في نظام الاحتياطيات الدولية: تحديث", url: "https://www.imf.org/ar/blogs/articles/2024/06/11/dollar-dominance-in-the-international-reserve-system-an-update" },
+    ],
     body_en: `Gold has no earnings, no dividend and no management. That makes it unusually hard to value and unusually easy to explain badly. Most of what is said about gold on a given day is narrative fitted after the fact. A small number of drivers, however, genuinely do most of the work.
 
 ## Real interest rates
@@ -66,7 +72,7 @@ Because this demand is price-insensitive and slow-moving, it acts less like a sp
 
 ## Jewellery and physical demand
 
-This is the driver most readers of this site are closest to, and it works differently from the others: it is **price-elastic**. When prices spike, jewellery demand in India, China and the Gulf tends to fall, and scrap supply rises as households sell into strength. When prices fall, buying returns.
+This is the driver most readers of this site are closest to, and it works differently from the others: it is **price-elastic**. When prices spike, jewellery demand in India, China and the Gulf tends to fall. Scrap supply often rises as households sell into strength, but not always: the World Gold Council reported that recycling fell 8% year on year in the third quarter of 2026 despite high prices. When prices fall, buying returns.
 
 So physical demand behaves as a stabiliser rather than a driver. It rarely starts a major move; it frequently limits one. Seasonal patterns — the Indian wedding season, Ramadan and Eid, Chinese New Year — sit inside this category, and our guide on the Ramadan and Eid demand cycle covers the regional version.
 
@@ -131,7 +137,7 @@ We do not forecast. Anyone who states confidently where gold will be in six mont
 
 ## الطلب على المشغولات والطلب المادي
 
-وهذا المحرّك أقرب ما يكون إلى قرّاء هذا الموقع، وهو يعمل بشكل مختلف عن غيره: فهو **مرن السعر**. فحين تقفز الأسعار يميل الطلب على المشغولات في الهند والصين والخليج إلى الانخفاض، ويرتفع عرض الكسر مع بيع الأسر في القوّة. وحين تهبط الأسعار يعود الشراء.
+وهذا المحرّك أقرب ما يكون إلى قرّاء هذا الموقع، وهو يعمل بشكل مختلف عن غيره: فهو **مرن السعر**. فحين تقفز الأسعار يميل الطلب على المشغولات في الهند والصين والخليج إلى الانخفاض. وكثيرًا ما يرتفع عرض الكسر مع بيع الأسر، لكن ليس دائمًا: فقد ذكر مجلس الذهب العالمي أن إعادة التدوير تراجعت 8% على أساس سنوي في الربع الثالث من 2026 رغم ارتفاع الأسعار. وحين تهبط الأسعار يعود الشراء.
 
 فالطلب المادي يتصرّف كمثبّت لا كمحرّك. وهو نادرًا ما يبدأ حركة كبيرة، وكثيرًا ما يحدّها. والأنماط الموسمية — موسم الأعراس الهندي، ورمضان والعيد، ورأس السنة الصينية — تقع داخل هذه الفئة، ودليلنا عن دورة الطلب في رمضان والعيد يغطّي النسخة الإقليمية.
 
@@ -163,8 +169,8 @@ We do not forecast. Anyone who states confidently where gold will be in six mont
   },
   {
     slug: "why-central-banks-buy-gold",
-    publishedAt: "2026-08-28T14:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Why Central Banks Buy Gold, and Why It Matters to You",
     title_ar: "لماذا تشتري البنوك المركزية الذهب، ولماذا يهمّك ذلك",
     description_en:
@@ -173,6 +179,12 @@ We do not forecast. Anyone who states confidently where gold will be in six mont
       "صارت البنوك المركزية مشترية صافية مستمرّة للذهب، والأسباب مؤسسية لا مضاربية. ما الذي يحلّه مديرو الاحتياطيات فعلًا، وماذا يعني ذلك لأسرة تملك بضعة جرامات.",
     tags: ["central-banks", "reserves", "macro", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "صندوق النقد الدولي: هيمنة الدولار في نظام الاحتياطيات الدولية: تحديث", url: "https://www.imf.org/ar/blogs/articles/2024/06/11/dollar-dominance-in-the-international-reserve-system-an-update" },
+      { title: "World Gold Council: Central Bank Gold Survey 2026, strategic considerations", url: "https://www.gold.org/goldhub/research/central-bank-gold-reserves-survey-2026/strategic-considerations-in-gold-reserves-management" },
+      { title: "World Gold Council: Central Banks, full year 2022", url: "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2022/central-banks" },
+      { title: "European Central Bank: Joint statement on gold (1999)", url: "https://www.ecb.europa.eu/press/pr/date/1999/html/pr990926.en.html" },
+    ],
     body_en: `For most of the late twentieth century, central banks were net *sellers* of gold. Western institutions in particular ran down reserves that felt like a relic of a monetary system that no longer existed. That pattern reversed, and central banks have since been a steady and significant source of demand.
 
 It is worth understanding why, because the reasoning is not the reasoning of an investor — and that difference is exactly what makes it matter.
@@ -213,7 +225,7 @@ Three practical implications, and one caution.
 
 **The caution:** central banks buying gold does not mean gold only goes up. They bought through periods when the price fell, because their horizon is measured in decades and their objective is not return. Borrowing their conclusion without borrowing their time horizon is a mistake.
 
-## The honest summary
+## Summary
 
 Central bank buying is real, structural, and driven by institutional risk management rather than a price view. For a household, the useful takeaway is not "prices will rise." It is that the most conservative financial institutions in the world, when asked what to hold in case things go wrong, have increasingly answered: some gold, held where we can reach it.
 
@@ -260,7 +272,7 @@ It is one argument households weigh when deciding whether to hold any gold; on i
 
 **والتحذير:** شراء البنوك المركزية للذهب لا يعني أن الذهب يصعد فقط. فقد اشترت خلال فترات هبط فيها السعر، لأن أفقها يُقاس بالعقود وهدفها ليس العائد. واستعارة استنتاجها دون استعارة أفقها الزمني خطأ.
 
-## الخلاصة الصادقة
+## الخلاصة
 
 شراء البنوك المركزية حقيقي وبنيوي ومدفوع بإدارة مخاطر مؤسسية لا برأي في السعر. وبالنسبة لأسرة، الخلاصة المفيدة ليست "الأسعار سترتفع"، بل أن أكثر المؤسسات المالية تحفّظًا في العالم، حين سُئلت ماذا تحفظ تحسّبًا لأن تسوء الأمور، أجابت على نحو متزايد: بعض الذهب، محفوظًا حيث نستطيع الوصول إليه.
 
@@ -270,8 +282,8 @@ It is one argument households weigh when deciding whether to hold any gold; on i
   },
   {
     slug: "how-much-gold-in-a-family-budget",
-    publishedAt: "2026-09-02T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "How Much Gold Belongs in a Family Budget",
     title_ar: "كم من الذهب ينبغي أن يكون في ميزانية الأسرة",
     description_en:
@@ -280,6 +292,12 @@ It is one argument households weigh when deciding whether to hold any gold; on i
       "الجواب حصّة لا مبلغ — ويتوقّف على عملتك وصندوق طوارئك أكثر بكثير من أي رأي في سعر الذهب. الأسئلة التي تحدّد تلك الحصّة، ولماذا لا يناسب رقم واحد كل الأسر.",
     tags: ["allocation", "savings", "budgeting", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "Government of Canada, Office of Consumer Affairs: Six Steps to Get Out of Debt", url: "https://ised-isde.canada.ca/site/office-consumer-affairs/en/money-debt-and-giving/six-steps-get-out-debt" },
+      { title: "FINRA: Asset Allocation and Diversification", url: "https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification" },
+      { title: "World Gold Council: Gold Market Primer: Market size and structure", url: "https://www.gold.org/goldhub/research/market-primer/gold-market-primer-market-size-and-structure" },
+      { title: "Central Bank of Jordan: Overview", url: "https://www.cbj.gov.jo/EN/Pages/Overview_of_the_Central_Bank_of_Jordan" },
+    ],
     body_en: `"How much gold should I own?" is one of the most common questions about gold, and it does not have a numerical answer that applies to everybody. What it does have is a decent framework, and following it produces a figure you can defend to yourself in a bad month — which is the only test that matters.
 
 ## First: gold is not the first thing you buy

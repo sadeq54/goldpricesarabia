@@ -96,6 +96,10 @@ export type FaqPrice = {
   frac: number;
   /** When the price is from, in the page's language. */
   day: string;
+  /** What the local market itself asks, when the page leads with it. */
+  shop?: { gram: number; estimate: boolean };
+  /** The market's price is on the page in another currency (Yemen's two rials). */
+  shopElsewhere?: boolean;
 };
 
 /** "7.5" / "9.167": grams of pure gold, at most three decimals. */
@@ -240,12 +244,34 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         hi: `आज ${country} में ${k} सोने का भाव क्या है?`,
       }),
       a: price
-        ? pick(locale, {
-            en: `About ${currency} ${p1} per gram. That is the value of the gold itself at the world price (${price.day}), before making charges and VAT.`,
-            ar: `نحو ${p1} ${curAr} للجرام. هذه قيمة الذهب نفسه بالسعر العالمي (${price.day})، قبل المصنعية والضريبة.`,
-            tr: `Gram başına yaklaşık ${p1} ${currency}. Bu, işçilik ve KDV hariç, altının dünya fiyatıyla kendi değeridir (${price.day}).`,
-            hi: `लगभग ${p1} ${currency} प्रति ग्राम। यह विश्व भाव पर सिर्फ़ सोने का मूल्य है (${price.day}), मेकिंग चार्ज और टैक्स से पहले।`,
-          })
+        ? price.shop?.estimate
+          ? pick(locale, {
+              en: `Our estimate of the market price is ${currency} ${n(price.shop.gram)} per gram, before the making charge. How we estimate it is written at the top of the page.`,
+              ar: `تقديرنا لسعر السوق ${n(price.shop.gram)} ${curAr} للجرام قبل المصنعية. وطريقة التقدير مذكورة في أعلى الصفحة.`,
+              tr: `Piyasa fiyatı tahminimiz işçilik hariç gram başına ${n(price.shop.gram)} ${currency}. Nasıl tahmin ettiğimiz sayfanın başında yazılıdır.`,
+              hi: `बाज़ार भाव का हमारा अनुमान बनवाई से पहले ${n(price.shop.gram)} ${currency} प्रति ग्राम है। अनुमान का तरीका पेज के ऊपर लिखा है।`,
+            })
+          : price.shop
+            ? pick(locale, {
+                en: `Shops sell it at ${currency} ${n(price.shop.gram)} per gram, before the making charge. The gold itself is worth about ${currency} ${p1} at the world price (${price.day}).`,
+                ar: `تبيعه المحلات بـ${n(price.shop.gram)} ${curAr} للجرام قبل المصنعية. وقيمة الذهب نفسه نحو ${p1} ${curAr} بالسعر العالمي (${price.day}).`,
+                tr: `Kuyumcular gramını işçilik hariç ${n(price.shop.gram)} ${currency} fiyatla satıyor. Altının kendi değeri dünya fiyatıyla yaklaşık ${p1} ${currency} (${price.day}).`,
+                hi: `दुकानें इसे बनवाई से पहले ${n(price.shop.gram)} ${currency} प्रति ग्राम पर बेचती हैं। विश्व भाव पर सोने का अपना मूल्य लगभग ${p1} ${currency} है (${price.day})।`,
+              })
+            : pick(locale, {
+                en: `About ${currency} ${p1} per gram. That is the value of the gold itself at the world price (${price.day}), before making charges and VAT.`,
+                ar: `نحو ${p1} ${curAr} للجرام. هذه قيمة الذهب نفسه بالسعر العالمي (${price.day})، قبل المصنعية والضريبة.`,
+                tr: `Gram başına yaklaşık ${p1} ${currency}. Bu, işçilik ve KDV hariç, altının dünya fiyatıyla kendi değeridir (${price.day}).`,
+                hi: `लगभग ${p1} ${currency} प्रति ग्राम। यह विश्व भाव पर सिर्फ़ सोने का मूल्य है (${price.day}), मेकिंग चार्ज और टैक्स से पहले।`,
+              }) +
+              (price.shopElsewhere
+                ? pick(locale, {
+                    en: " The shop prices in local money are at the top of the page.",
+                    ar: " وأسعار المحلات بالعملة المحلية في أعلى الصفحة.",
+                    tr: " Yerel para birimindeki kuyumcu fiyatları sayfanın başındadır.",
+                    hi: " स्थानीय मुद्रा में दुकानों के भाव पेज के ऊपर हैं।",
+                  })
+                : "")
         : pick(locale, {
             en: `The table above shows it per gram in ${currency}, before making charges and VAT. It follows the international spot price and is updated every minute while the world market is open.`,
             ar: `يعرضه الجدول أعلاه للجرام بـ${currency} قبل المصنعية والضريبة، ويتبع السعر الفوري العالمي، ويتحدث كل دقيقة ما دام السوق العالمي مفتوحًا.`,
@@ -262,14 +288,19 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         ur: `کیا ${country} کے سونے کی قیمت میں بناوائی اور VAT شامل ہے؟`,
         hi: `क्या ${country} के सोने के भाव में मेकिंग चार्ज और VAT शामिल है?`,
       }),
-      a: pick(locale, {
-        en: `No, only the spot value of the raw gold. ${vat}Each shop adds its own making charge and margin.`,
-        ar: `لا، هو سعر الذهب الخام الفوري فقط. ${vat}ثم يضيف كل محل مصنعيته وهامش ربحه.`,
-        fr: `Non. Le prix affiché correspond uniquement à la valeur spot de l'or brut. ${vat}Les bijouteries ajoutent la façon (généralement 5 à 30 unités monétaires locales par gramme pour les pièces complexes) et une marge de détail (3 à 10 %).`,
-        tr: `Hayır, yalnızca ham altının spot değeridir. ${vat}Her kuyumcu kendi işçilik ücretini ve marjını ekler.`,
-        ur: `نہیں۔ دکھائی گئی قیمت صرف خام سونے کی اسپاٹ قیمت ہے۔ ${vat}جیولرز اس میں بناوائی (پیچیدہ زیورات کے لیے عموماً فی گرام 5-30 مقامی کرنسی یونٹ) اور خوردہ منافع (3-10%) شامل کرتے ہیں۔`,
-        hi: `नहीं, यह सिर्फ़ कच्चे सोने का स्पॉट मूल्य है। ${vat}हर दुकान अपना मेकिंग चार्ज और मार्जिन जोड़ती है।`,
-      }),
+      a: price?.shop && !price.shop.estimate
+        ? pick(locale, {
+            en: `No. The shop price includes the shop's margin and the world price does not; neither includes the making charge. ${vat}Ask the shop for it before you buy.`,
+            ar: `لا. سعر المحل يشمل هامشه والسعر العالمي لا يشمله، ولا يشمل أيٌّ منهما المصنعية. ${vat}اسأل المحل عنها قبل الشراء.`,
+            tr: `Hayır. Kuyumcu fiyatı kuyumcunun payını içerir, dünya fiyatı içermez; ikisi de işçiliği içermez. ${vat}Almadan önce işçiliği sorun.`,
+            hi: `नहीं। दुकान के भाव में उसका मार्जिन शामिल है, विश्व भाव में नहीं; बनवाई दोनों में शामिल नहीं है। ${vat}ख़रीदने से पहले बनवाई पूछ लें।`,
+          })
+        : pick(locale, {
+            en: `No, only the value of the gold itself. ${vat}Each shop adds its own making charge and margin.`,
+            ar: `لا، هو سعر الذهب نفسه فقط. ${vat}ثم يضيف كل محل مصنعيته وهامش ربحه.`,
+            tr: `Hayır, yalnızca altının kendi değeridir. ${vat}Her kuyumcu kendi işçilik ücretini ve marjını ekler.`,
+            hi: `नहीं, यह सिर्फ़ सोने का अपना मूल्य है। ${vat}हर दुकान अपना मेकिंग चार्ज और मार्जिन जोड़ती है।`,
+          }),
     },
   ];
 
@@ -287,10 +318,10 @@ export function countryKaratFaqs(locale: string, { karat, country, currency, slu
         hi: `${country} में 5 और 10 ग्राम ${k} सोने का भाव कितना है?`,
       }),
       a: pick(locale, {
-        en: `At today's price 5 grams of ${k} gold are worth about ${currency} ${p5}, and 10 grams about ${currency} ${p10}. ${k} is ${def.pct} gold, so 10 grams hold ${fine10} grams of pure gold. A jeweller adds the making charge on top.`,
-        ar: `بسعر اليوم تساوي 5 جرامات من الذهب ${k} نحو ${p5} ${curAr}، و10 جرامات نحو ${p10} ${curAr}. ونقاء الذهب ${k} هو ${def.pct}، أي أن في كل 10 جرامات منه ${fine10} جرام من الذهب الخالص. ويضيف الصائغ المصنعية فوق ذلك.`,
-        tr: `Bugünkü fiyatla 5 gram ${k} altın yaklaşık ${p5} ${currency}, 10 gram yaklaşık ${p10} ${currency} eder. ${k} altın ${pctTr} saflıktadır; 10 gramında ${fine10} gram saf altın bulunur. Kuyumcu buna işçilik ekler.`,
-        hi: `आज के भाव पर 5 ग्राम ${k} सोना लगभग ${p5} ${currency} का और 10 ग्राम लगभग ${p10} ${currency} का है। ${k} सोना ${def.pct} शुद्ध होता है, यानी 10 ग्राम में ${fine10} ग्राम शुद्ध सोना। जौहरी इसके ऊपर मेकिंग चार्ज जोड़ता है।`,
+        en: `At the world price 5 grams of ${k} gold are worth about ${currency} ${p5}, and 10 grams about ${currency} ${p10}. ${k} is ${def.pct} gold, so 10 grams hold ${fine10} grams of pure gold. A jeweller adds the making charge on top.`,
+        ar: `بالسعر العالمي تساوي 5 جرامات من الذهب ${k} نحو ${p5} ${curAr}، و10 جرامات نحو ${p10} ${curAr}. ونقاء الذهب ${k} هو ${def.pct}، أي أن في كل 10 جرامات منه ${fine10} جرام من الذهب الخالص. ويضيف الصائغ المصنعية فوق ذلك.`,
+        tr: `Dünya fiyatıyla 5 gram ${k} altın yaklaşık ${p5} ${currency}, 10 gram yaklaşık ${p10} ${currency} eder. ${k} altın ${pctTr} saflıktadır; 10 gramında ${fine10} gram saf altın bulunur. Kuyumcu buna işçilik ekler.`,
+        hi: `विश्व भाव पर 5 ग्राम ${k} सोना लगभग ${p5} ${currency} का और 10 ग्राम लगभग ${p10} ${currency} का है। ${k} सोना ${def.pct} शुद्ध होता है, यानी 10 ग्राम में ${fine10} ग्राम शुद्ध सोना। जौहरी इसके ऊपर मेकिंग चार्ज जोड़ता है।`,
       }),
     });
   }

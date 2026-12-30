@@ -130,17 +130,17 @@ export function KaratGrid({
 
               <div className="num mt-3 flex flex-wrap items-baseline gap-x-1 font-mono text-lg font-bold leading-none tracking-tight text-[var(--color-text)]">
                 <span>{money(local, ccySym)}</span>
-                <span className="whitespace-nowrap text-[11px] font-normal text-[var(--color-text-dim)]">
+                <span className="whitespace-nowrap text-[12px] font-normal text-[var(--color-text-dim)]">
                   {t("perGramShort")}
                 </span>
               </div>
-              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[var(--color-text-muted)]">
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[12px] text-[var(--color-text-muted)]">
                 <span className="num whitespace-nowrap font-mono">
                   {money(localOz, ccySym)}
                   <span className="ms-0.5 text-[var(--color-text-dim)]">{t("perTroyOz")}</span>
                 </span>
                 <span
-                  className="num rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none"
+                  className="num rounded px-1.5 py-0.5 font-mono text-[12px] font-semibold leading-none"
                   style={{ color: trend, background: `${trend}1a` }}
                   title={pick(locale, { en: "24 hours", ar: "24 ساعة", tr: "24 saat", hi: "24 घंटे" })}
                 >
@@ -149,7 +149,7 @@ export function KaratGrid({
                 </span>
               </div>
 
-              <dl className="mt-3 space-y-1 border-t border-[var(--color-border)] pt-2.5 text-[11px]">
+              <dl className="mt-3 space-y-1 border-t border-[var(--color-border)] pt-2.5 text-[12px]">
                 {fxList.map(([cur, rate]) => (
                   <div key={cur} className="flex items-baseline justify-between gap-2">
                     <dt className="font-medium text-[var(--color-text-dim)]">{cur}</dt>

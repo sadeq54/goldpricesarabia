@@ -76,7 +76,7 @@ export default async function NewsArticlePage({
   const wordCount = articleWordCount(article, locale);
   const newsArticleSchema = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
     "@id": `${SITE_URL}${pageUrl}#article`,
     headline: title,
     description,

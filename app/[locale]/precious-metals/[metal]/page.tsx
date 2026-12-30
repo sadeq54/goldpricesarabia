@@ -112,6 +112,7 @@ export default async function MetalPage({
                   heading={metalHeadings(metal, locale).moves}
                   points={h[id]}
                   periods={["1w", "1m", "3m", "6m", "1y"]}
+                  openDay={spot ? new Date(spot.timestamp * 1000).toISOString().slice(0, 10) : undefined}
                 />
               </>
             );

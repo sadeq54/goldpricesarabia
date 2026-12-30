@@ -24,8 +24,8 @@ const AUTHOR = {
 export const GUIDE_ARTICLES: Article[] = [
   {
     slug: "making-charges-explained",
-    publishedAt: "2026-06-18T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-03T09:01:15Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Making Charges: The Part of the Gold Price Nobody Quotes You",
     title_ar: "المصنعية: الجزء من سعر الذهب الذي لا يذكره أحد",
     description_en:
@@ -34,6 +34,11 @@ export const GUIDE_ARTICLES: Article[] = [
       "سعر الجرام المعلن على اللوحة ليس ما تدفعه. وتضيف المصنعية فوقه مبلغًا يتوقّف على طريقة تصنيع القطعة — مصبوبة آليًا أم مشغولة يدويًا، مجوّفة أم مصمتة. كيف تُحسب، وكيف تميّز العادلة من المبالَغ فيها.",
     tags: ["making-charges", "buying-guide", "retail", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "IIM Ahmedabad (India Gold Policy Centre conference): Repositioning Making Charges in Gold Jewellery", url: "https://www.iima.ac.in/sites/default/files/2024-03/Priya%20Narayanan%20-%20Gold%20Conf%202024%20Presentation.pdf" },
+      { title: "Gulf News: Buying gold in the UAE: How making charges affect your profits when selling", url: "https://gulfnews.com/business/retail/buying-gold-in-the-uae-how-making-charges-affect-your-profits-when-selling-1.500694154" },
+      { title: "الإمارات اليوم: 4 خصومات سعرية تفرضها «السوق» عند إعادة بيع «الذهب المستعمل»", url: "https://www.emaratalyoum.com/business/local/2025-08-29-1.1968429" },
+    ],
     body_en: `Every jeweller's window shows a gram price. Almost nobody pays it. The number on the board is the **gold value** — what the metal in the piece is worth at today's market rate. What you actually hand over includes a second number that is rarely displayed and almost always negotiable: the making charge.
 
 ## What the making charge pays for
@@ -77,13 +82,13 @@ That has a practical consequence. If you are buying gold mainly as **savings**, 
 - **Ask for the two numbers separately.** "What is the gram price, and what is the making?" A shop that will only quote a single blended figure is a shop where you cannot compare anything.
 - **Compare like with like.** A handmade piece against a cast piece is not a comparison. Compare the same style across two shops.
 - **Check the weight yourself.** Every reputable jeweller has a calibrated scale on the counter and will weigh a piece in front of you. One that is reluctant is telling you something.
-- **Negotiate the making, not the gold.** The gold price is a world market number and nobody in the shop controls it. The making charge is the shop's own, and in most Arab markets it is genuinely expected that you will discuss it.
+- **Negotiate the making, not the gold.** The gold price is a world market number and nobody in the shop controls it. The making charge is the shop's own, and it is normal to ask for a lower one.
 
 ## What this site shows you
 
 The per-gram prices on Gold Prices Arabia are the **spot value of the metal** — the global spot price converted into your currency and divided down to a gram at your karat. They are deliberately before making charges, shop margin and any local tax, because those vary by shop and by piece and no site can know them.
 
-Use the number here as your floor. Whatever the shop quotes above it is the making charge, the shop's margin and any tax — and now you know what you are being charged for.`,
+Use the number here as your floor. Whatever the shop quotes above it is the making charge (with the shop's margin in it) and any tax — and now you know what you are being charged for.`,
     body_ar: `تعرض كل واجهة صائغ سعرًا للجرام. ولا يكاد أحد يدفعه. الرقم المعلن هو **قيمة الذهب** — ما يساويه المعدن في القطعة بسعر السوق اليوم. أما ما تدفعه فعليًا فيتضمن رقمًا ثانيًا نادرًا ما يُعرض وغالبًا ما يقبل التفاوض: المصنعية.
 
 ## ما الذي تدفع المصنعية ثمنه
@@ -127,18 +132,18 @@ Use the number here as your floor. Whatever the shop quotes above it is the maki
 - **اطلب الرقمين منفصلين.** «كم سعر الجرام، وكم المصنعية؟» فالمحل الذي لا يذكر إلا رقمًا مدمجًا واحدًا هو محل لا يمكنك أن تقارن فيه شيئًا.
 - **قارن المتماثل بالمتماثل.** مقارنة قطعة يدوية بأخرى مصبوبة ليست مقارنة. قارن الطراز نفسه بين محلين.
 - **تحقق من الوزن بنفسك.** لدى كل صائغ محترم ميزان معاير على الطاولة وسيزن القطعة أمامك. وتردده في ذلك يخبرك بشيء.
-- **فاوض على المصنعية لا على الذهب.** فسعر الذهب رقم سوق عالمي لا يتحكم فيه أحد داخل المحل. أما المصنعية فهي للمحل نفسه، ومن المتوقع فعلًا في معظم الأسواق العربية أن تناقشها.
+- **فاوض على المصنعية لا على الذهب.** فسعر الذهب رقم سوق عالمي لا يتحكم فيه أحد داخل المحل. أما المصنعية فهي للمحل نفسه، ومن المعتاد أن تطلب تخفيضها.
 
 ## ما الذي يعرضه هذا الموقع
 
 أسعار الجرام في «أسعار الذهب العربية» هي **قيمة المعدن الفورية** — السعر العالمي الفوري محوَّلًا إلى عملتك ومقسومًا إلى جرام بعيارك. وهي عمدًا قبل المصنعية وهامش المحل وأي ضريبة محلية، لأن هذه تختلف من محل إلى محل ومن قطعة إلى قطعة ولا يستطيع أي موقع أن يعرفها.
 
-استعمل الرقم هنا حدًا أدنى. وكل ما يذكره المحل فوقه هو المصنعية وهامش المحل وأي ضريبة، وقد صرت تعرف الآن ما الذي تدفع ثمنه.`,
+استعمل الرقم هنا حدًا أدنى. وكل ما يذكره المحل فوقه هو المصنعية (وفيها هامش المحل) وأي ضريبة، وقد صرت تعرف الآن ما الذي تدفع ثمنه.`,
   },
   {
     slug: "two-exchange-rates-gold-price",
-    publishedAt: "2026-07-02T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-03T09:01:15Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "When a Currency Has Two Rates, Which Gold Price Is Real?",
     title_ar: "حين يكون للعملة سعران، أي سعر ذهب هو الحقيقي؟",
     description_en:
@@ -147,6 +152,12 @@ Use the number here as your floor. Whatever the shop quotes above it is the maki
       "في العراق، وفي فترات من السنوات الأخيرة في سوريا ولبنان ومصر، كان السعر الرسمي للصرف والسعر الذي تستعمله السوق فعليًا رقمين مختلفين. تلك الفجوة هي السعر. كيف تقرأ تسعيرة الذهب حين تكون العملة نفسها محل خلاف.",
     tags: ["exchange-rates", "syria", "iraq", "lebanon", "buying-guide"],
     author: AUTHOR,
+    sources: [
+      { title: "سانا: العملة السورية الجديدة تدخل التداول اليوم", url: "https://sana.sy/economy/2365564/" },
+      { title: "الجزيرة نت: الدينار العراقي يتراجع مقابل الدولار بنهاية الأسبوع", url: "https://www.aljazeera.net/ebusiness/2025/9/25/iraqi-dinar-dollar-week-banks" },
+      { title: "النهار: مصرف لبنان يفرض قواعد جديدة: عمولات أقل وسعر صرف 89.500", url: "https://www.annahar.com/economy/333237/%D9%85%D8%B5%D8%B1%D9%81-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%8A%D9%81%D8%B1%D8%B6-%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%B9%D9%85%D9%88%D9%84%D8%A7%D8%AA-%D8%A3%D9%82%D9%84-%D9%88%D8%B3%D8%B9%D8%B1-%D8%B5%D8%B1%D9%81-89500-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%AF%D9%81%D9%88%D8%B9%D8%A7%D8%AA-%D8%A5%D9%84%D8%A7%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9" },
+      { title: "IMF: Staff-level agreement with Egypt, 6 March 2024", url: "https://www.imf.org/en/news/articles/2024/03/06/pr-2459-egypt-staff-and-authorities-reach-agreement-on-reviews-under-the-eff-arrangement" },
+    ],
     body_en: `Most gold pricing is arithmetic. Take the world spot price in dollars, divide by 31.1035 to get a gram, multiply by the purity of the karat, multiply by the exchange rate. Four operations, one answer.
 
 That last step is where it breaks. **The exchange rate assumes there is one.**
@@ -226,8 +237,8 @@ That is also why the Syria, Iraq and Lebanon pages carry a note on the local cur
   },
   {
     slug: "reading-a-gold-hallmark",
-    publishedAt: "2026-07-21T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-03T09:01:15Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "How to Read the Tiny Numbers Stamped Inside Your Gold",
     title_ar: "كيف تقرأ الأرقام الصغيرة المطبوعة داخل ذهبك",
     description_en:
@@ -236,6 +247,12 @@ That is also why the Syria, Iraq and Lebanon pages carry a note on the local cur
       "999 و916 و875 و750 و585 — ختم النقاء بالألف يخبرك بنسبة الذهب المعلنة في القطعة. ما معنى كل رقم، وأين تجده، وماذا ينبغي أن يقول لك غياب الختم أو خطؤه.",
     tags: ["hallmark", "authentication", "buying-guide", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "Bureau of Indian Standards: Hallmarking FAQ", url: "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en" },
+      { title: "قانون رقم 68 لسنة 1976 (مصر) بشأن الرقابة على المعادن الثمينة", url: "https://alberonsy.com/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-68-%d9%84%d8%b3%d9%86%d8%a9-1976-%d8%a8%d8%b4%d8%a3%d9%86-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a8%d8%a9-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d9%85%d8%b9%d8%a7/" },
+      { title: "Bureau of Indian Standards: Measures to address concerns regarding rhenium in gold", url: "https://www.bis.gov.in/wp-content/uploads/2026/12/BIS-Measures-to-Address-Concerns-Regarding-Rhenium-in-Gold.pdf" },
+      { title: "Sheffield Assay Office: Jewellery testing in the 21st century", url: "https://www.assayoffice.co.uk/news/jewellery-testing-in-the-21st-century" },
+    ],
     body_en: `Turn a gold ring over and look inside the band. Somewhere on that surface, usually in characters small enough to need good light, is a number. It is the most reliable single piece of information about what you are holding.
 
 ## The millesimal system
@@ -250,7 +267,7 @@ Modern hallmarks state purity in **parts per thousand**. Not carats, not percent
 | **750** | 75% | 18K | Europe, designer and gem-set jewellery |
 | **585** | 58.5% | 14K | United States, Eastern Europe |
 
-The arithmetic is simply the karat over 24. 21 ÷ 24 = 0.875 = **875**. 18 ÷ 24 = 0.75 = **750**. Two stamps are rounded by convention: 14K is stamped 585, slightly above 14 ÷ 24 = 0.583, and the purest gold is stamped 999 or 9999, never 1000.
+The arithmetic is simply the karat over 24. 21 ÷ 24 = 0.875 = **875**. 18 ÷ 24 = 0.75 = **750**. Three stamps do not match the sum exactly: 22K is stamped 916 although 22 ÷ 24 = 0.9167, 14K is stamped 585, slightly above 14 ÷ 24 = 0.583, and the purest gold is stamped 999 or 9999, never 1000.
 
 ## Where to look
 
@@ -271,13 +288,13 @@ The fineness number is often not alone:
 - **A maker's mark** — the workshop or brand that produced the piece.
 - **An assay or country mark** — a national office's guarantee. Many countries, in North Africa and Europe among others, use their own symbols.
 - **A date letter** — used in some hallmarking systems to record the year of assay.
-- **"KDM"** on older Indian pieces refers to a cadmium-based solder that is now discouraged. Modern Indian hallmarks carry the BIS logo, a purity mark such as 22K916, and a six-character HUID code.
+- **"KDM"** on older Indian pieces refers to a cadmium-based solder. The Indian standard IS 1417 now requires jewellery gold alloys to be free of cadmium. Modern Indian hallmarks carry the BIS logo, a purity mark such as 22K916, and a six-character HUID code.
 
 ## What a missing stamp means — and does not mean
 
 An unstamped piece is not automatically fake. Genuine reasons exist: it may be antique, from a period or place with no hallmarking requirement; it may be handmade by a small workshop; the mark may simply have worn away on a piece worn daily for thirty years; or a ring may have been resized and lost the stamped section.
 
-But an unstamped piece is a piece with **no independent claim about its purity**, and you should treat it accordingly. Do not pay a stamped-gold price for unstamped gold on trust alone. Ask the shop to test it in front of you — an electronic conductivity tester takes seconds, and acid testing is standard practice on the counter.
+But an unstamped piece is a piece with **no independent claim about its purity**, and you should treat it accordingly. Do not pay a stamped-gold price for unstamped gold on trust alone. Ask the shop to test it in front of you. An XRF analyser reads the alloy without damaging the piece, and an assay office can confirm it by fire assay.
 
 The inverse deserves more caution than it usually gets: **a stamp is not proof.** Stamps can be forged, and a plated base metal can carry a convincing 750. The stamp is evidence, not a guarantee. On a significant purchase, evidence plus a test plus a receipt naming the karat and weight is what actually protects you.
 
@@ -302,7 +319,7 @@ You can check the day's per-gram price for each karat in your own currency on th
 | **750** | 75% | 18 | أوروبا والمجوهرات المصممة والمرصّعة |
 | **585** | 58.5% | 14 | الولايات المتحدة وأوروبا الشرقية |
 
-والحساب ببساطة هو العيار مقسومًا على 24. فـ21 ÷ 24 = 0.875 = **875**. و18 ÷ 24 = 0.75 = **750**. وثمّة ختمان مقرَّبان بالعُرف: عيار 14 يُختم 585، أعلى قليلًا من 14 ÷ 24 = 0.583، وأنقى الذهب يُختم 999 أو 9999 لا 1000.
+والحساب ببساطة هو العيار مقسومًا على 24. فـ21 ÷ 24 = 0.875 = **875**. و18 ÷ 24 = 0.75 = **750**. وثمّة ثلاثة أختام لا تطابق الحساب تمامًا: عيار 22 يُختم 916 مع أن 22 ÷ 24 = 0.9167، وعيار 14 يُختم 585، أعلى قليلًا من 14 ÷ 24 = 0.583، وأنقى الذهب يُختم 999 أو 9999 لا 1000.
 
 ## أين تنظر
 
@@ -323,13 +340,13 @@ You can check the day's per-gram price for each karat in your own currency on th
 - **علامة الصانع** — الورشة أو العلامة التجارية التي أنتجت القطعة.
 - **علامة دمغة أو بلد** — ضمان من مكتب وطني. ولكثير من الدول، في شمال أفريقيا وأوروبا وغيرهما، رموزها الخاصة.
 - **حرف تاريخ** — يُستعمل في بعض أنظمة الدمغ لتسجيل سنة الفحص.
-- **«KDM»** على القطع الهندية الأقدم يشير إلى لحام يحتوي على الكادميوم صار غير مستحسن. أما الدمغة الهندية الحديثة فتحمل شعار BIS، وعلامة نقاء مثل 22K916، ورمز HUID من ستة أحرف وأرقام.
+- **«KDM»** على القطع الهندية الأقدم يشير إلى لحام يحتوي على الكادميوم. والمواصفة الهندية IS 1417 تشترط اليوم خلوّ سبائك ذهب المجوهرات من الكادميوم. أما الدمغة الهندية الحديثة فتحمل شعار BIS، وعلامة نقاء مثل 22K916، ورمز HUID من ستة أحرف وأرقام.
 
 ## ماذا يعني غياب الختم — وماذا لا يعني
 
 القطعة غير المختومة ليست مزيفة تلقائيًا. فثمة أسباب وجيهة: قد تكون أثرية من زمن أو مكان بلا إلزام بالدمغ، أو مشغولة يدويًا في ورشة صغيرة، أو قد تكون العلامة انمحت ببساطة على قطعة لُبست يوميًا ثلاثين سنة، أو قد يكون خاتم عُدّل مقاسه ففقد الجزء المختوم.
 
-لكن القطعة غير المختومة قطعة **بلا ادعاء مستقل عن نقائها**، وينبغي أن تعاملها على هذا الأساس. لا تدفع ثمن ذهب مختوم مقابل ذهب غير مختوم اعتمادًا على الثقة وحدها. اطلب من المحل فحصها أمامك — فجهاز الفحص الكهربائي يستغرق ثوانٍ، وفحص الحمض ممارسة معتادة على الطاولة.
+لكن القطعة غير المختومة قطعة **بلا ادعاء مستقل عن نقائها**، وينبغي أن تعاملها على هذا الأساس. لا تدفع ثمن ذهب مختوم مقابل ذهب غير مختوم اعتمادًا على الثقة وحدها. اطلب من المحل فحصها أمامك. فجهاز التحليل بالأشعة السينية (XRF) يقرأ تركيب السبيكة دون إتلاف القطعة، ويمكن لمكتب الدمغ تأكيد النتيجة بالفحص الناري.
 
 والعكس يستحق حذرًا أكثر مما يُعطى عادة: **الختم ليس دليلًا قاطعًا.** فالأختام تُزوَّر، وقد يحمل معدن مطليّ رقم 750 مقنعًا. الختم قرينة لا ضمانة. وفي عملية شراء كبيرة، فإن القرينة مع فحص مع فاتورة تذكر العيار والوزن هي ما يحميك فعلًا.
 

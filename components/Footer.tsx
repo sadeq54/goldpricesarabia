@@ -196,7 +196,7 @@ export async function Footer() {
       <div className="border-t border-[var(--color-border)] px-4 py-5 sm:px-6">
         <nav
           aria-label={pick(locale, { en: "Editorial", ar: "التحرير", tr: "Editoryal", hi: "संपादकीय" })}
-          className="mx-auto mb-3 flex max-w-7xl flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-[var(--color-text-dim)]"
+          className="mx-auto mb-3 flex max-w-7xl flex-wrap justify-center gap-x-4 gap-y-1 text-[12px] text-[var(--color-text-dim)]"
         >
           {EDITORIAL.map((l) => (
             <Link
@@ -224,19 +224,7 @@ export async function Footer() {
           <InstallAppButton locale={locale} />
         </nav>
         <div className="mx-auto max-w-7xl text-center text-xs text-[var(--color-text-dim)]">
-          {tPage.rich("footer", {
-            year,
-            kormzi: (chunks) => (
-              <a
-                href="https://kormzi.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[var(--color-gold)] transition-colors hover:underline"
-              >
-                {chunks}
-              </a>
-            ),
-          })}
+          {tPage("footer", { year })}
         </div>
       </div>
     </footer>

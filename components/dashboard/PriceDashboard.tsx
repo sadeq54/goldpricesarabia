@@ -1,7 +1,7 @@
 import { AdSensePlacement } from "@/components/AdSensePlacement";
 import { Arrow } from "@/components/Arrow";
 import { DashboardQuotes, type GeoSuggest, type MarketPrice, type QuoteMetal } from "@/components/dashboard/DashboardQuotes";
-import { PREVIEW_TABLE_CLASS, SOURCE_LINE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
+import { PREVIEW_TABLE_CLASS, SOURCE_LINE_CLASS, priceTableHeads, sourcePieces } from "@/lib/dashboard-table";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import { LiveChange, LiveNum, LiveScope } from "@/components/live/LiveNum";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +21,7 @@ import { karatLabel } from "@/lib/karat-label";
 import { closesWithSpot } from "@/lib/history";
 import { currencyName } from "@/lib/seo";
 import { pick, withThe } from "@/lib/i18n-text";
+import { isWeekendQuote } from "@/lib/market-hours";
 import { canonicalPath } from "@/lib/metadata";
 import { isRtl, localeMeta } from "@/i18n/routing";
 import type { GoldApiResponse } from "@/lib/goldapi";
@@ -57,7 +58,7 @@ function geoScript(zones: Record<string, string>, quotes: Record<string, unknown
     `if(p[7]&&p[7].length){var t=m("table",${json(PREVIEW_TABLE_CLASS)}),hr=m("tr","border-b border-[var(--color-border)]"),hd=m("thead","");` +
     `p[8].forEach(function(x,i){hr.appendChild(m("th","px-2 py-1.5 text-[12.5px] font-semibold text-[var(--color-text-dim)] "+(i?"text-right":"text-start"),x))});hd.appendChild(hr);t.appendChild(hd);var tb=m("tbody","");` +
     `p[7].forEach(function(r){var tr=m("tr","border-b border-[var(--color-border)]");r.forEach(function(c,i){var d=m(i?"td":"th",i?"num px-2 py-1.5 text-right text-[var(--color-text)]":"px-2 py-1.5 text-start font-semibold text-[var(--color-text)]",c);if(i)d.dir="ltr";tr.appendChild(d)});tb.appendChild(tr)});t.appendChild(tb);b.appendChild(t)}` +
-    `if(p[9])b.appendChild(m("p",${json(SOURCE_LINE_CLASS)},p[9]));` +
+    `if(p[9].length){var sl=m("p",${json(SOURCE_LINE_CLASS)});p[9].forEach(function(x,i){if(i)sl.appendChild(document.createTextNode(" "));sl.appendChild(m("span","inline-block",x))});b.appendChild(sl)}` +
     `b.appendChild(l);` +
     `document.documentElement.setAttribute("data-geo",k)}catch(x){}})();`
   );
@@ -193,7 +194,7 @@ export async function PriceDashboard({
   // this HTML, more hidden words than visible ones on the homepage.
   type PreviewCells = [
     label: string, value: string, change: string, sign: number, flag: string, href: string, link: string,
-    rows: string[][], heads: string[], source: string,
+    rows: string[][], heads: string[], source: string[],
   ];
   // The same karat table DashboardQuotes draws, so the first paint does not jump.
   const previewTable = (cur: string): [string[][], string[]] => {
@@ -235,7 +236,7 @@ export async function PriceDashboard({
           canonicalPath(locale, g.href),
           g.label,
           ...previewTable(g.currency),
-          (geoMode === "full" && markets?.[g.currency]?.sourceLine) || "",
+          geoMode === "full" ? sourcePieces(markets?.[g.currency]?.sourceLine ?? "") : [],
         ],
       });
     }
@@ -295,7 +296,11 @@ export async function PriceDashboard({
     todayStep = "min";
     const pickAt = (f: number) => path[Math.min(path.length - 1, Math.round(f * (path.length - 1)))].t;
     todayX = [0, 0.5, 1].map((f) => hourFmt.format(new Date(pickAt(f))));
-    todayTitle = pick(locale, { en: "Gold today", ar: "الذهب اليوم", tr: "Altın bugün", hi: "आज सोना" });
+    // The steps explain why the chart's last time is a few minutes behind the price's.
+    todayTitle =
+      spot && isWeekendQuote(spot.timestamp)
+        ? pick(locale, { en: "Gold on the last trading day", ar: "الذهب في آخر يوم تداول", tr: "Altın, son işlem günü", hi: "पिछले कारोबारी दिन सोना" })
+        : pick(locale, { en: "Gold today, every 10 minutes", ar: "الذهب اليوم، كل 10 دقائق", tr: "Altın bugün, 10 dakikada bir", hi: "आज सोना, हर 10 मिनट" });
   } else {
     const wk = goldHist.slice(-7);
     todayVals = scale(wk.map((p) => p.close));

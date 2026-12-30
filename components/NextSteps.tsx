@@ -53,7 +53,13 @@ export function NextSteps({
 
   if (part === "articles" && !articles.length) return null;
   return (
-    <section aria-label={pick(locale, { en: "More", ar: "المزيد", tr: "Daha fazla", hi: "और देखें" })}>
+    <section
+      aria-label={
+        part === "links"
+          ? pick(locale, { en: "Related pages", ar: "صفحات مرتبطة", tr: "İlgili sayfalar", hi: "संबंधित पेज" })
+          : pick(locale, { en: "Guides", ar: "أدلة", tr: "Rehberler", hi: "गाइड" })
+      }
+    >
       {part === "links" ? (
       <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {tiles.map((t) => (

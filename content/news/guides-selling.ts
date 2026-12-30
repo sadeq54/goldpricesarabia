@@ -15,8 +15,8 @@ const AUTHOR = {
 export const SELLING_ARTICLES: Article[] = [
   {
     slug: "selling-gold-back-what-you-actually-get",
-    publishedAt: "2026-08-06T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-03T09:01:15Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Selling Gold Back: Why the Shop Pays Less Than the Board Says",
     title_ar: "بيع الذهب: لماذا يدفع المحل أقل من السعر المعلن",
     description_en:
@@ -25,13 +25,18 @@ export const SELLING_ARTICLES: Article[] = [
       "اشتريت بسعر الجرام زائد المصنعية. وتبيع بسعر الجرام ناقص خصم. أين يذهب الفارق، وكيف يبدو خصم الشراء الطبيعي، وكيف تتجنب البيع في أسوأ لحظة ممكنة.",
     tags: ["selling", "buy-back", "buying-guide", "retail"],
     author: AUTHOR,
+    sources: [
+      { title: "الإمارات اليوم: 4 خصومات سعرية تفرضها «السوق» عند إعادة بيع «الذهب المستعمل»", url: "https://www.emaratalyoum.com/business/local/2025-08-29-1.1968429" },
+      { title: "Gulf News: Buying gold in the UAE: How making charges affect your profits when selling", url: "https://gulfnews.com/business/retail/buying-gold-in-the-uae-how-making-charges-affect-your-profits-when-selling-1.500694154" },
+      { title: "الجزيرة نت: الذهب عيار 14.. هل ينجح بتخفيف أعباء المقبلين على الزواج في مصر؟", url: "https://www.aljazeera.net/ebusiness/2022/5/30/%D8%B9%D9%8A%D8%A7%D8%B1-14-%D9%85%D9%86-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%87%D9%84-%D9%8A%D8%AD%D9%84-%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1%D8%9F" },
+    ],
     body_en: `The moment that surprises people is not the buying. It is the selling.
 
 You paid the gram price plus a making charge. Months or years later you take the piece back, the shop weighs it, and offers you a number noticeably below the gram price on the board that same morning. Nothing improper has necessarily happened. Here is where the difference goes.
 
 ## The three deductions
 
-**1. The making charge is gone.** This is the largest single component and it disappeared the day you bought. The shop is buying metal to melt; the craftsmanship has no value to them. If you paid 20% over gold value in making, you were always going to be roughly 20% behind on day one.
+**1. The making charge is gone.** This is the largest single component and it disappeared the day you bought. The shop is buying metal to melt; the craftsmanship has no value to them. If you paid 20% over the gold value in making charges, about 17% of what you paid was gone on day one.
 
 **2. The refining loss.** Melting scrap gold to recover clean metal loses a little of it, and costs money. The buyer prices that in.
 
@@ -46,7 +51,7 @@ A fair buy-back is calculated from **weight × purity × the day's spot rate**, 
 - In deep, competitive gold markets with many buyers close together, the deduction tends to be small, because you can simply walk to the next shop.
 - In markets with fewer buyers, or for karats the local trade does not normally handle, it can be considerably larger.
 
-That last point matters. **14K in a 21K market is the classic example** — the local trade is not set up to melt and re-refine it, so shops either quote poorly or decline it outright. The same piece would trade normally in a market where 585 is standard.
+That last point matters. **14K in a 21K market is the classic example** — the local trade handles very little of it, so expect lower offers, and some shops may not buy it. The same piece would trade normally in a market where 585 is standard.
 
 ## What to do before you sell
 
@@ -60,7 +65,7 @@ That last point matters. **14K in a 21K market is the classic example** — the 
 
 **Ask them to weigh in front of you.** Standard practice at any reputable shop, and there is no reason to accept less.
 
-## Timing, honestly
+## When to sell
 
 The temptation is to say "sell when the price is high." Truthfully, nobody reliably calls the top, and gold is held by most families in this region for reasons that are not really about market timing — it is savings, it is a wedding, it is the reserve you draw on when something urgent happens.
 
@@ -77,7 +82,7 @@ If your reason is that you want to own something beautiful, none of this should 
 
 ## الخصومات الثلاثة
 
-**1. المصنعية ذهبت.** وهي أكبر مكوّن مفرد، وقد اختفت يوم اشتريت. فالمحل يشتري معدنًا ليصهره، والحرفية لا قيمة لها عنده. فإن كنت دفعت 20% فوق قيمة الذهب مصنعية، فقد كنت متأخرًا بنحو 20% منذ اليوم الأول.
+**1. المصنعية ذهبت.** وهي أكبر مكوّن مفرد، وقد اختفت يوم اشتريت. فالمحل يشتري معدنًا ليصهره، والحرفية لا قيمة لها عنده. فإن دفعت مصنعية تساوي 20% من قيمة الذهب، فقد خسرت نحو 17% مما دفعته منذ اليوم الأول.
 
 **2. فاقد التكرير.** فصهر الذهب الخردة لاستخلاص معدن نظيف يفقد شيئًا منه ويكلّف مالًا. والمشتري يحسب ذلك.
 
@@ -92,7 +97,7 @@ If your reason is that you want to own something beautiful, none of this should 
 - في أسواق الذهب العميقة التنافسية ذات المشترين الكثر المتقاربين، يميل الخصم إلى الصغر، لأنك تستطيع ببساطة أن تمشي إلى المحل التالي.
 - وفي الأسواق الأقل مشترين، أو للعيارات التي لا تتعامل بها التجارة المحلية عادة، قد يكون أكبر بكثير.
 
-وهذه النقطة الأخيرة مهمة. **عيار 14 في سوق عيار 21 هو المثال الكلاسيكي** — فالتجارة المحلية ليست مهيأة لصهره وإعادة تكريره، فتسعّره المحلات بضعف أو ترفضه صراحة. والقطعة نفسها كانت ستُتداول عاديًا في سوق معياره 585.
+وهذه النقطة الأخيرة مهمة. **عيار 14 في سوق عيار 21 هو المثال الكلاسيكي** — فالتجارة المحلية لا تتداوله إلا قليلًا جدًا، فتوقّع عروضًا أدنى، وقد لا تشتريه بعض المحلات. والقطعة نفسها كانت ستُتداول عاديًا في سوق معياره 585.
 
 ## ما تفعله قبل أن تبيع
 
@@ -106,7 +111,7 @@ If your reason is that you want to own something beautiful, none of this should 
 
 **اطلب الوزن أمامك.** ممارسة معتادة في أي محل محترم، ولا داعي لقبول أقل منها.
 
-## التوقيت، بصراحة
+## متى تبيع؟
 
 الإغراء أن يقال «بِع حين يرتفع السعر». والحقيقة أن أحدًا لا يصيب القمة بانتظام، وأن معظم الأسر في هذه المنطقة تحتفظ بالذهب لأسباب لا علاقة لها فعلًا بتوقيت السوق — فهو ادخار، وهو عرس، وهو الاحتياطي الذي يُسحب منه حين يقع أمر عاجل.
 
@@ -120,8 +125,8 @@ If your reason is that you want to own something beautiful, none of this should 
   },
   {
     slug: "why-neighbouring-countries-differ",
-    publishedAt: "2026-08-19T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-03T09:01:15Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Same Gold, Different Price: Why Neighbouring Countries Don't Match",
     title_ar: "الذهب نفسه بسعر مختلف: لماذا لا تتطابق الدول المتجاورة",
     description_en:
@@ -130,6 +135,11 @@ If your reason is that you want to own something beautiful, none of this should 
       "للذهب سعر عالمي واحد. فلماذا يكلّف الجرام في بلد أكثر من جاره؟ ضريبة القيمة المضافة والرسوم الجمركية ونظام العملة وعمق السوق — أربعة عوامل تبعد السعر المحلي عن السعر الفوري.",
     tags: ["pricing", "vat", "comparison", "education", "gulf"],
     author: AUTHOR,
+    sources: [
+      { title: "هيئة الزكاة والضريبة والجمارك: الدليل الإرشادي لقطاع المعادن الاستثمارية", url: "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf" },
+      { title: "World Gold Council: India gold market update: Import tightening", url: "https://www.gold.org/goldhub/gold-focus/2026/05/india-gold-market-update-import-tightening" },
+      { title: "Saudi Central Bank (SAMA): commitment to the riyal peg", url: "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx" },
+    ],
     body_en: `Gold is close to a perfectly global commodity. A kilogram in Zurich is chemically identical to a kilogram in Dubai, it is easy to transport relative to its value, and it trades continuously worldwide. In theory the price should be the same everywhere.
 
 In practice, cross a border and the number on the board changes. Four things explain almost all of it.
@@ -217,8 +227,8 @@ The country pages on this site show the same global spot price converted into ea
   },
   {
     slug: "18k-or-21k-for-daily-wear",
-    publishedAt: "2026-08-28T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-03T09:01:15Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "18K or 21K? Choosing a Karat You'll Actually Wear Every Day",
     title_ar: "عيار 18 أم 21؟ اختيار عيار ترتديه فعلًا كل يوم",
     description_en:
@@ -227,6 +237,12 @@ The country pages on this site show the same global spot price converted into ea
       "النقاء الأعلى ليس بالضرورة الشراء الأفضل. المفاضلة العملية بين عيار 18 و21 تتوقف على كيف ستلبس القطعة، وهل تحمل أحجارًا، وهل تشتري حليًا أم ادخارًا.",
     tags: ["18k", "21k", "buying-guide", "jewellery", "comparison"],
     author: AUTHOR,
+    sources: [
+      { title: "Santa Fe Symposium (C. Corti): Metallurgy of Microalloyed 24 Carat Golds", url: "https://static1.squarespace.com/static/55f1c5d5e4b0e83b4ef3e659/t/6320a69ad575f33f2ddaaa7c/1663084194311/1999+Corti+Dr+Christopher+-+Metallurgy+of+Microalloyed+24K+Golds.pdf" },
+      { title: "World Gold Council: Gold jewellery", url: "https://www.gold.org/about-gold/gold-jewellery" },
+      { title: "GIA 4Cs: White, yellow and rose gold buying guide", url: "https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/" },
+      { title: "الجزيرة نت: زينة وخزينة.. دليلك لشراء المصوغات الذهبية", url: "https://www.ajnet.me/women/2026/4/23/%d8%b2%d9%8a%d9%86%d8%a9-%d9%88%d8%ae%d8%b2%d9%8a%d9%86%d8%a9-%d8%af%d9%84%d9%8a%d9%84%d9%83-%d9%84%d8%b4%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d8%b5%d9%88%d8%ba%d8%a7%d8%aa" },
+    ],
     body_en: `The instinct is that more gold is better. Buyers often reach for the highest karat they can afford and treat anything lower as a compromise. For a piece you will wear every day, that instinct is frequently wrong — and the reason is metallurgy, not marketing.
 
 ## What the two actually are
@@ -259,7 +275,7 @@ This is why stone-set fine jewellery is usually made in 18K or lower karats, and
 
 18K is also the karat that carries colour variants, because there is enough alloy to work with. A copper-heavy mix produces rose gold; palladium or nickel produces white gold. If you want anything other than yellow, you are generally choosing 18K by default.
 
-## The savings argument, stated honestly
+## If you are saving
 
 If you are buying gold partly as a store of value, 21K holds more gold per gram and is the karat the regional trade is built around, which means a deeper and more predictable buy-back market close to home.
 
@@ -308,7 +324,7 @@ You can compare today's per-gram price for both karats in your own currency on t
 
 وعيار 18 هو أيضًا العيار الذي يحمل تنويعات اللون، لأن فيه سبيكة كافية للعمل. فالخلطة الغنية بالنحاس تنتج الذهب الوردي، والبلاديوم أو النيكل ينتج الذهب الأبيض. فإن أردت غير الأصفر فأنت تختار عيار 18 افتراضًا في الغالب.
 
-## حجة الادخار، بصدق
+## إن كنت تدّخر
 
 إن كنت تشتري الذهب جزئيًا مخزنًا للقيمة، فعيار 21 يحمل ذهبًا أكثر لكل جرام وهو العيار الذي تقوم عليه التجارة الإقليمية، ما يعني سوق إعادة شراء أعمق وأكثر قابلية للتوقع قريبًا منك.
 

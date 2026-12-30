@@ -70,7 +70,7 @@ export function BidAskGauge({
         </span>
       </div>
 
-      <div className="mt-5 flex items-center justify-between text-[11px] text-[var(--color-text-dim)]">
+      <div className="mt-5 flex items-center justify-between text-[12px] text-[var(--color-text-dim)]">
         <span>{t("low", { value: `${symbol}${fmt(lo)}` })}</span>
         <span>{t("high", { value: `${symbol}${fmt(hi)}` })}</span>
       </div>
@@ -103,7 +103,7 @@ export function BidAskGauge({
         <Stat label={t("mid")} value={`${symbol}${fmt(px)}`} color="var(--color-gold)" />
         <Stat label={t("ask")} value={`${symbol}${fmt(ask)}`} color="var(--color-down)" />
       </div>
-      <div className="mt-2 text-center text-[11px] text-[var(--color-text-dim)]">
+      <div className="mt-2 text-center text-[12px] text-[var(--color-text-dim)]">
         {t("spread")}{" "}
         <span className="font-mono text-[var(--color-text-muted)]">
           {symbol}

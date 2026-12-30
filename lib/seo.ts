@@ -183,7 +183,15 @@ export function latestDate(...ds: Array<Date | null>): Date | null {
 
 /** "Friday 25 December 2026", with the closing note when it is the last price before a weekend. */
 export function priceDay(locale: string, spot: GoldApiResponse): string {
-  const day = dateLabel(locale, tradeDay(spot.timestamp), true);
+  // A weekend price belongs to New York's Friday. On other days use Mecca's date, the
+  // clock most readers have: "Updated 30 December" stood above a table dated the 29th.
+  const day = dateLabel(
+    locale,
+    isWeekendQuote(spot.timestamp)
+      ? tradeDay(spot.timestamp)
+      : new Date(`${new Date((spot.timestamp + 3 * 3600) * 1000).toISOString().slice(0, 10)}T12:00:00Z`),
+    true,
+  );
   return isWeekendQuote(spot.timestamp)
     ? pick(locale, {
         en: `last world price before the weekend, ${day}`,

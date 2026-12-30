@@ -88,12 +88,12 @@ const FACTS: Record<MetalSlug, Record<"en" | "ar" | "fr" | "tr" | "ur" | "hi", F
     hi: { drivers: "फेड के फ़ैसले, डॉलर की मज़बूती, भू-राजनीतिक जोखिम, केंद्रीय बैंकों की मांग, भारत/चीन में ज्वेलरी सीज़न", uses: "ज्वेलरी, निवेश बुलियन, केंद्रीय बैंकों के भंडार, इलेक्ट्रॉनिक्स" },
   },
   silver: {
-    en: { drivers: "Industrial demand (solar panels, electronics, 5G), gold/silver ratio, photographic film legacy, investment flows", uses: "Industrial (50% of demand: solar, electronics, medical), jewellery, silverware, investment coins" },
-    ar: { drivers: "الطلب الصناعي (الألواح الشمسية، الإلكترونيات، 5G)، نسبة الذهب/الفضة، الاستخدام التصويري السابق، تدفقات الاستثمار", uses: "الصناعة (50% من الطلب: الطاقة الشمسية، الإلكترونيات، الطب)، المجوهرات، الأدوات الفضية، العملات الاستثمارية" },
+    en: { drivers: "Industrial demand (solar panels, electronics, 5G), the gold/silver ratio, investment flows", uses: "Industry takes the largest share (about 59% of demand in 2024, Silver Institute): solar panels, electronics, medicine. Then jewellery, silverware, coins and bars" },
+    ar: { drivers: "الطلب الصناعي (الألواح الشمسية، الإلكترونيات، 5G)، نسبة الذهب إلى الفضة، تدفقات الاستثمار", uses: "الصناعة صاحبة الحصة الأكبر (نحو 59% من الطلب في 2024 بحسب معهد الفضة): الألواح الشمسية والإلكترونيات والطب. ثم المجوهرات والأدوات الفضية والعملات والسبائك" },
     fr: { drivers: "Demande industrielle (panneaux solaires, électronique, 5G), ratio or/argent, héritage de la photographie argentique, flux d'investissement", uses: "Industrie (50 % de la demande : solaire, électronique, médical), bijouterie, argenterie, pièces d'investissement" },
-    tr: { drivers: "Sanayi talebi (güneş panelleri, elektronik, 5G), altın/gümüş oranı, fotoğraf filmi mirası, yatırım akışları", uses: "Sanayi (talebin %50'si: güneş, elektronik, tıp), takı, gümüş eşya, yatırım sikkeleri" },
+    tr: { drivers: "Sanayi talebi (güneş panelleri, elektronik, 5G), altın/gümüş oranı, yatırım akışları", uses: "En büyük pay sanayinindir (2024'te talebin yaklaşık %59'u, Silver Institute): güneş panelleri, elektronik, tıp. Ardından takı, gümüş eşya, sikke ve külçe" },
     ur: { drivers: "صنعتی طلب (سولر پینل، الیکٹرانکس، 5G)، سونا/چاندی تناسب، فوٹوگرافک فلم کا پرانا استعمال، سرمایہ کاری کا بہاؤ", uses: "صنعت (طلب کا 50%: سولر، الیکٹرانکس، طبی)، زیورات، چاندی کے برتن، سرمایہ کاری کے سکے" },
-    hi: { drivers: "औद्योगिक मांग (सोलर पैनल, इलेक्ट्रॉनिक्स, 5G), सोना/चांदी अनुपात, फ़ोटोग्राफ़िक फ़िल्म की विरासत, निवेश प्रवाह", uses: "उद्योग (मांग का 50%: सोलर, इलेक्ट्रॉनिक्स, चिकित्सा), ज्वेलरी, चांदी के बर्तन, निवेश सिक्के" },
+    hi: { drivers: "औद्योगिक मांग (सोलर पैनल, इलेक्ट्रॉनिक्स, 5G), सोना/चांदी अनुपात, निवेश प्रवाह", uses: "सबसे बड़ा हिस्सा उद्योग का है (2024 में मांग का लगभग 59%, Silver Institute): सोलर पैनल, इलेक्ट्रॉनिक्स, चिकित्सा। फिर ज्वेलरी, चांदी के बर्तन, सिक्के और बार" },
   },
   platinum: {
     en: { drivers: "Auto catalyst demand (diesel engines), jewellery demand in China/Japan, mining supply from South Africa, hydrogen fuel cell adoption", uses: "Auto catalysts (40% of demand), jewellery, industrial catalysts, investment" },

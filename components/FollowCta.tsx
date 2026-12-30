@@ -27,22 +27,22 @@ const HEADLINE: LocaleText = {
 };
 
 const BODY: LocaleText = {
-  en: "We post the gram price for {country} on Instagram every day — 24K, 22K, 21K and 18K, with the daily move.",
-  ar: "ننشر سعر الجرام في {country} على إنستغرام كل يوم — عيار 24 و22 و21 و18، مع التغير اليومي.",
+  en: "We post the gram price for {country} on Instagram — 24K, 22K, 21K and 18K, with the daily move.",
+  ar: "ننشر سعر الجرام في {country} على إنستغرام — عيار 24 و22 و21 و18، مع التغير اليومي.",
   fr: "Nous publions chaque jour le prix au gramme pour {country} sur Instagram — 24, 22, 21 et 18 carats, avec la variation du jour.",
-  tr: "{country} için gram fiyatını her gün Instagram'da paylaşıyoruz — 24, 22, 21 ve 18 ayar, günlük değişimle.",
+  tr: "{country} için gram fiyatını Instagram'da paylaşıyoruz — 24, 22, 21 ve 18 ayar, günlük değişimle.",
   ur: "ہم {country} کے لیے گرام کی قیمت روزانہ انسٹاگرام پر شائع کرتے ہیں — 24، 22، 21 اور 18 قیراط، روزانہ تبدیلی کے ساتھ۔",
-  hi: "हम {country} के लिए ग्राम भाव रोज़ Instagram पर डालते हैं — 24, 22, 21 और 18 कैरेट, दैनिक बदलाव के साथ।",
+  hi: "हम {country} के लिए ग्राम भाव Instagram पर डालते हैं — 24, 22, 21 और 18 कैरेट, दैनिक बदलाव के साथ।",
 };
 
 /** Without a country in scope — the hubs and the homepage. */
 const BODY_GLOBAL: LocaleText = {
-  en: "We post gram prices across the Arab world on Instagram every day — 24K, 22K, 21K and 18K, with the daily move.",
-  ar: "ننشر أسعار الجرام في الوطن العربي على إنستغرام كل يوم — عيار 24 و22 و21 و18، مع التغير اليومي.",
+  en: "We post gram prices across the Arab world on Instagram — 24K, 22K, 21K and 18K, with the daily move.",
+  ar: "ننشر أسعار الجرام في الوطن العربي على إنستغرام — عيار 24 و22 و21 و18، مع التغير اليومي.",
   fr: "Nous publions chaque jour les prix au gramme du monde arabe sur Instagram — 24, 22, 21 et 18 carats.",
-  tr: "Arap dünyasındaki gram fiyatlarını her gün Instagram'da paylaşıyoruz — 24, 22, 21 ve 18 ayar.",
+  tr: "Arap dünyasındaki gram fiyatlarını Instagram'da paylaşıyoruz — 24, 22, 21 ve 18 ayar.",
   ur: "ہم عرب دنیا میں گرام کی قیمتیں روزانہ انسٹاگرام پر شائع کرتے ہیں — 24، 22، 21 اور 18 قیراط۔",
-  hi: "हम अरब जगत के ग्राम भाव रोज़ Instagram पर डालते हैं — 24, 22, 21 और 18 कैरेट।",
+  hi: "हम अरब जगत के ग्राम भाव Instagram पर डालते हैं — 24, 22, 21 और 18 कैरेट।",
 };
 
 const CTA: LocaleText = {

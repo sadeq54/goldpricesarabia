@@ -82,7 +82,7 @@ export function ResearchTeaser({ digest, locale }: { digest: ResearchDigest; loc
         ))}
       </ul>
 
-      <p className="mt-2 text-[11px] text-[var(--color-text-dim)]">
+      <p className="mt-2 text-[12px] text-[var(--color-text-dim)]">
         {pick(locale, {
           en: "Citation-ranked from arXiv, OpenAlex, Crossref and Semantic Scholar, refreshed daily.",
           ar: "مرتبة حسب الاستشهادات من arXiv وOpenAlex وCrossref وSemantic Scholar، وتُحدّث يوميًا.",

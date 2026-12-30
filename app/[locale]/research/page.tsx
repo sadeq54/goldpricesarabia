@@ -49,7 +49,7 @@ function PaperRow({ p, cited }: { p: ResearchPaper; cited: string }) {
           {p.title}
         </a>
         {p.citations !== null ? (
-          <span className="num shrink-0 rounded-md border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-gold)]">
+          <span className="num shrink-0 rounded-md border border-[var(--color-gold)]/30 bg-[var(--color-gold)]/10 px-2 py-0.5 font-mono text-[12px] font-semibold text-[var(--color-gold)]">
             {fmtCitations(p.citations)} {cited}
           </span>
         ) : null}

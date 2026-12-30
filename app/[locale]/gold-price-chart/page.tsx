@@ -6,7 +6,7 @@ import { ExplainerSection } from "@/components/ExplainerSection";
 import { CHART_EXPLAINER } from "@/content/explainers";
 import { PriceChart } from "@/components/PriceChart";
 import { TradingViewChart } from "@/components/TradingViewChart";
-import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory } from "@/lib/cached-fetchers";
+import { getCachedAllHistory, getCachedFxRates, getCachedGoldHistory, getCachedSpot } from "@/lib/cached-fetchers";
 import { chartHistory } from "@/lib/history";
 import { pick } from "@/lib/i18n-text";
 import { withSocial, buildAlternates, buildOpenGraph } from "@/lib/metadata";
@@ -49,7 +49,9 @@ export default async function GoldPriceChartPage({
         const [h, fx] = await Promise.all([historyPromise, fxPromise]);
         return <PriceChart histories={chartHistory(h)} fx={fx} />;
       })()}
-      {(async () => (
+      {(async () => {
+        const [points, spot] = await Promise.all([getCachedGoldHistory(), getCachedSpot("XAU")]);
+        return (
         <MovesTable
           id="gold-moves"
           locale={locale}
@@ -59,11 +61,13 @@ export default async function GoldPriceChartPage({
             tr: "Altın fiyatı nasıl değişti",
             hi: "सोने का भाव कैसे बदला",
           })}
-          points={await getCachedGoldHistory()}
+          points={points}
+          openDay={spot ? new Date(spot.timestamp * 1000).toISOString().slice(0, 10) : undefined}
           periods={["1w", "1m", "3m", "6m", "1y", "5y", "10y"]}
           days={5}
         />
-      ))()}
+        );
+      })()}
       <ExplainerSection id="chart-explainer" locale={locale} text={CHART_EXPLAINER} />
     </PageShell>
   );

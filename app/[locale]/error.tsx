@@ -76,7 +76,7 @@ export default function ErrorBoundary({
         </div>
 
         {error.digest ? (
-          <div className="mt-6 inline-block rounded-md border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] px-3 py-1.5 font-mono text-[10px] text-[var(--color-text-dim)]">
+          <div className="mt-6 inline-block rounded-md border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] px-3 py-1.5 font-mono text-[12px] text-[var(--color-text-dim)]">
             {t("digest", { digest: error.digest })}
           </div>
         ) : null}
@@ -86,7 +86,7 @@ export default function ErrorBoundary({
             <summary className="cursor-pointer text-xs font-semibold text-[var(--color-text-muted)]">
               Dev details
             </summary>
-            <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-[var(--color-text-dim)]">
+            <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[12px] text-[var(--color-text-dim)]">
               {error.message}
               {error.stack ? "\n\n" + error.stack : ""}
             </pre>

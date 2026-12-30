@@ -24,7 +24,7 @@
       "egypt": "Mısır",
       "egyptNote": "Kahire ve İskenderiye: EGP cinsinden."
     },
-    "footer": "© {year} Gold Prices Arabia · Kaynağından canlı altın · Fiyatlar yalnızca bilgi amaçlıdır · goldpricesarabia.com · <kormzi>Kormzi</kormzi> altyapısıyla"
+    "footer": "© {year} Gold Prices Arabia · Kaynağından canlı altın · Fiyatlar yalnızca bilgi amaçlıdır · goldpricesarabia.com"
   },
   "KaratPage": {
     "title": "{karat} Altın Fiyatı Bugün | Gram ve Ons USD, SAR, JOD, AED",
@@ -144,8 +144,8 @@
   },
   "Footer": {
     "worldHeading": "Dünya Altın Fiyatları",
-    "newsHeading": "Altın Fiyatı Haberleri",
-    "newsLink": "Piyasa haberleri",
+    "newsHeading": "Altın rehberleri ve araştırmalar",
+    "newsLink": "Altın rehberleri ve araştırmalar",
     "chartsHeading": "Altın Fiyatı Grafikleri",
     "metalsHeading": "Değerli Metaller",
     "spotGold": "Spot Altın",
@@ -185,7 +185,7 @@
     "widgetsIntro": "Ücretsiz widget ve gömme kodlarıyla web sitenize veya blogunuza canlı altın fiyatı grafikleri ekleyin.",
     "metalH1": "{metal} Fiyatı",
     "metalIntro": "USD ve 52 para biriminde canlı {metal} spot fiyatı, Swissquote'tan. Açık sayfa en yeni fiyatı dakikada bir ister.",
-    "newsH1": "Altın Fiyatı Haberleri",
+    "newsH1": "Altın rehberleri ve araştırmalar",
     "newsIntro": "Arap piyasaları için yazılmış altın fiyatları, alımı, satımı ve birikimi üzerine rehberler ve analizler.",
     "newsReadMore": "Devamını oku →",
     "buyH1": "Altın Al — {country}",
@@ -239,7 +239,7 @@
     "aboutIntro": "Gold Prices Arabia, Arap dünyası ve ötesindeki altın piyasası için bağımsız bir canlı fiyat referansıdır. Uluslararası spot altını (Swissquote XAU/USD) alır, beş ayara ve 54 pazarın yerel para birimine çeviririz; böylece okur kuyumcunun fiyatını spotla karşılaştırabilir. Bazı pazarlar için kuyumcuların satış ve alış fiyatını da piyasanın kendi kaynağından gösteriyoruz (örneğin Ürdün kuyumcular sendikası). Tüm kaynaklarımız metodoloji sayfamızda listelenir.",
     "aboutMissionH2": "Misyonumuz",
     "aboutMission": "Canlı spot altın fiyatını — ve Suudi riyali, Ürdün dinarı, BAE dirhemi, Mısır lirası ile kapsadığımız diğer para birimlerindeki karşılıklarını — Arap dünyasında ve ötesinde her tüketici, kuyumcu ve tüccar için ücretsiz ve doğru kılmak.",
-    "aboutTeamH2": "Yayın ekibi",
+    "aboutTeamH2": "Siteyi kim yönetiyor",
     "aboutTeamBody": "Gold Prices Arabia, Arapça konuşan kullanıcılar için şeffaf ve az reklamlı finansal referans araçlarına odaklanan yazılım geliştirici Sadeq Sayed Ahmad tarafından kuruldu. Tam özgeçmiş ve iletişim bilgileri için kurucu sayfasına bakın. Site fiyat yayımlar, tavsiye değil.",
     "aboutContactH2": "İletişim",
     "aboutContact": "Genel sorular, basın ve düzeltmeler: support@goldpricesarabia.com.",
@@ -250,9 +250,9 @@
     "methodologyKaratH2": "Ayar fiyatları (24K, 22K, 21K, 18K, 14K)",
     "methodologyKarat": "Ayar başına gram fiyatı şöyle hesaplanır: spot ons fiyatı ÷ 31,1035 g × ayarın altın oranı: 24 ayar saf altın (%100), 22 ayar %91,7, 21 ayar %87,5, 18 ayar %75 ve 14 ayar %58,3 olarak hesaplanır. Perakende primi, işçilik, rafinaj kaybı veya KDV eklenmez; bunlar saf spot karşılıklarıdır, bu yüzden kuyumcu fiyatı daha yüksek olur. 24 ayar külçeler 999 veya 999,9 saflıkta satılır; biz bunları saf altın sayarız, fark en fazla %0,1'dir.",
     "methodologyFxH2": "Döviz kurları",
-    "methodologyFx": "Kapsadığımız 52 para birimine (51 yerel para birimi ve ABD doları) çeviri, günlük orta piyasa kurlarını sunan açık kaynaklı fawazahmed0/currency-api akışıyla yapılır. Bunu birkaç saatte bir yeniden okuruz ve perakende marjı eklemeyiz; işlemden önce kuru bankanızla teyit edin.",
+    "methodologyFx": "Kapsadığımız 52 para birimine (51 yerel para birimi ve ABD doları) çeviri, günlük orta piyasa kurlarını sunan açık kaynaklı fawazahmed0/currency-api akışıyla yapılır. Bunu birkaç saatte bir yeniden okuruz ve perakende marjı eklemeyiz; işlemden önce kuru bankanızla teyit edin. 54 piyasa 52 para birimi kullanır: Hırvatistan Avrupa sayfasıyla euroyu paylaşır, iki ayrı riyal kuru olan Yemen ise ABD dolarıyla fiyatlanır.",
     "methodologyLocalH2": "Yerel kuyumcu fiyatları",
-    "methodologyLocal": "Bazı pazarlarda ülke sayfası, kuyumcuların istediği fiyatı da piyasanın kendi kaynağından gösterir: Ürdün kuyumcular sendikası (Roya News'in yayımladığı), Suriye Değerli Madenler Genel Kurumu, Mısır'da iSagha piyasa tablosu, Dubai Kuyumcular Grubu, Yemen'de Sana ve Aden piyasaları, İstanbul Kapalıçarşı ve Karaçi kuyumcu fiyatı. Akış olmayan yerlerde etiketli bir tahmin gösteririz: Libya ve Cezayir paralel piyasa dolar kuruyla, Hindistan ithalat vergisiyle. Her değer gösterilmeden önce dünya fiyatıyla karşılaştırılır ve kaynağı ile güncelleme zamanını taşır; kaynak çalışmazsa son doğrulanan fiyat en fazla iki gün kalır; sonrasında sayfa yalnızca dünya fiyatını gösterir.",
+    "methodologyLocal": "Bazı pazarlarda ülke sayfası, kuyumcuların istediği fiyatı da piyasanın kendi kaynağından gösterir: Ürdün kuyumcular sendikası (Roya News'in yayımladığı), Suriye Değerli Madenler Genel Kurumu, Mısır'da iSagha piyasa tablosu, Dubai Kuyumcular Grubu, Yemen'de Sana ve Aden piyasaları, İstanbul Kapalıçarşı ve Karaçi kuyumcu fiyatı. Akış olmayan yerlerde etiketli bir tahmin gösteririz: Libya ve Cezayir paralel piyasa dolar kuruyla, Hindistan ithalat vergisiyle. Her değer gösterilmeden önce dünya fiyatıyla karşılaştırılır ve kaynağı ile güncelleme zamanını taşır; kaynak çalışmazsa son doğrulanan fiyat en fazla iki gün kalır; sonrasında sayfa yalnızca dünya fiyatını gösterir. Roya News yanıt vermezse Ürdün fiyatı saghah.com'dan okunur. Bağdat fiyatı iraqsm.com yanıt verdiğinde gösterilir; Hindistan'daki %15, 24 Aralık 2026 tarihli IBJA göstergesine dayanır.",
     "methodologyOtherH2": "Gümüş, platin, paladyum",
     "methodologyOther": "Gümüş (XAG), platin (XPT) ve paladyum (XPD) altınla aynı kurala uyar: Swissquote spot fiyatları; sunucumuz en az beş dakikada bir yeniden okur, açık sayfa dakikada bir ister. Günlük değişim ve gün aralığı COMEX vadeli işlemlerinden (Yahoo Finance üzerinden) alınır.",
     "methodologyHistoryH2": "Geçmiş veriler",
@@ -264,7 +264,7 @@
     "editorialIndependenceH2": "Yayın bağımsızlığı",
     "editorialIndependence": "Hiçbir reklamveren, satış ortağı ya da sponsor fiyat hesaplamasını, metodolojiyi veya yayımladıklarımızı etkilemez. Sponsorlu içerik yayımlamıyoruz.",
     "editorialAccuracyH2": "Doğruluk ve düzeltmeler",
-    "editorialAccuracy": "Spot, ayar ve döviz rakamları üçüncü taraf akışlarından gelir; bir akış çökerse sayfa elindeki son fiyatın zamanını gösterir. Bir hesaplama ya da bilgi hatası fark ederseniz support@goldpricesarabia.com adresine yazın; doğrulandığı anda düzeltiriz.",
+    "editorialAccuracy": "Spot, ayar ve döviz rakamları üçüncü taraf akışlarından gelir; bir akış çökerse sayfa elindeki son fiyatın zamanını gösterir. Bir hesaplama ya da bilgi hatası fark ederseniz support@goldpricesarabia.com adresine yazın. Doğrulanan bir hatayı 24 saat içinde düzeltiriz.",
     "editorialAffiliateH2": "Finansman ve bağımsızlık",
     "editorialAffiliate": "Sitede ortaklık bağlantısı yoktur; hiçbir satıcı, aracı kurum veya finansal ürünle gelir paylaşımı anlaşmamız bulunmaz. Sitenin bugün hiçbir geliri yok. Reklam görünürse yalnızca Google AdSense'ten gelecektir. Reklamlar yayımlanan hiçbir fiyatı, yöntemimizi veya kapsadığımız pazarları asla etkilemeyecektir.",
     "editorialAdsH2": "Reklam politikası",
@@ -282,17 +282,17 @@
     "h1": "Sadeq Sayed Ahmad",
     "role": "Kurucu ve Baş Geliştirici",
     "bio1": "Sadeq Sayed Ahmad, yazılım geliştirici ve Gold Prices Arabia'nın kurucusudur. Platformu, uluslararası altın fiyatlandırmasını MENA bölgesindeki Arapça konuşan kullanıcılar için şeffaf ve erişilebilir kılmak amacıyla geliştirdi.",
-    "bio2": "Site, uluslararası spot altını (XAU/USD) Swissquote'tan alır, fiyat sayfası açıkken her dakika yeniler ve açık verilerden günlük orta piyasa kurlarıyla Suudi riyali, Ürdün dinarı, BAE dirhemi ve Mısır lirası dahil 52 para birimine çevirir.",
+    "bio2": "Site, uluslararası spot altını (XAU/USD) Swissquote'tan alır, sunucusu bunu en az beş dakikada bir, açık sayfa ise dakikada bir yeniden okur ve açık verilerden günlük orta piyasa kurlarıyla Suudi riyali, Ürdün dinarı, BAE dirhemi ve Mısır lirası dahil 52 para birimine çevirir.",
     "bio3": "Sadeq alım satım veya yatırım tavsiyesi vermez. Platform, gözlemlenebilir piyasa verisi yayımlar; finansal yönlendirme değil. Alım satım veya yatırım önerisi arayan kullanıcılar, bulundukları ülkede lisanslı bir finansal danışmana başvurmalıdır.",
     "expertiseH2": "Özgeçmiş",
     "expertise1": "Platformu geliştirir ve sürdürür — gerçek zamanlı altın fiyatı takibi, 52 para birimine dönüşüm ve Arapça öncelikli web deneyimi.",
     "expertise2": "Şeffaflığa odaklı: her fiyat hesaplaması /methodology sayfasında belgelenmiştir. Gizli marj yok, ücretli analist yok.",
     "expertise3": "Özellikle Arapça konuşan kullanıcılar için tasarlandı — tam RTL desteği, yerel para birimi varsayılanları ve MENA kuyumculuk piyasası teamülleri.",
     "connectH2": "İletişim",
-    "connectIntro": "Düzeltmeler, iş birlikleri veya teknik görüşmeler için:",
+    "connectIntro": "Düzeltmeler veya teknik sorular için:",
     "linkedinLabel": "LinkedIn profili",
     "emailLabel": "E-posta",
-    "contactNote": "Tüm editoryal düzeltmeler 24 saat içinde yayımlanır ve önbellekteki sayfalar temizlenir. Düzeltme politikasının tamamı için /editorial-standards sayfasına bakın."
+    "contactNote": "Doğrulanan bir hata 24 saat içinde düzeltilir ve düzeltilen sayfa aynı gün eskisinin yerini alır."
   },
   "DisclaimerPage": {
     "title": "Sorumluluk Reddi — Gold Prices Arabia",
@@ -311,11 +311,11 @@
     "affiliateH2": "Finansman açıklaması",
     "affiliate": "Sitede ortaklık bağlantısı yoktur; hiçbir satıcı, aracı kurum veya finansal ürünle gelir paylaşımı anlaşmamız bulunmaz. Sitenin bugün hiçbir geliri yok. Reklam görünürse yalnızca Google AdSense'ten gelecektir. Reklamlar yayımlanan hiçbir fiyatı, yöntemimizi veya kapsadığımız pazarları asla etkilemeyecektir.",
     "thirdPartyH2": "Üçüncü taraf içerikleri",
-    "thirdParty": "Haberler, grafikler, widget'lar ve reklamlar üçüncü taraflardan gelebilir. Hiçbir üçüncü taraf içeriğini onaylamıyor, doğrulamıyor veya garanti etmiyoruz. Dış bağlantılar yeni sekmede açılır; ziyaret etmek kendi takdirinizdedir.",
+    "thirdParty": "Bu sitedeki yazıları biz yazıyoruz. TradingView grafiği, bağlantı verdiğimiz sayfalar ve olası reklamlar üçüncü taraflara aittir; bunları onaylamıyor ve garanti etmiyoruz. Dış bağlantılar yeni sekmede açılır.",
     "jurisdictionH2": "Yargı yetkisi ve güncellemeler",
     "jurisdiction": "Bu sorumluluk reddi, sitenin işletildiği Ürdün Haşimi Krallığı hukukuna tabidir. Bu metni önceden bildirmeksizin istediğimiz zaman güncelleyebiliriz. Güncel sürüm her zaman bu URL'de yer alır — son revizyon için aşağıdaki tarihe bakın.",
     "contactH2": "İletişim",
-    "contact": "Sorular veya düzeltmeler: support@goldpricesarabia.com. Editoryal düzeltmeler 24 saat içinde yayımlanır. Düzeltme politikasının tamamı için /editorial-standards sayfasına bakın."
+    "contact": "Sorular veya düzeltmeler: support@goldpricesarabia.com. Doğrulanan bir hata 24 saat içinde düzeltilir."
   },
   "NotFound": {
     "h1": "Sayfa bulunamadı",

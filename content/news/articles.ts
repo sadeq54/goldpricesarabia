@@ -186,7 +186,7 @@ When you walk into a Saudi or Emirati gold shop and buy a 10g 21K bangle, the pe
 | Spot equivalent (21K) | 100% baseline | What you'd pay if buying wholesale |
 | Workmanship (مصنعية) | Varies by shop and design | Shop's labour. Higher for handmade / complex designs |
 | Retailer margin | Varies by shop | Shop's profit |
-| Local taxes (VAT) | 0% to 15%, by country | Saudi Arabia: 15% on the full price of jewellery; UAE: 5% on the full price of jewellery; Egypt: 14% on an agreed average making charge per gram, not on the gold value; Kuwait and Qatar: no VAT |
+| Local taxes (VAT) | 0% to 15% in the countries listed | Saudi Arabia: 15% on the full price of jewellery; UAE: 5% on the full price of jewellery; Egypt: 14% on an agreed average making charge per gram, not on the gold value; Kuwait and Qatar: no VAT |
 
 **The total markup over spot is usually much larger on jewellery than on bullion bars and coins.**
 
@@ -213,7 +213,7 @@ When you sell back, shops usually pay for the gold content at a discount to the 
 
 ## Why we publish spot, not retail
 
-Gold Prices Arabia is a **price-reference site**, not a marketplace or affiliate broker for jewellers. We publish the spot equivalent — the floor — because that's the only number where the global market sets a single truth. Retail varies by shop, country, and design. Knowing the floor empowers your negotiation. Bookmark the [calculator](/gold-calculator) for any weight/karat/currency combination.`,
+Gold Prices Arabia is a **price-reference site**, not a marketplace or affiliate broker for jewellers. We publish the spot equivalent — the floor — because it is the one number that is the same for every shop. Retail varies by shop, country, and design. Knowing the floor empowers your negotiation. Bookmark the [calculator](/gold-calculator) for any weight/karat/currency combination.`,
     body_ar: `زر أي سوق ذهب عربي وستلاحظ أن سعر الجرام المعروض في المحل يختلف عن سعر "السوق الفوري" المُسعَّر على المواقع المالية. الفارق ليس احتيالاً — إنه **هامش التجزئة**، وفهم مكوّناته يضعك في موقف تفاوضي أقوى بكثير.
 
 ## ما الذي يعنيه "السعر الفوري" فعلاً
@@ -231,7 +231,7 @@ Gold Prices Arabia is a **price-reference site**, not a marketplace or affiliate
 | السعر الفوري المكافئ (عيار 21) | 100% أساس | ما ستدفعه لو اشتريت بالجملة |
 | المصنعية | تختلف حسب المحل والتصميم | عمالة المحل. أعلى للتصاميم اليدوية / المعقّدة |
 | هامش بائع التجزئة | يختلف حسب المحل | ربح المحل |
-| الضرائب المحلية (ضريبة القيمة المضافة) | من 0% إلى 15% حسب الدولة | السعودية: 15% على السعر الكامل للمجوهرات؛ الإمارات: 5% على السعر الكامل للمجوهرات؛ مصر: 14% على متوسط متفق عليه للمصنعية لكل جرام لا على قيمة الذهب؛ الكويت وقطر: لا ضريبة قيمة مضافة |
+| الضرائب المحلية (ضريبة القيمة المضافة) | من 0% إلى 15% في الدول المذكورة | السعودية: 15% على السعر الكامل للمجوهرات؛ الإمارات: 5% على السعر الكامل للمجوهرات؛ مصر: 14% على متوسط متفق عليه للمصنعية لكل جرام لا على قيمة الذهب؛ الكويت وقطر: لا ضريبة قيمة مضافة |
 
 **إجمالي الزيادة فوق السعر الفوري أكبر عادةً بكثير على المجوهرات منه على السبائك والعملات.**
 
@@ -258,7 +258,7 @@ Gold Prices Arabia is a **price-reference site**, not a marketplace or affiliate
 
 ## لماذا ننشر السعر الفوري لا سعر التجزئة
 
-Gold Prices Arabia هو **موقع مرجعي للأسعار**، ليس سوقاً ولا وسيطاً تابعاً للصاغة. ننشر السعر الفوري المكافئ — الحد الأدنى — لأنه الرقم الوحيد الذي تحدّد فيه السوق العالمية حقيقة واحدة. التجزئة تختلف حسب المحل والدولة والتصميم. معرفة الحد الأدنى تمكّن تفاوضك. احفظ [الحاسبة](/gold-calculator) لأي مزيج من الوزن والعيار والعملة.`,
+Gold Prices Arabia هو **موقع مرجعي للأسعار**، ليس سوقاً ولا وسيطاً تابعاً للصاغة. ننشر السعر الفوري المكافئ — الحد الأدنى — لأنه الرقم الوحيد الذي لا يختلف من محل إلى آخر. التجزئة تختلف حسب المحل والدولة والتصميم. معرفة الحد الأدنى تمكّن تفاوضك. احفظ [الحاسبة](/gold-calculator) لأي مزيج من الوزن والعيار والعملة.`,
     tags: ["spot-gold", "retail", "buying-guide", "education"],
     author: DEFAULT_AUTHOR,
     sources: [
@@ -380,7 +380,7 @@ The Egyptian pound has lost more than 80% of its value against the dollar since 
 
 Imported European-style designs, and local pieces made in that style, are typically 18K. The diamond-set engagement ring, the slim modern chain, the minimalist bracelet — these are 18K vocabulary. Buyers who prefer modern minimalist designs therefore often end up with 18K.
 
-### 3. Workability for fine settings
+### 3. Security for stone settings
 
 Stone-set jewellery (diamonds, gemstones) is structurally more secure in 18K than 21K. The harder alloy holds prongs longer.
 
@@ -407,7 +407,7 @@ When you sell, dealers pay for the pure gold content, less a buyback discount th
 - **Daily wear and diamond settings** → 18K is the usual choice. See [our 18K page](/gold-price/18k)
 - **Mixed sets** → some families combine an 18K diamond ring with 21K bangles
 
-## Sources to validate
+## How to check a quote
 
 Always cross-check your local jeweller's per-gram rate against our [Egypt page](/egypt/gold-price/21k) for 21K and [global 18K page](/gold-price/18k) for 18K. The displayed spot equivalent in EGP uses a daily mid-market exchange rate from an open-source currency feed, not the central bank's rate. Compare the jeweller's making charge and margin with what other shops quote before you buy.`,
     body_ar: `لطالما فضّل مشترو الذهب المصريون عيار 21 — معيار النقاء 87.5% نفسه المنتشر في الأسواق السعودية والإماراتية والأردنية. لكن لعيار 18 (نقاء 75%) جمهوره أيضاً، خاصة في التصاميم الحديثة والمرصّعة بالأحجار. وأسباب ذلك تستحق الفهم.
@@ -422,7 +422,7 @@ Always cross-check your local jeweller's per-gram rate against our [Egypt page](
 
 التصاميم الأوروبية المستوردة، والقطع المحلية المصنوعة على طرازها، تأتي عادةً بعيار 18. خاتم الخطوبة المرصّع بالماس، السلسلة العصرية النحيفة، السوار البسيط — هذه هي مفردات عيار 18. لذلك ينتهي المشترون الذين يفضّلون التصاميم الحديثة البسيطة غالباً إلى عيار 18.
 
-### 3. القابلية للتشكيل في التطعيمات الدقيقة
+### 3. ثبات الأحجار في الترصيع
 
 المجوهرات المرصّعة بالأحجار (الماس، الأحجار الكريمة) أكثر أماناً هيكلياً في عيار 18 من عيار 21. السبيكة الأقوى تثبت الأطراف لفترة أطول.
 
@@ -449,7 +449,7 @@ Always cross-check your local jeweller's per-gram rate against our [Egypt page](
 - **الاستخدام اليومي وترصيع الماس** → عيار 18 هو الخيار المعتاد. راجع [صفحة الـ 18 لدينا](/gold-price/18k)
 - **أطقم مختلطة** → تجمع بعض العائلات بين خاتم ماس عيار 18 وأساور عيار 21
 
-## مصادر للتحقّق
+## كيف تتحقق من السعر
 
 تحقّق دائماً من سعر الجرام لدى صائغك المحلي مقابل [صفحة مصر لدينا](/egypt/gold-price/21k) لعيار 21 و [صفحة عيار 18 العالمية](/gold-price/18k) لعيار 18. يعتمد السعر الفوري المكافئ المعروض بالجنيه على سعر صرف وسطي يُحدَّث يومياً من مصدر بيانات عملات مفتوح المصدر، لا على سعر البنك المركزي. قارن المصنعية وهامش البائع بما تعرضه محلات أخرى قبل الشراء.`,
     tags: ["egypt", "18k", "21k", "market-trends", "buying-guide"],
@@ -545,7 +545,7 @@ If two or more of the above tests fail OR if the piece is high-value (>$500 USD)
 If the math doesn't match — if a "50g 21K" piece weighs 35g, or the seller wants 60% of spot value for a "guaranteed 24K" coin — walk away. Genuine gold is rarely offered far below its spot value.
 
 Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it before any private-market transaction.`,
-    body_ar: `قبل إعادة بيع المجوهرات الموروثة أو قبول قطعة "أثرية" من بائع خاص أو ببساطة التحقق من شراء حديث، شغّل هذه الاختبارات الخمسة. لا يحلّ أيٌّ منها محل الفحص المهني — لكنها معاً قد تكشف كثيراً من المزيّف الواضح.
+    body_ar: `قبل إعادة بيع المجوهرات الموروثة أو قبول قطعة "أثرية" من بائع خاص أو ببساطة التحقق من شراء حديث، أجرِ هذه الاختبارات الخمسة. لا يحلّ أيٌّ منها محل الفحص المهني — لكنها معاً قد تكشف كثيراً من المزيّف الواضح.
 
 ## الاختبار 1 — فحص الدمغة
 
@@ -583,7 +583,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 
 ## الاختبار 4 — اختبار الخدش بالسيراميك
 
-اشترِ بلاطة سيراميك صغيرة غير لامعة ("صفيحة خدش" — 5 دولارات في محلات النحت أو الأدوات). اسحب قطعة الذهب بقوة عبر البلاطة:
+اشترِ بلاطة سيراميك صغيرة غير لامعة ("صفيحة خدش" — 5 دولارات في محلات مستلزمات الأحجار الكريمة أو الأدوات). اسحب قطعة الذهب بقوة عبر البلاطة:
 - **أثر ذهبي (أصفر)** → متّسق مع الذهب
 - **أثر أسود مخضرّ أو مائل للبني** → بيريت ("ذهب الأحمق") أو معدن رخيص آخر
 - **لا أثر على الإطلاق** → صلب جداً؛ قد يكون فولاذ أو سيراميك أو معدن آخر غير الذهب
@@ -608,7 +608,7 @@ Bookmark [our 24K page](/gold-price/24k) for the daily reference, and check it b
 
 ## متى تذهب إلى محترف
 
-إذا فشلت اثنان أو أكثر من الاختبارات أعلاه أو إذا كانت القطعة عالية القيمة (>500 دولار)، احصل على تحليل XRF احترافي. يقدّم كثير من تجار الذهب ومكاتب الدمغة فحص XRF، وهو سريع ولا يضرّ القطعة.
+إذا أخفقت القطعة في اختبارين أو أكثر من الاختبارات أعلاه أو إذا كانت القطعة عالية القيمة (>500 دولار)، احصل على تحليل XRF احترافي. يقدّم كثير من تجار الذهب ومكاتب الدمغة فحص XRF، وهو سريع ولا يضرّ القطعة.
 
 ## ما يمكنك فعله اليوم
 

@@ -21,7 +21,7 @@ const body = (year: number) => `# Gold Prices Arabia
 - Languages: Arabic (default, unprefixed URLs), English (/en/), Turkish (/tr/), Hindi (/hi/) — price pages exist at the same path under each prefix, e.g. ${SITE_URL}/jordan/gold-price/21k, ${SITE_URL}/en/jordan/gold-price/21k, ${SITE_URL}/tr/jordan/gold-price/21k. Articles and research are in Arabic and English only
 - Focus: Live spot gold (XAU/USD), silver (XAG), platinum (XPT), palladium (XPD); FX-converted retail karat prices; gold history; gold-silver ratio; precious-metal calculator
 - Data sources: Swissquote spot quotes for all four metals, re-read every minute while a page is open (daily change and range from COMEX futures via Yahoo Finance); fawazahmed0/currency-api for FX
-- Update cadence: spot price every minute in the browser (server copy at least every five minutes); FX daily; historical data daily
+- Update cadence: spot price every minute in the browser (server copy at least every five minutes); FX daily; historical data re-read hourly
 - Pricing: Free, no signup. No income today; if ads appear, they come only from Google AdSense
 - Audience: Investors, jewellers, traders across MENA + global markets
 
@@ -45,7 +45,7 @@ const body = (year: number) => `# Gold Prices Arabia
 - [Gold calculator](${SITE_URL}/en/gold-calculator)
 - [Buying gold in Saudi Arabia, UAE, Egypt and Morocco](${SITE_URL}/en/buy-gold/saudi-arabia): VAT, hallmarks, coin and bar pricing
 - [Precious metals](${SITE_URL}/en/precious-metals): Gold, silver, platinum, palladium
-- [News](${SITE_URL}/en/news): Gold-market news feed
+- [News](${SITE_URL}/en/news): Gold guides and our own research
 - [Research](${SITE_URL}/en/research): What the most-cited academic studies on gold find, plus a daily reading list (inflation hedge, safe haven, price drivers, portfolio allocation) aggregated from arXiv, OpenAlex, Crossref and Semantic Scholar
 - [Widgets](${SITE_URL}/en/widgets): Embeddable price widgets, chart-image embeds and the free JSON endpoint
 - [Methodology](${SITE_URL}/en/methodology): Exactly how every price is computed (sources, formulas, update cadence, limitations)
@@ -73,7 +73,6 @@ Free to quote with a visible link; ask before republishing full tables. Attribut
 
 - Contact page (who runs the site, reply times): \`${SITE_URL}/contact\`
 - General: support@goldpricesarabia.com
-- Advertising: ads@goldpricesarabia.com
 - Terms of use: \`${SITE_URL}/terms\`
 `;
 

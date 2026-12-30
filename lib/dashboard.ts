@@ -162,6 +162,7 @@ export function updatedBits(
       rest: `${pick(locale, { en: "world market closed now", ar: "السوق العالمي مغلق الآن", tr: "dünya piyasası şu an kapalı", hi: "विश्व बाज़ार अभी बंद है" })} · ${source}`,
     };
   }
+  const day = new Intl.DateTimeFormat(clock.intl, { day: "numeric", month: "long", timeZone: clock.tz }).format(new Date(ts * 1000));
   const time = new Intl.DateTimeFormat(clock.intl, {
     hour: "2-digit",
     minute: "2-digit",
@@ -170,7 +171,12 @@ export function updatedBits(
   }).format(new Date(ts * 1000));
   const state = pick(locale, { en: "refreshes every minute", ar: "يتحدّث كل دقيقة", tr: "her dakika yenilenir", hi: "हर मिनट अपडेट होता है" });
   return {
-    time: pick(locale, { en: `Updated ${time} ${clock.name}`, ar: `آخر تحديث ${time} ${clock.name}`, tr: `Güncelleme ${time} ${clock.name}`, hi: `अपडेट ${time} ${clock.name}` }),
+    time: pick(locale, {
+      en: `Updated ${day}, ${time} ${clock.name}`,
+      ar: `آخر تحديث ${day}، ${time} ${clock.name}`,
+      tr: `Güncelleme ${day}, ${time} ${clock.name}`,
+      hi: `अपडेट ${day}, ${time} ${clock.name}`,
+    }),
     rest: `${state} · ${source}`,
   };
 }

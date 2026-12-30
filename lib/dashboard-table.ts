@@ -13,4 +13,20 @@ export function priceTableHeads(locale: string, withBuy: boolean): string[] {
 }
 
 export const PREVIEW_TABLE_CLASS = "mt-3 w-full max-w-md border-collapse text-[14px]";
+/**
+ * The source line in pieces of a few words, each its own inline-block. As one
+ * paragraph it was the largest text on a phone, and React painting it again
+ * after the preview moved the homepage's Largest Contentful Paint from 2 s to
+ * 6 s in every market with shop prices (2026-12-30).
+ */
+export function sourcePieces(line: string): string[] {
+  const pieces: string[] = [];
+  for (const word of line.split(" ").filter(Boolean)) {
+    const last = pieces[pieces.length - 1];
+    if (last && last.length + word.length < 22) pieces[pieces.length - 1] = `${last} ${word}`;
+    else pieces.push(word);
+  }
+  return pieces;
+}
+
 export const SOURCE_LINE_CLASS = "mt-2 max-w-md text-[12px] leading-5 text-[var(--color-text-dim)]";

@@ -22,8 +22,8 @@ const AUTHOR = {
 export const REGIONAL_ARTICLES: Article[] = [
   {
     slug: "carrying-gold-across-borders-what-to-know",
-    publishedAt: "2026-09-01T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Carrying Gold Across Borders: What Travellers Get Wrong",
     title_ar: "حمل الذهب عبر الحدود: ما يُخطئ فيه المسافرون",
     description_en:
@@ -32,6 +32,12 @@ export const REGIONAL_ARTICLES: Article[] = [
       "الحلي المُلبَسة والهدايا والسبائك تُعامَل معاملة مختلفة تمامًا في الجمارك — والقواعد التي توقع الناس نادرًا ما تتعلّق بالذهب نفسه. ماذا تُصرِّح، وما توثّقه قبل السفر، ولماذا لا تكفي عبارة \"هذه حلي شخصية\" دائمًا.",
     tags: ["travel", "customs", "regulation", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "Your Europe: Travelling with cash in the EU", url: "https://europa.eu/youreurope/citizens/travel/carry/carrying-cash/index_en.htm" },
+      { title: "ZATCA: Travelers Must Declare Cash & Metals", url: "https://zatca.gov.sa/en/MediaCenter/News/Pages/news-1032.aspx" },
+      { title: "دائرة الجمارك الأردنية: التعديلات الجديدة بخصوص الأموال المنقولة المصرح عنها", url: "https://www.customs.gov.jo/Ar/NewsDetails/%D8%AE%D8%A8%D8%B1_%D8%B5%D8%AD%D9%81%D9%8A_____%D8%A5%D9%82%D8%B1%D8%A7%D8%B1_%D8%A7%D9%84%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA_%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9_%D8%A8%D8%AE%D8%B5%D9%88%D8%B5_%D8%A7%D9%84%D8%A3%D9%85%D9%88%D8%A7%D9%84_%D8%A7%D9%84%D9%85%D9%86%D9%82%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D8%AD_%D8%B9%D9%86%D9%87%D8%A7" },
+      { title: "ICAO: International air travel liability limits set to increase", url: "https://www.icao.int/news/international-air-travel-liability-limits-set-increase-enhancing-customer-compensation-0" },
+    ],
     body_en: `Gold moves across the borders of this region constantly — a bride's set flown from Dubai, a mother's bangles carried to a daughter abroad, coins bought on a trip. Most of it passes without incident. The cases that go wrong usually do so for reasons the traveller never considered, and almost none of them are about the gold being illegal.
 
 *Rules change frequently and differ by nationality, residency and route. Nothing here is a substitute for checking the customs authority of the country you are entering, before you travel. What follows is the shape of the rules, so you know what to look for.*
@@ -97,7 +103,7 @@ If you are buying abroad specifically because it is cheaper there, do the arithm
 
 **2. الهدايا والمشتريات الجديدة.** وتُعامَل معاملة البضائع. وهنا تعضّ الحدود، وهنا تهمّ الفاتورة — فالطقم المعلَّب غير المستعمل ببطاقة المحل يظهر بوضوح أنه شراء لا متاع شخصي.
 
-**3. السبائك — العملات والسبائك.** وكثيرًا ما تكون نظامًا منفصلًا تمامًا. فبعض الدول تقيّدها أو تفرض عليها ضريبة أو تشترط التصريح عند أي كمّية. لا تفترض أن حدّ الحلي يشمل سبيكة.
+**3. الذهب الاستثماري — العملات والسبائك.** وكثيرًا ما تكون نظامًا منفصلًا تمامًا. فبعض الدول تقيّدها أو تفرض عليها ضريبة أو تشترط التصريح عند أي كمّية. لا تفترض أن حدّ الحلي يشمل سبيكة.
 
 وأشهر أخطاء المسافرين افتراض أن الفئة الأولى تمتدّ لتغطّي الثانية والثالثة. وهي لا تفعل عمومًا.
 
@@ -141,8 +147,8 @@ If you are buying abroad specifically because it is cheaper there, do the arithm
   },
   {
     slug: "wedding-gold-what-families-actually-buy",
-    publishedAt: "2026-09-05T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Wedding Gold: What Families Actually Buy",
     title_ar: "ذهب العرس: ما تشتريه العائلات فعلًا",
     description_en:
@@ -151,13 +157,19 @@ If you are buying abroad specifically because it is cheaper there, do the arithm
       "الشبكة أكبر عملية شراء ذهب تقوم بها معظم العائلات في حياتها. ما هو المعتاد في الأسواق المختلفة، وكيف توازن ميزانيتها مع سعر جرام مباشر، والخيارات التي تحفظ قيمتها من التي لا تحفظها.",
     tags: ["wedding", "shabka", "buying-guide", "culture"],
     author: AUTHOR,
+    sources: [
+      { title: "دار الإفتاء المصرية: حكم الشبكة والهدايا عند فسخ الخطبة", url: "https://dar-alifta.org/ar/fatwa/details/16697/x" },
+      { title: "دائرة الإفتاء العام الأردنية: حكم مطالبة الزوج بالذهب المقدم لزوجته", url: "https://www.aliftaa.jo/fatwa/3909" },
+      { title: "اليوم السابع: هل أصبح الذهب فرصة للشراء؟", url: "https://www.youm7.com/story/2026/7/31/%D9%87%D9%84-%D8%A3%D8%B5%D8%A8%D8%AD-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D8%B1%D8%B5%D8%A9-%D9%84%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%8A%D8%AA%D8%B2%D8%A7%D9%85%D9%86-%D9%85%D8%B9-%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1/7498535" },
+      { title: "Anadolu Ajansı: Cumhuriyet altını 92 yaşında", url: "https://www.aa.com.tr/tr/ekonomi/cumhuriyet-altini-92-yasinda/949153" },
+    ],
     body_en: `For most families in this region, the wedding set — the **shabka** — is the largest single gold purchase they will ever make. It is also the one made under the most time pressure, the most social observation, and the least price research. That combination is expensive.
 
 None of what follows is an argument against tradition. It is an argument for walking into the shop knowing the numbers.
 
 ## What the shabka is, and is not
 
-The shabka is gold given by the groom's family to the bride, presented before the wedding. Its cultural role is layered: a gift, a public statement of commitment, and — importantly — **property that belongs to the bride**. In much of the region it functions as her own financial security — though what happens to it if an engagement is broken off depends on local law and custom.
+The shabka is gold given by the groom's family to the bride, presented before the wedding. Its cultural role is layered: a gift, a public statement of commitment, and — importantly — **property that belongs to the bride**. In much of the region it functions as her own financial security once the marriage contract is signed. If the engagement is broken off before that, the answer depends on local law and custom: Egypt's Dar al-Ifta treats the shabka as part of the mahr and returns it to the groom.
 
 That last point is the reason the resale characteristics of the set genuinely matter. This is not only jewellery. For many women it is the only substantial asset in their own name, and how it was bought determines what it is worth if she ever needs it.
 
@@ -215,7 +227,7 @@ The most useful thing a family can do is separate two questions that usually get
 
 ## ما هي الشبكة وما ليست هي
 
-الشبكة ذهب تقدّمه أسرة العريس للعروس قبل الزفاف. ودورها الثقافي متعدّد الطبقات: هدية، وإعلان علني للالتزام، و— وهذا مهم — **ملك خاص بالعروس**. وفي كثير من المنطقة تعمل بوصفها أمانها المالي الخاص — أمّا مصيرها إن فُسخت الخطبة فيتوقّف على القانون والعرف المحليين.
+الشبكة ذهب تقدّمه أسرة العريس للعروس قبل الزفاف. ودورها الثقافي متعدّد الطبقات: هدية، وإعلان علني للالتزام، و— وهذا مهم — **ملك خاص بالعروس**. وفي كثير من المنطقة تعمل بوصفها أمانها المالي الخاص بعد عقد الزواج. أمّا إن فُسخت الخطبة قبل العقد فالأمر يتوقّف على القانون والعرف المحليين؛ ودار الإفتاء المصرية تعدّ الشبكة جزءًا من المهر فتُردّ إلى الخاطب.
 
 وهذه النقطة الأخيرة هي سبب أهمية خصائص إعادة بيع الطقم أهميةً حقيقية. فالأمر ليس حليًّا فحسب. فلكثير من النساء هو الأصل الوحيد المعتبر باسمهنّ، وطريقة شرائه تحدّد ما يساويه إن احتجن إليه يومًا.
 
@@ -270,8 +282,8 @@ The most useful thing a family can do is separate two questions that usually get
   },
   {
     slug: "why-subcontinent-gold-differs-from-the-gulf",
-    publishedAt: "2026-09-09T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Why Indian and Pakistani Gold Differs From the Gulf",
     title_ar: "لماذا يختلف ذهب الهند وباكستان عن ذهب الخليج",
     description_en:
@@ -280,6 +292,12 @@ The most useful thing a family can do is separate two questions that usually get
       "سوقان يتشاركان العمالة والعائلات وخطوط الطيران، ومع ذلك يسعّران الذهب على نحو مختلف. رسوم الاستيراد، وتقليد عيار 22، وأنظمة الدمغ، ووحدة التولة — ما الذي يفصل فعلًا سعر مومباي عن سعر دبي.",
     tags: ["india", "pakistan", "gulf", "market-structure"],
     author: AUTHOR,
+    sources: [
+      { title: "World Gold Council: India gold market update: Import tightening", url: "https://www.gold.org/goldhub/gold-focus/2026/05/india-gold-market-update-import-tightening" },
+      { title: "ZATCA: VAT Guideline for the Investment Metals Sector", url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf" },
+      { title: "Bureau of Indian Standards: Brief on Hallmarking Scheme", url: "https://www.bis.gov.in/wp-content/uploads/2020/12/brief-on-Hallmarking.pdf" },
+      { title: "World Gold Council: UAE product preferences: purity, colour and format", url: "https://www.gold.org/goldhub/research/gold-jewellery-uae-understanding-domestic-buyers-and-gold-buying-tourists/21347" },
+    ],
     body_en: `Millions of people move between the Gulf and the subcontinent, and a great many of them buy gold on both sides. They notice quickly that the two markets do not behave alike — different karats on the board, different weight units, and a persistent price gap that is not explained by the world gold price. Here is what actually drives it.
 
 ## Import duty is the largest single factor
@@ -294,7 +312,7 @@ Pakistan sits between the two in structure but shares a second factor with India
 
 ## 22K versus 21K
 
-The Gulf and the Levant buy predominantly **21K** (875). The subcontinent buys predominantly **22K** (916).
+Many Arab buyers choose **21K** (875), but not all: in the UAE, a World Gold Council survey found 22K well ahead of 21K. The subcontinent buys predominantly **22K** (916).
 
 This is not a small stylistic difference. It changes:
 
@@ -306,7 +324,7 @@ There is also a strong **24K** presence in the subcontinent for investment — c
 
 ## Hallmarking is a genuine regulatory difference
 
-India operates a mandatory hallmarking regime under the **Bureau of Indian Standards (BIS)**, with a unique identification number on hallmarked articles. This is a consumer-protection system with real enforcement behind it, and it means an Indian buyer can verify purity in a way that is not universally available elsewhere in the region.
+India runs mandatory hallmarking under the **Bureau of Indian Standards (BIS)**, covering 392 districts as of August 2026, with a unique identification number on hallmarked articles. This is a consumer-protection system with real enforcement behind it, and it means an Indian buyer can verify purity in a way that is not universally available elsewhere in the region.
 
 Gulf markets have their own testing and assay arrangements — Dubai's, in particular, is well developed — but the specific regime, the marks used, and what is legally required differ. When buying across markets, look for the mark used *in that market* rather than the one you are used to.
 
@@ -320,7 +338,7 @@ That number matters. A price quoted per tola is roughly 11.66× a per-gram price
 
 Also in circulation: the **masha** and **ratti** in older usage, and **bhori** in Bangladesh, equal to the tola.
 
-## Reading the gap honestly
+## Comparing the two prices
 
 If you want to compare a subcontinental price against a Gulf one properly:
 
@@ -352,7 +370,7 @@ Because a genuine gap survives, buying in the Gulf and carrying to the subcontin
 
 ## عيار 22 مقابل عيار 21
 
-الخليج والشام يشتريان **عيار 21** (875) في الأغلب. وشبه القارة تشتري **عيار 22** (916) في الأغلب.
+كثير من المشترين العرب يختارون **عيار 21** (875)، لكن ليس جميعهم: ففي الإمارات وجد مسح لمجلس الذهب العالمي أن عيار 22 يتقدّم على عيار 21 بفارق واضح. وشبه القارة تشتري **عيار 22** (916) في الأغلب.
 
 وهذا ليس فرقًا أسلوبيًا صغيرًا، بل يغيّر:
 
@@ -364,7 +382,7 @@ Because a genuine gap survives, buying in the Gulf and carrying to the subcontin
 
 ## الدمغ فرق تنظيمي حقيقي
 
-تدير الهند نظام دمغ إلزاميًا تحت **هيئة المواصفات الهندية (BIS)**، برقم تعريف فريد على المصوغات المدموغة. وهو نظام لحماية المستهلك وراءه إنفاذ حقيقي، ويعني أن المشتري الهندي يستطيع التحقّق من النقاء بطريقة ليست متاحة في كل مكان في المنطقة.
+تدير الهند نظام دمغ إلزاميًا تحت **هيئة المواصفات الهندية (BIS)**، يشمل 392 مقاطعة حتى أغسطس 2026، برقم تعريف فريد على المصوغات المدموغة. وهو نظام لحماية المستهلك وراءه إنفاذ حقيقي، ويعني أن المشتري الهندي يستطيع التحقّق من النقاء بطريقة ليست متاحة في كل مكان في المنطقة.
 
 ولأسواق الخليج ترتيباتها في الفحص والعيار — ودبي على وجه الخصوص متقدّمة فيها — لكن النظام بعينه، والعلامات المستخدمة، وما هو مطلوب قانونًا، كلها تختلف. فعند الشراء عبر الأسواق، ابحث عن العلامة المستخدمة *في تلك السوق* لا التي اعتدتها.
 
@@ -378,7 +396,7 @@ Because a genuine gap survives, buying in the Gulf and carrying to the subcontin
 
 ومتداول أيضًا: **الماشة** و**الرتّي** في الاستعمال القديم، و**البهوري** في بنغلاديش، وهي تعادل التولة.
 
-## قراءة الفجوة بصدق
+## مقارنة السعرين
 
 إن أردت مقارنة سعر في شبه القارة بسعر خليجي مقارنة صحيحة:
 

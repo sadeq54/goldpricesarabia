@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // Framing, plugins and <base> only: a script policy would fight the ad and analytics tags.
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
@@ -73,21 +75,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       // Embed routes must be iframable on ANY partner domain. `frame-ancestors *`
-      // is the real control; X-Frame-Options is set permissive for old browsers.
+      // is the control; X-Frame-Options has no "allow all" value, so it is left out.
       // CRITICAL: these routes must NOT receive the global X-Frame-Options:
       // SAMEORIGIN below, or cross-origin embedding breaks in production.
       {
         source: "/:locale(en)/embed/:path*",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors *;" },
-          { key: "X-Frame-Options", value: "ALLOWALL" },
+          ...SECURITY_HEADERS.filter((h) => h.key !== "X-Frame-Options" && h.key !== "Content-Security-Policy"),
         ],
       },
       {
         source: "/embed/:path*",
         headers: [
           { key: "Content-Security-Policy", value: "frame-ancestors *;" },
-          { key: "X-Frame-Options", value: "ALLOWALL" },
+          ...SECURITY_HEADERS.filter((h) => h.key !== "X-Frame-Options" && h.key !== "Content-Security-Policy"),
         ],
       },
       {

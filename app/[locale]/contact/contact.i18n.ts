@@ -1,7 +1,7 @@
 import { CORRECTION_WINDOW_HOURS, DATA_REQUEST_DAYS, REPLY_WINDOW_HOURS, SUPPORT_EMAIL } from "@/lib/contact";
 import { pick, type LocaleText } from "@/lib/i18n-text";
 
-export const CONTACT_UPDATED = "2026-10-19";
+export const CONTACT_UPDATED = "2026-12-30";
 
 export const TITLE: LocaleText = {
   en: "Contact",
@@ -81,8 +81,8 @@ export const CHANNELS: Channel[] = [
       hi: "प्रेस, सुधार और पुनःप्रकाशन",
     },
     body: {
-      en: "Our charts and tables may be quoted with a link back. Ask before republishing a full table. Corrections we make are logged and the cached page is purged the same day.",
-      ar: "يمكن اقتباس رسومنا وجداولنا مع رابط يعود إلينا. استأذن قبل إعادة نشر جدول كامل. تُسجَّل التصحيحات التي نجريها وتُمسح الصفحة المخزنة مؤقتاً في اليوم نفسه.",
+      en: "Our charts and tables may be quoted with a link back. Ask before republishing a full table. A corrected page replaces the old copy the same day.",
+      ar: "يمكن اقتباس رسومنا وجداولنا مع رابط يعود إلينا. استأذن قبل إعادة نشر جدول كامل. وتحل الصفحة المصحَّحة محل النسخة القديمة في اليوم نفسه.",
       fr: "Nos graphiques et tableaux peuvent être cités avec un lien retour. Demandez avant de republier un tableau entier. Les corrections sont consignées et la page en cache est purgée le jour même.",
       tr: "Grafik ve tablolarımız geri bağlantı verilerek alıntılanabilir. Tam bir tabloyu yeniden yayımlamadan önce sorun. Yaptığımız düzeltmeler kayda geçer ve önbellekteki sayfa aynı gün temizlenir.",
       ur: "ہمارے چارٹ اور جدول لنک کے ساتھ نقل کیے جا سکتے ہیں۔ مکمل جدول دوبارہ شائع کرنے سے پہلے اجازت لیں۔ ہماری کی گئی تصحیحات درج ہوتی ہیں اور کیش شدہ صفحہ اسی دن صاف کر دیا جاتا ہے۔",
@@ -141,9 +141,9 @@ export const EMAIL_CTA: LocaleText = {
 export const FORM = {
   heading: { en: "Send us a message", ar: "أرسل لنا رسالة", tr: "Bize mesaj gönderin", hi: "हमें संदेश भेजें" },
   intro: {
-    en: "Write here, or email any address below. Your message goes to the same inbox.",
-    ar: "اكتب هنا، أو راسل أي عنوان أدناه. تصل رسالتك إلى البريد نفسه.",
-    tr: "Buraya yazın ya da aşağıdaki adreslerden birine e-posta gönderin. Mesajınız aynı kutuya ulaşır.",
+    en: "Write here, or email the address below. Both reach the same inbox.",
+    ar: "اكتب هنا، أو راسل العنوان أدناه. كلاهما يصل إلى البريد نفسه.",
+    tr: "Buraya yazın ya da aşağıdaki adrese e-posta gönderin. İkisi de aynı kutuya ulaşır.",
     hi: "यहाँ लिखें, या नीचे दिए किसी भी पते पर ईमेल करें। आपका संदेश उसी इनबॉक्स में पहुँचता है।",
   },
   name: { en: "Your name", ar: "اسمك", tr: "Adınız", hi: "आपका नाम" },

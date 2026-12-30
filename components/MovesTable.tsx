@@ -32,9 +32,10 @@ export function MovesTable({
   id,
   locale,
   heading,
-  points,
+  points: all,
   periods,
   days = 0,
+  openDay,
 }: {
   id: string;
   locale: string;
@@ -42,7 +43,11 @@ export function MovesTable({
   points: readonly Close[];
   periods: readonly Period[];
   days?: number;
+  /** Date (UTC, ISO) of the live quote on the page. */
+  openDay?: string;
 }) {
+  // The day of the page's own quote is still trading: its bar is not a close yet.
+  const points = all.filter((p) => !openDay || p.date < openDay);
   const last = points[points.length - 1];
   const range = yearRange(points);
   const rows = moves(points, periods);

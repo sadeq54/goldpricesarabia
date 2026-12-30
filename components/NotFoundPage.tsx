@@ -41,7 +41,7 @@ const EXPLORE_LINKS: Array<{ href: string; label: LocaleText }> = [
   { href: "/gold-price-chart", label: { en: "Price chart", ar: "الرسم البياني", fr: "Graphique", tr: "Fiyat grafiği", ur: "قیمت کا چارٹ", hi: "भाव चार्ट" } },
   { href: "/gold-calculator", label: { en: "Calculator", ar: "حاسبة الذهب", fr: "Calculateur", tr: "Hesaplayıcı", ur: "کیلکولیٹر", hi: "कैलकुलेटर" } },
   { href: "/precious-metals", label: { en: "Precious metals", ar: "المعادن النفيسة", fr: "Métaux précieux", tr: "Değerli metaller", ur: "قیمتی دھاتیں", hi: "कीमती धातुएं" } },
-  { href: "/news", label: { en: "News", ar: "الأخبار", fr: "Actualités", tr: "Haberler", ur: "خبریں", hi: "समाचार" } },
+  { href: "/news", label: { en: "Guides", ar: "أدلة", tr: "Rehberler", hi: "गाइड" } },
   { href: "/about/sadeq", label: { en: "Founder", ar: "المؤسس", fr: "Fondateur", tr: "Kurucu", ur: "بانی", hi: "संस्थापक" } },
   { href: "/methodology", label: { en: "Methodology", ar: "المنهجية", fr: "Méthodologie", tr: "Metodoloji", ur: "طریقۂ کار", hi: "कार्यप्रणाली" } },
 ];

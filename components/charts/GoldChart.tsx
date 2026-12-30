@@ -172,8 +172,8 @@ export async function GoldChart({
   const src = `/charts/gold/${currency.toLowerCase()}/${initial}?lang=${locale}&unit=oz`;
   const pageUrl = `${SITE_URL}${canonicalPath(locale, pagePath)}`;
   const embed =
-    `<a href="${pageUrl}"><img src="${SITE_URL}${src}" width="1200" height="630" alt="${pictureAlt}" loading="lazy"></a>\n` +
-    `<p style="font:12px sans-serif"><a href="${pageUrl}">${pick(locale, ATTRIBUTION)}</a></p>`;
+    `<a href="${pageUrl}" rel="nofollow noopener"><img src="${SITE_URL}${src}" width="1200" height="630" alt="${pictureAlt}" loading="lazy"></a>\n` +
+    `<p style="font:12px sans-serif"><a href="${pageUrl}" rel="nofollow noopener">${pick(locale, ATTRIBUTION)}</a></p>`;
 
   return (
     <figure className="border border-[var(--color-border)] bg-[var(--color-bg-card)]">
@@ -214,7 +214,7 @@ export async function GoldChart({
         <Image src={src} alt={pictureAlt} width={1200} height={630} unoptimized loading="lazy" className="mt-2 h-auto w-full max-w-xl" />
         <pre
           dir="ltr"
-          className="mt-2 overflow-x-auto whitespace-pre-wrap break-all bg-[var(--color-bg)] p-3 font-mono text-[11px] leading-relaxed text-[var(--color-text-muted)]"
+          className="mt-2 overflow-x-auto whitespace-pre-wrap break-all bg-[var(--color-bg)] p-3 font-mono text-[12px] leading-relaxed text-[var(--color-text-muted)]"
         >
           <code>{embed}</code>
         </pre>

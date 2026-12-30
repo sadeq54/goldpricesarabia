@@ -20,8 +20,8 @@ const AUTHOR = {
 export const RISK_ARTICLES: Article[] = [
   {
     slug: "gold-investment-scams-and-how-they-work",
-    publishedAt: "2026-06-04T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Gold Investment Scams and How They Actually Work",
     title_ar: "احتيالات الاستثمار في الذهب وكيف تعمل فعلًا",
     description_en:
@@ -30,6 +30,12 @@ export const RISK_ARTICLES: Article[] = [
       "الاحتيال نادرًا ما يكون معدنًا مزيّفًا. بل شركة تبدو حقيقية، وعائد شهري مضمون، وذهب لا تتسلّمه أبدًا. الهياكل المتكرّرة، والعلامات التحذيرية المحدّدة، والفحوص التي تستغرق عشر دقائق.",
     tags: ["fraud", "risk", "investment", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "CFTC: Fraud Advisory: Precious Metals Fraud", url: "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/fraudadv_preciousmetals.html" },
+      { title: "Reserve Bank of India: Sovereign Gold Bond FAQ", url: "https://www.rbi.org.in/scripts/faqview.aspx?id=109" },
+      { title: "FCA: Recovery room scams", url: "https://www.fca.org.uk/consumers/recovery-room-scams" },
+      { title: "مصراوي: رئيس الرقابة المالية يحذر من الأنشطة غير المرخصة للاستثمار في الذهب", url: "https://www.masrawy.com/news/news_egypt/details/2025/5/6/2783242/" },
+    ],
     body_en: `Most people picture a gold scam as a gold-plated tungsten bar. That happens, and our guide on home tests for fake gold covers it. But the frauds that take the largest sums from ordinary families almost never involve the buyer holding any metal at all. The gold is real in the brochure and absent in the vault.
 
 Here are the structures that recur, and how to check before rather than after.
@@ -86,7 +92,7 @@ Common to nearly all of them:
 
 Stop adding money — including any "release fee" to unlock a withdrawal, which is a documented second-stage fraud against victims. Save everything: contracts, receipts, messages, names, bank details. Report to your national regulator and to the police; recovery odds are low but reporting is what stops the operation continuing against others. And be wary of "recovery agents" who appear afterwards, since they frequently target the same list.
 
-## The honest frame
+## Before you invest
 
 Gold is a way to hold value, not a way to generate income. Any product promising both, on a guaranteed basis, has departed from what gold actually is. Buying metal you hold, or metal that is allocated in your name at an audited vault, is the version with no counterparty story to believe.
 
@@ -147,7 +153,7 @@ Gold is a way to hold value, not a way to generate income. Any product promising
 
 توقّف عن ضخّ المال — بما في ذلك أي "رسم إفراج" لفكّ السحب، وهو احتيال ثانٍ موثّق ضد الضحايا. واحفظ كل شيء: العقود والإيصالات والرسائل والأسماء وبيانات الحسابات. وأبلغ الجهة الرقابية الوطنية والشرطة؛ فاحتمالات الاسترداد ضعيفة لكن الإبلاغ هو ما يوقف استمرار العملية ضد غيرك. واحذر "وكلاء الاسترداد" الذين يظهرون بعدها، فهم كثيرًا ما يستهدفون القائمة نفسها.
 
-## التأطير الصادق
+## قبل أن تستثمر
 
 الذهب وسيلة لحفظ القيمة لا لتوليد الدخل. وأي منتج يعد بالاثنين معًا على أساس مضمون فقد غادر ما هو الذهب فعلًا. وشراء معدن تمسكه بيدك، أو معدن مخصّص باسمك في خزنة مدقّقة، هو النسخة التي لا تتضمّن قصّة طرف مقابل عليك تصديقها.
 
@@ -155,8 +161,8 @@ Gold is a way to hold value, not a way to generate income. Any product promising
   },
   {
     slug: "jeweller-gold-savings-schemes-terms",
-    publishedAt: "2026-07-02T14:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Jeweller Gold Savings Schemes: Read the Terms First",
     title_ar: "خطط ادّخار الذهب عند الصاغة: اقرأ الشروط أولًا",
     description_en:
@@ -165,6 +171,12 @@ Gold is a way to hold value, not a way to generate income. Any product promising
       "تدفع شهريًا أحد عشر شهرًا فيضيف المحل الشهر الثاني عشر. قد تكون صفقة جيدة فعلًا، وقد تكون طريقة مكلفة لتقييد نفسك بمعرض واحد. البنود الخمسة التي تحسم الأمر.",
     tags: ["savings", "retail", "buying-guide", "risk"],
     author: AUTHOR,
+    sources: [
+      { title: "All India Gem and Jewellery Trade Federation: Guidelines on gold savings schemes (2014)", url: "https://www.gjc.org.in/pdf/guidelines_on_golod_savings_scheme.pdf" },
+      { title: "LiveLaw: Law relating to jewellery brands' gold savings schemes", url: "https://www.livelaw.in/articles/law-relating-to-jewellery-brands-gold-savings-schemes-279580" },
+      { title: "Reserve Bank of India: A guide to deposit insurance (DICGC)", url: "https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=64" },
+      { title: "FINRA: Dollar-cost averaging", url: "https://www.finra.org/investors/insights/dollar-cost-averaging" },
+    ],
     body_en: `Instalment gold schemes are everywhere — common across India and Pakistan, widespread in Gulf showrooms, and increasingly offered by Arab jewellers too. The pitch is appealing: pay a fixed amount monthly, and at the end you buy jewellery, often with a bonus instalment paid by the shop.
 
 Some of these are genuinely good. Others are a marketing device that costs the customer more than the bonus is worth. The terms decide it, and the terms are rarely read.
@@ -195,7 +207,7 @@ The average instalment sits in the scheme for roughly half the term. So a one-mo
 2. **What happens if you exit early.** Can you get your money back? All of it? Is there a fee? Some schemes refund only after deductions that make early exit genuinely costly.
 3. **What you are allowed to buy at the end.** Frequently the balance can only be spent on jewellery — not coins, not bars — and sometimes only on selected collections. If the eligible pieces carry high making charges, the shop has recovered the bonus and more.
 4. **How making charges are treated.** The single biggest variable. A scheme that credits a bonus and then applies a 25% making charge on the purchase has given you nothing. Ask for the making charge in writing *before* enrolling, not at the end.
-5. **What protects your money if the shop fails.** This is the serious one. In most cases you are an unsecured creditor of a retail business, with no deposit insurance and no regulator. Ask whether funds are held separately, and whether the scheme is registered with any authority.
+5. **What protects your money if the shop fails.** This is the serious one. In most cases you are an unsecured creditor of a retail business, with no deposit insurance and, in many countries, no dedicated regulator. Ask whether funds are held separately, and whether the scheme is registered with any authority.
 
 ## When these schemes are actually good
 
@@ -232,7 +244,7 @@ If the scheme's bonus genuinely exceeds the extra premium you would pay on jewel
 
 ففي **التصميم أ** تتحمّل أنت مخاطرة السعر. فإن ارتفع الذهب 20% خلال المدّة، اشترى مالك المتراكم معدنًا أقلّ بنحو 17% ممّا كان سيشتريه في البداية. وتكون قد ادّخرت بالعملة لا بالذهب.
 
-وفي **التصميم ب** تكون قد اشتريت تدريجيًا بسعر متوسّط. والسوق الصاعدة لا تُآكل ما راكمته سلفًا — وهذا هو متوسّط التكلفة، وهو النسخة التي تعمل فعلًا بوصفها ادّخارًا بالذهب.
+وفي **التصميم ب** تكون قد اشتريت تدريجيًا بسعر متوسّط. والسوق الصاعدة لا تلتهم ما راكمته سلفًا — وهذا هو متوسّط التكلفة، وهو النسخة التي تعمل فعلًا بوصفها ادّخارًا بالذهب.
 
 **اسأل أي تصميم توقّع عليه، بهذه العبارة.** فكثير من الزبائن يفترضون "ب" ويُسجَّلون في "أ". وإذا كانت أوراق الخطة تسجّل مبالغ بالعملة لا جرامات، فهي "أ".
 
@@ -248,7 +260,7 @@ If the scheme's bonus genuinely exceeds the extra premium you would pay on jewel
 2. **ماذا يحدث إن خرجت مبكرًا.** هل تسترد مالك؟ كله؟ وهل ثمّة رسم؟ فبعض الخطط لا تردّ إلا بعد خصومات تجعل الخروج المبكر مكلفًا فعلًا.
 3. **ماذا يُسمح لك بشرائه في النهاية.** فكثيرًا ما لا يُنفَق الرصيد إلا على مشغولات — لا عملات ولا سبائك — وأحيانًا على مجموعات مختارة فقط. فإن كانت القطع المؤهَّلة عالية المصنعية، يكون المحل قد استردّ المكافأة وزيادة.
 4. **كيف تُعامَل المصنعية.** وهو المتغيّر الأكبر منفردًا. فخطة تقيّد مكافأة ثم تطبّق مصنعية 25% على الشراء لم تعطك شيئًا. اطلب المصنعية كتابةً *قبل* التسجيل لا في النهاية.
-5. **ما الذي يحمي مالك إن أفلس المحل.** وهذا هو البند الجادّ. ففي معظم الحالات أنت دائن غير مضمون لمنشأة تجزئة، بلا تأمين ودائع ولا جهة رقابية. اسأل هل تُحفظ الأموال منفصلة، وهل الخطة مسجّلة لدى أي جهة.
+5. **ما الذي يحمي مالك إن أفلس المحل.** وهذا هو البند الجادّ. ففي معظم الحالات أنت دائن غير مضمون لمنشأة تجزئة، بلا تأمين ودائع، وفي كثير من البلدان بلا جهة رقابية مختصة. اسأل هل تُحفظ الأموال منفصلة، وهل الخطة مسجّلة لدى أي جهة.
 
 ## متى تكون هذه الخطط جيّدة فعلًا
 
@@ -274,8 +286,8 @@ If the scheme's bonus genuinely exceeds the extra premium you would pay on jewel
   },
   {
     slug: "paper-gold-vs-physical-what-you-own",
-    publishedAt: "2026-08-06T14:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:49:03Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Paper Gold vs Physical: What You Actually Own",
     title_ar: "الذهب الورقي مقابل المادي: ما الذي تملكه فعلًا",
     description_en:
@@ -284,6 +296,11 @@ If the scheme's bonus genuinely exceeds the extra premium you would pay on jewel
       "صناديق المؤشّرات وتطبيقات الذهب الرقمي وحسابات الذهب البنكية والسبيكة في يدك ليست أصلًا واحدًا. والفرق هو مخاطرة الطرف المقابل والتمييز بين المخصّص وغير المخصّص — وهو ما يحدّد ما تملكه إن أفلس المُصدِر.",
     tags: ["etf", "digital-gold", "risk", "investment"],
     author: AUTHOR,
+    sources: [
+      { title: "LBMA: Precious metal accounts", url: "https://www.lbma.org.uk/publications/the-otc-guide/precious-metal-accounts" },
+      { title: "SEC filing: Perth Mint Physical Gold ETF annual report", url: "https://www.sec.gov/Archives/edgar/data/1708646/000121390020006313/f10k2019_perthmint.htm" },
+      { title: "الجزيرة نت: ذهب لا تلمسه.. كيف يتغير سوق المعدن؟", url: "https://www.aljazeera.net/ebusiness/2026/11/13/%D8%B0%D9%87%D8%A8-%D9%84%D8%A7-%D8%AA%D9%84%D9%85%D8%B3%D9%87-%D9%83%D9%8A%D9%81-%D9%8A%D8%AA%D8%BA%D9%8A%D8%B1-%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D9%86" },
+    ],
     body_en: `"I own gold" can mean five quite different things. They behave similarly when markets are calm, which is why the differences get ignored, and they behave very differently in exactly the circumstances people buy gold for.
 
 ## The spectrum
@@ -304,7 +321,7 @@ If the scheme's bonus genuinely exceeds the extra premium you would pay on jewel
 
 That is the whole distinction, and it is worth being blunt about: unallocated gold is a credit exposure to an institution, denominated in gold. It may be perfectly fine. It is simply not the same asset as a bar, and it is specifically weakest in a systemic crisis — which is the scenario much of gold's appeal rests on.
 
-## Comparing honestly
+## Side by side
 
 | | Physical held | Allocated vault | Unallocated | ETF | Digital app |
 |---|---|---|---|---|---|

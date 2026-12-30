@@ -127,7 +127,7 @@ export function MobileMenu({
       >
         <div className="mb-4 flex items-center justify-between">
           <span className="inline-flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-up)]/40 bg-[var(--color-up)]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-up)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-up)]/40 bg-[var(--color-up)]/10 px-2 py-0.5 text-[12px] font-medium uppercase tracking-wider text-[var(--color-up)]">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--color-up)]" />
               {liveLabel}
             </span>

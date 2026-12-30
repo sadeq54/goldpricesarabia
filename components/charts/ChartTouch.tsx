@@ -87,7 +87,7 @@ export function ChartTouch({
       aria-valuemax={n - 1}
       aria-valuenow={i ?? n - 1}
       aria-valuetext={i === null ? undefined : `${fmt(values[i], decimals)}, ${pointLabel(times[i], step, clock)}`}
-      className="absolute inset-0 z-10 cursor-crosshair select-none outline-none focus-visible:outline-2 focus-visible:outline-[var(--color-gold)]"
+      className="absolute inset-0 z-10 cursor-crosshair select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-gold)]"
       style={{ touchAction: "pan-y" }}
       onPointerDown={(e) => fromX(e.clientX)}
       onPointerMove={(e) => {

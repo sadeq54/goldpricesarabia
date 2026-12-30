@@ -76,7 +76,7 @@ export function MetalsStrip({ metals }: { metals: MetalsBundle }) {
                     {usd(data.price)}
                   </div>
                   <div
-                    className="mt-1 inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
+                    className="mt-1 inline-block rounded px-1.5 py-0.5 font-mono text-[12px] font-semibold"
                     style={{ color: trendColor, background: `${trendColor}1a` }}
                   >
                     {up ? "+" : ""}

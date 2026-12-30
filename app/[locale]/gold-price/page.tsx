@@ -148,7 +148,7 @@ export default async function GoldPriceHubPage({
                             {perGram.toLocaleString(intl, {
                               maximumFractionDigits: 2,
                             })}
-                            <span className="ms-1 text-[10px] text-[var(--color-text-dim)]">
+                            <span className="ms-1 text-[12px] text-[var(--color-text-dim)]">
                               {c.currency}
                             </span>
                           </span>

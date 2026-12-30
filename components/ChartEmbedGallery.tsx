@@ -74,12 +74,10 @@ const T = {
   copy: { en: "Copy code", ar: "نسخ الكود", fr: "Copier le code", tr: "Kodu kopyala", ur: "کوڈ کاپی کریں", hi: "कोड कॉपी करें" },
   copied: { en: "Copied ✓", ar: "تم النسخ ✓", fr: "Copié ✓", tr: "Kopyalandı ✓", ur: "کاپی ہو گیا ✓", hi: "कॉपी हो गया ✓" },
   keep: {
-    en: "The link under the chart is a dofollow backlink to the source page — the only thing we ask in return. Please keep it.",
-    ar: "الرابط أسفل المخطط رابط متابَع (dofollow) إلى صفحة المصدر — هو كل ما نطلبه في المقابل. لا تحذفه.",
-    fr: "Le lien sous le graphique est un backlink dofollow vers la page source — c'est tout ce que nous demandons en retour. Merci de le conserver.",
-    tr: "Grafiğin altındaki bağlantı kaynak sayfaya giden dofollow bir geri bağlantıdır — karşılığında istediğimiz tek şey budur. Lütfen kaldırmayın.",
-    ur: "چارٹ کے نیچے والا لنک ماخذ صفحے کا dofollow بیک لنک ہے — بدلے میں ہم بس یہی مانگتے ہیں۔ براہ کرم اسے نہ ہٹائیں۔",
-    hi: "चार्ट के नीचे का लिंक स्रोत पेज का dofollow बैकलिंक है — बदले में हम बस यही चाहते हैं। कृपया इसे हटाएँ नहीं।",
+    en: "Please keep the source link under the chart so your readers can check the price.",
+    ar: "نرجو إبقاء رابط المصدر أسفل المخطط ليتمكن قرّاؤك من التحقق من السعر.",
+    tr: "Okurlarınız fiyatı kontrol edebilsin diye lütfen grafiğin altındaki kaynak bağlantısını koruyun.",
+    hi: "कृपया चार्ट के नीचे का स्रोत लिंक रहने दें, ताकि आपके पाठक भाव जाँच सकें।",
   },
   popular: { en: "Popular charts", ar: "المخططات الأكثر طلبًا", fr: "Graphiques populaires", tr: "Popüler grafikler", ur: "مقبول چارٹس", hi: "लोकप्रिय चार्ट" },
   chartBy: { en: "chart by Gold Prices Arabia", ar: "رسم بياني من Gold Prices Arabia", fr: "graphique par Gold Prices Arabia", tr: "grafik: Gold Prices Arabia", ur: "چارٹ: Gold Prices Arabia", hi: "चार्ट: Gold Prices Arabia" },
@@ -117,7 +115,7 @@ function goldPriceIn(country: string, locale: string): string {
 
 /**
  * Chart-embed gallery — the backlink engine. Every snippet wraps a live PNG
- * from `/charts/gold/{cur}/{range}` in a plain dofollow anchor to the country
+ * from `/charts/gold/{cur}/{range}` in a plain nofollow anchor to the country
  * page for that currency (USD → the global 24K page), plus a keyword-rich
  * attribution line outside the image. Same play that built goldprice.org's
  * link profile, but bilingual and branded.
@@ -161,8 +159,8 @@ export function ChartEmbedGallery({ locale }: { locale: string }) {
   const anchor = `${cur === "USD" ? pick(locale, T.k24) : goldPriceIn(cName, locale)} — ${pick(locale, T.chartBy)}`;
 
   const code =
-    `<a href="${pageUrl}" rel="noopener"><img src="${imgUrl}" alt="${alt.replace(/"/g, "&quot;")}" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto"></a>\n` +
-    `<p dir="${rtl ? "rtl" : "ltr"}" style="font:12px/1.4 sans-serif;margin:4px 0"><a href="${pageUrl}" rel="noopener">${anchor}</a></p>`;
+    `<a href="${pageUrl}" rel="nofollow noopener"><img src="${imgUrl}" alt="${alt.replace(/"/g, "&quot;")}" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto"></a>\n` +
+    `<p dir="${rtl ? "rtl" : "ltr"}" style="font:12px/1.4 sans-serif;margin:4px 0"><a href="${pageUrl}" rel="nofollow noopener">${anchor}</a></p>`;
 
   const copy = async () => {
     try {
@@ -337,7 +335,7 @@ export function ChartEmbedGallery({ locale }: { locale: string }) {
                     loading="lazy"
                     className="h-auto w-full"
                   />
-                  <span className="block px-2 py-1.5 text-[11px] text-[var(--color-text-muted)]">
+                  <span className="block px-2 py-1.5 text-[12px] text-[var(--color-text-muted)]">
                     {localCountryName(c, locale)} · {c.currency} · {pick(locale, RANGE_LABEL[p.range])}
                   </span>
                 </button>

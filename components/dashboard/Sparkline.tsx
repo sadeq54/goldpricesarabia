@@ -47,7 +47,7 @@ export function Sparkline({
           <div key={t} aria-hidden>
             <div className="absolute inset-x-0 border-t border-dashed border-[var(--color-border)]" style={{ top: pct(t) }} />
             <span
-              className="num absolute -right-12 w-11 -translate-y-1/2 text-right text-[11px] text-[var(--color-text-dim)]"
+              className="num absolute -right-12 w-11 -translate-y-1/2 text-right text-[12px] text-[var(--color-text-dim)]"
               style={{ top: pct(t) }}
             >
               {fmtNum(t, decimals)}
@@ -74,7 +74,7 @@ export function Sparkline({
           label={label}
         />
       </div>
-      <div className="absolute inset-x-0 bottom-0 right-12 flex justify-between text-[11px] text-[var(--color-text-dim)]">
+      <div className="absolute inset-x-0 bottom-0 right-12 flex justify-between text-[12px] text-[var(--color-text-dim)]">
         {xLabels.map((l, i) => (
           <span key={i} dir="auto">
             {l}

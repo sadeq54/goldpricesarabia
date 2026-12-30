@@ -35,13 +35,12 @@ const T = {
   embed: { en: "Embed code", ar: "كود التضمين", fr: "Code d'intégration", tr: "Gömme kodu", ur: "ایمبیڈ کوڈ", hi: "एम्बेड कोड" },
   copied: { en: "Copied ✓", ar: "تم النسخ ✓", fr: "Copié ✓", tr: "Kopyalandı ✓", ur: "کاپی ہو گیا ✓", hi: "कॉपी हो गया ✓" },
   copy: { en: "Copy code", ar: "نسخ الكود", fr: "Copier le code", tr: "Kodu kopyala", ur: "کوڈ کاپی کریں", hi: "कोड कॉपी करें" },
-  dofollow: {
-    en: "The link under the frame is a dofollow backlink — it stays outside the iframe so link equity reaches us. Please keep it.",
-    ar: "الرابط أسفل الإطار رابط متابَع (dofollow) — يبقى خارج الـ iframe كي تنتقل قوة الرابط إلى موقعنا. لا تحذفه.",
-    fr: "Le lien sous le cadre est un backlink dofollow — il reste hors de l'iframe pour que l'autorité du lien nous parvienne. Merci de le conserver.",
-    tr: "Çerçevenin altındaki bağlantı dofollow bir geri bağlantıdır — bağlantı değeri bize ulaşsın diye iframe dışında durur. Lütfen kaldırmayın.",
+  sourceLink: {
+    en: "Please keep the source link under the widget so your readers can check the price.",
+    ar: "نرجو إبقاء رابط المصدر أسفل الشريط ليتمكن قرّاؤك من التحقق من السعر.",
+    tr: "Okurlarınız fiyatı kontrol edebilsin diye lütfen aracın altındaki kaynak bağlantısını koruyun.",
     ur: "فریم کے نیچے والا لنک ڈو فالو بیک لنک ہے — یہ iframe سے باہر رہتا ہے تاکہ لنک کی طاقت ہم تک پہنچے۔ براہ کرم اسے نہ ہٹائیں۔",
-    hi: "फ़्रेम के नीचे का लिंक एक dofollow बैकलिंक है — यह iframe के बाहर रहता है ताकि लिंक की ताक़त हम तक पहुँचे। कृपया इसे न हटाएं।",
+    hi: "कृपया विजेट के नीचे का स्रोत लिंक रहने दें, ताकि आपके पाठक भाव जाँच सकें।",
   },
 };
 
@@ -72,7 +71,7 @@ function iframeTitleText(locale: string, cName: string) {
  * Widget builder — webmaster-facing configurator for the embeddable ticker.
  *
  * Picks a country + theme, generates the embed HTML, and shows a live preview.
- * The generated snippet pairs the <iframe> with a plain dofollow <a> placed
+ * The generated snippet pairs the <iframe> with a plain nofollow <a> placed
  * OUTSIDE the iframe so the host page passes link equity to us — the iframe
  * itself is `noindex` and passes nothing. The anchor is keyword-rich
  * ("<Country> gold prices") and points at the real country page, not the
@@ -99,7 +98,7 @@ export function WidgetBuilder({ locale }: { locale: string }) {
     `style="border:0;overflow:hidden;max-width:440px"></iframe>\n` +
     `<div style="max-width:440px;margin-top:4px;font:12px/1.4 sans-serif;` +
     `text-align:${rtl ? "right" : "left"}">` +
-    `<a href="${backlinkHref}" target="_blank" rel="noopener" ` +
+    `<a href="${backlinkHref}" target="_blank" rel="nofollow noopener" ` +
     `style="color:#9a7209;text-decoration:none">${anchor}</a></div>`;
 
   const copy = async () => {
@@ -214,7 +213,7 @@ export function WidgetBuilder({ locale }: { locale: string }) {
           className="mt-1.5 w-full resize-none rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card-hover)] p-3 font-mono text-[12px] leading-relaxed text-[var(--color-text)]"
         />
         <p className="mt-2 text-xs text-[var(--color-text-muted)]">
-          {pick(locale, T.dofollow)}
+          {pick(locale, T.sourceLink)}
         </p>
       </div>
     </section>

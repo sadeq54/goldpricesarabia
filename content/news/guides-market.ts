@@ -18,8 +18,8 @@ const AUTHOR = {
 export const MARKET_ARTICLES: Article[] = [
   {
     slug: "from-london-benchmark-to-your-jewellers-window",
-    publishedAt: "2026-07-30T09:00:00Z",
-    updatedAt: "2026-12-27T05:00:00Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "From the London Benchmark to Your Jeweller's Window",
     title_ar: "من مؤشّر لندن إلى واجهة الصائغ في حيّك",
     description_en:
@@ -28,6 +28,11 @@ export const MARKET_ARTICLES: Article[] = [
       "السعر في محل بعمّان بدأ رقمًا يُحدَّد في لندن ويُتداول في نيويورك. السلسلة كاملة — المؤشّر، والعقود الآجلة، والعلاوة المحلية، وسعر الصرف، والمصنعية — وأين تضيف كل حلقة أو تطرح.",
     tags: ["market-structure", "education", "spot-price", "lbma"],
     author: AUTHOR,
+    sources: [
+      { title: "ICE Benchmark Administration: LBMA Gold and Silver Price", url: "https://www.ice.com/iba/lbma-precious-metals" },
+      { title: "LBMA: The Guide to the Global Precious Metals OTC Market", url: "https://cdn.lbma.org.uk/downloads/Publications/LBMA-The-Guide-2017-v1.pdf" },
+      { title: "Central Bank of Jordan: Overview", url: "https://www.cbj.gov.jo/EN/Pages/Overview_of_the_Central_Bank_of_Jordan" },
+    ],
     body_en: `When a jeweller in Amman, Casablanca or Karachi writes today's gram price on the board, he is at the end of a chain that began thousands of kilometres away. Understanding that chain tells you which parts of the price are fixed by the world and which are negotiable in the room — and that distinction is worth money.
 
 ## Link 1: the benchmark
@@ -90,7 +95,7 @@ That is the practical payoff. When a price feels wrong, work up the chain and as
 | The board changed twice today | Spot, moving continuously |
 | Quoted gram price ≠ ounce ÷ 31.1035 × purity | Premium and margin, by definition |
 
-The last row is the most useful check you can run. Take the day's ounce price, divide by 31.1035, multiply by the purity of the karat in question — karat ÷ 24, which is what this site uses: 1.000, 0.917, 0.875, 0.750 — and you have the pure metal value of a gram. Everything above that number is the local chain, and you now know what each part of it is for.
+The last row is the most useful check you can run. Take the day's ounce price, divide by 31.1035, multiply by the purity of the karat in question — karat ÷ 24, which is what this site uses: 1.000, 0.917, 0.875, 0.750, 0.583 — and you have the pure metal value of a gram. Everything above that number is the local chain, and you now know what each part of it is for.
 
 *Every country page on this site shows exactly that calculation, live, in the local currency.*`,
     body_ar: `حين يكتب صائغ في عمّان أو الدار البيضاء أو كراتشي سعر الجرام اليوم على اللوحة، فهو يقف في نهاية سلسلة بدأت على بُعد آلاف الكيلومترات. وفهم هذه السلسلة يخبرك أي أجزاء السعر تحدّدها السوق العالمية وأيها قابل للتفاوض داخل المحل — وهذا التمييز يساوي مالًا.
@@ -155,14 +160,14 @@ The last row is the most useful check you can run. Take the day's ounce price, d
 | اللوحة تغيّرت مرّتين اليوم | السعر الفوري، وهو يتحرّك باستمرار |
 | سعر الجرام المعلن ≠ الأونصة ÷ 31.1035 × النقاء | العلاوة والهامش، بحكم التعريف |
 
-والسطر الأخير أنفع فحص تستطيع إجراءه. خذ سعر الأونصة في اليوم، واقسمه على 31.1035، واضربه في نقاء العيار المعني — العيار ÷ 24، وهو ما يستعمله هذا الموقع: 1.000 أو 0.917 أو 0.875 أو 0.750 — فتحصل على قيمة المعدن الخالص في الجرام. وكل ما فوق هذا الرقم هو السلسلة المحلية، وقد صرت تعرف وظيفة كل جزء منها.
+والسطر الأخير أنفع فحص تستطيع إجراءه. خذ سعر الأونصة في اليوم، واقسمه على 31.1035، واضربه في نقاء العيار المعني — العيار ÷ 24، وهو ما يستعمله هذا الموقع: 1.000 أو 0.917 أو 0.875 أو 0.750 أو 0.583 — فتحصل على قيمة المعدن الخالص في الجرام. وكل ما فوق هذا الرقم هو السلسلة المحلية، وقد صرت تعرف وظيفة كل جزء منها.
 
 *كل صفحة دولة على هذا الموقع تعرض هذه الحسبة نفسها، مباشرةً، بالعملة المحلية.*`,
   },
   {
     slug: "how-to-read-a-jewellers-daily-board",
-    publishedAt: "2026-08-12T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "How to Read a Jeweller's Daily Board",
     title_ar: "كيف تقرأ لوحة الأسعار اليومية عند الصائغ",
     description_en:
@@ -171,6 +176,11 @@ The last row is the most useful check you can run. Take the day's ounce price, d
       "كل محل ذهب يعلّق لوحة أرقام كل صباح. ماذا تعني الأعمدة، ولماذا يوجد سعران للعيار الواحد، والأسئلة الأربعة التي تحوّل اللوحة إلى شيء تستطيع استخدامه فعلًا.",
     tags: ["buying-guide", "retail", "education", "spread"],
     author: AUTHOR,
+    sources: [
+      { title: "Bureau of Indian Standards: Brief on Hallmarking Scheme", url: "https://www.bis.gov.in/wp-content/uploads/2020/12/brief-on-Hallmarking.pdf" },
+      { title: "مؤسسة المواصفات والمقاييس الأردنية: 55 طنًا من مصوغات المعادن الثمينة خلال 2024", url: "https://www.jsmo.gov.jo/Ar/NewsDetails/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%81%D8%A7%D8%AA_%D8%AA%D8%AA%D8%B9%D8%A7%D9%85%D9%84_%D9%85%D8%B9_55_%D8%B7%D9%86%D9%91%D8%A7%D9%8B_%D9%85%D9%86_%D9%85%D8%B5%D9%88%D8%BA%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%86_%D8%A7%D9%84%D8%AB%D9%85%D9%8A%D9%86%D8%A9_%D8%AE%D9%84%D8%A7%D9%84_2024" },
+      { title: "الجزيرة نت: زينة وخزينة.. دليلك لشراء المصوغات الذهبية", url: "https://www.aljazeera.net/women/2026/4/23/%D8%B2%D9%8A%D9%86%D8%A9-%D9%88%D8%AE%D8%B2%D9%8A%D9%86%D8%A9-%D8%AF%D9%84%D9%8A%D9%84%D9%83-%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%BA%D8%A7%D8%AA" },
+    ],
     body_en: `Walk into any gold souk and the first thing you see is a board — a whiteboard, an LED panel, or a printed sheet taped inside the glass. It is updated each morning and sometimes again during the day. Most customers glance at it, find one number, and stop. The board is telling you considerably more than that.
 
 ## The two columns
@@ -198,7 +208,7 @@ Rows are karats, usually descending: **24, 22, 21, 18**, sometimes 14. Each is a
 | 18K | 75.0% | 750 |
 | 14K | 58.5% | 585 |
 
-The prices should be proportional to purity. That is the check almost nobody performs, and it takes five seconds: **21K should be about 87.5 ÷ 99.9 = 87.6% of the 24K price.** If the 24K gram is 300, the 21K gram should be near 263. If a row is meaningfully out of line with its purity, ask why — sometimes there is a good reason, such as the shop pricing a karat it rarely stocks, and sometimes there is not.
+The prices should be proportional to purity. That is the check almost nobody performs, and it takes five seconds: **21K should be about 87.5% of the 24K price (87.6% where the shop's 24K is 999).** If the 24K gram is 300, the 21K gram should be near 263. If a row is meaningfully out of line with its purity, ask why — sometimes there is a good reason, such as the shop pricing a karat it rarely stocks, and sometimes there is not.
 
 ## What the board does not tell you
 
@@ -261,7 +271,7 @@ You are not trying to catch the shop out — a retail price is legitimately abov
 | 18 | 75.0% | 750 |
 | 14 | 58.5% | 585 |
 
-ويُفترض أن تتناسب الأسعار مع النقاء. وهذا هو الفحص الذي لا يكاد أحد يجريه، ولا يستغرق خمس ثوانٍ: **عيار 21 ينبغي أن يكون نحو 87.5 ÷ 99.9 = 87.6% من سعر عيار 24.** فإن كان جرام عيار 24 بـ300، فجرام عيار 21 قريب من 263. فإذا خرج صفّ عن تناسبه مع نقائه خروجًا ملحوظًا فاسأل عن السبب — فقد يكون هناك سبب وجيه، كأن يسعّر المحل عيارًا نادرًا لديه، وقد لا يكون.
+ويُفترض أن تتناسب الأسعار مع النقاء. وهذا هو الفحص الذي لا يكاد أحد يجريه، ولا يستغرق خمس ثوانٍ: **عيار 21 ينبغي أن يكون نحو 87.5% من سعر عيار 24 (87.6% إذا كان عيار 24 في المحل بنقاء 999).** فإن كان جرام عيار 24 بـ300، فجرام عيار 21 قريب من 263. فإذا خرج صفّ عن تناسبه مع نقائه خروجًا ملحوظًا فاسأل عن السبب — فقد يكون هناك سبب وجيه، كأن يسعّر المحل عيارًا نادرًا لديه، وقد لا يكون.
 
 ## ما لا تخبرك به اللوحة
 
@@ -300,8 +310,8 @@ You are not trying to catch the shop out — a retail price is legitimately abov
   },
   {
     slug: "why-turkish-gold-prices-move-differently",
-    publishedAt: "2026-08-25T09:00:00Z",
-    updatedAt: "2026-12-27T05:00:00Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Why Turkish Gold Prices Move Differently",
     title_ar: "لماذا تتحرّك أسعار الذهب في تركيا بشكل مختلف",
     description_en:
@@ -310,6 +320,12 @@ You are not trying to catch the shop out — a retail price is legitimately abov
       "تركيا تشتري الذهب بالجرام، وتسعّره بعملة عائمة، وتتعامل معه كادّخار يومي لا كشراء عرَضي. لماذا تحوّل الليرة يومًا هادئًا في سوق الذهب العالمية إلى يوم صاخب في إسطنبول.",
     tags: ["turkey", "currency", "market-structure", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "Central Bank of Turkey blog: Gold Banking in Turkey", url: "https://www.tcmb.gov.tr/wps/wcm/connect/blog/en/main%20menu/analyses/gold%20banking%20in%20turkey" },
+      { title: "World Gold Council: A closer look at Turkish gold demand", url: "https://www.gold.org/goldhub/gold-focus/2023/08/closer-look-turkish-gold-demand" },
+      { title: "Anadolu Ajansı: Cumhuriyet altını 92 yaşında", url: "https://www.aa.com.tr/tr/ekonomi/cumhuriyet-altini-92-yasinda/949153" },
+      { title: "World Gold Council: Turkey: Gold in Action", url: "https://www.gold.org/goldhub/research/turkey-gold-action" },
+    ],
     body_en: `Of all the markets this site covers, Turkey is one that often confuses readers who follow the world gold price. A reader watches the dollar gold price sit still for a week, then sees the Istanbul gram price make a series of new highs. Nothing is wrong with either number. They are measuring different things.
 
 ## The lira does most of the work
@@ -351,7 +367,7 @@ If you are comparing the Turkish gram price against a Gulf one, hold three thing
 
 A Turkish price that looks high against a Gulf price on the same day is usually not a mispricing. It is the exchange rate plus a demand-driven premium, expressed in a currency that has moved.
 
-## The honest takeaway
+## What it means for a saver
 
 Turkish gold does not protect a saver from a falling world gold price. It protects them from a falling lira — which, over the periods that made gold a national habit, was the risk that actually mattered.
 
@@ -399,7 +415,7 @@ For anyone tracking the market, the discipline is simply to look at both numbers
 
 فالسعر التركي الذي يبدو مرتفعًا أمام سعر خليجي في اليوم نفسه ليس تسعيرًا خاطئًا عادةً. بل هو سعر الصرف زائد علاوة يقودها الطلب، معبَّرًا عنها بعملة تحرّكت.
 
-## الخلاصة الصادقة
+## ماذا يعني هذا للمدّخر؟
 
 الذهب التركي لا يحمي المدّخر من هبوط سعر الذهب العالمي، بل يحميه من هبوط الليرة — وهي المخاطرة التي كانت تهمّ فعلًا في الفترات التي جعلت الذهب عادة وطنية.
 

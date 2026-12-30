@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { Flag } from "@/components/Flag";
@@ -25,7 +25,7 @@ import { pick, withThe } from "@/lib/i18n-text";
 import { karatLabel } from "@/lib/karat-label";
 import { useLiveSnapshot, useNewerQuote } from "@/lib/live-quote";
 import { track } from "@/lib/track";
-import { PREVIEW_TABLE_CLASS, SOURCE_LINE_CLASS, priceTableHeads } from "@/lib/dashboard-table";
+import { PREVIEW_TABLE_CLASS, SOURCE_LINE_CLASS, priceTableHeads, sourcePieces } from "@/lib/dashboard-table";
 
 export type QuoteMetal = { usdOz: number; ch: number; chp: number; ts: number } | null;
 /** Time zone → the visitor's likely country (no IP lookup, nothing leaves the browser). */
@@ -244,7 +244,16 @@ export function DashboardQuotes({
             worldGram={(k) => (gold.usdOz / OZ_G) * (KARAT_PURITY[k] ?? 1) * rate}
           />
         ) : null}
-        {table && market ? <p className={SOURCE_LINE_CLASS}>{market.sourceLine}</p> : null}
+        {table && market ? (
+          <p className={SOURCE_LINE_CLASS}>
+            {sourcePieces(market.sourceLine).map((piece, i) => (
+              <Fragment key={i}>
+                {i ? " " : null}
+                <span className="inline-block">{piece}</span>
+              </Fragment>
+            ))}
+          </p>
+        ) : null}
         {countryContext && currency !== countryContext.currency ? (
           <div role="note" className="mt-3 border-s-2 border-[var(--color-gold)] bg-[var(--color-bg-card)] px-3 py-2.5 text-[13.5px] leading-6">
             <p className="text-[var(--color-text)]">
@@ -410,7 +419,7 @@ function Choice({
               role="radio"
               aria-checked={on}
               onClick={() => onChange(o.value)}
-              className={`min-h-8 border-b-2 text-[14px] transition-colors ${numeric ? "num" : ""} ${
+              className={`min-h-8 min-w-6 border-b-2 text-[14px] transition-colors ${numeric ? "num" : ""} ${
                 on
                   ? "border-[var(--color-gold)] font-semibold text-[var(--color-text)]"
                   : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]"

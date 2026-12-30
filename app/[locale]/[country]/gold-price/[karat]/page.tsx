@@ -213,11 +213,17 @@ export default async function CountryKaratPage({
   const fxRate = country.currency === "USD" ? 1 : fx[country.currency];
   const localRate = typeof fxRate === "number" && Number.isFinite(fxRate) && fxRate > 0 ? fxRate : null;
   // Today's gram price of this karat for the FAQ, with the decimals the tables use.
+  const shopGram = localGram(local, karat, country.currency);
   const faqPrice =
     spot && localRate
-      ? { gram: gramUsd(spot, karat) * localRate, frac: spot.price_gram_24k * localRate > 500 ? 0 : 2, day: priceDay(locale, spot) }
+      ? {
+          gram: gramUsd(spot, karat) * localRate,
+          frac: spot.price_gram_24k * localRate > 500 ? 0 : 2,
+          day: priceDay(locale, spot),
+          shop: shopGram ? { gram: shopGram, estimate: local?.kind === "estimate" || local?.kind === "parallel-fx" } : undefined,
+          shopElsewhere: Boolean(local) && !shopGram,
+        }
       : null;
-
 
   const pageUrl = canonicalPath(locale, `/${slug}/gold-price/${karat}`);
 

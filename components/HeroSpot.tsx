@@ -152,7 +152,7 @@ export function HeroSpot({
             {symbol}{localBid.toFixed(2)}{" "}
             <span className="text-[var(--color-text-dim)]">/</span> {symbol}{localAsk.toFixed(2)}
           </div>
-          <div className="mt-1 text-[10px] text-[var(--color-text-dim)]">
+          <div className="mt-1 text-[12px] text-[var(--color-text-dim)]">
             {t("spread", { value: `${symbol}${localSpread}` })}
           </div>
         </div>

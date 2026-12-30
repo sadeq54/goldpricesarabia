@@ -95,7 +95,7 @@ export function InstallAppButton({ locale }: { locale: string }) {
     return (
       <details className="inline-block">
         <summary className={`${cls} cursor-pointer list-none`}>{label}</summary>
-        <p className="mt-1 max-w-xs text-[11px] leading-snug text-[var(--color-text-muted)]">
+        <p className="mt-1 max-w-xs text-[12px] leading-snug text-[var(--color-text-muted)]">
           {pick(locale, {
             en: "On iPhone/iPad: tap Share, then “Add to Home Screen”.",
             ar: "على آيفون/آيباد: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».",

@@ -151,7 +151,7 @@ export function MetalPrices({
             hi: `आज एक औंस सोना ${ounces} औंस ${n} के बराबर है।`,
           })}{" "}
           {metal === "silver" ? (
-            <Link href="/gold-silver-ratio" className="text-[var(--color-gold)] hover:underline">
+            <Link href="/gold-silver-ratio" className="text-[var(--color-gold)] underline underline-offset-2">
               {pick(locale, { en: "The ratio since 2000", ar: "النسبة منذ عام 2000", tr: "2000'den bu yana oran", hi: "2000 से अब तक का अनुपात" })}
             </Link>
           ) : null}

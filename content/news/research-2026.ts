@@ -42,11 +42,11 @@ We read each market's own published prices on 27 December 2026 and set them agai
 
 | Market | Shops sell | Shops buy | Above world value |
 |---|---|---|---|
-| Jordan (dinar) | 74.60 | 71.30 | 2.8% |
+| Jordan (dinar) | 74.60 | 71.30 | 2.9% |
 | Egypt (pound) | 5,630 | 5,580 | 2.1% |
 | Syria (US dollar) | 104 | 102 | 1.7% |
 | UAE (dirham) | 389.25 | not published | 3.6% |
-| Turkey (lira, 22K bracelet) | 5,701 | 5,504 | 3.1% |
+| Turkey (lira, 22K bracelet) | 5,701 | 5,504 | 3.0% |
 | Iraq (dinar, per mithqal) | 863,000 | 859,000 | 0.0% |
 | Yemen, Sanaa (rial) | 60,500 | 56,400 | 11.0% |
 | Yemen, Aden (rial) | 185,000 | 163,000 | 14.5% |
@@ -120,11 +120,11 @@ This is one weekend's reading. Shop margins widen when the price moves fast, so 
 
 | السوق | المحل يبيع | المحل يشتري | الزيادة على العالمي |
 |---|---|---|---|
-| الأردن (دينار) | 74.60 | 71.30 | 2.8% |
+| الأردن (دينار) | 74.60 | 71.30 | 2.9% |
 | مصر (جنيه) | 5,630 | 5,580 | 2.1% |
 | سوريا (دولار) | 104 | 102 | 1.7% |
 | الإمارات (درهم) | 389.25 | غير منشور | 3.6% |
-| تركيا (ليرة، سوار عيار 22) | 5,701 | 5,504 | 3.1% |
+| تركيا (ليرة، سوار عيار 22) | 5,701 | 5,504 | 3.0% |
 | العراق (دينار، للمثقال) | 863,000 | 859,000 | 0.0% |
 | اليمن، صنعاء (ريال) | 60,500 | 56,400 | 11.0% |
 | اليمن، عدن (ريال) | 185,000 | 163,000 | 14.5% |

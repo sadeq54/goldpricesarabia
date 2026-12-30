@@ -278,7 +278,7 @@ export function PriceChartClient({
             </ResponsiveContainer>
             <span
               aria-hidden
-              className="pointer-events-none absolute bottom-3 right-4 text-[10px] tracking-wide text-[var(--color-text-dim)]"
+              className="pointer-events-none absolute bottom-3 right-4 text-[12px] tracking-wide text-[var(--color-text-dim)]"
             >
               goldpricesarabia.com
             </span>
@@ -286,7 +286,7 @@ export function PriceChartClient({
         )}
       </div>
 
-      <p className="mt-3 text-[10px] text-[var(--color-text-dim)]">{t("source")}</p>
+      <p className="mt-3 text-[12px] text-[var(--color-text-dim)]">{t("source")}</p>
     </section>
   );
 }

@@ -11,7 +11,6 @@ import type { Article } from "@/content/news/articles";
  * form decision (coin, bar or jewellery), and zakat, which is asked constantly
  * in this audience and is badly served elsewhere.
  *
- * Dates are backfilled into the existing weekly cadence rather than stamped in
  * one batch — a block of same-day timestamps is the "cookie-cutter" tell that
  * got the site flagged in the first place.
  */
@@ -25,8 +24,8 @@ const AUTHOR = {
 export const SAVING_ARTICLES: Article[] = [
   {
     slug: "gold-vs-bank-deposit-devaluing-currency",
-    publishedAt: "2026-06-25T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Gold or a Bank Deposit, When Your Currency Is Losing Value",
     title_ar: "الذهب أم الوديعة البنكية، حين تفقد عملتك قيمتها",
     description_en:
@@ -35,6 +34,11 @@ export const SAVING_ARTICLES: Article[] = [
       "وديعة بعائد 18% تبدو سخية حتى تنخفض العملة 30%. كيف تقارن بين حساب التوفير والذهب بصدق — حساب العائد الحقيقي، وما يكلّفك الذهب ولا تكلّفك إياه الوديعة، ومتى تكون الوديعة هي الخيار الأفضل فعلًا.",
     tags: ["savings", "inflation", "investment", "education"],
     author: AUTHOR,
+    sources: [
+      { title: "IMF Finance & Development: What Are Negative Interest Rates?", url: "https://www.imf.org/en/publications/fandd/issues/2020/03/what-are-negative-interest-rates-basics" },
+      { title: "Central Bank of Jordan: Overview", url: "https://www.cbj.gov.jo/EN/Pages/Overview_of_the_Central_Bank_of_Jordan" },
+      { title: "IMF: Executive Board Concludes 2025 Article IV Consultation with Saudi Arabia", url: "https://www.imf.org/en/news/articles/2025/08/03/pr25275-saudi-arabia-imf-executive-board-concludes-2025-article-iv-consultation" },
+    ],
     body_en: `Ask a bank in Cairo or Istanbul what they will pay on a one-year deposit and the number will sound generous. Ask what the currency did over that same year and the picture changes. This is the calculation most savers in the region are actually making, and it is easy to get wrong in both directions.
 
 ## The only number that matters is the real one
@@ -160,8 +164,8 @@ A common approach is to split: enough in a deposit to cover the next two years o
   },
   {
     slug: "gold-coins-bars-or-jewellery-for-saving",
-    publishedAt: "2026-07-09T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Coins, Bars or Jewellery: Which Form of Gold to Save In",
     title_ar: "عملات أم سبائك أم مشغولات: بأي صورة تدّخر الذهب؟",
     description_en:
@@ -170,6 +174,11 @@ A common approach is to split: enough in a deposit to cover the next two years o
       "الجرام نفسه من الذهب يكلّفك مبالغ مختلفة تمامًا حسب الشكل الذي يأتي به — ويعيد لك مبالغ مختلفة تمامًا حين تبيع. مقارنة بين العلاوات وفروق إعادة البيع والسيولة في العملات والسبائك والمشغولات.",
     tags: ["bullion", "coins", "savings", "buying-guide"],
     author: AUTHOR,
+    sources: [
+      { title: "LBMA: The Guide to the Global Precious Metals OTC Market", url: "https://cdn.lbma.org.uk/downloads/Publications/LBMA-The-Guide-2017-v1.pdf" },
+      { title: "LBMA: Good Delivery Rules, Technical Specifications", url: "https://www.lbma.org.uk/publications/good-delivery-rules/technical-specifications" },
+      { title: "الجزيرة نت: زينة وخزينة.. دليلك لشراء المصوغات الذهبية", url: "https://www.aljazeera.net/women/2026/4/23/%D8%B2%D9%8A%D9%86%D8%A9-%D9%88%D8%AE%D8%B2%D9%8A%D9%86%D8%A9-%D8%AF%D9%84%D9%8A%D9%84%D9%83-%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%BA%D8%A7%D8%AA" },
+    ],
     body_en: `A gram of pure gold is a gram of pure gold. The metal does not know what shape it is in. Yet the price you pay for that gram, and the price you get back for it, vary enormously with the form — and for someone saving in gold, that gap is the whole game.
 
 ## The premium: what you pay above the metal
@@ -289,8 +298,8 @@ Whatever the form, do the arithmetic in front of the seller. Take the day's spot
   },
   {
     slug: "zakat-on-gold-how-to-calculate",
-    publishedAt: "2026-07-16T09:00:00Z",
-    updatedAt: "2026-10-19T17:30:55Z",
+    publishedAt: "2026-09-10T11:07:30Z",
+    updatedAt: "2026-12-30T04:00:00Z",
     title_en: "Zakat on Gold: How to Work Out What You Owe",
     title_ar: "زكاة الذهب: كيف تحسب ما عليك",
     description_en:
@@ -299,7 +308,13 @@ Whatever the form, do the arithmetic in front of the seller. Take the day's spot
       "النصاب، والحول القمري، ونسبة 2.5%، والمسألة التي اختلف فيها العلماء — هل تُزكّى الحلي المُلبَسة؟ شرح عملي بمثال محسوب، وطريقة تطبيقه على سعر اليوم.",
     tags: ["zakat", "education", "savings", "islamic-finance"],
     author: AUTHOR,
-    body_en: `Zakat on gold is one of the most common questions this site receives, and one of the worst served by the internet — usually because the answer skips the arithmetic and stops at "2.5%." The calculation itself is genuinely simple. What makes people hesitate is knowing which gold counts and what the threshold is on the day they are calculating.
+    sources: [
+      { title: "دار الإفتاء المصرية: حكم الزكاة في الذهب الخاص بالمرأة", url: "https://www.dar-alifta.org/ar/fatwa/details/13146/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B2%D9%83%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9" },
+      { title: "دائرة الإفتاء العام الأردنية: تجب الزكاة على جميع المال المدخر", url: "https://aliftaa.jo/fatwa/4318/x" },
+      { title: "هيئة الزكاة والضريبة والجمارك: الدليل الإرشادي لزكاة الأفراد", url: "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Zakat_Individual.pdf" },
+      { title: "SeekersGuidance: Zakat: How to Calculate & Whom to Give", url: "https://seekersguidance.org/answers/hanafi-fiqh/zakat-how-to-calculate-who-to-give/" },
+    ],
+    body_en: `Zakat on gold is a question many owners ask, and the answers often stop too early — usually because the answer skips the arithmetic and stops at "2.5%." The calculation itself is genuinely simple. What makes people hesitate is knowing which gold counts and what the threshold is on the day they are calculating.
 
 *A note on what follows: this explains the mechanics and the main positions scholars hold. It is not a fatwa. On the question of worn jewellery in particular, follow the ruling of a scholar you trust.*
 
@@ -309,7 +324,7 @@ Whatever the form, do the arithmetic in front of the seller. Take the day's spot
 
 For gold the nisab is classically **85 grams of pure gold** (20 mithqal / 20 dinars). Some zakat bodies, particularly those following South Asian Hanafi practice, use 87.48 grams (7.5 tola) instead. If everything you hold is below the nisab, you owe nothing.
 
-The nisab is a weight, not a currency amount — which is exactly why it holds up across centuries and across currencies. To express it in money on any given day, multiply 85 by the current price of a gram of 24K gold in your currency.
+The nisab is a weight, not a currency amount — which is exactly why it holds up across centuries and across currencies. To express it in money on any given day, multiply 85 by the current price of a gram of 24K gold in your currency. Authorities differ on the karat: Jordan's Iftaa Department counts 85 g of pure gold, while Egypt's Dar al-Ifta counts 85 g of 21K, which gives a lower threshold.
 
 **2. The hawl — a full lunar year of possession.**
 
@@ -365,15 +380,15 @@ Gold held explicitly as **savings or investment** — coins, bars, pieces bought
 - **Use the price on your zakat date**, not what you paid. Zakat is on present value.
 - **Use the sell-side value** — what the gold is actually worth, not a retail replacement price with making charges. You are valuing metal.
 - **Making charges and stones are not gold.** Deduct the weight of stones; a 30 g stone-set piece is not 30 g of gold.
-- **Debt.** Most scholars allow you to deduct immediately-due debts before assessing. Long-term debt such as a mortgage is treated differently, and views vary.
+- **Debt.** Authorities differ. Egypt's Dar al-Ifta counts wealth that is free of debt; Jordan's Iftaa Department and the Saudi Zakat, Tax and Customs Authority do not deduct what you owe. Follow the ruling used where you live.
 - **Write it down.** Weight, karat, date, price used, amount paid. Next year's calculation takes five minutes instead of an evening.
 
 ## Doing it in two minutes
 
 Weigh your pieces, group them by karat, and open the page on this site for your country. It shows the live per-gram price for 24, 22, 21, 18 and 14 karat in your own currency. Multiply, add, divide by 40.
 
-*The nisab in your currency, on any given day, is simply the 24K gram price × 85.*`,
-    body_ar: `زكاة الذهب من أكثر الأسئلة التي تصل هذا الموقع، ومن أسوأ ما تخدمه الإنترنت — غالبًا لأن الجواب يقفز فوق الحساب ويتوقّف عند "2.5%". والحساب نفسه بسيط حقًا. وما يجعل الناس يتردّدون هو معرفة أي ذهب يُحتسب، وما مقدار النصاب في اليوم الذي يحسبون فيه.
+*On the pure-gold basis, the nisab in your currency on any day is the 24K gram price × 85. Egypt's Dar al-Ifta uses the 21K price instead.*`,
+    body_ar: `زكاة الذهب سؤال يطرحه كثير من مالكي الذهب، وكثيرًا ما تتوقف الإجابات عنه قبل أوانها — غالبًا لأن الجواب يقفز فوق الحساب ويتوقّف عند "2.5%". والحساب نفسه بسيط حقًا. وما يجعل الناس يتردّدون هو معرفة أي ذهب يُحتسب، وما مقدار النصاب في اليوم الذي يحسبون فيه.
 
 *تنبيه على ما يلي: هذا شرح للآلية وللأقوال الرئيسة عند العلماء، وليس فتوى. وفي مسألة الحلي المُلبَسة خاصةً، اتّبع قول عالم تثق به.*
 
@@ -383,7 +398,7 @@ Weigh your pieces, group them by karat, and open the page on this site for your 
 
 نصاب الذهب كلاسيكيًا **85 جرامًا من الذهب الخالص** (20 مثقالًا / 20 دينارًا). وتعتمد بعض هيئات الزكاة، ولا سيما المتّبعة للعمل الحنفي في جنوب آسيا، 87.48 جرامًا (7.5 تولة) بدلًا من ذلك. فإن كان كل ما تملكه دون النصاب فلا شيء عليك.
 
-والنصاب وزن لا مبلغ نقدي — ولهذا بالذات صمد عبر القرون وعبر العملات. ولتعبّر عنه بالمال في يوم بعينه، اضرب 85 في سعر جرام الذهب عيار 24 بعملتك.
+والنصاب وزن لا مبلغ نقدي — ولهذا بالذات صمد عبر القرون وعبر العملات. ولتعبّر عنه بالمال في يوم بعينه، اضرب 85 في سعر جرام الذهب عيار 24 بعملتك. والجهات تختلف في العيار: فدائرة الإفتاء الأردنية تحسب 85 جرامًا من الذهب الخالص، ودار الإفتاء المصرية تحسب 85 جرامًا من عيار 21، فيكون النصاب أدنى.
 
 **2. الحول — سنة قمرية كاملة من الملك.**
 
@@ -439,13 +454,13 @@ Weigh your pieces, group them by karat, and open the page on this site for your 
 - **استخدم سعر يوم زكاتك**، لا ما دفعته. فالزكاة على القيمة الحاضرة.
 - **استخدم قيمة البيع** — ما يساويه الذهب فعلًا، لا سعر الاستبدال في التجزئة مع المصنعية. فأنت تقوّم معدنًا.
 - **المصنعية والأحجار ليست ذهبًا.** اطرح وزن الأحجار؛ فالقطعة المرصّعة زنة 30 جرامًا ليست 30 جرامًا ذهبًا.
-- **الديون.** يجيز أكثر العلماء خصم الديون الحالّة قبل التقويم. أمّا الدين طويل الأجل كقرض السكن فله حكم مختلف، والأقوال فيه متباينة.
+- **الديون.** الجهات مختلفة: فدار الإفتاء المصرية تشترط خلوّ المال من الدين، أمّا دائرة الإفتاء الأردنية وهيئة الزكاة والضريبة والجمارك السعودية فلا تخصمان ما عليك من دين. اتّبع الفتوى المعمول بها في بلدك.
 - **دوّن ذلك.** الوزن والعيار والتاريخ والسعر المستخدم والمبلغ المدفوع. فيصير حساب السنة القادمة خمس دقائق بدل أمسية كاملة.
 
 ## أن تنجزها في دقيقتين
 
 زِن قطعك، وصنّفها بحسب العيار، وافتح صفحة بلدك على هذا الموقع. تجد فيها السعر المباشر للجرام لعيار 24 و22 و21 و18 و14 بعملتك أنت. اضرب، واجمع، واقسم على 40.
 
-*والنصاب بعملتك في أي يوم هو ببساطة: سعر جرام عيار 24 × 85.*`,
+*والنصاب بعملتك على أساس الذهب الخالص: سعر جرام عيار 24 × 85. وتعتمد دار الإفتاء المصرية سعر عيار 21.*`,
   },
 ];

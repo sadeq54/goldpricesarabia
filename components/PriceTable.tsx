@@ -148,7 +148,7 @@ export function PriceTable({
                 >
                   <th scope="row" className="px-3 py-2.5 text-start text-sm font-semibold text-[var(--color-text)]">
                     {karatLabel(locale, r.label)}
-                    <span dir="ltr" className="ms-2 text-[10px] font-medium text-[var(--color-text-dim)]">{r.pct}</span>
+                    <span dir="ltr" className="ms-2 text-[12px] font-medium text-[var(--color-text-dim)]">{r.pct}</span>
                   </th>
                   <td dir="ltr" className={`${td} text-right font-bold`}><LiveNum v={n9(r.gram)} d={frac} /></td>
                   {altRate ? (
