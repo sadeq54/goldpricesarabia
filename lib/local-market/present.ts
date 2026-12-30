@@ -40,6 +40,16 @@ export function isTodaysPrice(q: LocalQuote): boolean {
   return !!set && !!made && set >= new Date(Date.parse(made) + 3 * 3_600_000).toISOString().slice(0, 10);
 }
 
+/**
+ * For a price set on an earlier day: the day we last read the source and it
+ * still showed this price. Null when the price is from today.
+ */
+export function stillCurrentOn(locale: string, q: LocalQuote): string | null {
+  if (!q.asOf || !q.fetchedAt || isTodaysPrice(q)) return null;
+  const day = new Date(Date.parse(q.fetchedAt) + 3 * 3_600_000).toISOString().slice(0, 10);
+  return day > q.asOf.slice(0, 10) ? dateLabel(locale, new Date(`${day}T12:00:00Z`)) : null;
+}
+
 /** The karat to lead with: the page's own, else 21K, else the first the market has. */
 export function mainKarat(m: LocalMarket, karat: string): LocalKarat | null {
   if (m.prices[karat as LocalKarat]) return karat as LocalKarat;

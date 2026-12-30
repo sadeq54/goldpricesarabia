@@ -82,8 +82,10 @@ export const RESEARCH_TOPICS: Array<Omit<ResearchTopic, "papers">> = [
 
 import { fetchJson, fetchText, gatherSettled, mapSequential } from "./crawler";
 
-const PER_SOURCE = 8;
+const PER_SOURCE = 25;
 const PER_TOPIC = 6;
+/** OpenAlex's id for economics, econometrics and finance. */
+const ECONOMICS_FIELD = 20;
 
 const getText = (url: string) => fetchText(url);
 const getJson = <T>(url: string) => fetchJson<T>(url);
@@ -164,7 +166,7 @@ function fromInvertedIndex(inv?: Record<string, number[]>): string {
 async function fromOpenAlex(query: string): Promise<ResearchPaper[]> {
   const url = `https://api.openalex.org/works?search=${encodeURIComponent(
     query,
-  )}&filter=type:article&per-page=${PER_SOURCE}&sort=cited_by_count:desc&mailto=contact@goldpricesarabia.com`;
+  )}&filter=type:article,title.search:gold,primary_topic.field.id:${ECONOMICS_FIELD}&per-page=${PER_SOURCE}&sort=cited_by_count:desc&mailto=contact@goldpricesarabia.com`;
   const json = await getJson<{ results?: OpenAlexWork[] }>(url);
   if (!json?.results) return [];
   return json.results.map((w) => ({
@@ -195,9 +197,9 @@ type CrossrefItem = {
 };
 
 async function fromCrossref(query: string): Promise<ResearchPaper[]> {
-  const url = `https://api.crossref.org/works?query=${encodeURIComponent(
+  const url = `https://api.crossref.org/works?query.title=${encodeURIComponent(
     query,
-  )}&rows=${PER_SOURCE}&sort=is-referenced-by-count&order=desc&filter=type:journal-article`;
+  )}&rows=${PER_SOURCE}&filter=type:journal-article`;
   const json = await getJson<{ message?: { items?: CrossrefItem[] } }>(url);
   const items = json?.message?.items;
   if (!items) return [];
@@ -257,13 +259,25 @@ function titleKey(title: string): string {
 
 // Search APIs rank by keyword overlap, not topic: "gold price determinants"
 // returned a marketing paper on price perception and an optimisation
-// algorithm. Every listed study must be about gold by its own title.
+// algorithm, and "gold" alone let in the chemistry of gold nanoparticles.
+// Every listed study must be about gold as money by its own title.
 const ON_TOPIC = /\bgold\b|bullion|precious metal/i;
+const MONEY =
+  /\b(pric\w*|inflation\w*|hedg\w*|haven\w*|market\w*|invest\w*|portfolio\w*|return\w*|stock\w*|equit\w*|asset\w*|dollar\w*|monetary|money|currenc\w*|volatil\w*|reserve\w*|futures|econom\w*|financ\w*|bond\w*|oil|exchange rates?|bitcoin|crypto\w*|commodit\w*|diversif\w*|cris[ie]s|uncertaint\w*|interest rates?|central banks?|bullion)\b/i;
+
+/** What a study's title has to be about to stand under each topic. */
+const TOPIC_FIT: Record<ResearchTopic["key"], RegExp> = {
+  hedge: /inflation|purchasing power/i,
+  "safe-haven": /haven|cris[ie]s|covid|pandemic|turmoil/i,
+  drivers: /gold prices?\b|price of gold|determinant|driv(es|ers|en|ing)\b|central bank/i,
+  portfolio: /portfolio|diversif|allocat|invest/i,
+};
 
 function isValid(p: ResearchPaper): boolean {
   return (
     p.title.length >= 10 &&
     ON_TOPIC.test(p.title) &&
+    MONEY.test(p.title) &&
     /^https?:\/\//i.test(p.url) &&
     (p.year === null || (p.year >= 1950 && p.year <= 2100))
   );
@@ -306,12 +320,10 @@ function dedupe(papers: ResearchPaper[]): ResearchPaper[] {
 }
 
 function rank(papers: ResearchPaper[]): ResearchPaper[] {
-  return papers
-    .sort((a, b) => (b.citations ?? -1) - (a.citations ?? -1))
-    .slice(0, PER_TOPIC);
+  return papers.sort((a, b) => (b.citations ?? -1) - (a.citations ?? -1));
 }
 
-async function fetchTopic(query: string): Promise<ResearchPaper[]> {
+async function fetchTopic({ key, query }: Pick<ResearchTopic, "key" | "query">): Promise<ResearchPaper[]> {
   // Sources run in PARALLEL — different hosts, per-host politeness holds
   // because topics run sequentially (Asset Scout invariant).
   const results = await gatherSettled<ResearchPaper>([
@@ -320,7 +332,7 @@ async function fetchTopic(query: string): Promise<ResearchPaper[]> {
     ["semanticscholar", fromSemanticScholar(query)],
     ["arxiv", fromArxiv(query)],
   ]);
-  return rank(dedupe(results.map(tidy).filter(isValid)));
+  return rank(dedupe(results.map(tidy).filter((p) => isValid(p) && TOPIC_FIT[key].test(p.title))));
 }
 
 /** Aggregate all topics; papers matching several topics stay in the first. */
@@ -331,16 +343,18 @@ export async function fetchResearch(): Promise<ResearchDigest> {
   // empty until the next refresh.
   const deadline = Date.now() + 30_000;
   const perTopic = await mapSequential(RESEARCH_TOPICS, (t) =>
-    Date.now() < deadline ? fetchTopic(t.query) : Promise.resolve<ResearchPaper[]>([]),
+    Date.now() < deadline ? fetchTopic(t) : Promise.resolve<ResearchPaper[]>([]),
   );
   const seen = new Set<string>();
   const topics: ResearchTopic[] = RESEARCH_TOPICS.map((t, i) => {
-    const papers = perTopic[i].filter((p) => {
-      const key = p.doi ? `doi:${p.doi.toLowerCase()}` : `t:${titleKey(p.title)}`;
-      if (seen.has(key)) return false;
+    const papers: ResearchPaper[] = [];
+    for (const p of perTopic[i]) {
+      if (papers.length === PER_TOPIC) break;
+      const key = titleKey(p.title);
+      if (seen.has(key)) continue;
       seen.add(key);
-      return true;
-    });
+      papers.push(p);
+    }
     return { ...t, papers };
   });
   return { fetchedAt: new Date().toISOString(), topics };

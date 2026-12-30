@@ -200,8 +200,8 @@ export function researchText(locale: string) {
         hi: "हम ओपन API से सिर्फ़ आधिकारिक मेटाडेटा (शीर्षक, लेखक, वर्ष, उद्धरण संख्या) पढ़ते हैं; पेपर का पाठ कभी दोबारा प्रकाशित नहीं करते।",
       }),
       pick(locale, {
-        en: "Duplicates are merged by DOI or title, incomplete records are dropped, and results are ranked by citations.",
-        ar: "تُدمج النسخ المكررة عبر معرف DOI أو العنوان، وتُستبعد السجلات الناقصة، وتُرتب النتائج حسب الاستشهادات.",
+        en: "Duplicates are merged by DOI or title, incomplete records and studies that are not about gold as money are dropped (its chemistry, for example), and results are ranked by citations.",
+        ar: "تُدمج النسخ المكررة عبر معرف DOI أو العنوان، وتُستبعد السجلات الناقصة والدراسات التي لا تتناول الذهب كمال أو استثمار (كيمياء الذهب مثلًا)، وتُرتب النتائج حسب الاستشهادات.",
         fr: "Les doublons sont fusionnés par DOI ou par titre, les fiches incomplètes sont écartées et les résultats sont classés par citations.",
         tr: "Yinelenen kayıtlar DOI veya başlığa göre birleştirilir, eksik kayıtlar çıkarılır ve sonuçlar atıfa göre sıralanır.",
         ur: "نقول DOI یا عنوان سے ضم کیے جاتے ہیں، نامکمل ریکارڈ ہٹا دیے جاتے ہیں، اور نتائج حوالوں کے لحاظ سے ترتیب دیے جاتے ہیں۔",

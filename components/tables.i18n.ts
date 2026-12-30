@@ -90,7 +90,7 @@ export function priceTableHeading(locale: string, countryName?: string): string 
 /** Country pages that also show the local market price: this table is the world price. */
 export function worldPriceTableHeading(locale: string, countryName: string): string {
   return pick(locale, {
-    en: `World gold price in ${withThe(countryName)}'s currency by karat (no shop margin)`,
+    en: `World gold price in ${withThe(countryName)}${countryName.endsWith("s") ? "'" : "'s"} currency by karat (no shop margin)`,
     ar: `السعر العالمي للذهب بعملة ${countryName} حسب العيار (بدون هامش المحلات)`,
     tr: `${countryName} para biriminde ayar bazında dünya altın fiyatı (kuyumcu payı hariç)`,
     hi: `${countryName} की मुद्रा में कैरेट के अनुसार विश्व सोने का भाव (दुकान मार्जिन के बिना)`,

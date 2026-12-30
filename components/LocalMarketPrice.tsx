@@ -1,7 +1,7 @@
 import { StudyLink } from "@/components/StudyLink";
 import { pick, withThe } from "@/lib/i18n-text";
 import type { LocalKarat, LocalMarket, LocalQuote } from "@/lib/local-market";
-import { curName, isTodaysPrice, kLabel, mainKarat, money, quoteWhen } from "@/lib/local-market/present";
+import { curName, isTodaysPrice, kLabel, mainKarat, money, quoteWhen, stillCurrentOn } from "@/lib/local-market/present";
 import { fmtNum } from "@/lib/seo";
 
 /**
@@ -84,6 +84,7 @@ export function LocalMarketPrice({
   const updated = w
     ? `${pick(locale, { en: "Last update", ar: "آخر تحديث", tr: "Son güncelleme", hi: "आख़िरी अपडेट" })}: ${w.date}${w.time ? ` · ${w.time}` : ""}`
     : "";
+  const checked = stillCurrentOn(locale, quote);
   const rate = fmtNum(quote.markets[0]?.usdRate ?? 0);
   const first = quote.markets[0];
   const firstK = first ? mainKarat(first, karat) : null;
@@ -102,7 +103,7 @@ export function LocalMarketPrice({
                   hi: `${countryName} में सोने का ताज़ा ख़रीद और बिक्री भाव`,
                 })
               : pick(locale, {
-                  en: `Latest gold price in ${withThe(countryName)}'s market`,
+                  en: `Latest gold price in ${withThe(countryName)}${countryName.endsWith("s") ? "'" : "'s"} market`,
                   ar: `أحدث سعر للذهب في سوق ${countryName}`,
                   tr: `${countryName} piyasasında son altın fiyatı`,
                   hi: `${countryName} के बाज़ार में सोने का ताज़ा भाव`,
@@ -115,7 +116,7 @@ export function LocalMarketPrice({
                   hi: `${countryName} में आज सोने का ख़रीद और बिक्री भाव`,
                 })
               : pick(locale, {
-                  en: `Gold price in ${withThe(countryName)}'s market today`,
+                  en: `Gold price in ${withThe(countryName)}${countryName.endsWith("s") ? "'" : "'s"} market today`,
                   ar: `سعر الذهب في سوق ${countryName} اليوم`,
                   tr: `${countryName} piyasasında bugün altın fiyatı`,
                   hi: `${countryName} के बाज़ार में आज सोने का भाव`,
@@ -123,6 +124,23 @@ export function LocalMarketPrice({
         </h2>
         {updated ? <p className="text-[12.5px] text-[var(--color-text-dim)]">{updated}</p> : null}
       </div>
+      {checked ? (
+        <p className="text-[13px] text-[var(--color-text-muted)]">
+          {estimate
+            ? pick(locale, {
+                en: `We read the source again on ${checked}: this is still its latest rate.`,
+                ar: `راجعنا المصدر بتاريخ ${checked}، وما زال هذا أحدث سعر صرف نشره.`,
+                tr: `Kaynağı ${checked} tarihinde yeniden okuduk: yayımladığı son kur hâlâ bu.`,
+                hi: `हमने ${checked} को स्रोत दोबारा देखा: उसकी सबसे ताज़ा दर अब भी यही है।`,
+              })
+            : pick(locale, {
+                en: `We read the source again on ${checked}: this is still its latest price.`,
+                ar: `راجعنا المصدر بتاريخ ${checked}، وما زال هذا أحدث سعر نشره.`,
+                tr: `Kaynağı ${checked} tarihinde yeniden okuduk: yayımladığı son fiyat hâlâ bu.`,
+                hi: `हमने ${checked} को स्रोत दोबारा देखा: उसका सबसे ताज़ा भाव अब भी यही है।`,
+              })}
+        </p>
+      ) : null}
 
       <div className={`grid gap-4 ${quote.markets.length > 1 ? "md:grid-cols-2" : "max-w-xl"}`}>
         {quote.markets.map((m) => {
