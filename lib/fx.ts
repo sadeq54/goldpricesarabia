@@ -11,8 +11,10 @@ export type FxRates = {
   [code: string]: number | string;
 };
 
-const PRIMARY = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json";
-const FALLBACK = "https://latest.currency-api.pages.dev/v1/currencies/usd.json";
+// The feed's own host has the new day's rates first. jsDelivr keeps "@latest"
+// for 12 hours, so it can be a day behind: it is only the backup.
+const PRIMARY = "https://latest.currency-api.pages.dev/v1/currencies/usd.json";
+const FALLBACK = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json";
 
 // Used only when both feeds fail. Set 2026-10-19 from currency-api (SYP in new pounds).
 const FALLBACK_RATES: Record<string, number> = {
@@ -75,7 +77,7 @@ async function tryFetch(
 ): Promise<{ rates: Record<string, number>; date?: string } | null> {
   try {
     const r = await fetch(url, {
-      next: { revalidate: 21600 },
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(2500),
     });
     if (!r.ok) return null;
